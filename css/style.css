@@ -347,3 +347,17 @@ body.focus #main { padding: 12px 24px 16px; }
 .op-card.featured { box-shadow: inset 4px 0 0 var(--gold); }
 .yours-tag { margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--muted); }
 .yours-tag.featured { color: var(--gold); }
+
+/* My Mistakes */
+.mini-board { width: 180px; flex: 0 0 180px; }
+.mini-board .board-wrap { width: 180px; }
+.rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; margin-top: 12px; }
+.card.rep { display: flex; gap: 14px; align-items: flex-start; margin: 0; }
+table.trend { border-collapse: separate; border-spacing: 3px; font-size: .85rem; }
+table.trend th { color: var(--muted); font-weight: 700; padding: 2px 6px; white-space: nowrap; }
+table.trend td { text-align: center; min-width: 52px; padding: 6px 4px; border-radius: 5px; font-weight: 800; }
+table.trend td.nm { text-align: left; background: none !important; font-weight: 700; white-space: nowrap; padding-right: 12px; }
+.focus-card { border-left: 5px solid var(--gold, #e6b422); }
+.card.habit { margin: 0; border-left: 4px solid var(--green); }
+.card.habit.bad { border-left-color: #ca3431; }
+.card.habit .stat { font-size: 1.8rem; }

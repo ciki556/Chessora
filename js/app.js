@@ -14,6 +14,7 @@ const NAV = [
   { path: 'vision', label: 'Board Vision', icon: 'bB' },
   { path: 'spar', label: 'Sparring', icon: 'bN' },
   { sec: 'Review' },
+  { path: 'mistakes', label: 'My Mistakes', icon: 'bQ' },
   { path: 'games', label: 'My Games', icon: 'wR' },
   { path: 'sources', label: 'Sources', icon: 'bR' },
 ];
@@ -28,6 +29,7 @@ const routes = {
   safety: () => import('./views/safety.js'),
   vision: () => import('./views/vision.js'),
   spar: () => import('./views/spar.js'),
+  mistakes: () => import('./views/mistakes.js'),
   games: () => import('./views/games.js'),
   sources: () => import('./views/sources.js'),
 };

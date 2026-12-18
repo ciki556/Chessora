@@ -204,6 +204,24 @@ def yours_html(oid):
         parts.append(f"as Black {y['b']['n']} game{'s' if y['b']['n'] != 1 else ''} ({y['b']['w']} won, {y['b']['l']} lost)")
     return f"{y['n']} of your games — " + '; '.join(parts)
 
+_COACH = ROOT / 'data' / 'coach.json'
+COACH = json.loads(_COACH.read_text()) if _COACH.exists() else None
+
+
+def coach_html(oid):
+    """Links to My Mistakes: your blunders in this opening and the opening moves you keep getting wrong."""
+    if not COACH:
+        return ''
+    nb = sum(1 for p in COACH['puzzles'] if p['opening'] == oid and p['moveNo'] <= 20)
+    nr = sum(1 for r in COACH['repeated'] if r['opening'] == oid)
+    out = []
+    if nb:
+        out.append(f'<a href="#/mistakes/train/op/{oid}">practise your {nb} blunder{"s" if nb != 1 else ""} from these games</a>')
+    if nr:
+        out.append(f'<a href="#/mistakes/train/repeated/{oid}">{nr} opening move{"s" if nr != 1 else ""} you keep getting wrong</a>')
+    return ('<br>From your Šah trener analysis: ' + ' · '.join(out) + '.') if out else ''
+
+
 ORDER = sorted(OPENINGS, key=lambda o: -(BY.get(o['id'], {}).get('n', 0) if BY.get(o['id'], {}).get('n', 0) >= FEATURED else -1))
 for op in ORDER:
     seq0 = tokens(op['moves'])
@@ -214,7 +232,7 @@ for op in ORDER:
     if yh:
         featured = BY[op['id']]['n'] >= FEATURED
         _add(dict(t='html', html=f'<div class="yours-box{" featured" if featured else ""}"><b>{"⭐ From your games" if featured else "In your games"}</b> · {yh}. '
-                                 f'<span class="dim">Counted from your chess.com rapid and blitz games ({PROFILE["asOf"]}).</span></div>'))
+                                 f'<span class="dim">Counted from your chess.com rapid and blitz games ({PROFILE["asOf"]}).</span>{coach_html(op["id"])}</div>'))
     # Wikipedia's definition, then the Wikibooks overview of the defining position
     W = wp(op['wp'])
     text = (ROOT / 'sources' / SOURCES[W]['file']).read_text(encoding='utf-8')

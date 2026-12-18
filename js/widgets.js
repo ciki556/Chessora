@@ -128,7 +128,26 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     const uci = move.from + move.to + (move.promotion || '');
     const want = block.moves[ply];
     const alts = (block.alts && block.alts[ply]) || [];
-    const ok = uci === want || alts.includes(uci) || chess.isCheckmate();
+    let ok = uci === want || alts.includes(uci) || chess.isCheckmate();
+    let note = '';
+    if (!ok && block.accept) {
+      // a different move can be just as good: let the caller ask the engine
+      say(`<b>${move.san}</b> — checking with Stockfish…`);
+      board.disableMoves();
+      const r = await block.accept(uci, chess.fen(), move.san);
+      if (dead) return;
+      board.enableMoves(chess, { color: solver, onMove: m => onMove(m), blind: !!block.blind });
+      if (r) { ok = true; note = r; }
+    }
+    if (ok && note) {
+      board.mark(move.to, 'good');
+      done = true;
+      board.disableMoves();
+      say(note, 'ok');
+      if (block.explain) extra.innerHTML = block.explain;
+      report(true);
+      return;
+    }
     if (!ok) {
       failed = true;
       report(false);

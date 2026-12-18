@@ -26,12 +26,13 @@ games from chess.com's public API.
 | --- | --- |
 | **Home** | Your rating against the goal, what your own games say (clock use, short losses, thrown wins, stalemates), and a 40-minute daily session. |
 | **The Book** | 36 chapters in 8 parts: Stop blundering (incl. a thinking routine for every move) · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
-| **Openings** | Nine openings — Ruy Lopez, Italian, Scotch, Vienna, King's Gambit, Queen's Gambit, London, Caro–Kann, Scandinavian — 58 lines. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
+| **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
 | **Endgame Trainer** | 26 theoretical positions (basic mates, king and pawn, pawn endings, Lucena, Philidor, queen v pawn…). Every move you make is checked; a slip is shown with the move that kept the result. |
 | **Puzzles** | 4,481 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. **Blind** mode freezes the board after the first move. |
 | **Blunder Check** | *Safe or blunder?* · *Find the loose pieces* · *Count the checks and captures* · *Think it through* (the five-question routine on real positions). |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
+| **My Mistakes** | Made from your Šah trener analysis of every move of your games: your own blunders as puzzles (spaced repetition, Stockfish accepts any equally good move), grouped by type of mistake and by opening; the opening moves you keep getting wrong; mistake types per 10 games, one focus for the next 10, and habit numbers (after a loss, first game, fast moves, mistakes while winning). |
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
 
@@ -67,6 +68,11 @@ python tools/verify.py path/to/stockfish.js     # tablebase + engine check of ev
 
 ```bash
 python tools/build_profile.py ciki_3            # refresh data/profile.json from your public chess.com games
+```
+
+```bash
+python3 tools/import_coach.py "/path/to/Sah trener 2"   # refresh data/coach.json (My Mistakes) after Šah trener has analysed new games
+python3 tools/build_book.py                              # then rebuild, so the opening chapters link to the new counts
 ```
 
 ```bash
