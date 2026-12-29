@@ -1,0 +1,52 @@
+% Pirc and Modern Defence — book-style text. Facts from: Wikipedia (Pirc Defence) and Wikibooks
+% (Chess Opening Theory: 1...d6, 1...g6 and branches). Per-move explanations live inside the line viewers.
+
+@use b1
+
+This is the opening that has troubled you most as White: of your twelve games against it, you won three and lost seven.[^your-games] It is worth understanding what Black is doing.
+
+The Pirc Defence begins 1.e4 d6 2.d4 Nf6 3.Nc3 g6, although it can be reached by several move orders.[^wp:Pirc_Defence] It is a hypermodern defence: instead of filling the centre with pawns, Black lets White build a centre with pawns on d4 and e4 and plans to undermine it later, putting pressure on it from a distance with pieces.[^wp:Pirc_Defence][^wikibooks] Black would like a knight on f6 controlling e4, but played at once, ...Nf6 could be chased away by e5. So 1...d6 comes first, controlling e5 and making ...Nf6 safe, and then ...g6 and ...Bg7 put the bishop on the long diagonal, aimed at the centre.[^wikibooks]
+
+@fig rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4 | The Pirc Defence after 3...g6, White to move. White has the classical pawn centre on d4 and e4; Black is about to put the bishop on g7.[^wp:Pirc_Defence]
+
+Because Black has not yet contested the central squares, White nearly always plays 2.d4, and often builds a huge centre with f4 as well.[^wikibooks] The Pirc is a close relative of the Modern Defence, 1...g6, in which Black delays developing the knight to f6.[^wp:Pirc_Defence]
+
+# How to use this chapter
+
+The Pirc is Black's opening, and each line below is something White can do against it, so every line teaches two jobs: playing the defence and facing it. Step through a line once with ▶ and read what each move does. Then press "Practise as Black" or "Practise as White" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
+
+# The Classical System: 4.Nf3
+
+The calm 4.Nf3 simply develops solidly and keeps White's space advantage in the centre.[^wikibooks] In the Classical System, 4.Nf3 Bg7 5.Be2 O-O 6.O-O, White is content with the classical pawn centre on e4 and d4 and does without the committal f2–f4, while Black castles and builds a compact position.[^wp:Pirc_Defence]
+
+@use b5
+
+# The Austrian Attack: 4.f4
+
+4.f4, the Austrian Attack, is one of the most ambitious systems against the Pirc. It sets up a broad pawn centre early, and White's general plan is to use the f-pawn to support the breakthrough e4–e5.[^wp:Pirc_Defence] Black often castles early and looks for counterplay with ...c5, sometimes with ...e5, or by developing the queen's knight.[^wp:Pirc_Defence] After 5...O-O, 6.Bd3 is the most frequent move; the answer 6...Na6, aiming for ...c5 or for ...Nc7, ...Rb8 and ...b5, became popular in the 1980s.[^wp:Pirc_Defence][^wikibooks]
+
+@fig rnbqkb1r/ppp1pp1p/3p1np1/8/3PPP2/2N5/PPP3PP/R1BQKBNR b KQkq - 0 4 | The Austrian Attack after 4.f4, Black to move. White has three pawns in the centre, and the f-pawn stands ready to support e4–e5.[^wp:Pirc_Defence]
+
+@use b6
+
+# The 150 Attack: 4.Be3 and Qd2
+
+4.Be3 is flexible and aggressive, and usually aims for Qd2, O-O-O and a pawn storm on the kingside.[^wikibooks] British players called it the 150 Attack, because players of that strength (150 ECF, about 1825 Elo) can get strong play with it without any theory.[^wp:Pirc_Defence]
+
+@use b7
+
+# The Modern Defence: 1...g6
+
+In the Modern Defence Black begins with 1...g6, and after 2.d4 Bg7 3.Nc3 White again has a classical pawn duo on e4 and d4. Black must have a plan to strike back or will be steamrolled; the most common reply, 3...d6, aims to undermine the centre in hypermodern style.[^wikibooks]
+
+@use b8
+
+# The Pirc with ...e5: the Lion
+
+Instead of 3...g6, Black can play 3...e5 and choose a classical structure with pawns on d6 and e5. Such lines are often played to reach a solid form of the Philidor Defence.[^wp:Pirc_Defence] Black's position is rock-solid, though a little passive, and the plan is ...Nbd7 next. White has more space, but Black's set-up is a fortress, and its weak point is f7; with 5.Bc4, the main move, White's bishop aims straight at it.[^wikibooks]
+
+@use b9
+
+The drill then mixes all five lines.
+
+@use b10

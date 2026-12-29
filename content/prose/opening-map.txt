@@ -1,0 +1,93 @@
+% Meeting what you actually face — book-style text. Facts from: Wikipedia (Danvers Opening, Scholar's mate, Italian Game,
+% Two Knights Defense, Fried Liver Attack, King's Gambit, London System, Chigorin Defense, Queen's Gambit, Philidor Defence,
+% Scandinavian Defense, Pirc Defence, Sicilian Defence, French Defence), Capablanca (Examples 18-19) and the owner's games.
+
+An opening repertoire is only useful if it covers what your opponents actually play, so this chapter is built from your own games rather than from a textbook list. Across your 300 rapid and blitz games, as Black you faced 1.e4 in 97 games and 1.d4 in 28, and you answer 1.e4 with 1...e5; as White you opened 1.e4 in 115 of your 148 games.[^your-games] Your weakest results are against 1.d4, with 11 wins and 14 losses, and, as White, against 1...d6 and 1...g6, with 3 wins and 7 losses.[^your-games] Each section below takes one of these openings: what the opponent is trying to do, which principle it bends, and a sound way to answer it. After each, a sparring game against the bot lets you try the answer at once.
+
+# As Black: the early queen, 2.Qh5
+
+After 1.e4 e5, the move 2.Qh5 (the Danvers Opening) breaks a conventional principle: it brings the queen out too early, where it can be attacked and lose time.[^wp:Danvers_Opening] It still causes Black some problems. Left alone, Black would develop naturally with ...Nf6, ...Bc5 and ...Nc6, but the queen forces him first to defend the e-pawn, usually with 2...Nc6, and then 3.Bc4 brings a mate threat that obliges him to make some concession.[^wp:Danvers_Opening]
+
+@fig r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3 | After 1.e4 e5 2.Qh5 Nc6 3.Bc4 the queen and bishop both aim at f7, which only the king defends. The natural 3...Nf6?? is met by 4.Qxf7#.[^wp:Danvers_Opening][^wp:Scholar_s_mate] | arrows=h5f7:red,c4f7:red | marks=f7:bad
+
+Each defence costs something: 3...g6 commits Black to fianchettoing the king's bishop, 3...Qe7 blocks that bishop in, and 3...Qf6 takes the square the knight wants.[^wp:Danvers_Opening] The main line below uses 3...g6, which also attacks the queen.
+
+@use b4
+
+The queen attack is used almost exclusively by beginners. Defending against it is very simple, and once it is parried the attacker's position usually gets worse.[^wp:Scholar_s_mate] You have met it in five games; play it out against the bot until the defence is automatic.
+
+@use b6
+
+# As Black: 3.Bc4 and the knight jump to g5
+
+The most common position in your games as Black arises after 1.e4 e5 2.Nf3 Nc6 3.Bc4.[^your-games] White develops the bishop to the active square c4, the so-called Italian bishop, where it attacks Black's pawn on f7, protected only by the king. Black usually answers with 3...Bc5, the Giuoco Piano, or 3...Nf6, the Two Knights Defence.[^wp:Italian_Game] The Two Knights is the more aggressive of the two; the Giuoco Piano is the one that avoids the 4.Ng5 line.[^wp:Two_Knights_Defense]
+
+That gives you a simple choice. If you do not want to learn the 4.Ng5 lines, play 3...Bc5: with the f6 square still empty, your queen on d8 continues to guard g5, and the knight jump is off the menu.[^wp:Two_Knights_Defense][^wp:Italian_Game] If you prefer 3...Nf6 and White jumps in with 4.Ng5, an aggressive attacking line, the move to remember after 4...d5 5.exd5 is 5...Na5, which is generally considered best. The natural recapture 5...Nxd5 is risky.[^wp:Fried_Liver_Attack]
+
+@use b10
+
+After 5...Nxd5 White has a strong attack. It has not been proved to be decisive, but defence is harder to play than attack in this line, which makes the Fried Liver dangerous for Black, particularly at shorter time controls.[^wp:Fried_Liver_Attack] Practise the defence against the bot, and then the ordinary Italian, which you have met ten times as Black.
+
+@use b12
+
+@use b13
+
+# As Black: 2.f4, the King's Gambit
+
+With 2.f4 White offers a pawn to divert Black's e-pawn from the centre. If Black accepts, White will usually aim at the weak square f7, defended only by the king. The price is that the move weakens White's own king. Black can also decline the gambit, usually with the Falkbeer Countergambit, 2...d5, or the Classical Defence, 2...Bc5.[^wp:King_s_Gambit]
+
+@use b16
+
+You have met 2.f4 eight times and answered it with 2...d6 four times and 2...Nc6 three times.[^your-games] The first of these is the kind of timid move Capablanca criticises later in this chapter. All three of the standard replies, taking the pawn, 2...d5 and 2...Bc5, either win material or develop a piece, and since 2.f4 has weakened the white king, the check ...Qh4+ keeps appearing in these lines.[^wp:King_s_Gambit]
+
+@use b18
+
+# As Black: 1.d4 and the London System
+
+Against 1.d4 you will mostly meet the London System, a set-up rather than a line. White supports the d-pawn and the bishop on f4 with a pawn on e3, develops the other bishop to d3 and the knights to f3 and d2, and reinforces the d-pawn again with c3.[^wp:London_System] Black's most common answer is to play ...c5 and ...Qb6, which puts pressure on White's b2-pawn, left undefended once the bishop has gone to f4.[^wp:London_System]
+
+@use b22
+
+In your own games something else usually happens. In 18 of your 28 games against 1.d4 a knight went to c6 within your first three moves, in front of the c-pawn, and you played ...c5 in the first five moves only once.[^your-games] Wikipedia makes the same criticism of the Chigorin Defence against the Queen's Gambit, where the knight goes to c6 by design: it is playable, and it gives Black quick development and piece pressure on the centre, but the c-pawn is blocked.[^wp:Chigorin_Defense]
+
+@fig r1bqkbnr/ppp1pppp/2n5/3p4/3P4/5N2/PPP1PPPP/RNBQKB1R w KQkq - 2 3 | After 1.d4 d5 2.Nf3 Nc6 the knight stands in front of the c-pawn, which can no longer go to c5.[^wp:Chigorin_Defense] | marks=c7:bad,c6:bad,c5:hint
+
+In queen's-pawn openings the c-pawn is Black's lever against White's centre, so the simpler habit is **...c5 first, then ...Nc6**. This is your worst opening by results, and it is worth ten sparring games.[^your-games] The second sparring game is the Queen's Gambit, 2.c4. It is traditionally called a gambit because White appears to sacrifice the c-pawn, but Black cannot keep the pawn without incurring a disadvantage.[^wp:Queen_s_Gambit]
+
+@use b26
+
+@use b27
+
+# As White: 2...d6, the Philidor
+
+Now the other side of the board. After 1.e4 e5 2.Nf3, the solid move 2...d6 defends Black's pawn on e5, and White's usual answer is to challenge Black in the centre at once with 3.d4.[^wp:Philidor_Defence] Capablanca is harsher about 2...d6: he calls it a timid move, by which Black takes up a defensive attitude straight away, and on principle a wrong one, since in the opening pieces should be moved in preference to pawns.[^cap|Part I, ch. I, §7] His two examples show how to treat it. In the first, White takes the offensive with 3.d4 and develops calmly while Black is hampered.
+
+@use b30
+
+In the second, Black tries to pin the knight with 3...Bg4. Capablanca calls it a bad move twice over: it develops a bishop before a knight, and it gives up a bishop for a knight, which in the opening is generally bad unless there is some compensation.[^cap|§7]
+
+@use b31
+
+You have met 2...d6 ten times, with 6 wins and 4 losses.[^your-games] Capablanca's answer and Wikipedia's are the same move: 3.d4, at once.[^cap|§7][^wp:Philidor_Defence]
+
+@use b33
+
+# As White: 1...d5, the Scandinavian
+
+The goal of the Scandinavian is to stop White from controlling the centre with pawns, which forces an open game. After 2.exd5 there are two main branches, the more positional 2...Qxd5 and the more tactical 2...Nf6, and after 2...Qxd5 3.Nc3 Black must spend another tempo moving the queen.[^wp:Scandinavian_Defense]
+
+@fig rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3 | After 1.e4 d5 2.exd5 Qxd5 3.Nc3 the knight develops and attacks the queen, so Black must move her again.[^wp:Scandinavian_Defense] | arrows=c3d5:red
+
+Your games split cleanly here. After 2.exd5 you have 4 wins and 1 loss from 6 games; after 2.Nc3, which lets Black push on with ...d4, you have 1 win and 4 losses from 6.[^your-games] So take the pawn, and then develop the knight to c3 with a gain of time on the queen: the tempo idea from the chapter on lines.
+
+@use b37
+
+# As White: 1...d6 and 1...g6, the Sicilian and the French
+
+Against 1...d6 and 1...g6 Black plays in hypermodern fashion, allowing White to set up a centre with pawns on d4 and e4 and planning to undermine it later.[^wp:Pirc_Defence] The answer is to take the centre you are offered: play 2.d4, develop behind the pawns, and castle.[^wp:Pirc_Defence][^cap] So far you have answered with 2.Nf3 in 12 of 12 games, and you score 3 wins against 7 losses.[^your-games]
+
+@use b43
+
+Against the Sicilian and the French, know where Black is going to strike. By advancing the c-pawn two squares in the Sicilian, Black takes control of d4 and begins the fight for the centre.[^wp:Sicilian_Defence] In the French, Black usually plays ...c5 soon after, attacking White's pawn centre and gaining space on the queenside.[^wp:French_Defence] In both cases keep d4 defended and finish your development before anything else.[^cap]
+
+@use b44

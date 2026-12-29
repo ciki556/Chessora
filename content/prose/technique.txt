@@ -1,0 +1,34 @@
+% Converting an advantage — book-style text. Facts from: Capablanca (Part I, ch. I and V), Wikipedia (Chess strategy,
+% Chess endgame, Time trouble), and the owner's own game statistics.
+
+You have lost 14 rapid games from positions in which you were a piece ahead.[^your-games] Winning material is only half the job; the other half is bringing the game home, and that has its own rules.
+
+# Five rules for a won game
+
+The first is the rule from the chapter on trading: exchange pieces, not pawns. Exchanging pieces is usually desirable for the player who is already ahead in material, because it brings the endgame closer and leaves the opponent less chance to recover ground.[^wp:Chess_strategy] In the endgame the stronger side tries to exchange pieces and avoids exchanging pawns.[^wp:Chess_endgame]
+
+The second is not to hurry just because the opponent is short of time. Speeding up to exploit his clock is inadvisable in a winning position, where you should concentrate on winning on the board.[^wp:Time_trouble]
+
+The third is to keep running the safety check. Being ahead changes nothing about what the opponent's next move threatens, and the example below is a won position lost in three careless moves.[^cap]
+
+The fourth is to bring your king. Once the pieces are off, the king becomes an attacking piece, and its handling is of the first importance once the endgame is reached.[^cap|Part I, ch. I, §5]
+
+The fifth is to know the finish cold. The basic mates and the king-and-pawn rules are what your extra material eventually turns into.[^cap] Four of your draws were stalemates.[^your-games]
+
+# The danger of a safe position
+
+In the position below, from Marshall against Kupchik at Havana in 1913, it is Marshall, with White, who is in great difficulties: he is bound to lose a pawn and his position is rather poor.[^cap|Part I, ch. V, §27] You are looking at it from Black's side. Step through the moves with ▶ and watch for the three black moves that Capablanca marks as mistakes; his comments appear as you go.
+
+@use b4
+
+@fig 7R/p4pr1/5pk1/7P/5K2/4P3/8/8 b - - 0 10 | The final position: 10.h5 is mate. | orient=black
+
+Capablanca's verdict is blunt. No reason can be given for Black's loss except that he felt so sure of having the better of it, with a pawn more and what he thought was a safe position, that he became exceedingly careless and did not see the danger that really existed.[^cap|Part I, ch. V, §27] Even an apparently simple ending has to be played with care: from a practically won position Black found himself with a lost game, and it took only three moves.[^cap|Part I, ch. V, §27]
+
+# After the storm
+
+The same rule closes the chapter on defence. When the opponent's counterplay has passed, act quickly with all your forces to make your numerical superiority tell.[^cap] To make the finishing technique automatic, practise the basic mates in the Endgame Trainer, where the positions are random and the defence is perfect; then spar with the blunder alarm on, to practise staying careful when you are ahead.
+
+@use b8
+
+@use b9

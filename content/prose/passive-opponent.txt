@@ -1,0 +1,28 @@
+% Making progress against a passive opponent — book-style text. Facts from: Capablanca (§19, §22, §24, §31),
+% Wikipedia (Chess strategy, Glossary of chess, Backward pawn, Isolated pawn).
+
+Sometimes there is nothing to attack and no threat to parry. The opponent has castled, his pieces are at home, and he seems content to wait. This is Capablanca's second kind of position, the one in which the task is to improve a position that is already favourable. When there is no opportunity for a direct attack, he says, you must try to increase whatever weakness there is in the opponent's position, and if there is none, you must create one or more.[^cap|§22]
+
+# Space first
+
+Other things being equal, the side that controls more space has the advantage. More space means more options, and they can be used both tactically and strategically. A player who has developed all his pieces and has no tactical tricks or promising long-term plan should look for a move that enlarges his influence, particularly in the centre.[^wp:Chess_strategy] The easiest way to gain space is to push your pawns forward. Be careful not to overstretch, though: if the opponent manages to plant a protected piece behind your lines, it can become such a problem that you may have to give up a piece of higher value to remove it.[^wp:Chess_strategy] And while you have more space, keep the pieces on the board, because exchanges help the player who controls less.[^wp:Chess_strategy]
+
+# Weak pawns and holes
+
+The weakness you are looking for is usually a pawn that no other pawn can defend, or a square that no pawn can cover. Three words describe them. A *backward pawn* stands on a half-open file, cannot be defended by another pawn and cannot safely advance.[^wp:Backward_pawn] An *isolated pawn* has no friendly pawn on either adjacent file; it is usually a weakness, because other pawns cannot protect it.[^wp:Isolated_pawn] A *hole* is a square in or near a player's territory that none of his pawns can control. It is a gap in the pawn formation, especially dangerous close to the centre or near the king, and a knight that lands on a hole may be part of an attack; the e4 square in the Stonewall Attack is an example.[^wp:Glossary_of_chess]
+
+@drop b7
+
+Capablanca shows all of this in one position, a pawn formation he calls exceedingly bad for Black. Black's c-pawn is completely backward, and White can use the open file to concentrate his forces against that weak point. The square c5 is controlled by White, and a white piece once established there could not be driven away; Black would have to exchange it, which is not always easy and often not convenient at all. In the same way Black's e-, f- and g-pawns leave a hole on f6. Such pawn formations, he concludes, invariably lead to disaster and must be avoided.[^cap|§31, Example 63] The simplified position below shows the queenside half of the pattern.
+
+@fig 2r3k1/p4ppp/2p1p3/1p1p4/1P1P4/4P3/P4PPP/2R3K1 w - - 0 1 | Black's pawn on c6 is backward: no black pawn can defend it, and it cannot advance, because c5 is covered by the white pawns on b4 and d4. White has no c-pawn, so the rook stands on a half-open file in front of it, and c5 is a hole in Black's position where a white piece cannot be attacked by a pawn.[^wp:Backward_pawn][^wp:Glossary_of_chess] | marks=c6:bad,c5:good | arrows=c1c5
+
+# Aim, wait, and switch
+
+Once you have found the weak point, aim your pieces at it: rooks on the open file in front of a backward pawn, a knight into the hole.[^cap][^wp:Chess_strategy] Then be patient. Holding a threat in hand forces the opponent to provide against it, so do not cash it in too early.[^cap|§22] When he has gathered his pieces to meet it, use the method from the attacking chapter: make a demonstration on one side to draw his forces there, then use the greater mobility of your pieces to switch quickly to the other side and break through.[^cap|§22]
+
+Sometimes the gain is not a pawn but a piece put out of play. Very often, Capablanca says, a master plays only to cut off one of the opponent's pieces from the scene of the fighting. A bishop or a knight is put completely out of action, and from that moment the game is practically won, because for all practical purposes one side has an extra piece.[^cap|§24]
+
+# The pawn that wins the game
+
+Among good players of equal strength, Capablanca writes, winning a pawn often means winning the game.[^cap|§19] Against a passive opponent the win usually comes from a pawn, not from mate. Space gives your pieces more squares; more squares let you attack a weak pawn more times than it can be defended; and the extra pawn then wins the ending by the methods of the Endgames part.

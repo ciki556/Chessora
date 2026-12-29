@@ -1,0 +1,54 @@
+% The safety check — book-style text. Facts from: Wikipedia (Blunder, Glossary of chess, Candidate move,
+% Adriaan de Groot, Time trouble, Back-rank checkmate) and the coaches the earlier version cited.
+
+Most games at our level are not decided by deep plans. They are decided by a piece that is left where it can be taken, or by a check that nobody looked at. Chess players have a whole vocabulary for this. A piece that is unprotected and exposed to capture is said to be *hanging*; the older term is *en prise*, which covers a little more: a piece attacked by a less valuable attacker, or one that is defended too few times, is en prise even when it has a defender.[^wp:Glossary_of_chess] A *loose piece* is one that is undefended and cannot easily be withdrawn or supported, and a *forcing move* is one that makes a threat and so limits the opponent's replies.[^wp:Glossary_of_chess] This chapter is about one habit that deals with all of them: a short safety check before every move.
+
+# The routine
+
+The check has four questions, and they come in a fixed order. The first is about the opponent's last move: what does it do — all of it? What does it attack, what does it stop defending, what line does it open? Dan Heisman makes this the first question after every move the opponent plays.[^heisman][^wp:Blunder_chess]
+
+The second question is about your own candidates. Before choosing a move, look at the forcing ones first: in particular, checks, captures and threats need to be considered at each move.[^wp:Blunder_chess][^wp:Candidate_move] Only then look at the quiet moves.[^hertan]
+
+The third question is the one most often skipped: is it safe? Take the move you want to play and list the opponent's checks, captures and threats *after* it. Heisman calls the habit of moving first and finding out afterwards whether you can cope with the reply "Hope Chess", and his book *Is Your Move Safe?* is built entirely on this one question.[^heisman]
+
+The fourth question is the last look. Once you have decided, look at the board once more, as a beginner would: is there a mate in one, is anything simply hanging? Kotov passes this on as Blumenfeld's rule.[^kotov-tlg] In Kotov's day a player wrote the move on the score sheet first and then took that last look before playing it; the practice was not uncommon even among grandmasters, until FIDE banned it in 2005 and required the move to be made before it is written down.[^wp:Blunder_chess] Online there is no score sheet. The same pause is simply a moment with your hand off the mouse.
+
+The order is not arbitrary. When the psychologist Adriaan de Groot studied how strong players choose a move, he saw four stages: orientation, in which the player sizes up the position and decides very roughly what to do; exploration of some of the possible lines; investigation, which ends with a probable best move; and finally a proof phase, in which the player confirms that the result is sound.[^wp:Adriaan_de_Groot] The last look is that proof phase, done on purpose.
+
+# Loose pieces drop off
+
+John Nunn's short form of the problem is LPDO: "Loose Pieces Drop Off."[^nunn-spc] Undefended pieces are what tactics feed on, so keep yours protected and notice the opponent's. Lars Bo Hansen gives the same advice from the other side: his first rule for playing when short of time is to make sure that pieces remain protected.[^wp:Time_trouble] And Jeremy Silman's remedy for a player who keeps losing pieces is a simple rule of thumb: defend any piece or pawn that has gone beyond your third rank, unless you are certain it cannot be exploited.[^silman-hanging]
+
+@use b10
+
+# Before you move a piece, ask what it was guarding
+
+A piece that defends something is not free to move, and the strongest players have forgotten this. In the twenty-third game of the 1892 world championship match, Chigorin was a piece up against Steinitz and only needed to hold still. His bishop on d6 was protecting both the rook on e7 and the pawn on h2. He moved it.[^wp:Blunder_chess]
+
+@use b12
+
+Checks need the same question. In Baku in 2008 Bacrot gave check with his queen on e7 and both players calmly wrote the move down; only then did Bacrot see that his queen was attacked by the black knight, and he resigned.[^wp:Blunder_chess]
+
+@use b13
+
+# The back rank
+
+A back-rank mate, also called a corridor mate, is delivered by a rook or queen along the opponent's back rank, the row closest to him, when his king cannot step forward because its own pieces, usually pawns, are in the way.[^wp:Back_rank_checkmate] The position below is the whole pattern: the three pawns that shelter the king are also its prison.
+
+@fig 4r1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1 | Black to move: 1...Re1 is mate, because the white king has no square on the second rank. A pawn move such as h3 earlier — *luft*, a flight square for the king — would have prevented it.[^wp:Glossary_of_chess] | arrows=e8e1:red
+
+A weak back rank does more than allow mate. It ties a defender to the last row, and a piece that is tied down can no longer guard anything else, so defended pieces quietly become loose ones.
+
+@use b16
+
+The world champions were not safe from it either. In the seventeenth game of their 1978 match, Korchnoi was short of time and had made no luft, and Karpov, with Black, found the mate.[^wp:Blunder_chess]
+
+@use b17
+
+The safety check only helps if it becomes automatic, and that takes repetition. The two drills below give you a few hundred positions in which to practise it.
+
+@use b18
+
+@use b19
+
+@drop b2

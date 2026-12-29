@@ -1,0 +1,55 @@
+% Ruy Lopez — book-style text. Facts from: Wikipedia (Ruy Lopez) and the Wikibooks opening pages.
+
+@use b1
+
+The Ruy Lopez, also called the Spanish Opening or Spanish Game, begins 1.e4 e5 2.Nf3 Nc6 3.Bb5.[^wp:Ruy_Lopez] White develops the bishop to an active square and attacks the knight that defends Black's e-pawn. It is named after Ruy López de Segura, a sixteenth-century Spanish priest, and its theory is the most extensively developed of all the Open Games: some lines have been analysed well beyond move thirty.[^wp:Ruy_Lopez]
+
+@fig r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3 | The Ruy Lopez after 3.Bb5. The bishop attacks the knight on c6, and that knight is the only black piece defending e5, which the knight on f3 attacks.[^wp:Ruy_Lopez] | arrows=b5c6,f3e5:red | marks=e5:bad
+
+# What each side wants
+
+White threatens to exchange the knight on c6, the defender of e5, and so indirectly threatens to win the pawn. It is not an immediate threat, though, because of a tactical trick that wins the pawn back.[^wikibooks] After 3...a6 4.Bxc6 dxc6, for example, the obvious 5.Nxe5? is weak: Black answers 5...Qd4, forking the knight and the e4-pawn and regaining the material with a good position.[^wp:Ruy_Lopez]
+
+@fig r1b1kbnr/1pp2ppp/p1p5/4N3/3qP3/8/PPPP1PPP/RNBQK2R w KQkq - 1 6 | Why the threat is not yet real: after 3...a6 4.Bxc6 dxc6 5.Nxe5 Qd4 the queen attacks both the knight on e5 and the pawn on e4, and neither is defended.[^wp:Ruy_Lopez] | arrows=d4e5:red,d4e4:red
+
+Even so, 3.Bb5 is a good move. It develops a piece, prepares castling and sets up a possible pin against Black's king, and unlike the bishop in the Italian Game it cannot be hit by a timely ...d5.[^wp:Ruy_Lopez] White is playing for quick development (after three moves White is already ready to castle) and for the centre, with the long-term aim of playing c3 and d4 to build a pawn majority there.[^wikibooks]
+
+Black usually wants to play ...Nf6, which develops a piece and attacks White's undefended e4-pawn. So the most common replies are to bring the knight out at once with 3...Nf6, or to kick the bishop first with 3...a6 and follow with 4...Nf6. But because White's third move makes no immediate threat, Black has a wide range of sidelines on move three and four, and can answer in many ways.[^wikibooks][^wp:Ruy_Lopez]
+
+# How to use this chapter
+
+The Ruy Lopez is White's opening, and each line below is one of Black's answers to it, so every line teaches two jobs at once: playing the Ruy Lopez and facing it. Step through a line once with ▶, reading what each move does. Then press *Practise as White* or *Practise as Black*: now you make every move yourself, and a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can be practised only from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The lines
+
+The Closed Defence, 3...a6 4.Ba4 Nf6 5.O-O Be7, is the most played system of the Ruy Lopez; with 8.c3 White prepares the central break d4, and with 9...Na5 Black chases the bishop off the a2–g8 diagonal and frees the c-pawn for queenside expansion.[^wp:Ruy_Lopez]
+
+@use b5
+
+In the Exchange Variation, 4.Bxc6, White damages Black's pawn structure and aims to exchange pieces into a pawn ending, while Black has the bishop pair in return.[^wp:Ruy_Lopez] The side variation shows the 5.Nxe5 Qd4 trick from the diagram above.
+
+@use b6
+
+In the Open Defence, 5...Nxe4, Black takes the pawn and uses the time White needs to regain it to set up a foothold in the centre.[^wp:Ruy_Lopez]
+
+@use b7
+
+The Berlin Defence, 3...Nf6, is by far Black's most common third-move alternative and has long had a reputation for solidity.[^wp:Ruy_Lopez]
+
+@use b8
+
+The Steinitz Defence, 3...d6, is solid but passive and cramped: after 7.Re1 Black has to give up the centre with 7...exd4, because 7...O-O? runs into the Tarrasch Trap, shown in the side variation.[^wp:Ruy_Lopez]
+
+@use b9
+
+The Schliemann (or Jaenisch) Gambit, 3...f5, is a sharp line in which Black plays for a kingside attack; it is a good practical weapon, but positionally risky.[^wp:Ruy_Lopez]
+
+@use b10
+
+Last comes a trap White must know: in Noah's Ark Trap, Black catches White's light-squared bishop with the queenside pawn advances ...a6, ...b5 and ...c4. The line is the game Steiner–Capablanca, Budapest 1929, where the natural 8.Qxd4 was the mistake.[^wp:Ruy_Lopez]
+
+@use b11
+
+When you have been through the lines, drill them until the moves come without thinking.
+
+@use b12

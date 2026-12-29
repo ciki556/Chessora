@@ -1,0 +1,56 @@
+% Four Knights Game — book-style text. Facts from: Wikipedia (Four Knights Game) and Wikibooks
+% (Chess Opening Theory). Per-move explanations live inside the line viewers.
+
+@use b1
+
+The Four Knights Game begins 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6: both sides bring out both knights before anything else. The knights may come out in any order and still reach the same position, and it is often reached by transposition from other openings as well, for example from the Scotch Game after 3.d4 exd4 4.Nxd4 Nf6 5.Nc3.[^wp:Four_Knights_Game] White's third move threatens nothing, yet it is surprisingly forcing, because none of Black's ways of breaking the symmetry is very attractive.[^wikibooks]
+
+@fig r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4 | The Four Knights Game after 3...Nf6, White to move. The position is completely symmetrical and somewhat drawish.[^wikibooks]
+
+There are a range of moves here, but by far the main tries are 4.Bb5, which develops the bishop and puts pressure on the centre, and 4.d4, which opens the centre and leads into a version of the Scotch Game.[^wikibooks][^wp:Four_Knights_Game]
+
+# How to use this chapter
+
+The Four Knights is White's opening, and each line below is something Black can do against it, so every line teaches two jobs: playing the opening and facing it. Step through a line once with ▶ and read what each move does. Then press "Practise as White" or "Practise as Black" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
+
+# The Spanish Four Knights: 4.Bb5
+
+Black's most common answer to 4.Bb5 is the symmetrical 4...Bb4, the Double Spanish, and most games go on with 5.O-O O-O 6.d3 d6, a closed position. 7.Bg5, pinning the knight, is the most aggressive choice, and the main line 7...Bxc3 8.bxc3 Qe7 prepares ...Nd8 and ...Ne6 to drive the pinning bishop away.[^wp:Four_Knights_Game]
+
+@use b5
+
+The sharper 4...Nd4 is the Rubinstein Variation. Exchanging with 5.Nxd4 is very drawish: after 5...exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3 Qe5+ 9.Qe2 Qxe2+ 10.Bxe2 the queens are already gone.[^wp:Four_Knights_Game]
+
+@use b6
+
+# The Scotch Four Knights: 4.d4
+
+4.d4 opens the centre at once. After 4...exd4 5.Nxd4 Bb4 the pin takes away the defender of e4, so White first exchanges knights, 6.Nxc6 bxc6, and only then plays 7.Bd3; with 7...d5 8.exd5 cxd5 Black undoubles the pawns.[^wikibooks][^wp:Four_Knights_Game]
+
+@use b7
+
+# The Italian Four Knights and the fork trick: 4.Bc4
+
+4.Bc4 looks natural, but Black has a trick that has made masters avoid it: 4...Nxe4!, a sacrifice that is only temporary, because after 5.Nxe4 d5 the pawn forks knight and bishop.[^wikibooks]
+
+@fig r1bqkb1r/ppp2ppp/2n5/3pp3/2B1N3/5N2/PPPP1PPP/R1BQK2R w KQkq - 0 6 | The fork trick after 4.Bc4 Nxe4 5.Nxe4 d5: the pawn on d5 attacks both the bishop on c4 and the knight on e4.[^wikibooks] | arrows=d5c4:red,d5e4:red
+
+After 6.Bd3 dxe4 7.Bxe4 material is level, but White has less space and Black has equalised. The same centre fork trick turns up in other lines with a white bishop on c4 or a black one on c5.[^wikibooks]
+
+@use b8
+
+# The Glek System: 4.g3
+
+4.g3, a modern try advocated by Igor Glek, prepares the bishop's development to g2. Black's main replies, 4...Bc5 and 4...d5, are both reckoned to equalise; the line below follows 4...d5.[^wp:Four_Knights_Game]
+
+@use b9
+
+# The Halloween Gambit: 4.Nxe5?!
+
+With 4.Nxe5?! White gives up a knight for a pawn to gain a big lead in development. Black almost always takes, and 5.d4 drives the knights back; the most common continuation is 5...Ng6 6.e5 Ng8 7.Bc4.[^wp:Four_Knights_Game] The gambit is considered unsound, but it is tricky and gives White plenty of practical chances, so this line is practised from Black's side.[^wikibooks]
+
+@use b10
+
+When you have stepped through all six lines, the drill mixes them and asks you to play them from memory.
+
+@use b11

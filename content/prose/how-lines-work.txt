@@ -1,0 +1,54 @@
+% How a line works — book-style text. Facts from: Wikipedia (Glossary of chess, Chess tactic, Tempo, Initiative,
+% Zwischenzug, Blunder), Capablanca (Chess Fundamentals, Examples 11–13), Edward Lasker.
+
+Chess players talk about *lines* all the time, and the word deserves a precise meaning. A *variation*, also called a continuation or a line, is a sequence of moves, or an alternative sequence; it does not have to have been played in a game, and may exist only in analysis.[^wp:Glossary_of_chess] To *calculate* is to plan such a series of moves in your head, together with the possible replies, without actually moving the pieces.[^wp:Glossary_of_chess] This chapter is about what makes a line hold together, and what makes it fall apart.
+
+# Threats and answers
+
+A *threat* is a plan or move intended to damage the opponent's position, a tactical weapon that has to be defended against. A *forcing move* is one that makes a threat and so limits the opponent's replies; a *forced move* is the only legal move, or the only one that does not lead at once to loss or serious disadvantage. A *quiet move*, by contrast, neither attacks nor captures an enemy piece.[^wp:Glossary_of_chess] Put these together and you have a *combination*: a sequence of moves, including forced moves and often a sacrifice, that gains an advantage.[^wp:Glossary_of_chess]
+
+Wikipedia's definition of a tactic says the same thing in one sentence. A tactic is a sequence of moves each of which makes one or more immediate threats (a check, a threat to win material, a threat of mate, or the threat of another tactic) and which ends with the opponent unable to meet all the threats without some kind of concession.[^wp:Chess_tactic] That sentence is the whole mechanism. A line works when every move in it makes a threat the opponent must answer, and the answers run out before the threats do. The most forcing moves leave the fewest answers, which is why the search order is checks, then captures, then threats.
+
+# A line where every reply is forced
+
+In the next position, from Capablanca's *Chess Fundamentals*, Black has a rook for a knight and should win, unless White can get some compensation at once.[^cap|Example 13] White mates in a few moves.
+
+@fig 2q2rk1/1b3ppp/pp3N2/2p5/2P5/PP1Q4/1B3PPP/6K1 b - - 1 1 | The position after 1.Nf6+. The knight gives check, and by leaving e4 it has opened the queen's diagonal to h7. Black has only two legal moves, and 1...Kh8 is met by 2.Qxh7 mate, so 1...gxf6 is forced.[^cap|Example 13] | arrows=f6g8:red,d3h7 | marks=h7:bad
+
+Read the whole line as threats and answers. 1.Nf6+ is a check and also threatens Qxh7 mate, so Black has one playable reply. 2.Qg3+ is a check with one reply, and 3.Bxf6 is mate.[^cap|Example 13] The line is three moves deep, but there is nothing to remember, because Black never has a choice. Step through it.
+
+@use b5
+
+# The threat behind the threat
+
+The next example turns the lesson round. It is Black's move. Thinking that White's only threat is Qh6 followed by mate on g7, Black plays 1...Re8, with a mating threat of his own on e1. White then reveals his real and much more effective threat.[^cap|Example 11]
+
+@use b8
+
+Black answered the threat he saw and missed the one that mattered. This is why the first question of the safety check asks for *everything* the opponent's set-up threatens, not just the first thing you notice.
+
+The same type of combination can arise from a somewhat more complicated position.[^cap|Example 12] Here White is a piece behind and will lose unless he wins it back quickly. Every move in the solution makes a threat.
+
+@use b10
+
+# Time: tempo and initiative
+
+Because every move in a forcing line demands an answer, forcing lines are also about time. A *tempo* is a single move, or turn, by either side. A player who reaches a goal in one move fewer is said to *gain a tempo*, and one who takes a move more than necessary *loses* one; a player who makes the opponent spend moves outside his plan *gains tempi*, because the opponent's moves are wasted. A move that gains a tempo is often called a move *with tempo*.[^wp:Tempo_chess]
+
+The *initiative* belongs to the player who can make threats that cannot be ignored, so that the opponent has to spend his turns answering threats instead of making new ones. The player with the initiative will often manoeuvre his pieces into better and better positions as he launches one attack after another; the player without it may try to win it back by counterattack.[^wp:Initiative_chess]
+
+# The move in between
+
+The weak link in most calculated lines is a reply you took for granted. The *zwischenzug*, or in-between move, is a tactic in which a player, instead of the expected move (usually a recapture), first plays another move with an immediate threat that has to be answered, and only then plays the expected move.[^wp:Zwischenzug]
+
+A reply is only forced if every alternative is worse. "He has to take back" is an assumption until you have looked at his checks, captures and threats first.[^wp:Zwischenzug][^wp:Blunder_chess] In the next position, from Biel in 1987, Murray Chandler was completely winning against Susan Polgar. She had just set a trap with 53...Nh6, and Chandler worked out that after 54.gxh6+ Kxh6 he would be left with a rook pawn and bishop against a bare king, and that he, not she, would win control of the queening square h8 after 55.Kf6.[^wp:Blunder_chess] Watch what Black actually played.
+
+@use b16
+
+The bishop cannot control h8, and once the black king sits there it cannot be chased away, so White cannot promote his pawn; the extra rook pawn makes no difference, and the players agreed a draw a few moves later.[^wp:Blunder_chess]
+
+Edward Lasker's counting examples in the previous part teach the same lesson from the other side: the arithmetic on one square is upset when a move elsewhere carries a bigger threat.[^edl] The puzzles below are all built on in-between moves.
+
+@use b18
+
+@drop b1

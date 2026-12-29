@@ -1,0 +1,74 @@
+% Italian Game — book-style text. Facts from: Wikipedia (Italian Game, Two Knights Defense, Fried Liver Attack) and
+% Wikibooks (Chess Opening Theory). The per-move explanations live in the line viewers.
+
+@use b1
+
+The Italian Game begins 1.e4 e5 2.Nf3 Nc6 3.Bc4. White develops the bishop to the active square c4, the so-called Italian bishop, where it attacks Black's pawn on f7, which is protected only by the king.[^wp:Italian_Game] From c4 the bishop also controls d5. With both kingside minor pieces out, White is ready to castle, and his plans include a swift attack on f7 and building a big centre with c3 and d4.[^wikibooks]
+
+@fig r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3 | The Italian Game after 3.Bc4. The bishop controls d5 and presses against f7, which only the black king defends.[^wikibooks][^wp:Italian_Game] | arrows=c4f7:red,c4d5 | marks=f7:bad
+
+There is no immediate threat to Black's position, so Black has some freedom in how to reply, and it is good to develop a piece.[^wikibooks] The two main answers are 3...Bc5, the Giuoco Piano, and 3...Nf6, the Two Knights Defence.[^wp:Italian_Game] The choice between them is a choice about the square g5: whether Black keeps control of it or gives it up.[^wikibooks] Depending on what Black chooses, the game becomes quiet manoeuvring or a sharp fight.
+
+# How to use this chapter
+
+The Italian Game is White's opening, and every line below is something Black can do against it. So each line teaches two jobs at once: playing the Italian Game, and facing it. Step through a line once with ▶, reading what each move does. Then press **Practise as White** or **Practise as Black** and make every move yourself; a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can only be practised from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The Giuoco Piano: 3...Bc5
+
+When White plays both 4.c3 and 5.d3, the game enters the modern main line of the Italian, which appeared in many top-level games in the twenty-first century. It is a more positional alternative to the old main line. Black most often plays ...d6, typically planning ...a6 or ...a5.[^wp:Italian_Game]
+
+@use b5
+
+For centuries the central strike 5.d4 was the dominant move. After 5...exd4 6.cxd4, the check 6...Bb4+ is Black's only good reply, and 7.Bd2 is one of White's answers.[^wp:Italian_Game] The centre opens and the pieces come into contact quickly.
+
+@use b6
+
+In the Evans Gambit, 4.b4, White sacrifices a pawn for quick development and attacking chances. The main line continues 4...Bxb4 5.c3 Ba5 6.d4, and Black's main options are then 6...d6 and 6...exd4. The gambit achieved widespread popularity in the 1830s and stayed very popular until the end of the Romantic era of chess.[^wp:Italian_Game]
+
+@use b7
+
+# The Two Knights Defence: 3...Nf6
+
+The Two Knights is the more aggressive answer, and it gives White the chance to go straight for f7 with 4.Ng5.[^wp:Italian_Game] The move was criticised by players of the Classical school because it moves a piece twice and attacks before development is complete; Tarrasch famously called it "a duffer's move". Yet the only good defence for Black is 4...d5, blocking the bishop's line of attack, and after 5.exd5 White practically wins a pawn by force. Black's compensation is quick development and the initiative. The standard reply is 5...Na5, which attacks the bishop before White can resume the attack, and the main line continues 6.Bb5+ c6 7.dxc6 bxc6.[^wp:Two_Knights_Defense]
+
+@use b8
+
+The natural recapture 5...Nxd5 is risky. It allows the Fried Liver Attack, in which White sacrifices a knight on f7 for an attack on Black's king.[^wp:Fried_Liver_Attack] The attack has not been proved to be decisive, but defence is harder to play than attack in this line, so the Fried Liver is dangerous for Black, particularly at shorter time controls.[^wp:Fried_Liver_Attack] Learn it as White, and learn it as Black so that you know to avoid it.
+
+@use b9
+
+A quieter option for White is 4.d3, which tries to avoid the tactical battles of the other lines and to enter a more positional game.[^wp:Two_Knights_Defense] Black's main answers include 4...Bc5, which transposes into the Giuoco Pianissimo, and the solid 4...Be7, which is the move in the line below.[^wp:Italian_Game]
+
+@use b10
+
+# A trap for White: the Blackburne Shilling Gambit
+
+The move 3...Nd4 looks weak, and it is a false gambit: it counts on White falling into the trap of taking the undefended pawn with 4.Nxe5, when 4...Qg5 follows. Against more experienced players it is generally considered a waste of time because of 4.Nxd4, but it has caught many novices and can give a quick and easy mate against a player who does not know it.[^wp:Italian_Game] The line shows both the trap and the cure.
+
+@use b11
+
+# The Traxler Counterattack: 4.Ng5 Bc5
+
+The Traxler, also called the Wilkes-Barre Variation, ignores White's attack on f7 and replies with a bold counterattack on f2, which leads to wild play. Its namesake, the Czech problemist Karel Traxler, played it in Prague in 1890, and no clear refutation of it is known.[^wp:Two_Knights_Defense]
+
+@fig r1bqk2r/pppp1ppp/2n2n2/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 6 5 | The Traxler after 4.Ng5 Bc5. White's knight and bishop attack f7, defended only by the king, and Black's bishop answers by attacking f2, defended only by White's king.[^wp:Two_Knights_Defense] | arrows=g5f7:red,c4f7:red,c5f2:red
+
+White can answer with 5.d4, 5.Nxf7 or 5.Bxf7+. Taking on f7 with the knight is very complicated after 5...Bxf2+. The current main lines are thought to lead to drawn or equal positions, for instance after 6.Kxf2 Nxe4+ 7.Kg1, or even 7.Ke3.[^wp:Two_Knights_Defense] The first two lines show these king moves; the third shows the king step that walks into a trap.
+
+@use b12
+
+@use b13
+
+@use b14
+
+White can also avoid all of this with 6.Kf1, declining the bishop instead of taking it.[^wp:Two_Knights_Defense]
+
+@use b15
+
+Or White can take on f7 with the bishop instead. After 5.Bxf7+ Black's most common move is 5...Ke7, and Black then tends to answer with ...Rf8.[^wp:Two_Knights_Defense]
+
+@use b16
+
+Once you have stepped through each line, drill them all from the Openings page until the moves come without thinking.
+
+@use b17

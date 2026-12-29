@@ -1,0 +1,30 @@
+% Why the endgame comes first — book-style text. Facts from: Capablanca, Chess Fundamentals; Wikipedia (Chess endgame,
+% King and pawn versus king endgame, Opposition, Key square, Lucena position, Philidor position); the owner's games.
+
+Capablanca begins his book not with the opening but with the end. The first thing a student should do, he says, is to get to know the power of the pieces, and the best way to do that is to learn how to carry out some of the simple mates quickly.[^cap|Part I, ch. I]
+
+# What changes when the pieces come off
+
+There is seldom a clear line where the middlegame stops and the endgame starts: it may come gradually or all at once, with a quick series of exchanges. But the endgame has its own character and asks different questions of the players.[^wp:Chess_endgame] Pawns matter far more, because so many endings turn on the attempt to march a pawn to the eighth rank and promote it. And the king, which you have spent the whole game keeping safe, becomes a fighting piece: it escorts pawns to promotion, attacks the enemy pawns, protects its own pieces and hems in the enemy king.[^wp:Chess_endgame]
+
+Lev Alburt and Nikolai Krogius sum the difference up in three characteristics. Endgames favour an aggressive king; passed pawns become much more important; and zugzwang is often a factor in the endgame and rarely in other stages of the game.[^wp:Chess_endgame] Zugzwang, from the German for "compulsion to move", is the situation in which having to move is itself a disadvantage, because any legal move weakens the position.[^wp:Glossary_of_chess]
+
+Your own games show why this part of the book comes early. In your rapid games on chess.com you have drawn by stalemate 4 times and by "insufficient material" 4 times, and in 3 draws you finished at least a rook ahead.[^your-games] Those are half-points thrown away in positions that were already won, and the basic checkmates in the next chapter are what turn them into wins.
+
+# How much an extra pawn is worth
+
+Max Euwe and Walter Meiden give five generalisations that are worth keeping in mind whenever you consider simplifying.[^wp:Chess_endgame] In endings with only kings and pawns, an extra pawn is decisive in more than 90 per cent of cases. With pieces still on the board, an extra pawn wins in 50 to 60 per cent of cases, and more often when the stronger side also has a positional advantage. The king plays an important part. The initiative counts for more in the endgame than in any other phase, and in rook endings it is usually worth at least a pawn. Finally, two connected passed pawns are very strong: once they reach the sixth rank they are as powerful as a rook.[^wp:Chess_endgame]
+
+# The positions to know
+
+The list of what you need by 1300 is short. First come the basic checkmates, king and queen and king and rook against a lone king; Capablanca puts them at the very start of his book, before anything else.[^cap] Next is king and pawn against king, which is one of the most important and fundamental endgames after the basic mates, because most other endings can turn into it through exchanges of pieces.[^wp:King_and_pawn_versus_king_endgame] Two ideas decide that ending: the opposition and the key squares.[^wp:Opposition_chess][^wp:Key_square][^cap]
+
+@fig 8/8/5k2/8/5K2/8/4P3/8 w - - 0 1 | The king in front of its pawn, with a square between them: Capablanca's winning set-up in king and pawn against king. White to move wins.[^cap][^lichess-tb]
+
+In rook endings, the most common of all, two positions matter more than any others. Played accurately, most endings of rook and pawn against rook reach either the Lucena position, with the stronger side's king in front of the pawn, or the Philidor position, with the defending king in front of it.[^wp:Lucena_position][^wp:Philidor_position] The side with the pawn steers for the Lucena, which wins; the defender steers for the Philidor, which draws.[^wp:Lucena_position]
+
+When you want to go further, the standard modern courses are Jeremy Silman's *Complete Endgame Course*, which is arranged by rating class, and Jesús de la Villa's *100 Endgames You Must Know*.[^silman-ece][^delavilla] Their key positions are the ones discussed in the Wikipedia articles this part of the book draws on.[^wp:Lucena_position]
+
+Every position in the following chapters can also be played out in the Endgame Trainer, against perfect defence.
+
+@use b9

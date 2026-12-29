@@ -7,7 +7,7 @@ The content files only *select and arrange* material from sources/: quotes are c
 source files, board comments are checked to be word-for-word, and every move is replayed.
 Then run tools/verify.py to check the positions against the tablebase and Stockfish.
 """
-import importlib, sys
+import importlib, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -18,10 +18,10 @@ import booklib
 METHOD = """
 <div class="label" style="margin-bottom:6px">How this book was put together</div>
 <p class="small">1. <b>Texts were downloaded, not remembered.</b> Capablanca's <i>Chess Fundamentals</i> and Edward Lasker's <i>Chess Strategy</i> come from Project Gutenberg's mirror; Wikipedia articles are stored at a fixed revision. They are all in the <code>sources/</code> folder of this project.</p>
-<p class="small">2. <b>Quotes are cut out by a script.</b> A quote box is produced by naming the first and last words of a passage; the script copies what lies between. A comment on a board must occur word for word in its source or the build stops. Old notation (&ldquo;K - Kt 1&rdquo;) is converted only through explicit, logged substitutions.</p>
+<p class="small">2. <b>The text is retold from those sources, not invented.</b> Each chapter reads as one continuous text, but every fact in it carries a footnote number; the notes at the end of the chapter say which book or article it comes from and where. Comments on the boards are still copied word for word from their sources, and the build stops if one does not match.</p>
 <p class="small">3. <b>Positions are checked by machine.</b> Each endgame position was compared with the seven-piece tablebase, each tactical solution with Stockfish. Where a century-old line turns out not to be the best, the page says so.</p>
-<p class="small">4. <b>Cross-checking.</b> A key point carries the chips of the sources that state it. Dashed chips mark books that could not be opened during the build and are known only through a source that was read; treat those as a reading list.</p>
-<p class="small" style="margin:0">5. <b>What is mine.</b> Blue boxes headed &ldquo;Editor's note&rdquo;, the choice and order of the material, the statistics from your games, and the software. Nothing else.</p>
+<p class="small">4. <b>Cross-checking.</b> Where several sources state the same point, the footnote names all of them. Books that could not be opened during the build are marked in the notes as known only through a source that was read; treat those as a reading list.</p>
+<p class="small" style="margin:0">5. <b>What is not from a source.</b> The choice and order of the material, the practical instructions for using the site, the statistics from your games, and the software. Diagrams were drawn for the text and each caption was checked by a program.</p>
 """
 
 for f in sorted((HERE.parent / 'content').glob('c*.py')):
@@ -30,4 +30,32 @@ for f in sorted((HERE.parent / 'content').glob('c*.py')):
     except Exception as e:
         print(f'\nBUILD FAILED in {f.name}: {type(e).__name__}: {e}')
         raise
+import prose  # noqa: E402
+if '--dump' in sys.argv:
+    out = Path(sys.argv[sys.argv.index('--dump') + 1])
+    out.mkdir(parents=True, exist_ok=True)
+    for p in booklib.PARTS:
+        for ch in p['chapters']:
+            (out / f'{ch["id"]}.txt').write_text(prose.dump(ch), encoding='utf-8')
+    print('dumped chapters to', out)
+if '--check' in sys.argv:
+    # python3 tools/build_book.py --check CHAPTER_ID : validate one prose file, write nothing
+    cid = sys.argv[sys.argv.index('--check') + 1]
+    ch = next((c for p in booklib.PARTS for c in p['chapters'] if c['id'] == cid), None)
+    if not ch:
+        raise SystemExit(f'no chapter {cid}')
+    try:
+        prose.apply_one(ch, (prose.DIR / f'{cid}.txt').read_text(encoding='utf-8'), booklib.SOURCES)
+    except prose.ProseError as e:
+        raise SystemExit(f'FAILED: {e}')
+    words = sum(len(re.sub(r'<[^>]+>', ' ', b.get('html', '')).split()) for b in ch['blocks'] if b['t'] in ('p', 'pq'))
+    print(f'OK {cid}: {len(ch["blocks"])} blocks, {words} words of text, {len(ch["notes"])} notes, '
+          f'{sum(1 for b in ch["blocks"] if b.get("fig"))} diagrams')
+    raise SystemExit(0)
+try:
+    n = prose.apply(booklib.PARTS, booklib.SOURCES)
+except prose.ProseError as e:
+    print(f'\nBUILD FAILED: {e}')
+    raise SystemExit(1)
+print(f'prose: {n} chapters in book style')
 booklib.write_all(METHOD)

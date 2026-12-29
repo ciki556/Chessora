@@ -1,0 +1,40 @@
+% 1.Nf3 (Réti and Zukertort) — book-style text. Facts from: Wikipedia (Réti Opening) and Wikibooks
+% (Chess Opening Theory: 1.Nf3 and branches). Per-move explanations live inside the line viewers.
+
+@use b1
+
+1.Nf3 is the third most popular first move. It is highly flexible and often transposes into lines better known from other move orders, though some lines are its own. White reckons that a knight on f3 will almost certainly be useful sooner or later, whereas every pawn move is a commitment that cannot be taken back, so 1.Nf3 keeps the options open.[^wikibooks] That makes it a tool for transposition: White can feel out how Black wants to play and then steer into a preferred line. And because the knight controls e5, the reply 1...e5? is quite bad, so this move order lets White avoid certain lines with ...e5.[^wikibooks]
+
+Names are used loosely here. Depending on whom you ask, 1.Nf3 is the Zukertort and 1.Nf3 d5 2.c4 is the Réti, or 1.Nf3 itself is the Réti.[^wikibooks] Richard Réti championed hypermodernism, the idea that the centre should be controlled from the wings rather than occupied directly, and the opening reflects his style: White often fianchettoes both bishops, castles kingside and avoids playing e4 and d4.[^wp:R_ti_Opening] Your own games against 1.Nf3 have all been with Black, so this chapter is above all about meeting it.[^your-games]
+
+# How to use this chapter
+
+1.Nf3 is White's opening, and each line below is something Black can do against it, so every line teaches two jobs: playing the opening and facing it. Step through a line once with ▶ and read what each move does. Then press "Practise as White" or "Practise as Black" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
+
+# 1...d5 2.g3: the King's Indian Attack set-up
+
+1...d5 takes space in the centre and stops White from playing 2.e4.[^wikibooks] With 2.g3 White is most likely aiming for the King's Indian Attack. The idea is very like the King's Indian Defence as Black plays it, and the extra tempo lets White take a more aggressive approach to the system.[^wikibooks] The line below begins like the main line of the Wikibooks theory table, 2...Nf6 3.Bg2 c6 4.O-O Bg4 5.d3 Nbd7, a line it assesses as equal.[^wikibooks]
+
+@use b5
+
+# 1...d5 2.c4: the Réti proper
+
+With 2.c4 White attacks Black's d-pawn from the side.[^wp:R_ti_Opening]
+
+@fig rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2 | The Réti after 1.Nf3 d5 2.c4, Black to move. The c-pawn attacks d5 from the flank.[^wp:R_ti_Opening] | arrows=c4d5:red
+
+The pawn on d5 is defended, but if Black ignores it, for example with 2...Nf6?!, White removes a centre pawn and gains time on the black queen with 3.cxd5 Qxd5 4.Nc3; so Black usually responds to the threat.[^wikibooks] Defending it with 2...e6 or 2...c6 can lead to an English Opening or to Queen's Gambit positions.[^wp:R_ti_Opening] After 2...e6 3.g3 Nf6 4.Bg2 Black may play ...Be7 or ...dxc4, and with 4...Be7 5.d4 the game becomes a Closed Catalan.[^wp:R_ti_Opening]
+
+@use b6
+
+# 1...Nc6 2.d4 d5 3.c4: your usual reply
+
+1...Nc6 is the move you usually choose. It invites White to go back to normal paths with 2.e4 e5, but it does not stop 2.d4, because the d4-square is at once protected by White's queen.[^wikibooks]
+
+@fig r1bqkbnr/pppppppp/2n5/8/3P4/5N2/PPP1PPPP/RNBQKB1R b KQkq - 0 2 | After 1.Nf3 Nc6 2.d4. The knight on c6 attacks d4, but the pawn is defended twice, by the queen and the knight on f3.[^wikibooks] | arrows=c6d4:red,d1d4,f3d4
+
+@use b7
+
+The drill then mixes the three lines.
+
+@use b8

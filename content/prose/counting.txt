@@ -1,0 +1,56 @@
+% Counting — book-style text. Facts from: Edward Lasker, Chess Strategy (edl); Heisman as cited; the site's own
+% Stockfish check of Lasker's lines.
+
+Edward Lasker opens his advice to beginners with a strict rule: loss of material must be avoided, even if it is only a pawn. A single pawn, he explains, can often be enough to win the game, and it is a good habit to look on every pawn as a future queen; the thought has a sobering effect on premature and impetuous attacks.[^edl|ch. II, Hints for beginners] To keep that rule you need one simple device, which makes most combinations easy both in attack and in defence. Lasker calls it "a matter of elementary arithmetic", and warns that the beginner who neglects it will soon find himself at a material disadvantage.[^edl]
+
+Dan Heisman ranks this kind of counting as the second level of tactics, after simple hanging pieces and before forks and pins, and says that players under about 1400 lose many games to it.[^heisman] That matches Lasker's decision, in 1915, to teach it before anything else.[^edl]
+
+# Counting attackers and defenders
+
+In the position below it is Black's move, and Black would like to play ...e5. Before you read on, count how many times e5 would be attacked and how many times it would be defended.
+
+@use b3
+
+A beginner, Lasker says, will usually try to work it out move by move: I push the pawn, he takes with his pawn, my knight takes, so does his, then my bishop takes, and so on. That is the wrong way, and a waste of time and energy, because by the third or fourth capture he has already forgotten which pieces he meant to use at the start.[^edl] The right way is to count. After ...e5 the pawn is attacked by a pawn, two knights, a bishop and two rooks: six times in all. It is supported by a bishop, two knights, two rooks and the queen: also six times. So Black can play ...e5, provided the six units he loses on e5 are not worth more than the six white units he takes back. Here both sides lose a pawn, two knights, two rooks and a bishop, nobody loses material, and Black can advance the e-pawn without fear.[^edl]
+
+Lasker sums the method up in one sentence: in any combination that includes a number of exchanges on one square, count the attacking and defending units and compare their values, "the latter must never be forgotten".[^edl]
+
+# The value of the pieces
+
+The second half of that sentence matters as much as the first. In the next position Black might be tempted to play ...Nxe4 because the pawn on e4 is attacked three times and defended only twice. That would be an obvious miscalculation, Lasker says, because the defending pieces are worth less.[^edl]
+
+@use b6
+
+Count what comes off the board. Black takes a pawn, a knight and a bishop, seven points, and gives a knight and a rook, eight. The number of attackers is only half the sum; the order and value of the pieces is the other half. This is the same thing as the glossary's rule that a piece attacked by a less valuable attacker is en prise even when it is defended.[^wp:Glossary_of_chess]
+
+# Four ways the arithmetic is upset
+
+Chess would be an easy game, Lasker admits, if every combination could be settled by this kind of arithmetic. The complications are very varied, and the calculation can be, and very often is, upset by one of the pieces involved being exchanged or sacrificed.[^edl] He gives the beginner a few of the commonest cases.
+
+The first is a defender that is exchanged off. In the position below, e4 is attacked twice, by knight and bishop, and defended once. But after ...Nxe4 White plays Rxc6: the rook takes the bishop that was protecting the knight, the knight is left unprotected, and White wins two pieces for his rook.[^edl]
+
+@use b10
+
+The second is a defender that is forced away by a threat, when dealing with the threat matters more than guarding the piece. In the next position Black may not play ...Nxc4, because White answers d6, the bishop has to go to b5 or c8 to stop the pawn from queening, and the knight is lost.[^edl]
+
+@use b11
+
+The third is a defender that is tied to something bigger. In the next position the bishop on c8 is defended three times, and White can take it anyway, because the black queen cannot leave the defence of f7: Lasker shows what he calls "a peculiar mating threat, which occurs not infrequently in practical play".[^edl] Find the whole combination yourself.
+
+@use b13
+
+The finish is a smothered mate: a mate by a knight, against a king that cannot escape because it is surrounded by its own pieces.[^wp:Glossary_of_chess]
+
+@fig 6rk/5Npp/8/8/8/8/8/6K1 b - - 1 1 | Smothered mate. The knight on f7 gives check, and every square next to the black king is taken by a black piece.[^wp:Glossary_of_chess] | marks=h8:bad,f7:good
+
+The fourth case is a defender that is pinned, and a pinned piece does not defend. In the position below it seems at first sight that Black can play ...Nxe4: White can pin the knight with Re1 and attack it once more with his knight, but Black appears to have enough protection with his knight and bishop. White, however, can bring his slumbering rook on a1 into sudden action with a simple sacrifice.[^edl]
+
+@use b14
+
+When the site checked this line with Stockfish, the exchange Lasker describes did happen: White gets two pieces for a rook. But Black has won a pawn first, and the engine rates the final position as level.[^stockfish] So this example shows the mechanism, not a losing blunder. In the other four of Lasker's examples the obvious capture costs material exactly as he says.[^stockfish][^edl]
+
+These examples, Lasker concludes, are enough to give the beginner a grasp of economy of calculation in every kind of combination; his power of combining will grow quickly from there, and thrive in the fire of practical experience.[^edl] The first drill below asks you to count every forcing move in a position; the second is a set of puzzles in which a defender is captured.
+
+@use b19
+
+@use b20

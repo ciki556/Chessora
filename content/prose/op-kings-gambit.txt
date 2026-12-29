@@ -1,0 +1,53 @@
+% King's Gambit — book-style text. Facts from: Wikipedia (King's Gambit) and the Wikibooks opening pages.
+
+@use b1
+
+The King's Gambit begins 1.e4 e5 2.f4.[^wp:King_s_Gambit] White attacks Black's e5-pawn with the f-pawn, even though that pawn is itself attacked and undefended.[^wikibooks] It is one of the oldest documented openings and the opening most characteristic of Romantic chess, known for extremely sharp and unusual positions.[^wp:King_s_Gambit]
+
+@fig rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2 | The King's Gambit after 2.f4. The f-pawn attacks e5. The move weakens White's own king's position, but Black's f7 is weak too, guarded only by the king.[^wp:King_s_Gambit] | arrows=f4e5 | marks=f7:bad
+
+# What each side wants
+
+White offers a pawn to divert Black's e-pawn from the centre.[^wp:King_s_Gambit] The idea is to pry that pawn away from its control of d4, so that White can put a pawn there, and to open the f-file, so that once White has castled the rook is active on the open file at once.[^wikibooks] If Black accepts, White usually aims at the weak square f7, defended only by the king.[^wp:King_s_Gambit]
+
+The price is high. By moving the f-pawn so early, before castling, White weakens the kingside and exposes the king to danger.[^wikibooks][^wp:King_s_Gambit] The King's Gambit is a very aggressive opening with severe trade-offs[^wikibooks], and it is sharp for both sides: Black does not have to take the pawn at all, and can decline it, usually with the Falkbeer Countergambit (2...d5) or the Classical Defence (2...Bc5).[^wp:King_s_Gambit]
+
+# How to use this chapter
+
+The King's Gambit is White's opening, and each line below is one of Black's answers to it, so every line teaches two jobs at once: playing the King's Gambit and facing it. Step through a line once with ▶, reading what each move does. Then press *Practise as White* or *Practise as Black*: now you make every move yourself, and a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can be practised only from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The gambit accepted
+
+After 2...exf4, the most popular move is 3.Nf3, which develops the knight and prevents 3...Qh4+. Black then has two main approaches: to try to hold on to the pawn with ...g5, or to give it back with an early ...d5 to make development easier.[^wp:King_s_Gambit]
+
+The Kieseritzky Gambit, 3...g5 4.h4 g4 5.Ne5, is the first approach. With 4.h4 White practically forces 4...g4, undermining any attempt by Black to build a stable pawn chain, and modern writers consider 5.Ne5 the main line after 3...g5.[^wp:King_s_Gambit]
+
+@use b5
+
+The Fischer Defence, 3...d6, was Bobby Fischer's answer after he lost to Spassky in a Kieseritzky Gambit in 1960; he called it "a high-class waiting move". After 4.d4 g5 5.h4 g4 White's knight has only one good square, g1, and neither side has developed a piece by the sixth move.[^wp:King_s_Gambit]
+
+@use b6
+
+The Modern Defence, 3...d5, is the second approach: Black concentrates on piece play and the initiative rather than keeping the extra pawn.[^wp:King_s_Gambit]
+
+@use b7
+
+White need not play 3.Nf3. The main alternative is the Bishop's Gambit, 3.Bc4, where White allows 3...Qh4+ 4.Kf1 and gives up the right to castle, expecting to win the time back with rapid development.[^wp:King_s_Gambit] The line here follows the answer 3...Nf6 4.Nc3 c6.
+
+@use b8
+
+# The gambit declined
+
+The Falkbeer Countergambit, 2...d5, strikes back in the centre at once. White usually answers 3.exd5, because 3.fxe5? Qh4+ 4.g3 Qxe4+ wins White's rook.[^wp:King_s_Gambit]
+
+@use b9
+
+The Classical Defence, 2...Bc5, puts a bishop on the diagonal that stops White from castling, and it is such a nuisance that White often spends two tempi to exchange it off.[^wp:King_s_Gambit] It also contains a trap for novices, the same one as in the Falkbeer.
+
+@fig rnb1k1nr/pppp1ppp/8/2b1P3/4q3/6P1/PPPP3P/RNBQKBNR w KQkq - 0 5 | After 2...Bc5 3.fxe5?? Qh4+ 4.g3 Qxe4+ the queen checks the king and attacks the rook on h1, which nothing defends. If White plays 4.Ke2 instead of 4.g3, then 4...Qxe4 is mate.[^wp:King_s_Gambit] | arrows=e4e1:red,e4h1:red
+
+@use b10
+
+When you have been through the lines, drill them until the moves come without thinking.
+
+@use b11

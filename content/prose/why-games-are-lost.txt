@@ -1,0 +1,42 @@
+% Why games are lost at this level — book-style text. Facts from: Wikipedia (Blunder, Savielly Tartakower,
+% Back-rank checkmate, Glossary of chess), Heisman as cited, and the owner's own game statistics.
+
+A blunder is a critically bad mistake: a move that badly worsens your position by allowing a loss of material, a checkmate or something just as serious. It is usually a tactical oversight, and the usual causes are time trouble, overconfidence or simple carelessness.[^wp:Blunder_chess] Blunders are most common in beginners' games, but every human player makes them, right up to world championship level, and creating chances for the opponent to blunder is itself an important skill.[^wp:Blunder_chess]
+
+Tartakower, who was famous for his witticisms, put the whole subject into two sentences:
+
+> The blunders are all there on the board, waiting to be made. The winner of the game is the player who makes the next-to-last mistake.[^wp:Savielly_Tartakower|quotations attributed to Tartakower]
+
+# Where the mistakes come from
+
+Among amateurs and novices, blunders usually come from a faulty way of thinking: the player does not consider the opponent's forcing moves. Checks, captures and threats need to be looked at on every move, and a player who neglects them is open to simple tactical errors.[^wp:Blunder_chess] Dan Heisman, whose beginners' column Wikipedia credits for the checks–captures–threats principle, draws the practical conclusion: most games between lower-rated players are won, or could have been won, on tactics, so the safety of your pieces comes before everything else.[^heisman][^wp:Blunder_chess] The back rank is a good example. Beginners fall for back-rank mates more often than stronger players simply because they miss threats in general.[^wp:Back_rank_checkmate]
+
+Often the piece that is lost was not even unguarded. A piece is *en prise* not only when it is hanging, but also when it is attacked by something less valuable than itself, or defended fewer times than it is attacked.[^wp:Glossary_of_chess]
+
+@fig 4k3/8/8/4p3/3N4/2P5/8/4K3 w - - 0 1 | The knight on d4 is defended by the pawn on c3, but it is attacked by the pawn on e5. Because the attacker is worth less than the knight, the knight is en prise all the same.[^wp:Glossary_of_chess] | arrows=e5d4:red,c3d4 | marks=d4:bad
+
+# What your own games say
+
+Your own games tell the same story. Of your 73 rapid losses on chess.com, 45 were over inside 25 moves; 28 ended in checkmate and 42 in resignation. In the typical loss you still had about 71% of your clock left, and in 14 of those games you had been at least a piece ahead at some point.[^your-games] The time to look was there; the look was not. No reliable published statistics exist for exactly what decides games below 1400, so these figures from your own games are better evidence for you than anything in print.[^your-games]
+
+# It happens to world champions too
+
+What counts as a blunder rather than an ordinary mistake is somewhat subjective. A weak move from a novice may be put down to lack of skill, while the same move from a master would be called a blunder.[^wp:Blunder_chess] The three positions below are all from strong players, and each one is a move that ignored a single forcing reply.
+
+The first is from the 1956 Candidates Tournament. Tigran Petrosian, a future world champion, had a clear advantage against Bronstein when he played 36.Ng5, and a single reply made him resign at once.[^wp:Blunder_chess] Before you look at the answer, find what he overlooked.
+
+@use b8
+
+At Linares in 2002, Alexander Beliavsky played 69.Kf4 against Johannessen in a queen ending: one of the very rare cases of a grandmaster choosing the worst move on the board, the only one that allows mate next move.[^wp:Blunder_chess]
+
+@use b9
+
+And in Bonn in 2006 the reigning world champion, Kramnik, playing the computer Deep Fritz, allowed mate in one with 34...Qe3, when 34...Kg8 would have held.[^wp:Blunder_chess]
+
+@use b10
+
+Nobody is immune. The difference between players is how often it happens.
+
+The quickest way to make it happen less often is to see a great many positions in which something is simply left hanging, until you notice it without looking for it.
+
+@use b11

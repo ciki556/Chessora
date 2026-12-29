@@ -1,0 +1,62 @@
+% Vienna Game — book-style text. Facts from: Wikipedia (Vienna Game) and Wikibooks
+% (Chess Opening Theory: 2.Nc3 and branches). Per-move explanations live inside the line viewers.
+
+@use b1
+
+The Vienna Game begins 1.e4 e5 2.Nc3. White develops the queen's knight instead of committing at once to 2.Nf3, the most common second move, and Black usually answers 2...Nf6 or 2...Nc6.[^wp:Vienna_Game] The original idea was a delayed King's Gambit with f4, but in modern play White often takes a quieter approach with 3.Bc4 or 3.g3.[^wp:Vienna_Game]
+
+White's wish is to push the f-pawn two squares, remove Black's strong pawn on e5 and strike at the heart of Black's position. Playing f4 at once, the King's Gambit, is possible, but before any black piece has shown its intentions there is a degree of hit-and-hope about it; the Vienna waits for Black to build the bridge before blowing it up.[^wikibooks] For the moment Black has nothing to answer except the threat of f4, which cannot reasonably be prevented, and when in doubt, Black develops a knight.[^wikibooks]
+
+Your own games in the Vienna have nearly all been with Black, so the advice for that side matters most: keep your nerve. The harder White tries to mate you, the less time there is for natural development and control of territory, and if you survive the opening your hands are a little freer than in the Ruy Lopez.[^your-games][^wikibooks] With best play by both sides, Nick de Firmian concludes in *Modern Chess Openings* that the opening leads to equality.[^wp:Vienna_Game]
+
+# How to use this chapter
+
+The Vienna is White's opening, and each line below is something Black can do against it, so every line teaches two jobs: playing the opening and facing it. Step through a line once with ▶ and read what each move does. Then press "Practise as White" or "Practise as Black" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
+
+# The Vienna Gambit: 3.f4 d5
+
+After 2...Nf6, 3.f4 is the classical reply. Black should not take the pawn, because 3...exf4 4.e5 drives the knight back to g8. Instead Black usually strikes back in the centre with 3...d5.[^wp:Vienna_Game]
+
+@fig rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4 | The Vienna Gambit after 2...Nf6 3.f4 d5, White to move. Black answers the attack on e5 by striking at e4.[^wp:Vienna_Game]
+
+The main line continues 4.fxe5 Nxe4, a sharp position, and 5.Nf3 is the traditional main move.[^wp:Vienna_Game] It defends the pawn on e5, takes control of d4 and stops the threat of ...Qh4+; taking the knight at once with 5.Nxe4 is a common mistake.[^wikibooks] White gets open lines and attacking chances, but Black can usually hold the balance with correct play; the most common reply is 5...Be7.[^wp:Vienna_Game]
+
+@use b5
+
+# The Frankenstein–Dracula Variation: 3.Bc4 Nxe4
+
+3.Bc4 controls d5 to keep Black's d-pawn back, but Black can reply with the fork trick 3...Nxe4: after 4.Nxe4 d5 Black wins the piece back.[^wikibooks][^wp:Vienna_Game] White's real try is 4.Qh5, threatening mate on f7, and Black almost always answers 4...Nd6.[^wp:Vienna_Game]
+
+@fig rnbqkb1r/pppp1ppp/3n4/4p2Q/2B5/2N5/PPPP1PPP/R1B1K1NR w KQkq - 2 5 | After 3.Bc4 Nxe4 4.Qh5 Nd6, White to move. The knight on d6 blocks the threat on f7 and attacks the bishop on c4.[^wikibooks] | arrows=h5f7:red,d6c4
+
+After 5.Bb3 Black can choose the quiet 5...Be7, or 5...Nc6 6.Nb5 g6 7.Qf3 f5 8.Qd5 Qe7 9.Nxc7+ Kd8 10.Nxa8 b6, which Tim Harding dubbed "the Frankenstein–Dracula Variation".[^wp:Vienna_Game] Here the knight on d6 is the only piece stopping mate on f7, and White's play is built on that.[^wikibooks]
+
+@use b6
+
+# The calm reply: 3.Bc4 Nc6
+
+Against 3.Bc4 Black can also play the calm 3...Nc6. It usually continues 4.d3, the Berlin–Vienna Hybrid, which can be reached by several move orders.[^wp:Vienna_Game]
+
+@use b7
+
+# The Max Lange Defence: 2...Nc6
+
+White's most common answer to 2...Nc6 is 3.Bc4, and Black most often replies with the solid 3...Nf6.[^wp:Vienna_Game] White's two developed pieces do not work well together and the bishop on c4 can be attacked, so if 4.d3 Na5, White can consider 5.Nge2, keeping the f-pawn free to advance.[^wikibooks]
+
+@use b8
+
+# The Anderssen Defence: 2...Bc5
+
+2...Bc5 is an offbeat but playable alternative.[^wp:Vienna_Game] The simple 3.Nf3 gives White a slight advantage.[^wikibooks] Then 3...Nc6?! allows 4.Nxe5!, and stronger is 3...d6!; the main line runs 4.d4 exd4 5.Nxd4 Nf6.[^wp:Vienna_Game]
+
+@use b9
+
+# The Mieses Variation: 3.g3
+
+3.g3 is a quiet line in which White fianchettoes the king's bishop. Its main line begins 3...d5 4.exd5 Nxd5 5.Bg2 Nxc3 6.bxc3, followed by 6...Bd6, 6...Nc6 or 6...Bc5.[^wp:Vienna_Game]
+
+@use b10
+
+The drill then mixes all six lines.
+
+@use b11

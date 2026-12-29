@@ -1,0 +1,37 @@
+% The point count — book-style text. Facts from: Wikipedia (Chess piece relative value), Capablanca, Edward Lasker.
+
+Nothing in the rules of chess says that a rook is worth more than a knight. Piece values are a convention, a number given to each piece as an aid to judging whether an exchange is a good one.[^wp:Chess_piece_relative_value] The best-known system gives 1 point to a pawn, 3 to a knight or a bishop, 5 to a rook and 9 to the queen. By that count, giving up a knight or bishop is still a fair trade if you are sure of winning three or more pawns in return.[^wp:Chess_piece_relative_value]
+
+The count is only a rough guide. What a piece is really worth can vary a great deal with where it stands in relation to all the other pieces on the board.[^wp:Chess_piece_relative_value] The figures are also averages over *quiet* positions, positions in which no immediate tactic is about to win material; when something is hanging, the count tells you nothing until the tactics are over.[^wp:Chess_piece_relative_value] Over the years many players and programs have published their own figures. The table below is a small selection from the more than twenty systems listed on Wikipedia, and you will notice that they never quite agree.
+
+@use b2
+
+# Capablanca's version
+
+Capablanca thought that no complete and accurate table could be drawn up, and that the only honest thing to do was to compare the pieces two at a time.[^cap|Part I, ch. I, §5] Edward Lasker begins in the same spirit: so much depends on the peculiarities of each position that comparison is difficult. His rough scale is that the bishop and knight are equal, a rook is worth a minor piece and one or two pawns, and the queen is worth two rooks or three minor pieces. To have a rook against a minor piece is to be "the exchange" ahead.[^edl|ch. II, footnote]
+
+## Bishop and knight
+
+For general purposes Capablanca treated the two minor pieces as equal, but in his opinion the bishop proves the more valuable piece in most cases, and two bishops are almost always better than two knights.[^cap|Part I, ch. I, §5] The bishop is stronger against pawns, and together with pawns it is also stronger against a rook than a knight would be. A bishop will often be worth more than three pawns; a knight very seldom, and sometimes not even that much.[^cap|Part I, ch. I, §5]
+
+The modern figures lean the same way. Fischer, Kasparov, AlphaZero and Kaufman's later figures all put the bishop a little above the knight, while the standard count and Edward Lasker keep them equal.[^wp:Chess_piece_relative_value][^edl] Kaufman also concluded that the pair of bishops is an advantage in itself, and that this advantage grows in the endgame.[^wp:Chess_piece_relative_value]
+
+## Rook, queen and king
+
+A rook, for Capablanca, is worth a knight and two pawns or a bishop and two pawns, though the bishop is still the better piece against the rook.[^cap|Part I, ch. I, §5] Although many tables show a gap of two points between rook and minor piece, most theorists put the real difference at about one and a half.[^wp:Chess_piece_relative_value]
+
+Two rooks, Capablanca wrote, are slightly stronger than a queen, but slightly weaker than two knights and a bishop, and a little more so than two bishops and a knight.[^cap|Part I, ch. I, §5] Wikipedia's summary is that queen and two rooks are equal in the middlegame, with the rooks somewhat more powerful in the endgame.[^wp:Chess_piece_relative_value] The balance shifts as the board empties: the power of the knight decreases as pieces are exchanged, and the power of the rook increases.[^cap|Part I, ch. I, §5]
+
+Finally the king. Throughout the middlegame it is a purely defensive piece, but once the pieces are off, and sometimes when one or two minor pieces remain, it becomes an attacking piece, and its handling is then of the first importance.[^cap|Part I, ch. I, §5] As a fighting piece in the endgame it is worth about four points: more than a minor piece, less than a rook.[^wp:Chess_piece_relative_value]
+
+# The trade that looks equal and is not
+
+Positions in which a bishop and a knight can be exchanged for a rook and a pawn are fairly common.[^wp:Chess_piece_relative_value] In the position below, White can take on f7 with the knight and then with the bishop. Step through it with ▶.
+
+@use b10
+
+It looks like an even exchange, six points for six, but it is not. In the middlegame two minor pieces are better than a rook and pawn; in most openings they are better, and they are usually at least as good as a rook and *two* pawns until the position is greatly simplified, in the late middlegame or the endgame.[^wp:Chess_piece_relative_value]
+
+@fig r2q4/1b1npkbp/p4np1/1pp5/3P4/2N1P3/PP2QPPP/R1B2RK1 w - - 0 3 | After 1.Nxf7 Rxf7 2.Bxf7+ Kxf7: White has won a rook and a pawn (two rooks and seven pawns against one rook and six) but has given up a knight and a bishop (Black has two of each, White one). The count says level; the minor pieces say otherwise.[^wp:Chess_piece_relative_value] | marks=f7:bad
+
+The reason is speed and teamwork. Minor pieces get into play earlier than rooks and coordinate better, especially while there are many pieces and pawns on the board; rooks, on the other hand, are usually blocked by pawns until later in the game.[^wp:Chess_piece_relative_value] This capture on f7 (or on f2, with Black) is a trade you will meet again and again below 1300. By the point count it is level. By every source in this chapter it favours the side that keeps the two pieces, for as long as the middlegame lasts.

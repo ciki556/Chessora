@@ -1,0 +1,44 @@
+% Calculating a line — book-style text. Facts from: Wikipedia (Candidate move, Adriaan de Groot, Blunder,
+% Alexander Kotov, Glossary of chess, Time trouble, Chess tactic) and the coaches the earlier version cited.
+
+# Candidate moves
+
+The idea of *candidate moves* comes from Alexander Kotov's book *Think Like a Grandmaster*. Kotov recommended looking first for several moves that seem feasible, the candidates, and only then analysing them one at a time.[^wp:Candidate_move] The point is to give your analysis a structure and keep it from becoming a jumble: inexperienced players who do not settle on their candidates often find themselves jumping from one line to another at random.[^wp:Candidate_move] The first look matters too. De Groot found that much of what is important in choosing a move happens in the first few seconds after a player sees a new position.[^wp:Adriaan_de_Groot]
+
+So list first, then calculate. Name two or three candidate moves to yourself before you go deep into any of them. At your level the natural list is your checks, captures and threats.[^wp:Candidate_move][^kotov-tlg][^hertan] And look at the most forcing move first, even when it looks bad: that is Charles Hertan's rule, because the eye throws out sacrifices that a computer would check.[^hertan][^wp:Chess_tactic]
+
+# Where a line ends
+
+Do not stop calculating while the position is still on the move. Heisman calls stopping too soon the "quiescence error": breaking off the line while there are still checks, captures or threats that could change the verdict.[^heisman] Evaluate only when the forcing moves have run out. Then ask one more question of the final position: and what does he play now? Look for the opponent's best reply before you trust the line.[^wp:Blunder_chess][^heisman]
+
+Kotov's tree of analysis is a training ideal rather than a rule. He advised examining each branch only once; John Nunn and Jonathan Tisdall both say that in practice you have to go back and forth, because what you find in one line changes how you see the others.[^kotov-tlg][^nunn-spc][^tisdall] Nor do you have to calculate everything. Nunn's rule is DAUT, "don't analyse unnecessary tactics", and Lars Bo Hansen gives the same advice independently.[^nunn-spc][^wp:Time_trouble] If a sound, simple move does the job, play it. This does not excuse you from the safety check, which is short and compulsory.
+
+# Three classic calculation errors
+
+The first error is stopping one move early. In Négyesy – Honfi, Budapest 1955, Black saw that White's knight on c3 was the only thing stopping ...Rd1 mate, so he played 19...Qxa2+ to deflect it. White agreed with him and resigned. Both players had overlooked that after 20.Nxa2 Rd1+ the deflected knight can still stop the mate with 21.Nc1.[^wp:Blunder_chess]
+
+@use b6
+
+The second error is calculating with the old position in your head. In the next example, from the 1937 USSR Championship, Ragozin as Black played 40...Rc7, counting on 41.Rxc7 Bd6+. Before you read on, look at the position after 41.Rxc7 and ask whether that plan still works.[^wp:Blunder_chess]
+
+@use b7
+
+@fig 8/p1R1bk1p/6p1/8/3N4/1P6/P6K/8 b - - 0 41 | After 41.Rxc7 the bishop on e7 stands between the rook and its own king. It is pinned and cannot give the check on d6, so Black has simply lost a rook.[^wp:Blunder_chess] | arrows=c7f7:red | marks=e7:bad
+
+The habit that prevents it is simple: after every exchange you play in your head, read the new position again. Which lines have opened, which pieces are now pinned, which piece can come back?[^wp:Blunder_chess] When the picture goes fuzzy, Tisdall's advice is to use "stepping stones": stop, fix that intermediate position firmly in your mind, and only then calculate on from it. ChessDojo's version is to calculate as far as the fog, replay the line from the start, and try to see the same position more clearly.[^tisdall][^chessdojo]
+
+The third error is the one Kotov described: you think very hard for a long time in a complicated position without finding a clear path, then, running short of time, you quickly play a poor move, often a blunder.[^wp:Alexander_Kotov] The cure for it is in the chapter on time.
+
+# How to train it
+
+Calculation is trained by solving in your head and committing to the whole answer before you move anything; the glossary definition of calculating ends, after all, with "without actually moving the pieces".[^wp:Glossary_of_chess] Noël Studer tells his students to write the whole solution down first, and Artur Yusupov's instructions are to spend at least five minutes on every test position before looking at the answer.[^studer][^yusupov]
+
+Accuracy comes first and speed later. The Woodpecker Method of Axel Smith and Hans Tikkanen has you solve a fixed set of puzzles slowly and carefully, rest, then solve the same set again in half the time, and repeat.[^woodpecker] Heisman's target for easy problems is 85% or better at 10 to 15 seconds each: positions you recognise rather than work out.[^heisman]
+
+These are two different exercises. Slow, written, full-line solving trains calculation; fast repetition of easy, known patterns trains recognition. Racing through unseen puzzles for a score, ChessDojo says, does not count as serious work.[^chessdojo][^studer]
+
+On this site, use the normal puzzle mode for the slow exercise: decide the whole line first, and the board will tell you if the first move is wrong. Use Blind mode for calculation proper. After the first move the picture stops changing, and you have to carry the position yourself.
+
+@use b13
+
+@use b14

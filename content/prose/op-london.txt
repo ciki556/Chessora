@@ -1,0 +1,52 @@
+% London System — book-style text. Facts from: Wikipedia (London System) and Wikibooks (Chess Opening Theory).
+% The per-move explanations live in the line viewers.
+
+@use b1
+
+The London System is less an opening than a system: the same set-up against almost anything. It begins 1.d4 and 2.Bf4, whatever Black plays.[^wp:London_System] Developing the dark-squared bishop first lets White support the d4-pawn with e3 without shutting the bishop in behind the pawn chain.[^wikibooks] In the standard set-up White then supports the d-pawn and the bishop with the pawn on e3, develops the other bishop to d3 and the knights to f3 and d2, and reinforces the d-pawn once more with c3.[^wp:London_System]
+
+@fig r1bqk2r/pp3ppp/2nbpn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2QK2R b KQkq - 4 7 | The London set-up complete: pawns on d4, e3 and c3, bishops on f4 and d3, knights on f3 and d2. The square e5, covered by the d4-pawn, the f4-bishop and the f3-knight, is where White's knight often goes.[^wp:London_System][^wikibooks] | marks=e5:good
+
+The appeal of the system is that White can aim for the same general set-up against most of Black's replies. Typical plans include planting the king's knight on e5, where the d4-pawn and the dark-squared bishop support it, and, against a castled king, sacrificing the light-squared bishop on h7 and following up with Qh5+.[^wikibooks] Because the same structure keeps coming back, the system involves less opening theory than most, and in the twenty-first century it has become popular with club players for its solid nature and clear plans.[^wp:London_System]
+
+# How to use this chapter
+
+The London System is White's opening, and every line below is something Black can do against it. So each line teaches two jobs at once: playing the London System, and facing it. Step through a line once with ▶, reading what each move does. Then press **Practise as White** or **Practise as Black** and make every move yourself; a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can only be practised from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The main set-ups for Black
+
+The most classical answer is a Queen's Gambit Declined set-up, with ...d5, ...e6, ...Nf6, ...c5, ...Nc6, ...Bd6 and castling. Black takes some space on the queenside, and White typically posts his king's knight on e5 and aims for a kingside attack.[^wp:London_System]
+
+@use b5
+
+Black's most common response to the system is ...c5 and ...Qb6, putting pressure on White's b2-pawn, which is no longer defended once the bishop has left c1.[^wp:London_System] This is the attempt to disturb White's comfortable development, and Johnsen and Kovačević, the authors of *Win with the London System*, consider a version of it the most critical line.[^wp:London_System]
+
+@use b6
+
+In a King's Indian set-up, with ...Nf6, ...g6, ...Bg7, ...d6 and castling, Black usually aims for ...e5 or ...c5. Here White may prefer to develop the king's bishop to e2 rather than d3, because against the fianchetto a bishop on d3 would have little scope.[^wp:London_System]
+
+@use b7
+
+Black can also simply mirror White's development with ...d5, ...Bf5, ...Nf6 and ...e6. White's strongest answer is considered to be a transposition to the Queen's Gambit with c4; without it, the line tends to be very drawish.[^wp:London_System]
+
+@use b8
+
+# The Jobava London
+
+The Rapport–Jobava System, usually called the Jobava London, combines Bf4 with Nc3: the knight goes to c3 rather than d2, and together with the bishop on f4 it creates threats against Black's c7.[^wp:London_System] White's plans include the knight coordinating with the bishop to attack c7, and an early e4.[^wikibooks]
+
+@use b9
+
+# The poisoned b2-pawn
+
+Black's queen can reach b6 very early, and the b2-pawn really is undefended when it gets there.
+
+@fig rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 1 4 | After 1.d4 d5 2.Bf4 c5 3.e3 Qb6 the queen attacks b2, and no white piece defends it, because the bishop has left c1.[^wp:London_System] | arrows=b6b2:red | marks=b2:bad
+
+Taking it is another matter. The last line shows why the pawn is poisoned, and what White should do when Black grabs it.
+
+@use b10
+
+When you have stepped through each line, drill them all from the Openings page until the set-up and its answers come without thinking.
+
+@use b11

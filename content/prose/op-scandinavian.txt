@@ -1,0 +1,56 @@
+% Scandinavian Defence — book-style text. Facts from: Wikipedia (Scandinavian Defense) and Wikibooks
+% (Chess Opening Theory: 1...d5 and its branches). Per-move explanations live inside the line viewers.
+
+@use b1
+
+The Scandinavian Defence, also called the Centre Counter, begins 1.e4 d5.[^wp:Scandinavian_Defense] Black takes on White's centre head on, determined to break it up and open the board at once, even at the cost of giving up a big centre of Black's own and some time.[^wikibooks] Its aim is to stop White from controlling the centre with pawns, which forces an open game.[^wp:Scandinavian_Defense]
+
+The first move is very forcing. White could defend the pawn or gambit it, but almost always simply takes, 2.exd5, and White's plans are derailed; in that sense it is Black who decides the course of the game.[^wikibooks] Black then has two main branches, the more positional 2...Qxd5 and the more tactical 2...Nf6.[^wp:Scandinavian_Defense] The drawback of the first is plain: a queen brought out early becomes a target, and White develops 3.Nc3 with gain of time.[^wikibooks]
+
+@fig rnb1kbnr/ppp1pppp/8/3q4/8/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 3 | After 2.exd5 Qxd5 3.Nc3, Black to move. The knight attacks the queen, so Black must spend another move on her; the main squares are a5, d6 and d8.[^wp:Scandinavian_Defense] | arrows=c3d5:red
+
+# How to use this chapter
+
+The Scandinavian is Black's opening, and each line below is something White can do against it, so every line teaches two jobs: playing the defence and facing it. All your own games in it so far have been as White.[^your-games] Step through a line once with ▶ and read what each move does. Then press "Practise as Black" or "Practise as White" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
+
+# The main line: 3...Qa5
+
+3...Qa5 is the main line and still the most popular choice.[^wp:Scandinavian_Defense] On a5 the queen cannot be attacked again at once, she supports ...e5, she pins the knight if White advances the d-pawn, and later she can go to b6 to hit b2.[^wikibooks] After 4.d4 White develops with Nf3 and Bc4, while Black plays ...Nf6, a bishop to f5 or g4, and ...c6 to give the queen an escape route.[^wikibooks]
+
+@fig rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8 | The typical Scandinavian set-up, here after 7...c6: black pawns on c6 and e6 against a white pawn on d4, the structure of a Caro–Kann.[^wp:Scandinavian_Defense][^wikibooks]
+
+This structure appears in most games. It gives the position a stable, static character, and Black can find the way through the opening by patterns and structural rules rather than by heavy theory.[^wikibooks] An unusual feature of the main line is that both players may castle on either side.[^wp:Scandinavian_Defense]
+
+@use b5
+
+# The other queen moves: 3...Qd6 and 3...Qd8
+
+3...Qd6, the Gubinsky–Melts Defence, keeps the queen in the centre, where she controls many squares but is more of a target.[^wikibooks] Grandmaster games have shown it to be quite playable, and against it White has found an effective set-up with d4, Nf3, g3, Bg2, O-O and later Ne5.[^wp:Scandinavian_Defense]
+
+@use b6
+
+3...Qd8 takes the queen all the way home. There she is very safe but has little scope, and she will need more time to develop later.[^wikibooks] It was once considered the main line, but it was gradually overtaken by 3...Qa5, and today it is thought playable though somewhat passive.[^wp:Scandinavian_Defense] In the main line, 4.d4 Nf6 5.Nf3 Bg4 6.h3 Bxf3 7.Qxf3 c6, watch out for 7...Qxd4??, which allows 8.Qxb7 and White wins Black's rook.[^wikibooks]
+
+@use b7
+
+# The Modern Scandinavian: 2...Nf6
+
+With 2...Nf6 Black delays the recapture and takes back on d5 with the knight later, avoiding the lost time of the ...Qxd5 lines.[^wp:Scandinavian_Defense] The main line is 3.d4: White gives the pawn back and concentrates on quick development.[^wp:Scandinavian_Defense][^wikibooks] After 3...Nxd5, the Marshall Variation, White usually plays Nf3 and c4 to secure the centre, and Black can end up cramped.[^wikibooks]
+
+@use b8
+
+The sharp alternative is 3...Bg4, the Portuguese Variation, which delays the recapture even further.[^wp:Scandinavian_Defense] The bishop develops with an attack on White's queen; White will have time to hold on to the extra pawn, but Black hopes for better development and more active pieces instead.[^wikibooks]
+
+@fig rn1qkb1r/ppp1pppp/5n2/3P4/3P2b1/8/PPP2PPP/RNBQKBNR w KQkq - 1 4 | The Portuguese Gambit after 2...Nf6 3.d4 Bg4. White's first task is to meet the threat of ...Bxd1.[^wikibooks] | arrows=g4d1:red
+
+@use b9
+
+# When White avoids it: 2.Nc3
+
+White can also decline to take on d5. 2.Nc3 allows 2...d4, which drives the knight away; after 3.Nce2 e5 4.Ng3 Black has a strong centre and White is cramped, though the position is tricky and gives White practical chances.[^wikibooks]
+
+@use b10
+
+The drill then mixes all six lines.
+
+@use b11

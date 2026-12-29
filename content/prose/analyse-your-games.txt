@@ -1,0 +1,44 @@
+% How to analyse your own games — book-style text. Facts from: Capablanca (Part I, ch. II and ch. IV, §25), Wikipedia
+% (Mikhail Botvinnik, Chess annotation symbols, Blunder, Time trouble) and the coaches the earlier version cited.
+
+Your own games are the best textbook you will ever own, because every mistake in them is one you are likely to make again. Capablanca, having shown a model piece of analysis, tells the student that it is in this analytical way that he should try to learn: he will train his mind to follow a logical sequence in reasoning out any position.[^cap|Part I, ch. II]
+
+He also gives a model of the method. For one section of his book he asked Sir George Thomas to write the notes to one of his own games, a fine game from the City of London championship of 1919-1920, and then commented on those notes; the reader sees the player's reasons and the master's criticism of the reasons, not only of the moves.[^cap|ch. IV, §25] That is the whole idea of analysing your own games. The moves are already stored in your analysis tool. What only you can supply is why you played them.
+
+Honesty matters as much as method. As a young player Botvinnik was commissioned to annotate two games from a team match, and the knowledge that his analysis would be published made him aware of the need for objectivity.[^wp:Mikhail_Botvinnik] Annotating one's own games, publishing the notes so that others could point out the errors, and a ruthless objectivity about one's own strengths and weaknesses later became part of the approach to preparation that he established.[^wp:Mikhail_Botvinnik]
+
+# The five steps
+
+A game takes about fifteen minutes to analyse this way, and the engine comes in only at the fourth step.
+
+The first step comes straight after the game, before you look at anything. Write down what you were thinking at the two or three moments that decided it. Several coaches' guides begin here: note your reasoning and mark the key moments first.[^pruijssers][^chesscom-analyze]
+
+Second, go through the game once without the engine. Where did you feel unsure? Where did the position turn? What would you play now? This is the central point both of chess.com's own guide and of Roeland Pruijssers' guide, and it is how chess.com describes Botvinnik's approach.[^pruijssers][^chesscom-analyze]
+
+Only then, third, switch on the engine and compare, much as you would check your answers against an answer key.[^pruijssers] This is where the report from your analysis tool belongs.
+
+Fourth, for each big mistake find the reason, not just the better move. Noël Studer calls this the step almost everyone skips: without it your decision-making does not change, and the same mistake comes back.[^studer]
+
+Fifth, put it on a list. Axel Smith's method is to keep a list of your mistakes and to sort them into categories.[^smith-pump] On this site the My Games page is that list.
+
+# Reading the engine's report
+
+The report marks moves with the annotators' symbols. A single question mark, "?", means that the move is a mistake and should not have been played. The combination "?!" usually marks a dubious move, one that is questionable but may have some merit or be hard to refute. The double question mark, "??", marks a blunder, a critically bad mistake; typical "??" moves overlook a tactic that wins substantial material, overlook a checkmate, or miss a winning move after a serious mistake by the opponent.[^wp:Chess_annotation_symbols]
+
+@fig 4r1k1/5ppp/8/3p4/8/8/5PPP/3R2K1 w - - 0 1 | White to move. 1.Rxd5 wins a pawn and deserves "??": the rook leaves the first rank, and 1...Re1 is mate. Overlooking a checkmate is a typical double-question-mark move.[^wp:Chess_annotation_symbols] | arrows=d1d5:red,e8e1:red
+
+Start with the blunders, and only with them. At your level they decide the game and inaccuracies do not: a "??" move may leave you with an immediately lost position, turn a won position into a draw, lose an important piece, or otherwise severely worsen your position.[^wp:Chess_annotation_symbols] For every blunder, ask which step of the safety check would have caught it. Especially among amateur and novice players, blunders often come from a faulty thought process in which the player does not consider the opponent's forcing moves.[^wp:Blunder_chess]
+
+Look at the clock as well. Where did the time go, and how much was left when the game ended?[^wp:Time_trouble][^studer] Go through your losses first. And be honest in your notes, as Botvinnik had to be when he knew his analysis would be read.[^wp:Mikhail_Botvinnik]
+
+@drop b7
+
+# A checklist for each game
+
+The checklist below puts the steps in the order you will do them. Its wording is the site's, but each item is one of the steps above. Tick it off game by game; the button clears the ticks for the next game.
+
+@use review
+
+When the list is done, log the mistakes where you will see them again.
+
+@use b12

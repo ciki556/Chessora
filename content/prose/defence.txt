@@ -1,0 +1,30 @@
+% Facing an aggressive opponent — book-style text. Facts from: Capablanca (§21, §23, §31, Capablanca–Janowski),
+% Wikipedia (Blunder, Chess strategy, Scholar's mate), Heisman, and the owner's own game statistics.
+
+Most attacks at this level are not sound. Your job as the defender is to stay calm, find out what is real, and make the attacker pay for the rest.
+
+Start with the sentence from the last chapter, read from the other side of the board: a direct attack on the king must never be pushed to the limit unless the attacker is absolutely certain it will succeed, because failure means disaster.[^cap|§21] That is the defender's comfort. An opponent who throws pieces at your king without the conditions of the last chapter is taking exactly the risk Capablanca warns against. If you parry the real threats, what is left on the board is his weaknesses and your extra material.
+
+# A defender's routine
+
+The first step is the first step of the safety check: list every check, capture and threat the attacker actually has, and defend against those, not against ghosts.[^wp:Blunder_chess][^heisman] The second is to trade the attacking pieces, because exchanges favour the player who is being attacked.[^wp:Chess_strategy]
+
+The third is to hit back in the centre. Capablanca shows it in the French Defence pawn structure, where White's attack comes on the kingside. Black answers with ...c5, followed by ...cxd4 when White defends the pawn with c3, and then gathers his pieces against the white pawn on d4. In substance, he says, this is a determined attack on White's centre in order to paralyse White's direct attack on the black king.[^cap|§31]
+
+The fourth is to leave the pawns in front of your king where they are unless you must move them. Capablanca's mating patterns in the earlier chapters all start from an advanced g-pawn, and while a flight square for the king (luft) is useful, making one may weaken the king's safety in other ways.[^cap][^wp:Chess_strategy] The fifth is to keep your pieces defended even when nothing attacks them yet. If a defender has to be added later, it may cost a tempo, or be impossible altogether because of a fork or a discovered attack.[^wp:Chess_strategy]
+
+# If they sacrificed: take it, survive, then win
+
+The sixth step is the one that wins games. This is Capablanca's third kind of position, the one in which material can be gained at the cost of the initiative: once you have the material, there is nothing to do but submit to the opponent's attack for a while, and once it has been beaten off, act quickly with all your forces and win on material.[^cap|§23] He describes his own game against Janowski at Havana in 1913 the same way. Black offered the exchange to gain time and get an attack, and whether or not that was justified, for White there was only one thing to do: win the exchange and prepare to weather the storm, then, once it had passed, act quickly with all his forces to make the extra material tell.[^cap|Capablanca – Janowski, Havana 1913]
+
+# The early queen raid
+
+The most common attack you will face is the simplest. In Scholar's mate the queen and a bishop combine against f7 (or f2, when Black plays it). The usual moves are 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? 4.Qxf7#, though the same pattern can arise by other move orders.[^wp:Scholar_s_mate]
+
+@fig r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3 | After 1.e4 e5 2.Qh5 Nc6 3.Bc4 the queen and bishop both aim at f7, which only the king defends. 3...Nf6?? now allows 4.Qxf7#.[^wp:Scholar_s_mate] | arrows=h5f7:red,c4f7:red | marks=f7:bad
+
+The attack is used almost exclusively by beginners. Defending against it is very simple, and once it has been parried the attacker's position usually gets worse.[^wp:Scholar_s_mate] You meet 1.e4 e5 2.Qh5 regularly: 5 of your 97 games with Black against 1.e4.[^your-games] The queen attacks e5 and, once a bishop arrives on c4, f7 as well. Defend both with developing moves and the queen ends up misplaced; each time it is attacked you gain a move. The Openings part gives the exact replies. To practise, spar against a bot that plays 2.Qh5 and 3.Bc4 at you, and then work through puzzles in which the only good move is a defensive one.
+
+@use b10
+
+@use b11

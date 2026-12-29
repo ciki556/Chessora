@@ -1,0 +1,28 @@
+% Visualisation — book-style text. Facts from: Wikipedia (Chunking, Blindfold chess, Adriaan de Groot),
+% Capablanca, and the coaches the earlier version cited. Knight-route count checked with python-chess (BFS).
+
+"Seeing ahead" sounds like a gift, but most of it rests on knowledge. After a brief look at pieces on a board, skilled players can take in and recall much larger groups of pieces, or *chunks*, than novices can. The effect depends on real chess knowledge, though: when the pieces were placed at random, including set-ups that would not occur or are not even allowed in real games, the difference between skilled and novice players became much smaller.[^wp:Chunking_psychology] Masters remember real positions far better than beginners, but random ones only a little better.[^wp:Chunking_psychology][^wp:Adriaan_de_Groot] So solving a great many typical positions is itself visualisation training: the more patterns you know, the more of the future position you can hold in your head.
+
+Research on blindfold players points the same way. Its general finding is that the crucial attributes of blindfold players are their acquired knowledge and their ability to carry out visuo-spatial operations "in the mind's eye".[^wp:Blindfold_chess]
+
+Capablanca saw the same skill at the heart of the endgame. Giving a fixed line of play, he wrote, would be folly; each ending is different and has to be handled according to what the opponent intends.
+
+> Calculation by visualising the future positions is what will count.[^cap]
+
+# Board vision and visualisation
+
+Dan Heisman separates two skills. *Board vision* is seeing quickly what is on the board now; *visualisation* is seeing positions that are not on the board yet. For the first he recommends timed counting drills.[^heisman]
+
+The board's geometry can be practised on its own: naming the colour of a square, finding squares by name, working out the shortest route for a knight, solving puzzles blindfold. These are the drills ChessDojo's visualisation course uses, and Lichess has an official coordinates trainer.[^chessdojo] No titled source says at which rating they should be done, so treat them as a two-minute warm-up rather than the main work.
+
+@fig 4k3/8/8/8/8/8/8/1N2K3 w - - 0 1 | A knight-route exercise. Without moving the piece, find the shortest way for the knight on b1 to reach f5. It takes four moves; find a route, then find another. | marks=f5:good,b1:good
+
+The Board Vision sprints below are short, timed exercises of this kind.
+
+@use b5
+
+# Blindfold play, in small doses
+
+Blindfold chess has been recommended in moderation by many sources as a way of increasing playing strength, but it is not harmless: simultaneous blindfold exhibitions were officially banned in the USSR in 1930 as a significant health hazard, and blindfold players report that it is more tiring than ordinary play.[^wp:Blindfold_chess] Full blindfold games are recommended mainly to stronger players. The lightest version in the sources is the blindfold puzzle, in which you see the starting position but have to carry the moves in your head.[^wp:Blindfold_chess][^tisdall] The set below is mates in two, solved that way.
+
+@use b6

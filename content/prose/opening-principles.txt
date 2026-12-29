@@ -1,0 +1,34 @@
+% What the first ten moves are for — book-style text. Facts from: Capablanca, Chess Fundamentals (Part I, ch. I, §6-7)
+% and Wikipedia (Chess opening).
+
+Capablanca puts the whole purpose of the opening in one sentence: the main thing is to develop the pieces quickly and get them into play as fast as you can.[^cap|Part I, ch. I, §6] Even the first move is chosen with that in mind. From the very start, 1.e4 and 1.d4 each open lines for the queen and for a bishop, and since no other first move does as much, he concludes that in theory one of these two must be the best.[^cap|§6]
+
+@fig rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1 | After 1.e4 the queen's diagonal towards h5 and the bishop's diagonal towards a6 are open. The pawn also stands on one of the four centre squares, marked here.[^cap|§6-7] | arrows=d1h5,f1a6 | marks=e4:good,d4:good,e5:good,d5:good
+
+# An opening, move by move
+
+The best way to see the principles at work is to watch them applied to a real opening. Capablanca's own example is the Four Knights, and he gives a reason for every move: 2.Nf3 is both an attacking and a developing move, 2...Nc6 develops and at the same time defends the e-pawn, and the knight moves that follow are purely developing ones. He points out that it is generally advisable not to bring the bishop out until at least one knight is out, and that when there is a choice of squares for it, it is better to combine development with attack.[^cap|§6] Step through the line and read his comments as you go.
+
+@use b2
+
+Look at what has happened by the end. The complete development of the opening has taken only seven moves; Capablanca says that it can take up to ten or twelve in some very exceptional cases, but as a rule eight should be enough.[^cap|§6]
+
+@fig r1bq1rk1/ppp2ppp/2np1n2/1B2p1B1/1b2P3/2NP1N2/PPP2PPP/R2Q1RK1 b - - 1 7 | The position after 7.Bg5. White has brought out both knights and both bishops and castled in seven moves, and the queen has not yet moved. Capablanca calls 7.Bg5 a very powerful move, with a combination based on Nd5 already in view.[^cap|§6]
+
+The principles behind these moves, he insists, are the same for every opening; only their tactical application changes with the circumstances.[^cap|§6] Two of them are worth learning by heart. Before development is complete, no piece should be moved more than once, unless that is essential to win material or to secure freedom of action. And bring out the knights before the bishops.[^cap|§6]
+
+# The centre
+
+The four squares e4, d4, e5 and d5 are the centre, and controlling them is called control of the centre. Capablanca rates it very highly: no violent attack can succeed without control of at least two of these squares, and possibly three, and many manoeuvres in the opening have no other object than central control, which invariably ensures the initiative.[^cap|§7] The reason is a practical one. At the start of the game nobody knows on which part of the board the pieces will be needed, and pieces that control the centre can be moved to any part of the board relatively easily; central control can also cramp the opponent.[^wp:Chess_opening]
+
+# Pieces before pawns, and the king to safety
+
+Capablanca warns the student against playing pawns in preference to pieces at the beginning of the game, and he names the two moves beginners most often indulge in: h3 (or ...h6) and a3 (or ...a6).[^cap|§7] Pawns should move only so that pieces can follow. That is how the standard development works: the knights usually go to f3, c3, f6 and c6 (sometimes to e2, d2, e7 or d7), and both players move their king's and queen's pawns so that the bishops can come out, unless they prefer to fianchetto a bishop with a manoeuvre such as g3 and Bg2. Rapid mobilisation is considered the key.[^wp:Chess_opening]
+
+The queen is the exception to "get the pieces out". The queen, and to a lesser extent the rooks, are not usually brought to a central position until later in the game, when many of the minor pieces and pawns have left the board.[^wp:Chess_opening] The king, meanwhile, is somewhat exposed in the middle of the board, and measures must be taken to reduce his vulnerability; it is common for both players to castle in the opening, which develops a rook at the same time.[^wp:Chess_opening] Capablanca makes the same point about castling in his example: 5.O-O brings the rook into action in the centre, a very important point.[^cap|§6]
+
+# The rules in short
+
+Put together, the opening asks only a few things of you. Develop quickly, and aim to be finished in about eight moves.[^cap][^wp:Chess_opening] Knights before bishops, and no piece twice without a good reason.[^cap] Fight for the centre.[^cap][^wp:Chess_opening] Pieces before pawns, with no early h3 or a3 unless something requires it.[^cap] Leave the queen at home at first.[^wp:Chess_opening] And whenever you can, develop with a threat, because that is how the initiative is kept.[^cap]
+
+These rules are also your guide to the opponent's play. When your opponent breaks one of them, that is your cue. The next chapter is arranged that way: for each opening you are likely to meet, what the opponent is trying, which principle it bends, and the developing move that answers it.

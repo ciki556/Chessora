@@ -1,0 +1,55 @@
+% Caro–Kann Defence — book-style text. Facts from: Wikipedia (Caro–Kann Defence) and the Wikibooks opening pages.
+
+@use b1
+
+The Caro–Kann Defence is the reply 1.e4 c6. It is a common defence to 1.e4 in which Black prepares to contest the centre with 2...d5.[^wp:Caro_Kann_Defence] The c-pawn stands ready to take back if White captures on d5.[^wikibooks] The opening reflects classical principles such as central control, and it is considered a positional opening, though it still has plenty of tactical variations.[^wp:Caro_Kann_Defence]
+
+@fig rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3 | The Caro–Kann after 1.e4 c6 2.d4 d5. The pawn on c6 supports d5, and the diagonal of the bishop on c8 is still open, so it can come out to f5 or g4.[^wikibooks] | arrows=c8f5 | marks=d5:good
+
+# What each side wants
+
+In the traditional Open Game, 1.e4 e5, many of the threats Black faces are aimed at the weak f7-square, with White's bishop on c4. Black can often consider that danger dealt with once the queen's pawn reaches d5, where it controls c4. So by achieving ...d5, Black makes the kingside safer.[^wikibooks]
+
+The French Defence prepares the same ...d5 with 1...e6. The Caro–Kann's advantage over it is that Black does not shut in the light-squared bishop. The cost is that the knight can no longer go to c6, and if Black later wants to attack White's centre with ...c5, the pawn will have taken two moves to get there.[^wikibooks][^wp:Caro_Kann_Defence]
+
+White's main line is 2.d4. Black has made no threat and does not control d4, so White is allowed to put two pawns in the centre. Black answers 2...d5, and the game can go several ways, depending on whether White exchanges pawns, advances the e-pawn to e5, or defends e4 with a piece or a pawn.[^wikibooks]
+
+# How to use this chapter
+
+The Caro–Kann is Black's opening, and each line below is one of White's answers to it, so every line teaches two jobs at once: playing the Caro–Kann and facing it. Step through a line once with ▶, reading what each move does. Then press *Practise as Black* or *Practise as White*: now you make every move yourself, and a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can be practised only from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The lines
+
+In the Advance Variation, 3.e5 Bf5, White takes a space advantage at once. Long regarded as inferior, it became the most popular line in the twenty-first century; the line here follows 4.Nf3 e6 5.Be2 c5 6.Be3, a quieter set-up popularised by Nigel Short.[^wp:Caro_Kann_Defence]
+
+@use b5
+
+The Classical Variation, 3.Nc3 dxe4 4.Nxe4 Bf5, is the most common way of handling the Caro–Kann and was long considered best play for both sides. White's h-pawn on h5 looks ready to attack, but in an endgame it can prove a weakness.[^wp:Caro_Kann_Defence]
+
+@use b6
+
+In the Karpov (or Steinitz) Variation, 4...Nd7, Black's short-term goal is to ease development by exchanging a pair of knights early, without harming the pawn structure. Black must beware of one quick mating trap, which the side variation shows.[^wp:Caro_Kann_Defence]
+
+@fig r1bqkb1r/pp1npppp/2pN1n2/8/3P4/8/PPP1QPPP/R1B1KBNR b KQkq - 4 6 | After 4...Nd7 5.Qe2 Ngf6?? 6.Nd6 is smothered mate. The e7-pawn could take the knight, but it is pinned to the king by the queen on e2.[^wp:Caro_Kann_Defence] Playing 5...Ndf6 instead gives Black a solid position. | arrows=e2e8:red,d6e8:red
+
+@use b7
+
+The Exchange Variation, 3.exd5 cxd5 4.Bd3, develops the bishop and stops ...Bf5 at the same time. It is considered to give White a slightly better game, and its pawn structure is a Carlsbad structure with the colours reversed.[^wp:Caro_Kann_Defence]
+
+@use b8
+
+The Panov–Botvinnik Attack, 4.c4, often leads to positions with an isolated queen's pawn: White gets rapid development, a grip on e5 and kingside attacking chances, in return for the long-term weakness of the isolated d4-pawn.[^wp:Caro_Kann_Defence]
+
+@use b9
+
+In the Two Knights Variation, 2.Nc3 d5 3.Nf3, White wants rapid development while keeping options for the d-pawn. Black's logical and probably best reply is 3...Bg4.[^wp:Caro_Kann_Defence]
+
+@use b10
+
+The Fantasy Variation, 3.f3, invites 3...dxe4 4.fxe4. The answer 3...e6 is probably the most solid, preparing to use the dark squares with ...c5.[^wp:Caro_Kann_Defence]
+
+@use b11
+
+When you have been through the lines, drill them until the moves come without thinking.
+
+@use b12

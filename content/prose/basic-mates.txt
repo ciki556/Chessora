@@ -1,0 +1,47 @@
+% The basic checkmates — book-style text. Facts from: Capablanca, Chess Fundamentals, Part I, ch. I; Wikipedia (Stalemate).
+
+A king alone cannot be mated by a single rook or queen. The lone piece needs help, and the help comes from its own king. Learning how the two work together is Capablanca's first lesson, and these mates are worth practising until you can play them without thinking.[^cap|Part I, ch. I]
+
+# Rook and king against king
+
+The principle is simple to state: drive the enemy king to the last line on any side of the board.[^cap|Part I, ch. I, §1] In Capablanca's first example the black king is already in the corner, and the rook's first move shows its power at once.
+
+@fig 7k/R7/8/8/8/8/8/7K b - - 0 1 | After 1.Ra7 the black king is confined to the last rank.[^cap|Part I, ch. I, §1] | marks=a7:good
+
+The rook alone cannot finish the job; the king has to come up. Capablanca's general rule for the beginner is to keep his own king as much as possible on the same rank or file as the opposing king. Once the white king has reached the sixth rank, though, it is better to put it not on the same file as the enemy king but on the one next to it, towards the centre. Sooner or later the black king is forced to step in front of the white king, and the rook mates along the edge.[^cap] Step through his example; the comments in it are his own words.
+
+@use b3
+
+It takes exactly ten moves from the starting position, and the final picture is worth fixing in your mind: the black king is on the edge, the white king takes away the squares in front of it, and the rook gives check along the last rank.[^cap]
+
+@fig k1R5/8/1K6/8/8/8/8/8 b - - 0 1 | The end of Capablanca's Example 1: 10.Rc8 mate.[^cap] | arrows=c8a8:red
+
+When the enemy king stands in the centre, the rook has not yet come into play, so Capablanca begins with the king: 1.Ke2 Kd5 2.Ke3. The king should go straight towards the centre of the board, not in front of the other king but to one side of it.[^cap|Example 2] Notice, too, how often the white king moves next to its rook, not only to defend it but also to reduce the mobility of the opposing king.[^cap] In this example Capablanca needed eleven moves, and he believed the mate should always be done in under twenty. Practising it may be monotonous, but it teaches the proper handling of the pieces.[^cap] Now try it yourself.
+
+@use b7
+
+# Queen and king against king
+
+Because the queen combines the powers of rook and bishop, this is the easiest mate of all, and it should always be done in under ten moves.[^cap|Part I, ch. I, §1] A good way to begin is with a queen move that takes as many squares from the black king as possible; the king then comes up to help. As with the rook, the black king must be forced to the edge of the board, only the process is much quicker and shorter.[^cap]
+
+@use b10
+
+In all of these elementary endings the principle is the same: the king has to co-operate. To force mate without the help of the king you need at least two rooks.[^cap]
+
+# The trap: stalemate
+
+Stalemate is the situation in which the player whose turn it is to move is not in check but has no legal move. It is a draw, in contrast to checkmate, where the player is in check and has no legal move. In the endgame it is the resource that lets the player with the worse position escape with a draw.[^wp:Stalemate] Capablanca's warning is short: in all endings of this kind, care must be taken not to drift into stalemate.[^cap]
+
+With the queen the danger is greatest, because the queen takes away so many squares. The classic case is a queen a knight's move away from the cornered king. Black, to move, is not in check and has no legal move, so the game is drawn. Before every quiet queen move in these endings, check that the lone king still has a square to go to — unless your move is mate.
+
+@use b15
+
+The only way to make these mates automatic is to play them many times. The two drills below give you a new starting position each time you restart: mate with the queen without stalemating, and mate with the rook in fewer than twenty moves.
+
+@use b16
+
+@use b17
+
+The Endgame Trainer has more mating drills, including the two-rook "ladder".
+
+@use b18

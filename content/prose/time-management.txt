@@ -1,0 +1,33 @@
+% Time in a 10-minute game — book-style text. Facts from: Wikipedia (Time trouble, Alexander Kotov), Heisman and
+% Grigoryan as cited, and the owner's own game statistics. No static diagram: the chapter has no position to show.
+
+In a game with a time control, *time trouble* (also time pressure, or in German *Zeitnot*) is the situation in which a player has little time left for the moves still to be made. Forced to play quickly, a player blunders more often, so handling the clock is an important part of playing chess. The last move before the time control, often move 40, is especially prone to blunders when there are only seconds left for it, and many games have been lost through poor time management under pressure.[^wp:Time_trouble]
+
+# Your problem is the opposite one
+
+For you, time trouble is not the problem; the opposite is. In your rapid losses that ended in mate or resignation, the median clock at the end showed 71% of your time still left, and 54 of 70 such games ended with more than half of it unused. You lost on time once in 73 losses.[^your-games] Ten minutes spread over a 30-move game is 20 seconds a move, and the four-question safety check takes less than that.
+
+The goal, as Heisman puts it, is to have used almost all of your time by the end of the game: moving too fast and moving too slowly are both errors.[^heisman] The way to get there is to spend unevenly. Play quick, principled moves when nothing is happening, and take real time when pieces are in contact or a king is in danger. Heisman says much the same (decide non-critical moves quickly and critical ones slowly), and so does Avetik Grigoryan, who treats the clock as a budget.[^heisman][^grigoryan] The other side of the same advice is that spending a long time in simple positions on non-forcing matters is often excessive.[^wp:Time_trouble]
+
+Two more habits help. Use the opponent's time: work out a provisional answer to each of his moves while he is still thinking.[^wp:Time_trouble] And when *he* is short of time, do not start rushing yourself, least of all when you are winning. Firing off a barrage of quick moves is inadvisable in a winning position, where you should concentrate on winning on the board.[^wp:Time_trouble]
+
+If you do run short yourself, the advice is simple: make sure your pieces stay protected, avoid unnecessary pawn moves, and do not analyse tactics you do not need.[^wp:Time_trouble]
+
+# The long think that ends in a blunder
+
+Alexander Kotov described a situation every player knows. You think very hard for a long time in a complicated position, you cannot find a clear path, and then, running low on time, you quickly play a poor move, often a blunder.[^wp:Alexander_Kotov]
+
+Heisman's remedy is a pair of "triggers" that tell you when to stop thinking. Either you have shown which move is best, or you have not; and if you have not, good time management says play the best move you have found so far.[^heisman]
+
+# A budget for ten minutes with no increment
+
+Heisman's rule of thumb is to spend about 20% of your time on the first 15 moves of a normal opening.[^heisman] Built on that, a budget for a 10-minute game looks like this:
+
+@list
+- Moves 1–15: about two minutes in all. These are known moves and principles, five to ten seconds each.
+- The middlegame: about five or six minutes. This is where your games are decided. Allow yourself 20 to 40 seconds whenever pieces are in contact, and two or three longer thinks.
+- The ending: keep two minutes in reserve, because a 10+0 game has no increment.
+
+If you lose a game and finish it with more than three minutes on your clock, the question for the review is simply: on which moves should that time have gone? The sparring room lets you practise exactly this, with a clock and a blunder alarm that tells you afterwards when you skipped the check.
+
+@use b9

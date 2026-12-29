@@ -1,0 +1,46 @@
+% How to think when you attack — book-style text. Facts from: Capablanca (Part I, ch. III–IV), Wikipedia (Wilhelm
+% Steinitz, Initiative, Greek gift sacrifice, Chess strategy).
+
+An attack is a calculation about force: who has more pieces where it matters. When the answer is "you", you go, and you go with everything. When it is not, you wait. This chapter is about telling the two apart.
+
+# First question: have I earned an attack?
+
+Steinitz's teaching, as Emanuel Lasker summed it up, was to ignore the search for combinations at the start of the game, to abstain from violent moves, and to aim for small advantages and accumulate them. Only once that is done should you look for the combination, and then with all the power of will and intellect, because by then the combination must exist, however deeply it is hidden.[^wp:Wilhelm_Steinitz]
+
+The small advantage you start with is the move itself. White moves first, and that means the *initiative*, which other things being equal is an advantage. Capablanca's advice is to keep it as long as possible and to give it up only in return for some other advantage, material or positional.[^cap|Part I, ch. IV, §20] The initiative belongs to the player who can make threats that cannot be ignored, so that the opponent spends his moves answering threats instead of making his own.[^wp:Initiative_chess]
+
+Once the pieces are developed, Capablanca sees three kinds of position. In the first a direct attack on the king is in order; in the second the task is to improve a position that is already favourable; in the third some material can be won at the price of giving up the initiative for a while.[^cap|Part I, ch. IV, §20] This chapter is about the first. The second and third come in the next two chapters. For the direct attack his warning is severe: it must be carried on with enough force to guarantee success, and it must never be pushed to the limit unless you are absolutely certain in your own mind that it will succeed, because failure means disaster.[^cap|§21]
+
+What has to be true before you can have that certainty? Capablanca's combinations rest on the proper co-ordination of the pieces, all of them brought to bear against a weak point, so you need more pieces at the point of attack than the defender has.[^cap] You need a weak point to aim at; in his examples it is the pawn cover in front of the king, and he warns of the danger of advancing the king's knight's pawn (the g-pawn) one square after castling on that side.[^cap] You need the centre: control of the centre, he writes, was an essential condition of a successful attack on the king.[^cap] And your development should be finished, the small advantages collected first, as Steinitz taught.[^wp:Wilhelm_Steinitz]
+
+# Then: with everything
+
+Look at any of Capablanca's attacking examples and you will see the attack carried out with every available piece. Often it is the arrival of the last piece that finally overthrows the defence.[^cap] His principle is that direct and violent attacks against the king must be made *en masse*, with full force. The opposition has to be overcome at all costs, and the attack cannot be broken off, because breaking it off means defeat.[^cap] Once the opportunity is there, all the pieces are thrown into action together and co-ordinate, in his words, "with machine-like precision".[^cap|ch. III]
+
+# The most common attacking pattern: the bishop sacrifice on h7
+
+The *Greek gift*, or classical bishop sacrifice, is White's Bxh7+ (or Black's Bxh2+) against a king that has castled on the kingside. The aim is usually to mate the king, or else to win the material back. Greek gifts, or the threat of them, turn up quite often, especially at amateur level.[^wp:Greek_gift_sacrifice]
+
+The sacrifice has several conditions. In general it works if the attacker has more control of g5 (g4 for Black) than the defender; if the attacker's knight can go to g5 (or g4) with check; if the attacker's queen can join in, often on the h-file; if the defender cannot bring a piece to defend h7 (or h2) safely; and if the defender cannot easily reorganise.[^wp:Greek_gift_sacrifice] After 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.e5 Nfd7 5.Nf3 Bb4 6.Bd3 0-0?? every one of them is met, and the sacrifice works.[^wp:Greek_gift_sacrifice] Step through it with ▶, including the side lines for the different king moves.
+
+@use b13
+
+@fig rnbq1r2/pppn1ppk/4p3/3pP1N1/1b1P4/2N5/PPP2PPP/R1BQK2R b KQ - 1 8 | After 7.Bxh7+ Kxh7 8.Ng5+: the knight checks from g5 and the queen's road to h5 is open. Two of the conditions in one picture.[^wp:Greek_gift_sacrifice] | arrows=g5h7:red,d1h5
+
+Now the same pattern from Capablanca. Before you play anything, run the list: can the knight reach g5 with check, can the queen reach h5, can any black piece come to defend h7, can Black regroup? If one item fails, for instance because a knight stands on f6 or a bishop can come to f5, the sacrifice usually fails with it.
+
+@use b14
+
+# The threat is stronger than its execution
+
+It is always an advantage to threaten something, Capablanca says, but a threat should be carried out only if something is gained at once. As long as you hold it in hand, the opponent must provide against it and keep material ready to meet it, and so he may overlook a blow elsewhere or be unable to parry it. Once the threat has been carried out it no longer exists, and he can turn his attention to his own plans.[^cap|§22] One of the best manoeuvres of all is to make a demonstration on one side, drawing the opponent's forces there, and then to use the greater mobility of your pieces to switch quickly to the other side and break through before the defence can come across.[^cap|§22]
+
+Two more rules follow from all this. While you are attacking, do not trade your attacking pieces: every exchange eases the defender's task.[^wp:Chess_strategy] And if you are not sure the attack wins, improve your position instead. In one of his examples Capablanca notes that White could simply have played a quiet bishop move and still had the better position; he attacked only because he was certain the attack would lead to a win.[^cap|§21]
+
+The three sets of puzzles below train the patterns of this chapter: attacks on f2 and f7, attacks on an exposed king, and sacrifices.
+
+@use b19
+
+@use b20
+
+@use b21

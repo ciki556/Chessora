@@ -1,0 +1,42 @@
+% Rook endings: Lucena and Philidor — book-style text. Facts from: Wikipedia (Chess endgame, Lucena position,
+% Philidor position); the tablebase check.
+
+Rook and pawn against rook is the most common of all the endings with a piece and a pawn against a piece.[^wp:Chess_endgame] Its first rule of thumb is about the defending king. Generally, though not always, if the defender's king can reach the queening square of the pawn, the game is drawn; otherwise the attacker usually wins, as long as the pawn is not a rook pawn. If the attacking rook stands two files from the pawn and the defending king is cut off on the other side, the attacker normally wins, with a few exceptions. The winning procedure can still be very hard: some positions need up to sixty moves.[^wp:Chess_endgame]
+
+Two positions sit at the centre of it all. Played accurately, most of these endings reach either the Lucena position, with the stronger side's king in front of the pawn, or the Philidor position, with the defending king in front of it. The side with the pawn tries to reach the Lucena, which wins; the defender tries to reach the Philidor, which draws.[^wp:Lucena_position]
+
+# The Lucena position: building a bridge
+
+The Lucena position is one in which one side has a rook and a pawn and the defender has a rook. Karsten Müller said it may be the most important position in all of endgame theory, and it is fundamental to rook and pawn against rook: if the side with the pawn can reach it, the win can be forced.[^wp:Lucena_position] Its essential features are these. The pawn is any pawn except a rook pawn, and it has reached the seventh rank. The attacking king stands on the queening square, in front of its own pawn. The attacking rook cuts the defending king off from the pawn by at least one file, and the defending rook is on the file on the other side of the pawn.[^wp:Lucena_position]
+
+White's problem is that his own king is in the way. He would like to move it and then queen, but the black rook stops it going to one side and the black king stops it going to the other.[^wp:Lucena_position] The method that always works, for any pawn except a rook pawn, is different. First the white rook goes to the fourth rank. Then the king walks out, and when the checks come, the rook steps in front of it and blocks them.[^wp:Lucena_position] The line also shows the trap of building the bridge one rank too high.[^wp:Lucena_position]
+
+@use b4
+
+At the end the black rook can no longer check the white king without allowing an exchange of rooks, and it cannot stop the pawn from queening. Aron Nimzowitsch called this way of sheltering king and pawn with the rook "building a bridge".[^wp:Lucena_position]
+
+@fig 8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 0 7 | The bridge is built: after 7.Rb4 the white rook shields the king from checks on the b-file, and Black cannot stop the pawn.[^wp:Lucena_position] | arrows=b1b4:red
+
+Now build it yourself, against a defender who checks as long as he can.
+
+@use b5
+
+# The Philidor position: the third-rank defence
+
+The Philidor position is the drawing technique for the defending side in rook and pawn against rook. Philidor analysed it in 1777, and it is called the *third-rank defence* because of where the defending rook stands.[^wp:Philidor_position] Seen from the defender's side, its features are these: the defending king is on the queening square of the pawn or next to it, and the pawn can be on any file; the pawn has not yet reached the defender's third rank; the attacking king has gone beyond that third rank; and the defending rook stands on the third rank, keeping the attacking king off it.[^wp:Philidor_position]
+
+In the position below Black would like to bring his king to e3 and threaten mate, to force the white king away from the queening square, e1. The white rook on the third rank prevents that.[^wp:Philidor_position] So Black's only winning chance is to advance the pawn. The defender's basic idea is to keep his rook on the third rank until the pawn arrives there, and then to check the attacking king from behind.[^wp:Philidor_position]
+
+@use b9
+
+The moment to remember is the one when the pawn steps onto the third rank. Now the black king can no longer use e3, so the white rook is free to go to the far end of the board, and from there it checks the king from behind. The black king cannot hide from the checks without giving up the pawn.[^wp:Philidor_position]
+
+@fig 8/8/8/8/5k2/1R2p3/r7/4K3 w - - 0 4 | Philidor position after 3...e3: the pawn has reached the third rank, so the rook leaves it, 4.Rb8, to check from behind.[^wp:Philidor_position] | arrows=b3b8 | marks=e3:bad
+
+Now hold the draw yourself as White: rook on the third rank until the pawn comes to e3, then to the far end and check from behind.
+
+@use b11
+
+Both lines in this chapter have been checked against the tablebase: the Lucena position is a win, the Philidor position a draw, and the trap moves marked "??" really do change the result.[^lichess-tb][^wp:Lucena_position][^wp:Philidor_position] For practice in real games, the puzzles below come from the Lichess database.
+
+@use b13

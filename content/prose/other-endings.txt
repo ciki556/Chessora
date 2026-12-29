@@ -1,0 +1,52 @@
+% Three more things to know — book-style text. Facts from: Wikipedia (Tarrasch rule, Queen versus pawn endgame,
+% Wrong rook pawn, Opposite-colored bishops endgame); Capablanca, Chess Fundamentals, Example 30.
+
+Three ideas complete the endgame part of this book. The first is about where rooks belong; the other two are about endings that look won and are not — worth knowing whether you are the one ahead or the one behind.
+
+# Rooks belong behind passed pawns
+
+Siegbert Tarrasch (1862–1934) laid down the "rule" that rooks should be placed behind passed pawns, whether the pawn is your own or your opponent's. Behind your own passed pawn, the rook protects it as it advances; behind the opponent's, it stops the pawn from advancing unless the pawn is protected all the way.[^wp:Tarrasch_rule] In his own words:
+
+> "The rooks belong behind passed pawns, behind their own in order to support their advance, behind the enemy's in order to impede their advance."[^wp:Tarrasch_rule|Tarrasch, on St. Petersburg 1914]
+
+The diagram shows both cases at once. On the b-file White's rook stands behind the pawn and Black's in front of it, and other things being equal, Black cannot do much to stop the pawn.[^wp:Tarrasch_rule]
+
+@use b4
+
+The rook in front can block the pawn, but as soon as it moves elsewhere the pawn can advance. And as the pawn moves up, the space left to the blocking rook keeps shrinking, while the range of the rook behind it keeps growing. That is why a rook is better placed behind its own passed pawn.[^wp:Tarrasch_rule]
+
+# Queen against a pawn on the seventh
+
+A queen against a lone pawn, with only the kings besides, is usually an easy win for the queen. But a pawn that has reached its seventh rank has drawing chances, and there are even some drawn positions with the pawn on the sixth. The ending most often arises from a race between two pawns to promote.[^wp:Queen_versus_pawn_endgame]
+
+For the defender to have any chance of a draw, with the other side to move, the pawn must be on its seventh rank and its king must be close by. Except in unusual cases, the queen wins against a knight pawn (b- or g-file) or a centre pawn (d- or e-file). Against a bishop pawn or a rook pawn the result depends on where the attacking king is.[^wp:Queen_versus_pawn_endgame]
+
+With a centre pawn the method is to check until the defending king is forced to step in front of its own pawn. On that one move the pawn is not threatening to promote, so the attacking king uses the time to come a step closer. Then the checks start again.
+
+@use b9
+
+@fig 8/1K6/8/8/8/3Q4/4p3/4k3 w - - 0 6 | After 5...Ke1 the black king stands in front of its own pawn. White is not obliged to check: the white king steps closer, and the process is repeated.[^wp:Queen_versus_pawn_endgame][^lichess-tb] | marks=e1:bad
+
+Now carry it out yourself: drive the king in front of its pawn, bring your king one step closer each time, then win the pawn and mate.
+
+@use b11
+
+The method does not work against a rook pawn. When the king is forced in front of a pawn on another file, it can step out on the other side on the next move; with a rook pawn there is no other side, and stalemate is possible.[^wp:Queen_versus_pawn_endgame] When the king is driven to a1, in front of the pawn, any waiting move by White is stalemate. With a bishop pawn (c- or f-file) a similar stalemate trick with the king in the corner exists.
+
+@use b13
+
+So the rule is short. Against a knight pawn or a centre pawn on the seventh, the queen wins. Against a rook pawn or a bishop pawn it is usually a draw, unless the attacking king is already close.[^wp:Queen_versus_pawn_endgame] It is worth remembering in every pawn race: before you start running, look at which file the opponent's pawn is on.[^wp:Queen_versus_pawn_endgame][^cap]
+
+# Two bishop endings that do not win
+
+The first is the *wrong rook pawn*: a rook pawn (on the a- or h-file) whose promotion square is the opposite colour from the bishop's squares.[^wp:Wrong_rook_pawn] Many such positions are drawn by a fortress if the defending king can get to the corner in front of the pawn: since the bishop cannot control the queening square, the king cannot be forced out of the corner, and the pawn cannot promote.[^wp:Wrong_rook_pawn] Capablanca puts it in one sentence: when the rook's pawn queens on a square of the opposite colour and the opposing king is in front of the pawn, the bishop is absolutely worthless. All the defender has to do is keep his king close to the corner.[^cap|Example 30]
+
+@fig 7k/8/8/6K1/8/3B4/7P/8 w - - 0 1 | Capablanca's Example 30. White is a bishop and a pawn ahead, but the bishop runs on light squares and h8 is dark: drawn, even with White to move.[^cap|Example 30][^lichess-tb] | marks=h8:bad
+
+The second is the ending with *opposite-coloured bishops*: each side has one bishop, and the two bishops move on squares of different colours. With only pawns and kings besides, these endings are widely known for their tendency to end in a draw; they are the hardest of all endings in which to turn a small material advantage into a win.[^wp:Opposite_colored_bishops_endgame] Many players in a poor position have saved the game by trading down into one. With one extra pawn they are normally drawn, and even two or three extra pawns may not be enough, because the weaker side can set up a blockade on the squares its bishop controls.[^wp:Opposite_colored_bishops_endgame]
+
+The practical lesson cuts both ways. When you are ahead, avoid trading down into opposite-coloured bishops, and keep a pawn that is not a rook pawn of the wrong colour.[^wp:Opposite_colored_bishops_endgame][^wp:Wrong_rook_pawn] When you are behind, these are the two endings to aim for: a player who is down material should look for drawing chances in an ending with only the bishops and pawns.[^wp:Opposite_colored_bishops_endgame]
+
+Queen against pawn and the wrong-bishop draw are both in the Endgame Trainer.
+
+@use b21

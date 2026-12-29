@@ -1,5 +1,5 @@
 // The Book: table of contents and chapter reader. Chapter content is generated into data/book.json
-// by tools/build_book.py from the texts in sources/ — nothing in a quote box is typed by hand.
+// by tools/build_book.py from the texts in sources/ — every fact is footnoted to a source.
 import { h, loadJSON, toast } from '../util.js';
 import { store, touchToday } from '../store.js';
 import { Board } from '../board.js';
@@ -15,8 +15,26 @@ export function citeChip(book, id) {
   return h('a', { class: 'cite' + (s.access === 'read' ? '' : ' weak'), href: '#/sources/' + id, title: `${s.author ? s.author + ', ' : ''}${s.title}${s.year ? ' (' + s.year + ')' : ''} — ${s.access === 'read' ? 'read in full' : 'cited, not read in full'}` }, s.short || id);
 }
 
+function fnRefs(b) {
+  const span = h('span');
+  (b.notes || []).forEach(n => span.append(h('sup', { class: 'fn' }, h('a', { href: '#fn-' + n }, n))));
+  return span;
+}
+
 function renderBlock(b, book, chapter, cleanups) {
   switch (b.t) {
+    case 'p': return h('p', { class: 'bp', html: b.html });
+    case 'pq': return h('blockquote', { class: 'bq', html: b.html });
+    case 'ul': return h('ul', { class: 'bl' }, b.items.map(i => h('li', { html: i })));
+    case 'fig': {
+      const f = h('figure', { class: 'bfig' });
+      const holder = h('div', { class: 'bfig-board' });
+      const bd = new Board(holder, { fen: b.fen, orientation: b.orient || 'white' });
+      if (b.arrows) bd.setArrows(b.arrows);
+      if (b.marks) bd.setMarks(b.marks);
+      f.append(holder, h('figcaption', null, h('b', null, `Diagram ${b.fig}. `), h('span', { html: b.cap || '' })));
+      return f;
+    }
     case 'h': return h(b.level === 3 ? 'h3' : 'h2', null, b.text);
     case 'html': return h('div', { html: b.html });
     case 'note': return h('div', { class: 'note', html: b.html });
@@ -49,7 +67,7 @@ function renderBlock(b, book, chapter, cleanups) {
       if (b.head) t.append(h('tr', null, b.head.map(x => h('th', { html: x }))));
       for (const r of b.rows) t.append(h('tr', null, r.map(x => h('td', { html: String(x) }))));
       const wrap = h('div', null, t);
-      if (b.cap) { const c = h('div', { class: 'small muted', html: b.cap }); (b.cites || []).forEach(x => c.append(citeChip(book, x))); wrap.append(c); }
+      if (b.cap || chapter.prose) { const c = h('div', { class: 'small muted', html: b.cap || '' }); if (chapter.prose) c.append(fnRefs(b)); else (b.cites || []).forEach(x => c.append(citeChip(book, x))); wrap.append(c); }
       return wrap;
     }
     case 'drill':
@@ -70,7 +88,7 @@ function renderBlock(b, book, chapter, cleanups) {
     }
     case 'oline': {
       const box = h('div', { class: 'board-block', id: 'line-' + b.line });
-      const head = h('div', null, h('div', { class: 'label' }, b.label || ''), h('h4', null, b.title || ''));
+      const head = h('div', null, h('div', { class: 'label' }, (b.fig ? `Diagram ${b.fig} · ` : '') + (b.label || '')), h('h4', null, b.title || ''));
       if (b.cap) head.append(h('div', { class: 'cap', html: b.cap }));
       box.append(head);
       const holder = h('div', null, h('div', { class: 'muted small' }, 'Loading the line…'));
@@ -84,10 +102,12 @@ function renderBlock(b, book, chapter, cleanups) {
     }
     case 'diagram': case 'line': case 'solve': case 'play': {
       const box = h('div', { class: 'board-block' });
+      if (b.fig) box.append(h('div', { class: 'fig-n' }, `Diagram ${b.fig}`));
       if (b.title) box.append(h('h4', null, b.title));
       const cap = h('div', { class: 'cap' });
       if (b.cap) cap.append(h('span', { html: b.cap }));
-      (b.cites || (b.src ? [b.src] : [])).forEach(c => cap.append(citeChip(book, c)));
+      if (chapter.prose) cap.append(fnRefs(b));
+      else (b.cites || (b.src ? [b.src] : [])).forEach(c => cap.append(citeChip(book, c)));
       box.append(cap);
       if (b.t === 'diagram') {
         const side = h('div', { class: 'board-side' });
@@ -130,7 +150,7 @@ function toc(main, book) {
   const done = Object.keys(read).filter(id => book.parts.some(p => p.chapters.some(c => c.id === id))).length;
   wrap.append(h('div', { class: 'hero' },
     h('h1', null, 'The Book'),
-    h('p', { class: 'muted', style: { marginBottom: '12px' } }, 'Every chapter is assembled from named outside sources: word-for-word passages from public-domain classics and Wikipedia, key points with citations, and positions checked with Stockfish and the endgame tablebase.'),
+    h('p', { class: 'muted', style: { marginBottom: '12px' } }, 'Every chapter is retold from named outside sources (public-domain classics, Wikipedia, Wikibooks and chess coaches), with a footnote for every fact and positions checked with Stockfish and the endgame tablebase.'),
     h('div', { class: 'bar' }, h('i', { style: { width: (100 * done / Math.max(1, total)) + '%' } })),
     h('div', { class: 'small muted', style: { marginTop: '6px' } }, `${done} of ${total} chapters read`)));
   let n = 0;
@@ -158,14 +178,37 @@ function chapterView(main, book, id) {
   wrap.append(h('h1', null, ch.title));
   if (ch.summary) wrap.append(h('p', { class: 'lead' }, ch.summary));
   for (const b of ch.blocks) wrap.append(renderBlock(b, book, ch, cleanups));
+  if (ch.prose) {
+    wrap.classList.add('prose');
+    // footnote links would change the router's hash: scroll instead
+    wrap.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#fn-"], a[href^="#fr-"]');
+      if (!a) return;
+      e.preventDefault();
+      const el = document.getElementById(a.getAttribute('href').slice(1));
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.classList.add('flash'); setTimeout(() => el?.classList.remove('flash'), 1200);
+    });
+    if (ch.notes?.length) {
+      const ol = h('ol', { class: 'notes' });
+      for (const n of ch.notes) {
+        const s = book.sources[n.src] || {};
+        ol.append(h('li', { id: 'fn-' + n.n, value: n.n },
+          h('a', { href: '#/sources/' + n.src }, `${s.author ? s.author + ', ' : ''}${s.title || n.src}`),
+          s.year ? ` (${s.year})` : '', n.loc ? `, ${n.loc}` : '', s.access === 'cited' ? ' — reported in the sources read for this book' : '', '.'));
+      }
+      wrap.append(h('div', { class: 'notes-box' }, h('h2', null, 'Notes'), ol));
+    }
+  }
   // sources used in this chapter
   const used = new Set();
+  if (ch.prose) used.clear(); else
   for (const b of ch.blocks) {
     if (b.src) used.add(b.src);
     (b.cites || []).forEach(c => used.add(c));
     (b.items || []).forEach(it => (it.cites || []).forEach(c => used.add(c)));
   }
-  if (used.size) {
+  if (!ch.prose && used.size) {
     const box = h('div', { class: 'card small', style: { marginTop: '28px' } }, h('div', { class: 'label', style: { marginBottom: '6px' } }, 'Sources for this chapter'));
     for (const sid of used) {
       const s = book.sources[sid]; if (!s) continue;

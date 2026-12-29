@@ -84,4 +84,20 @@ store.onChange(() => drawNav((location.hash.replace(/^#\/?/, '').split('/')[0]) 
 document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
 document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green');
 store.onChange(() => document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green'));
+// light / dark mode: the saved choice wins; without one, follow the system setting
+const themeBtn = document.getElementById('themeBtn');
+const mq = matchMedia('(prefers-color-scheme: light)');
+const saved = () => { try { return localStorage.getItem('p1300.theme'); } catch { return null; } };
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'light' ? '☾  Dark mode' : '☀  Light mode';
+  themeBtn.title = `Switch to ${t === 'light' ? 'dark' : 'light'} mode`;
+}
+setTheme(document.documentElement.dataset.theme || (mq.matches ? 'light' : 'dark'));
+themeBtn.addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('p1300.theme', t); } catch { /* private mode */ }
+  setTheme(t);
+});
+mq.addEventListener?.('change', e => { if (!saved()) setTheme(e.matches ? 'light' : 'dark'); });
 route();

@@ -1,0 +1,84 @@
+% King and pawn against king — book-style text. Facts from: Capablanca, Chess Fundamentals, Part I, ch. I, §2;
+% Wikipedia (King and pawn versus king endgame, Opposition, Key square); the tablebase check.
+
+King and pawn against a lone king is one of the most important and fundamental endgames, second only to the basic checkmates. You have to master it because almost every other ending can turn into it once the pieces are exchanged. At the board you must be able to tell quickly whether a position is a win or a draw, and you must know the technique for playing it. Everything turns on a single question: can the pawn be promoted? If it can, mate follows.[^wp:King_and_pawn_versus_king_endgame]
+
+# Capablanca's rule: the king goes in front
+
+The gain of a pawn is the smallest material advantage there is, and yet it is often enough to win, even when that pawn is the only unit left besides the kings. Capablanca puts the condition in one sentence: speaking generally, the king should be *in front of* its pawn, with at least one square between them. If the opposing king stands directly in front of the pawn, the game cannot be won.[^cap|Part I, ch. I, §2]
+
+Start with the defence. Capablanca's method for Black is to keep his king directly in front of the pawn whenever he can, and when he cannot — because the white king is in the way — to keep it in front of the white king instead. Step through the example and watch how, once the white king comes up, the black king keeps placing itself in front of it.[^cap]
+
+@use b4
+
+The game ends in stalemate. If White pushes the pawn to the seventh with check, the black king steps in front of it, and White must either give up the pawn or play Ke6, which leaves Black without a move.[^cap]
+
+@fig 4k3/4P3/4K3/8/8/8/8/8 b - - 0 1 | The end of Capablanca's Example 5: after 13.Ke6 Black is not in check and has no legal move. Stalemate.[^cap][^lichess-tb]
+
+Capablanca could not stress this procedure enough. The student should know every detail of it, he says, both because it involves principles that come up again later and because many a beginner has lost exactly such positions for lack of this knowledge.[^cap]
+
+Now the win. Put the white king in front of its pawn, with a square between them, and the result changes. Black keeps his king facing the white king as long as he can, and then White has to spend a pawn move to make him give way; after that the white king advances again.[^cap]
+
+@use b6
+
+The method, in Capablanca's words, is to advance the king as far as is compatible with the safety of the pawn, and never to advance the pawn until it is essential to its own safety.[^cap|Example 6] Play both sides of it yourself: first win Example 6, then defend Example 5 as Black.
+
+@use b8
+
+@use b9
+
+# The opposition
+
+Two kings stand in *opposition* (or direct opposition) when they are two squares apart on the same rank or file. Because kings cannot stand next to each other, each one blocks the other's advance. The player who does *not* have to move is said to have the opposition. It is a special kind of zugzwang, seen most often in endings with only kings and pawns: the side to move may have to step aside and let the other king through to important squares. Taking the opposition is a means to an end — normally forcing the other king back to a worse square — and it is not always the best thing to do.[^wp:Opposition_chess]
+
+@use b12
+
+There is one detail to remember in positions like this one. Each time the pawn steps forward, it must do so *without* giving check. If the pawn checks the enemy king, the opposition is lost and the game is drawn.[^wp:Opposition_chess] Try both sides: with Black to move, White has the opposition and wins; with White to move, Black has it and holds.
+
+@use b14
+
+@use b15
+
+# Key squares: what the opposition is for
+
+A *key square* is a square from which the white king can force the pawn through, wherever the black king stands, whoever is to move and against any defence (as long as the black king cannot simply take the pawn). The key squares depend on where the pawn is; whether the white king can reach one depends on where the pieces are. And even on a key square, accurate play is still needed to promote the pawn.[^wp:King_and_pawn_versus_king_endgame]
+
+For pawns other than rook pawns the squares are easy to find. A pawn on the second, third or fourth rank has three key squares: the square two in front of it and the squares on either side of that one. A pawn on the fifth or sixth rank has six: the three squares directly in front of it and the three beyond them. A pawn on the seventh has as key squares the squares on the seventh and eighth ranks that touch its own square.[^wp:King_and_pawn_versus_king_endgame] In the two diagrams below the key squares are marked in green.
+
+@use b19
+
+@use b20
+
+This is also why Capablanca's rule works. "The king in front of the pawn, with at least one square between" is the key-square rule in other words, for a pawn on the second to fourth rank.[^cap][^wp:King_and_pawn_versus_king_endgame][^wp:Key_square]
+
+Yuri Averbakh pointed out that the opposition is a means to an end, and the end is getting to a key square. If you can reach one without taking the opposition, do so.[^wp:King_and_pawn_versus_king_endgame] The next position tests exactly that: one king move wins, while taking the opposition with 1.Ke4 only draws, as do all the other moves.[^wp:King_and_pawn_versus_king_endgame]
+
+@use b22
+
+What matters is reaching *any* key square, and the way there is not always direct. In the following study by Drtina (1908) the key squares of the c3-pawn are b5, c5 and d5, and Black can stop the white king from walking straight to them. White goes round, and the opposition decides on the way.[^wp:King_and_pawn_versus_king_endgame]
+
+@use b23
+
+@use b24
+
+# The rule of the square
+
+The simplest case of all is a pawn that can queen without any help from its king, and the *rule of the square* tells you whether it can. Imagine a square on the board with the pawn in one corner and its queening square in the next corner; in the diagram, with the pawn five squares from the queening square counting the queening square itself, that is a square of 5×5. The easy way to see it is to draw the diagonal from the pawn to the last rank. If the defending king can step into the square, it catches the pawn; if not, the pawn wins the race.[^wp:King_and_pawn_versus_king_endgame]
+
+@use b27
+
+Here, with Black to move, 1...Kb4 enters the square and catches the pawn. With White to move, the pawn advances, the square shrinks to 4×4, and the black king can no longer get into it, so the pawn queens.[^wp:King_and_pawn_versus_king_endgame] Play the defence yourself.
+
+@use b28
+
+# The rook pawn is different
+
+A pawn on the a- or h-file has much less chance of promoting than any other. Once the defending king reaches any square in front of it, it cannot be driven off the file, and the pawn cannot queen.[^wp:King_and_pawn_versus_king_endgame]
+
+@fig 7k/8/6K1/7P/8/8/8/8 b - - 0 1 | The black king has reached the corner in front of the h-pawn. It cannot be driven away, and the position is a draw whoever is to move.[^wp:King_and_pawn_versus_king_endgame][^lichess-tb] | marks=h8:good
+
+# Summary
+
+Edmar Mednis gives a handful of guidelines that sum the chapter up.[^wp:King_and_pawn_versus_king_endgame] The rook pawn is the worst pawn to have: the defending king draws if it gets in front of the pawn or reaches the square diagonally next to the queening square. With any other pawn it is always an advantage to have the opposition, and an attacking king on the sixth rank in front of its pawn always wins. It is always an advantage to have the king in front of the pawn; apart from that, everything depends on whether the king can get in front of it in a good position. An attacking king on the third, fourth or fifth rank in front of its pawn wins if it has the opposition. And a king with doubled pawns, rook pawns apart, wins in all normal circumstances.[^wp:King_and_pawn_versus_king_endgame]
+
+Every position in this chapter has been checked against the seven-piece tablebase, and all of Capablanca's and Wikipedia's verdicts hold.[^lichess-tb]

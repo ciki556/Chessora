@@ -1,0 +1,61 @@
+% Reading what a piece is worth right now — book-style text. Facts from: Wikipedia (Chess piece relative value,
+% Chess strategy, Outpost, Open file), Capablanca, and a Stockfish check of his examples.
+
+A single fixed number for each kind of piece has obvious shortcomings: the real value of an active piece depends heavily on the position.[^wp:Chess_piece_relative_value] Capablanca gives the measure this chapter is built on. The value of a piece, he says, can often be measured by the number of squares it commands.[^cap]
+
+Some researchers have tried to put figures on this. Hans Berliner, World Correspondence Chess Champion, worked from experience and computer experiments to the values pawn 1, knight 3.2, bishop 3.33, rook 5.1 and queen 8.8, and then adjusted them for the kind of position. Bishops, rooks and queens gain up to 10% in open positions and lose up to 20% in closed ones. Knights gain up to 50% in closed positions and lose up to 30% in the corners and on the edges. A good bishop may be worth 10% more than a bad one.[^wp:Chess_piece_relative_value] These are one researcher's estimates, but they put numbers on everything that follows: open lines raise the value of bishops, rooks and queens, a closed position raises the knight, and the edge of the board lowers it.
+
+# Knight against bishop
+
+Amateurs generally believe the knight is the more valuable of the two, chiefly because it can reach both white and black squares. Capablanca points out what this overlooks: at any one moment the knight has the choice of one colour only. It takes much longer to bring a knight from one wing to the other. And a bishop can stalemate a knight, a compliment the knight can never return.[^cap]
+
+@use b6
+
+His conclusion is a little unkind. The weaker the player, the more terrible the knight seems to him; as a player grows stronger, the value of the bishop becomes more evident, and his estimate of the knight ought to fall accordingly.[^cap]
+
+There is one case in which Capablanca prefers the knight: the *block position*, with all the pawns locked together on one side of the board.[^cap]
+
+@use b8
+
+Here Black has excellent chances of winning, and White has made things worse by putting his pawns on the same colour as his bishop.[^cap] That is a common mistake. A bishop that has its own pawns on its colour is shut in by them, it commands fewer squares, and so it is worth less. Capablanca turns this into two rules for the ending. When the opponent has a bishop, keep your pawns on squares of the colour of that bishop. Whenever you have a bishop, whether the opponent has one or not, keep your pawns on squares of the opposite colour to your own.[^cap]
+
+The next three examples show how much depends on where the pawns are. When all of them are on one side of the board, neither knight nor bishop has any advantage, and the game should surely be drawn.[^cap]
+
+@use b11
+
+With pawns on both wings it is better to have the bishop, though with correct play the position is still a draw. The bishop's advantage lies as much in its ability to command both sides of the board at long range from the centre as in its ability to move quickly from one side to the other.[^cap]
+
+@use b12
+
+Add a passed pawn for each side, and the bishop becomes a decided advantage.[^cap]
+
+@use b13
+
+Modern strategy says the same thing in general terms. When bishops are blocked in by pawns, as in closed positions, knights are usually better because they can hop over pawn chains; in open positions where the bishops have scope, knights are often worse, with knights on outposts a common exception.[^wp:Chess_strategy] One warning about Capablanca's verdicts. A Stockfish check rates Examples 34 and 35 as level, which matches his "should end in a draw", but it also calls the block position of Example 33 level and gives the bishop only a small edge in Example 37.[^stockfish] Read "excellent chances" and "decided advantage" as judgements about which side is easier to play in practice, not as proven wins.
+
+## The bishop's blind spot
+
+The bishop has one great weakness. When the rook's pawn would queen on a square of the opposite colour to the bishop, and the defending king stands in front of the pawn, the bishop is absolutely worthless. All the defender has to do is keep the king next to the corner.[^cap] Try it: you are Black, a bishop and a pawn down, and you only have to stay in or next to the corner.
+
+@use b17
+
+# Knights: outposts and the rim
+
+Knights are easily chased away by pawns, so they are at their best in holes in the enemy position, *outposts*: squares where no enemy pawn can attack them.[^wp:Chess_strategy] Strictly, an outpost is a square on your fourth, fifth, sixth or seventh rank that is protected by one of your pawns (rarely two) and cannot be attacked by an opponent's pawn.[^wp:Outpost_chess] A knight on such a square on the fifth rank is a strong asset, and the ideal post is the opponent's third rank with the support of one or two pawns.[^wp:Chess_strategy] At the other extreme, a knight on the edge or in the corner controls fewer squares than one in the middle of the board, hence the saying "A knight on the rim is dim!"[^wp:Chess_strategy]
+
+@fig 6k1/pp3ppp/3p4/3N3n/4P3/8/PPP2PPP/6K1 w - - 0 1 | The white knight on d5 is on an outpost: the e4 pawn protects it, and Black has no c- or e-pawn left to drive it away. It commands eight squares. The black knight on the rim at h5 commands four.[^wp:Outpost_chess][^wp:Chess_strategy] | marks=d5:good,h5:bad
+
+# Rooks: open files and the seventh rank
+
+An open file is one with no pawns of either colour on it. It gives a rook or queen a line of attack, and having rooks or queens on open or half-open files is an advantage, because they can move down the file and break into the opponent's position.[^wp:Open_file] On a half-open file, one with none of your own pawns, a rook already has more room to move.[^wp:Chess_strategy] Once it arrives on the seventh rank it can be very powerful: it attacks pawns that only other pieces can defend, and it can shut the enemy king in on its back rank. A pair of rooks on your seventh rank is often the sign of a winning position.[^wp:Chess_strategy] Rooks also grow as the game goes on: the power of the knight decreases as pieces are exchanged, while the power of the rook increases.[^cap]
+
+# A checklist for any piece
+
+When you are deciding which piece is better placed, or whether a trade is good, ask these questions about each piece involved.
+
+@list
+- **How many squares does it command?** That is Capablanca's measure. A bishop behind its own pawns, a knight on the edge and a rook on a closed file are all worth less than their points.[^cap][^wp:Chess_strategy]
+- **Can it be driven away?** A knight on an outpost cannot be attacked by a pawn; a knight standing in front of enemy pawns will be chased.[^wp:Outpost_chess][^wp:Chess_strategy]
+- **Are your pawns on its colour?** If you have a bishop, keep your pawns on the other colour.[^cap]
+- **Is the position open or closed?** Open, and bishops and rooks gain; closed, and knights gain.[^wp:Chess_piece_relative_value][^wp:Chess_strategy]
+- **How much is left on the board?** As pieces come off, knights lose value and rooks gain, and the king becomes an attacking piece.[^cap][^wp:Chess_piece_relative_value]

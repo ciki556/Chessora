@@ -1,0 +1,44 @@
+% The tactical motifs — book-style text. Facts from: Wikipedia (Chess tactic, Glossary of chess), Capablanca
+% (Chess Fundamentals, Part I ch. I §4 and Example 15), Heisman as cited. Diagram claims checked with python-chess.
+
+Tactics are usually contrasted with strategy. In strategy the individual moves do not make threats that cannot be met, and the advantage they build up takes longer to pay off; in short, tactics are about short-term play and strategy about long-term play.[^wp:Chess_tactic] A small number of patterns, or *motifs*, lie behind almost every tactic you will meet, and each has a name.
+
+# Attacking two things at once
+
+A *fork* is a simultaneous attack by a single piece on two or more of the opponent's pieces, or on another direct target such as a mating square.[^wp:Glossary_of_chess] When the attacker is a knight, it is often called a *knight fork*.[^wp:Glossary_of_chess]
+
+@fig r3k3/2N5/8/8/8/8/8/4K3 b - - 0 1 | A knight fork. The knight on c7 gives check and attacks the rook on a8 at the same time. Black has to move his king, and the rook is lost.[^wp:Glossary_of_chess] | arrows=c7e8:red,c7a8:red
+
+A *double attack* is the wider idea: two attacks made with one move. They can come from the same piece, in which case it is a fork, or from different pieces, as in a discovered attack in which the piece that moves also makes a threat.[^wp:Glossary_of_chess] A *discovered attack* is made by a queen, rook or bishop when another piece or pawn moves out of its way, and a *double check* is check from two pieces at once, which always involves a discovered check.[^wp:Glossary_of_chess]
+
+# Pieces on one line
+
+When two enemy pieces stand on the same line, a queen, rook or bishop can exploit it in two ways. In a *pin*, the piece in front is attacked but cannot move, either because moving would expose its own king to the attack, which makes it illegal (an *absolute* pin), or because moving would expose a more valuable or an unprotected piece behind it (a *relative* pin).[^wp:Glossary_of_chess]
+
+@fig 4k3/8/2n5/1B6/8/8/8/4K3 b - - 0 1 | An absolute pin. The knight on c6 stands between the bishop and its own king, so it may not move at all.[^wp:Glossary_of_chess] | arrows=b5e8:red | marks=c6:bad
+
+A *skewer* is the pin turned round: the valuable piece is in front. It is attacked, has to move out of the way to avoid capture, and so exposes a less valuable piece behind it, which can then be taken.[^wp:Glossary_of_chess]
+
+@fig 3q4/8/8/3k4/8/8/8/3RK3 b - - 0 1 | A skewer. The rook on d1 checks the king on d5. Wherever the king goes, it leaves the d-file, and Rxd8 wins the queen.[^wp:Glossary_of_chess] | arrows=d1d8:red | marks=d8:bad
+
+# Attacking the defenders
+
+Many tactics work by getting rid of a defender rather than attacking the target directly. *Undermining*, also called removal of the guard, captures a defending piece and leaves another piece undefended or underdefended. An *overloaded* piece has too many defensive duties, and can sometimes be deflected or made to give up one of them. *Deflection* is a decoy tactic that lures an enemy piece away from a good square, typically one on which it defends another piece or guards against a threat.[^wp:Glossary_of_chess]
+
+# A few more names
+
+A piece is *trapped* when it is en prise and cannot escape capture in any way. A *back-rank mate* is delivered by a rook or queen along a back rank, when the king cannot step off it because it is blocked by its own pieces (usually pawns) or by attacked squares on the second rank. And a *zwischenzug* is an in-between move, or intermezzo, played before an expected reply.[^wp:Glossary_of_chess] The table below collects all of these definitions, each with its own puzzle set.
+
+@use b2
+
+# All built on co-ordination
+
+Capablanca makes a point about combinations that is worth carrying with you. Even when a combination is too long and has too many variations for a beginner to work out, knowing the *type* of combination can lead him, in similar circumstances, to undertake and carry out a brilliant attack he would otherwise never have thought of. And all the combinations he shows, he adds, rest on the proper co-ordination of the pieces, all of them brought to bear against a weak point.[^cap|Part I, ch. I, §4]
+
+The next position is what he calls a very frequent type of combination. White is the exchange and a pawn behind, but bishop, queen and knight are all aimed at one point, and White wins quickly.[^cap|Example 15]
+
+@use b5
+
+Dan Heisman gives a list of what he calls the seeds of tactical destruction: loose pieces, pieces that can be attacked by something cheaper, a weak back rank, pieces lined up on one file or diagonal, squares open to a knight fork, overworked defenders and an exposed king.[^heisman] When you see one of them in the enemy camp, look for a tactic; when you see one in your own, fix it. The puzzle collection below is sorted by motif, so you can practise each pattern until you recognise it at a glance.
+
+@use b7

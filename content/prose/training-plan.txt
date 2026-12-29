@@ -1,0 +1,38 @@
+% A training plan to 1300 — book-style text. Facts from: Wikipedia (Deliberate practice), Capablanca and the coaches the
+% earlier version cited. The weekly plan and the milestones are the site's own arrangement.
+
+Every improving player has the same question: what should I do with the hours I have? The sources answer it with unusual agreement, and the first thing they agree on is uncomfortable. Playing is not the same as training. In the words of the psychologist K. Anders Ericsson, hours spent merely engaging in an activity such as playing chess have a much lower benefit for improving performance than deliberate practice: practice that breaks a skill into parts and works on them, often with immediate feedback from a coach.[^wp:Deliberate_practice]
+
+Capablanca adds a warning of his own. A book, he reminds the student, cannot by itself teach how to play; it can only serve as a guide, and the rest must be learned by experience, and faster still if a teacher can be had at the same time.[^cap|Part I, ch. II] This site is the guide. The experience has to come from your own games and your own practice.
+
+# What counts as training
+
+Your own games are the core of it. The ChessDojo programme calls game analysis the most substantial route to improvement, with playing and annotating your own games as a central task.[^chessdojo]
+
+Play slower when you can. The same programme sets minimum time controls of 30 minutes plus an increment for players under 800, and 45 minutes plus 15 seconds from 800 to 1200, which is far slower than ten minutes.[^chessdojo] Dan Heisman and Jeremy Silman likewise recommend longer games for players who hang pieces.[^heisman][^silman-hanging] If rapid is all you have time for, 15+10 gives the safety check more room than 10+0.
+
+Tactics should be practised in two ways: easy and repeated, and slow and exact. Heisman's advice is to repeat easy problems until you recognise them at sight.[^heisman] The Woodpecker Method repeats one fixed set of puzzles in less and less time.[^woodpecker] Studer and Yusupov, from the other side, insist that you solve a position fully before you move.[^studer][^yusupov]
+
+Endgames are learned by playing them out. Of the rook mate Capablanca writes that while it may be monotonous, it is worth while for the beginner to practise such things, as it will teach him the proper handling of his pieces.[^cap|Part I, ch. I, §1]
+
+@fig k1R5/8/1K6/8/8/8/8/8 b - - 1 10 | The end of Capablanca's first example, king and rook against king: the black king has been driven to the last rank, the white king takes a7 and b7, and the rook mates along the back rank.[^cap|§1] | marks=a8:bad
+
+And openings come last. Capablanca's own book goes from the endgame to the middlegame and only then to the openings, so that the advance may be not only gradual but homogeneous.[^cap|Part I, ch. II]
+
+# A week built from this site
+
+The plan below is one arrangement of the site's material, with the proportions the sources suggest: your games first, tactics and the safety habit every day, endgames by practice, and openings last. Adjust it to your time.
+
+@list
+- **Every day you play** (about 40 minutes besides the games): the six steps on the Home page — vision sprint, Blunder Check, puzzles (some of them blind), one or two endgame positions, a chapter, and a review of one game.
+- **Monday to Friday:** two 10-minute games at most, each followed by the review checklist. A third game only after the first two are logged.
+- **Once a week:** one longer game (15+10 or slower), or a sparring game here with the blunder alarm on and the clock at 15 minutes; then a full review.
+- **Every two weeks:** open My Games and look at the ranking of your mistakes. Re-read the chapter for the top one and do its drills daily until it drops.
+
+Work through the book in this order: Stop blundering, then Calculation, then Endgames (the basic mates and king-and-pawn endings first), then Pieces, then Attack and defence, and Openings last.
+
+To know whether the plan is working, measure yourself against the milestones below rather than against the rating graph alone. Each one describes what should be true of your play by the time you reach that rating.
+
+@use b6
+
+@use b7

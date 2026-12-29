@@ -1,0 +1,80 @@
+% Pawn endings with more pawns — book-style text. Facts from: Capablanca, Chess Fundamentals, Part I, chs. I–II;
+% Wikipedia (Chess endgame).
+
+Endings with only kings and pawns, on one side or both, are the ones every other ending can turn into, since any position with pieces and pawns may simplify into a pawn ending.[^wp:Chess_endgame] The International Master Cecil Purdy put their place in the game neatly:
+
+> "Pawn endings are to chess as putting is to golf."[^wp:Chess_endgame]
+
+They are also unforgiving. Unlike most positions, a king and pawn ending can usually be worked out to a definite result, given enough skill and time; but a mistake in one almost always turns a win into a draw or a draw into a loss, with little chance of recovery. Accuracy matters more here than anywhere.[^wp:Chess_endgame] This chapter follows Capablanca's examples, one idea at a time.
+
+# Two pawns against one
+
+Two pawns against one should win, but not by the obvious push. In Capablanca's Example 7, White cannot win by 1.f6, because Black does not take the pawn, which would lose, but plays 1...Kg8.[^cap] The win needs the king first.
+
+@use b4
+
+Example 8 makes the same point from further back. Here 1.f5 does not win either, because Black's best answer, ...g6, draws.[^cap] Even the correct line contains a surprise: at one point White cannot force the f-pawn through, but by giving it up he wins the black pawn and the game. Capablanca adds that this ending, simple as it looks, shows the enormous difficulties to be overcome even with hardly any pieces left, against an opponent who knows how to use his resources.[^cap]
+
+@use b5
+
+@use b6
+
+# Which pawn to push, and where to act
+
+With more pawns, the first question is which one to move. In Example 9 White can win by advancing any of his three pawns, but Capablanca recommends following the general rule, wherever there is no good reason against it, of advancing the pawn that has no pawn opposing it.[^cap|Example 9]
+
+@use b9
+
+When there are pawns on both wings, the general rule is to act at once on the side where you have the superior forces.[^cap|Example 10] In Example 10 White again begins by pushing the pawn that is free from opposition. When Black replies with an advance on the other wing, White has to decide whether to stop it; here either way wins, but as a rule the advance should be stopped when the opposing king is far away. Once his two kingside pawns can look after themselves, the white king crosses to the other side, wins the black pawn and queens his own.[^cap]
+
+@use b10
+
+# A unit that holds two
+
+Example 22 shows what happens when the rule about the unopposed pawn is ignored. White can draw by playing b4, advancing the pawn that is free from opposition. But suppose he plays 1.a4 instead. Then Black wins with 1...a5, applying what Capablanca calls one of the cardinal principles of the high strategy of chess: *a unit that holds two*.[^cap|Part I, ch. II, §9]
+
+@fig 8/6p1/7p/p5k1/P7/7K/1P5P/8 w - - 0 2 | After 1.a4? a5 a single black pawn holds both of White's queenside pawns. 1.b4, the pawn free from opposition, would have drawn.[^cap|Part I, ch. II, §9] | marks=a5:good
+
+Here one pawn holds two of the opponent's. Capablanca says the student cannot lay too much stress on this principle: it can be applied in many ways and is one of the main weapons in a master's hands.[^cap|Part I, ch. II, §9] In the main line both sides queen, the queens come off, and the game reaches one of the classical king and pawn endings, won by Black.[^cap]
+
+@use b12
+
+That classical ending is worth studying for its own sake. White's best defence is to leave his pawn where it stands on h2; as soon as it advances, Black's task becomes easier. Black's plan falls into three parts. First, he brings his king to h3 while keeping his pawns exactly where they are. That matters, because at the end he must be able to advance his rearmost pawn one or two squares, depending on where the white king stands.[^cap]
+
+@fig 8/6p1/7p/8/8/7k/7P/6K1 w - - 0 6 | Capablanca's Example 23 after 5...Kh3: the first part of Black's plan is complete, and both black pawns are still unmoved.[^cap]
+
+In the second part the h-pawn goes to h4. In the third, Black times the advance of his g-pawn so that he can play ...g3 at the moment when the white king is on h1.[^cap] Capablanca ends with a remark about method: it is in this analytical way that the student should learn, training the mind to follow a logical sequence in reasoning out any position.[^cap]
+
+@use b14
+
+Now play it from Black's side, stage by stage.
+
+@use b15
+
+# Making a passed pawn, and counting
+
+When the pawns face each other on one wing, a passed pawn can sometimes be made by force. In Example 24 the way to do it is to advance the centre pawn. Whichever way Black captures, a white pawn gets through, and because it is nearer to queening than any of the black pawns, White wins.[^cap]
+
+@use b17
+
+Once there are passed pawns, you have to count. The first thing to find out is whether the opposing king can get back in time to stop your passed pawn. When it cannot, as in Example 25, the question becomes which pawn queens first.[^cap|Example 25] There is a little calculation in it: White could take a pawn, but if he did, his new queen would not command the square on which Black also queens, so he pushes instead. Capablanca's advice is to get to know many simple endings of this sort, so as to acquire the habit of counting and to know at once whether you can get there first.[^cap]
+
+@use b18
+
+# The opposition at a distance
+
+Capablanca's definition of the opposition is practical. When the kings have to move, and one player can force his king into a position where his opponent must move and make way for him, that player is said to have the opposition.[^cap|Part I, ch. II, §13] In the simple cases the kings stand on squares of the same colour with one square between them, and the player who moved last has the opposition.[^cap] The idea also works at a distance: in all simple forms of opposition, when the kings are on the same line and the number of squares between them is even, the player who has the move has the opposition.[^cap]
+
+Example 27 shows how much this is worth. The kings face each other on the e-file with an even number of squares between them, and whoever has the move wins.[^cap] White begins by moving straight up the board. When Black makes a waiting move, the answer is to advance, leaving a rank or file free between the kings. Later White has the choice of passing the black king or stopping it from passing; counting shows that passing only draws, so he keeps the opposition, and in the end he wins the black b-pawn.[^cap]
+
+@use b23
+
+@use b24
+
+The opposition is a defensive weapon too. In Example 28 White is a pawn down and seems lost, yet he draws. The pawns do not allow him to use the close opposition, so he takes the distant opposition instead with 1.Kh1, and from then on he can always keep it.[^cap]
+
+@use b25
+
+Capablanca closes the subject by sending the student back over all his king and pawn examples. In every one of them, he says, the opposition is of paramount importance, as it is in nearly all endings of king and pawns, except where the pawn position by itself ensures the win.[^cap] The puzzles below are real game positions from the Lichess database.
+
+@use b27

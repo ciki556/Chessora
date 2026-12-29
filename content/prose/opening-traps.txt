@@ -1,0 +1,38 @@
+% Four traps worth knowing — book-style text. Facts from: Capablanca, Chess Fundamentals (Part I, ch. I, §8) and
+% Wikipedia (Légal Trap, Scholar's mate, Fried Liver Attack, Italian Game).
+
+Every trap in this chapter punishes a broken principle, and each is worth knowing from both sides: so that you can spring it, and so that you never walk into it. Capablanca, who brings in his traps straight after the opening principles, presents them as positions to be avoided in the openings, and in which, as practice has shown, beginners are often caught.[^cap|Part I, ch. I, §8]
+
+# The pin that is not a pin
+
+In the first position Black's bishop on g4 pins the knight on f3 against the white queen, and Black feels safe. He is not. A pin against the queen is not a real pin if the pinned piece can move away with check or with mate.[^cap|§8][^wp:L_gal_Trap] Look for White's move before you read on.
+
+@use b2
+
+The idea has a name of its own. The Légal Trap, also called the Blackburne Trap or Légal's Mate, is an opening trap in which a queen sacrifice is followed, if Black accepts it, by a checkmate given by three minor pieces.[^wp:L_gal_Trap] Black's mistake came one move before the queen was offered: after 1.dxe5 he should have recaptured with the pawn instead of the knight.[^cap|§8]
+
+@fig r2q1bnr/ppp1kBp1/3p3p/3NN3/4P3/8/PPP2PPP/R1BbK2R b KQ - 2 4 | The final position. The knight on d5 gives check and covers f6; the bishop on f7 covers e8 and e6; the knight on e5 covers d7 and guards the bishop. Black's own queen, bishop and pawn fill the remaining squares, and White has mated with three minor pieces.[^wp:L_gal_Trap] | arrows=d5e7:red
+
+The same loose bishop on g4 can cost material even when no mate is in sight. In Capablanca's next example Black, having the move, should play ...e6. Suppose that he plays ...Nf6 instead.[^cap|§8]
+
+@use b4
+
+Capablanca notes that White had other good moves here too, but that the bishop check wins material at once, and he adds a piece of advice worth keeping for every game you play: the beginner, at any rate, should never miss such an opportunity for the sake of a speculative advantage in position.[^cap|§8] At the end White has won a pawn and has the better position besides.[^cap|§8]
+
+# The weak point f7
+
+The last two traps aim straight at one square, and the first two, if you look back, also ended with a bishop check on it. When White's bishop comes to c4, it attacks Black's pawn on f7, which at the start of the game is protected only by the king.[^wp:Italian_Game] For Black the same square is f2.
+
+@fig r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3 | After 1.e4 e5 2.Nf3 Nc6 3.Bc4: the bishop on c4 attacks f7, and the only black piece defending it is the king.[^wp:Italian_Game] | arrows=c4f7:red | marks=f7:bad
+
+The simplest attack on it is Scholar's mate, in which queen and bishop combine against f7.[^wp:Scholar_s_mate]
+
+@use b6
+
+The Fried Liver Attack is the knight's version. After 4.Ng5 d5 5.exd5, Black's natural recapture 5...Nxd5 is risky, and 5...Na5 is generally considered best; the recapture allows White to sacrifice a knight on f7 for an attack on the black king.[^wp:Fried_Liver_Attack]
+
+@use b7
+
+So all four traps turn on f7 (or f2), the square that at the start of the game only the king protects, and two of them also feed on a bishop on g4 that looks active but is loose.[^wp:Italian_Game][^cap|§8] When you see either weakness in your own games, stop and look for the combination. The puzzles below are all built on the first of them.
+
+@use b9

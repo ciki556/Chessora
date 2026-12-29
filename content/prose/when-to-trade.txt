@@ -1,0 +1,32 @@
+% When to trade — book-style text. Facts from: Wikipedia (Chess strategy, Chess endgame, Exchange, The exchange),
+% Capablanca, Edward Lasker, and the owner's own game statistics.
+
+To *exchange* pieces is to capture an enemy piece and then allow a piece of the same value to be captured in return.[^wp:Chess_strategy] On the point count nothing has happened. On the board, every exchange changes what the remaining pieces are worth, and so it helps one side more than the other. This chapter is about knowing which side that is.
+
+# Who gains from an exchange
+
+The general rule is that exchanges ease the task of the defender, who usually has less room to work in.[^wp:Chess_strategy] Exchanging is also desirable for the player who is already ahead in material, because it brings the endgame closer and leaves the opponent less chance to recover ground; in the endgame even a single extra pawn may decide the game.[^wp:Chess_strategy] So when you are ahead, trade pieces, but not pawns: in the endgame the player with the material advantage generally tries to exchange pieces and avoids exchanging pawns.[^wp:Chess_endgame]
+
+The mirror image follows. If you are behind in material, or you are the one attacking, avoid trades, since every exchange makes the defender's life easier.[^wp:Chess_strategy] And if you are the one under attack, or the one with less space, or the one with the better pawn structure, exchanges are on your side.[^wp:Chess_strategy]
+
+Your own results bear out the first rule. You have lost 14 rapid games from positions in which you had been at least a piece ahead.[^your-games] When you are a piece up, each pair of pieces that comes off makes the extra one count for more, and takes away the opponent's chances to complicate.
+
+# Which pieces to trade
+
+Not all equal trades are equal. A player may choose to take the opponent's well-posted or well-developed pieces in exchange for pieces of his own that are undeveloped, badly placed or immobile.[^wp:Exchange_chess] In other words, trade your worse piece for their better one.
+
+Think twice before giving up the bishop pair, and before trading a bishop for a knight in an open position, or a knight for a bishop in a closed one; the previous two chapters showed why these trades change the balance.[^wp:Exchange_chess][^cap][^wp:Chess_piece_relative_value] And count before you capture. Every exchange on a defended square is a counting problem: how many attackers and how many defenders, and what each of them is worth.[^edl]
+
+# The beginner's mistake
+
+When they play stronger opponents, many beginners try to exchange pieces at every turn "to simplify matters". It does not work as they hope. Stronger players are often relatively stronger in the endgame, while mistakes are more common in the more complicated middlegame.[^wp:Chess_strategy] Simplifying against a better player takes you into the part of the game where the difference between you shows most.
+
+# "The exchange"
+
+Chess players also use the word in a narrower sense. *The exchange* is the difference between a rook and a minor piece. Since the rook is usually the more valuable piece, having a rook for a bishop or knight is generally an advantage, and the player who has it is said to be *up the exchange*.[^wp:The_exchange_chess]
+
+@fig 6k1/5ppp/4b3/8/8/8/5PPP/3R2K1 w - - 0 1 | White has a rook, Black a bishop, and the pawns are equal: White is up the exchange.[^wp:The_exchange_chess]
+
+What to do with an advantage of that kind, or any other, is the subject of a later chapter.
+
+@use b8

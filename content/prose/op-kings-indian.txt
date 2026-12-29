@@ -1,0 +1,45 @@
+% King's Indian Defence — book-style text. Facts from: Wikipedia (King's Indian Defence) and the Wikibooks opening pages.
+
+@use b1
+
+The King's Indian Defence is defined by the moves 1.d4 Nf6 2.c4 g6, and Black intends to follow up with 3...Bg7 and 4...d6. (If Black plays 3...d5 instead, the game becomes the Grünfeld Defence, which is considered a separate opening.)[^wp:King_s_Indian_Defence] It is a hypermodern opening: Black deliberately lets White take the centre with pawns, planning to challenge it later.[^wp:King_s_Indian_Defence]
+
+@fig rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5 | The King's Indian after 3.Nc3 Bg7 4.e4 d6. White has built a broad pawn centre; Black's bishop on g7 guards f6 and h6, the dark squares that ...g6 weakened, and looks down the long diagonal at White's centre.[^wikibooks][^wp:King_s_Indian_Defence] | marks=f6:good,h6:good
+
+# What each side wants
+
+With 2...g6 Black prepares to fianchetto the dark-squared bishop on g7. Because ...g6 weakens the dark squares f6 and h6 on the kingside, that bishop is important for the defence of the king once Black has castled, and from g7 it also puts pressure on the long diagonal and on White's centre.[^wikibooks]
+
+White's main third moves are 3.Nc3, 3.Nf3 and 3.g3.[^wp:King_s_Indian_Defence] The main move is 3.Nc3, which prepares e4; White then usually develops with Be2, Nf3 and castles, and attacks on the queenside. Black, after 3...Bg7, usually attacks on the kingside, looking for the pawn breaks ...e5 and ...f5, or sometimes ...c5 and ...b5.[^wikibooks] If White settles the central tension by playing d5, Black follows with ...b5 and play on the queenside, or with ...f5 and an eventual kingside attack, while White tries to expand on the other wing. The resulting unbalanced positions give both sides chances to play for a win.[^wp:King_s_Indian_Defence]
+
+One decision that matters for White is where to put the king's bishop. In the main line it goes to e2, but White can also fianchetto it, starting with 3.g3 or with 3.Nf3 Bg7 4.g3. In those positions White may avoid playing e4, which would block the bishop's view along the long diagonal.[^wikibooks]
+
+# How to use this chapter
+
+The King's Indian is Black's opening, and each line below is one of White's answers to it, so every line teaches two jobs at once: playing the King's Indian and facing it. Step through a line once with ▶, reading what each move does. Then press *Practise as Black* or *Practise as White*: now you make every move yourself, and a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can be practised only from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The lines
+
+The Classical Variation, 5.Nf3 O-O 6.Be2 e5, is the main line. After 7.O-O Nc6 8.d5 Ne7, White typically attacks on the queenside by preparing the break c4–c5, while Black brings the knight from f6 to d7 and starts a kingside pawn storm with ...f5–f4 and ...g5.[^wp:King_s_Indian_Defence]
+
+@use b5
+
+The Sämisch Variation, 5.f3, defends the e4-pawn to make the centre secure and prepares a kingside attack with Be3, Qd2, Bh6, g4 and h4. It often leads to very sharp play with the players castling on opposite wings. Its drawback is that it takes away the g1-knight's most natural square.[^wp:King_s_Indian_Defence]
+
+@use b6
+
+The Four Pawns Attack, 5.f4, is White's most aggressive method. White builds a massive centre at the price of falling behind in development, and if Black can open the position, White may well turn out to be overextended. The main line is 6...c5, and 9...Bg4 has been a solid choice for Black.[^wp:King_s_Indian_Defence]
+
+@use b7
+
+The Averbakh Variation, 5.Be2 O-O 6.Bg5, prevents the immediate 6...e5. The old main line begins 6...c5, which keeps the long diagonal open.[^wp:King_s_Indian_Defence]
+
+@use b8
+
+In the Fianchetto Variation, 3.Nf3 Bg7 4.g3, White develops the light-squared bishop on g2. It is one of the most popular lines at grandmaster level, and here Black's normal plan of attack can hardly succeed, because White's kingside is more solidly defended than in most King's Indian lines. With 6...Nbd7 Black intends to claim the centre with ...e5.[^wp:King_s_Indian_Defence]
+
+@use b9
+
+When you have been through the lines, drill them until the moves come without thinking.
+
+@use b10

@@ -1,0 +1,49 @@
+% Scotch Game — book-style text. Facts from: Wikipedia (Scotch Game) and the Wikibooks opening pages.
+
+@use b1
+
+The Scotch Game begins 1.e4 e5 2.Nf3 Nc6 3.d4: White strikes in the centre early.[^wp:Scotch_Game] Ercole del Rio was the first author to mention it, in a treatise of 1750, and it got its name from a correspondence match between Edinburgh and London in 1824. It was common in the nineteenth century, but by 1900 it had fallen out of favour, because it was thought to release the central tension too early and let Black equalise without difficulty. Garry Kasparov revived it in the late twentieth century, arguing that it gave Black lasting strategic problems while avoiding the heavily analysed Ruy Lopez, and Jan Timman and Sergei Rublevsky have advocated it too.[^wp:Scotch_Game]
+
+@fig r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3 | The Scotch Game after 3.d4. The pawn on d4 and the knight on f3 both attack e5, which only the knight on c6 defends.[^wp:Scotch_Game] | arrows=d4e5,f3e5
+
+# What each side wants
+
+With this aggressive pawn advance White wants to open up the centre.[^wikibooks] Black almost always replies 3...exd4, which releases the central tension and leads to a very open game with plenty of space for both players.[^wikibooks][^wp:Scotch_Game] White's most common answer is 4.Nxd4; the notable alternatives are 4.Bc4, the Scotch Gambit, and 4.c3, the Göring Gambit.[^wp:Scotch_Game]
+
+Black has other third moves, but they are rarer. 3...Nxd4, the Lolli Variation, is playable: White can exchange with 4.Nxd4 exd4 5.Qxd4, using the fact that Black has traded the knight to centralise the queen, or play 4.Nxe5, threatening Qxd4. A few players have tried 3...d6, which turns into a Philidor Defence, but this gives White a range of good options, of which 4.d5, kicking the knight and gaining space in the centre, is the most straightforward.[^wikibooks]
+
+# How to use this chapter
+
+The Scotch Game is White's opening, and each line below is one of Black's answers to it, so every line teaches two jobs at once: playing the Scotch and facing it. Step through a line once with ▶, reading what each move does. Then press *Practise as White* or *Practise as Black*: now you make every move yourself, and a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can be practised only from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The lines
+
+After 3...exd4 4.Nxd4, Black's two best-regarded moves are 4...Bc5 and 4...Nf6.[^wp:Scotch_Game] The Classical Variation, 4...Bc5, puts extra pressure on White's central knight. After 5.Nxc6 Black almost always plays the in-between move 5...Qf6 before recapturing.[^wp:Scotch_Game]
+
+@fig r1b1k1nr/pppp1ppp/2N2q2/2b5/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 1 6 | After 4...Bc5 5.Nxc6 Qf6 the queen and the bishop on c5 both aim at f2, and Black threatens 6...Qxf2 mate. White must deal with that first, and then Black recaptures on c6.[^wp:Scotch_Game] | arrows=f6f2:red,c5f2:red | marks=f2:bad
+
+@use b5
+
+In the Schmidt Variation, 4...Nf6, play usually goes 5.Nxc6 bxc6, and the most common move then is 6.e5, the Mieses Variation: a sharp line, arguably the most testing of the Scotch, and one Kasparov played often.[^wp:Scotch_Game]
+
+@use b6
+
+White's only notable alternative on move five is 5.Nc3, which turns the game into the Scotch Variation of the Four Knights Game.[^wp:Scotch_Game]
+
+@use b7
+
+The Steinitz Variation, 4...Qh4, almost wins a pawn by force, but White gets a lead in development and attacking chances in return. In the line shown here Black's awkwardly placed king has generally mattered more than the extra pawn.[^wp:Scotch_Game]
+
+@use b8
+
+The capture 4...Nxd4?! is the club player's reply, and it leads to the dubious Lolli Variation: after 5.Qxd4 White's queen stands on a central square and cannot be chased away very effectively.[^wp:Scotch_Game]
+
+@use b9
+
+Finally, White does not have to take back on d4 at once. In the Scotch Gambit, 4.Bc4, White puts development first; the bishop on c4 eyes Black's f7-pawn. The most common reply is 4...Nf6, attacking the e4-pawn, and White usually answers 5.e5.[^wp:Scotch_Game]
+
+@use b10
+
+When you have been through the lines, drill them until the moves come without thinking.
+
+@use b11

@@ -1,0 +1,52 @@
+% Queen's Gambit — book-style text. Facts from: Wikipedia (Queen's Gambit, Elephant Trap, Chigorin Defense) and the
+% Wikibooks opening pages.
+
+@use b1
+
+The Queen's Gambit begins 1.d4 d5 2.c4. It is one of the oldest openings in chess and is still commonly played today[^wp:Queen_s_Gambit]; it is one of the best and most popular openings for 1.d4 among modern players.[^wikibooks] White offers a pawn in order to gain control of the centre.[^wikibooks]
+
+@fig rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2 | The Queen's Gambit after 2.c4. The c-pawn attacks d5 and offers itself, to pull Black's d-pawn away from the centre.[^wp:Queen_s_Gambit][^wikibooks] | arrows=c4d5
+
+# What each side wants
+
+It is traditionally called a gambit because White appears to sacrifice the c-pawn. In fact Black cannot keep the pawn without accepting some disadvantage, so it is not a real sacrifice.[^wp:Queen_s_Gambit] Black has three main ways to answer. With 2...dxc4, the Queen's Gambit Accepted, Black gives up the centre for a while to get freer development. Every other reply declines the gambit: 2...e6 is Black's classical main move, and the name Queen's Gambit Declined is often used for that move alone, while 2...c6, the Slav Defence, is the main alternative way of declining.[^wp:Queen_s_Gambit]
+
+When Black keeps a pawn on d5, the game is usually cramped, but exchanging pieces and using the pawn breaks ...c5 and ...e5 can free it.[^wp:Queen_s_Gambit]
+
+# How to use this chapter
+
+The Queen's Gambit is White's opening, and each line below is one of Black's answers to it, so every line teaches two jobs at once: playing the Queen's Gambit and facing it. Step through a line once with ▶, reading what each move does. Then press *Practise as White* or *Practise as Black*: now you make every move yourself, and a wrong move shows an arrow to the right one, with the reason. Lines marked as traps can be practised only from the side that springs the trap. Your progress and reviews are kept on the Openings page.
+
+# The lines
+
+The Queen's Gambit Declined with 2...e6 has so many lines that several of them, the Exchange Variation and the Orthodox Defence among them, are treated almost as openings of their own.[^wp:Queen_s_Gambit] The first line is the Orthodox Defence, which ends with Capablanca's freeing manoeuvre; the second is the Exchange Variation, where White takes on d5 at move four.
+
+@use b5
+
+@use b6
+
+The Queen's Gambit Accepted, 2...dxc4, is less popular than the Declined but has a solid reputation. White's most common reply is 3.Nf3. The side variation shows a trap that Alessandro Salvio pointed out in 1604: if Black tries to hold the pawn with 3.e3 b5? 4.a4 c6 5.axb5 cxb5??, the a8–h1 diagonal is fatally weakened and 6.Qf3 wins a minor piece.[^wp:Queen_s_Gambit]
+
+@use b7
+
+The Slav Defence, 2...c6, is a solid answer, though many of its variations are very tactical, and it has become almost as popular as 2...e6. One benefit is that it avoids the Exchange Variation of the Declined; on the other hand, ...c6 does nothing to develop a piece.[^wp:Queen_s_Gambit]
+
+@use b8
+
+The Albin Countergambit, 2...e5, is a sharp attempt by Black to take the initiative. It is uncommon at the top level but can be a dangerous weapon in club play.[^wp:Queen_s_Gambit] Its side variation shows the Lasker Trap, which ends with a pawn promoting to a knight with check.
+
+@use b9
+
+The Elephant Trap is set by the quiet-looking 4...Nbd7 in the Declined. After 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5, the move 6.Nxd5?? superficially appears to win a pawn, because the black knight on f6 is pinned to the queen. But Black can capture with it all the same: 6...Nxd5! 7.Bxd8 Bb4+!.[^wikibooks]
+
+@fig r1bBk2r/pppn1ppp/8/3n4/1b1P4/8/PP2PPPP/R2QKBNR w KQkq - 1 8 | The Elephant Trap after 6.Nxd5?? Nxd5! 7.Bxd8 Bb4+. White has only one legal move, 8.Qd2, and after 8...Bxd2+ 9.Kxd2 Kxd8 Black has won back the queen and is a minor piece ahead.[^wikibooks] | arrows=b4e1:red
+
+@use b10
+
+Last, the Chigorin Defence, 2...Nc6, breaks several classical principles: Black does not keep the pawn on d5, the c-pawn is blocked, and Black must be willing to give a bishop for a knight. In return Black gets quick development and piece pressure on the centre, and the defence is generally considered playable.[^wp:Chigorin_Defense]
+
+@use b11
+
+When you have been through the lines, drill them until the moves come without thinking.
+
+@use b12

@@ -1,0 +1,54 @@
+% Early queen attacks — book-style text. Facts from: Wikipedia (Scholar's mate) and Wikibooks
+% (Chess Opening Theory: 2.Qh5, Bishop's Opening). Per-move explanations live inside the line viewers.
+
+@use b1
+
+Scholar's Mate is the checkmate reached by 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6?? 4.Qxf7#, or by similar moves: White might just as well begin with 2.Bc4. In every version the idea is the same. Queen and bishop combine in a simple mating attack on f7, or on f2 when Black does it.[^wp:Scholar_s_mate] It is sometimes called the four-move checkmate, and it is used almost exclusively by beginners. Defending against it is very simple, and once it is parried the attacker's position usually gets worse.[^wp:Scholar_s_mate]
+
+Why f7? At the start of the game it is the weakest point in Black's position, because it is the only square guarded by the king alone.[^wikibooks] 2.Qh5 attacks e5 and puts pressure on f7 at the same time, and White's usual plan is Bc4 followed by a knock-out blow on f7.[^wikibooks]
+
+@fig r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3 | After 2.Qh5 Nc6 3.Bc4, Black to move. Queen and bishop both attack f7, which only the king defends: White threatens 4.Qxf7#.[^wikibooks] | arrows=h5f7:red,c4f7:red
+
+Bringing the queen out so early breaks an opening principle. As long as Black does not fall into the traps, Black can develop easily and gain time with useful moves that attack the queen.[^wikibooks] Even so, the opening is not only for novices: grandmasters have used 2.Qh5 as a way out of theory, knowing that once Black has met the first threats White still has a playable, roughly equal position. Magnus Carlsen played it at the 2018 World Rapid Championship.[^wikibooks]
+
+# How to use this chapter
+
+These attacks are White's, and each line below is something Black can do against them, so every line teaches two jobs: making the attack and facing it. Step through a line once with ▶ and read what each move does. Then press "Practise as White" or "Practise as Black" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
+
+# The main defence: 3...g6
+
+After 2.Qh5 there is no threat on f7 yet, but there is one on e5, and the cleanest answer is 2...Nc6, which defends the pawn and develops a knight to its best square.[^wp:Scholar_s_mate][^wikibooks] Once 3.Bc4 brings a second attacker to f7, 3...g6 stops the mate by cutting the queen off from f7, and gains time by forcing it to move again. 4.Qf3 renews the threat, and 4...Nf6 blocks it once more. With the immediate threats parried, Black is ready for ...Bg7 and ...O-O.[^wikibooks][^wp:Scholar_s_mate]
+
+@fig r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5 | After 3...g6 4.Qf3 Nf6. The knight on f6 blocks the queen's path to f7, and the bishop is ready for g7.[^wikibooks]
+
+@use b5
+
+# The solid defence: 3...Qe7
+
+The other good reply to 3.Bc4 is 3...Qe7, which also defends f7. Kasparov chose it when he met this position in a consultation game against the actor Woody Harrelson.[^wikibooks]
+
+@use b6
+
+# When White overreaches
+
+In the 3...g6 line, after 4.Qf3 Nf6, the knight on f6 is pinned in a sense: if it moved, Qxf7 would be mate. But Black has been handed ...Bg7 and ...O-O on a plate, and if White does not keep an eye on d4, the jump ...Nd4! hits the queen and gains more time.[^wikibooks] In the next line White plays 5.g4? instead, and Black punishes it in exactly this way. It is a trap for White, so it is practised from Black's side.
+
+@use b7
+
+# 2.Bc4 and 3.Qf3
+
+The same attack can begin with the bishop: 2.Bc4 Nc6 and only then the queen. Black's knight on c6 defends e5, and it can also move to a5 to attack the white bishop.[^wikibooks] That is the idea of the line below.
+
+@use b8
+
+# The move not to play
+
+Finally, the mate itself. After 2.Bc4 Nc6 3.Qh5, the natural-looking 3...Nf6?? allows 4.Qxf7#; the line also shows the right answer, 3...g6. Play through it once, so that you recognise the picture from either side of the board.
+
+@fig r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4 | Scholar's Mate: 4.Qxf7#. The queen, protected by the bishop on c4, gives mate on the one square only the king defended.[^wp:Scholar_s_mate]
+
+@use b9
+
+The drill then mixes all five lines.
+
+@use b10
