@@ -25,7 +25,7 @@ games from chess.com's public API.
 | Page | What it does |
 | --- | --- |
 | **Home** | Your rating against the goal, what your own games say (clock use, short losses, thrown wins, stalemates), and a 40-minute daily session. |
-| **The Book** | 36 chapters in 8 parts: Stop blundering (incl. a thinking routine for every move) · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
+| **The Book** | 40 chapters in 8 parts: Stop blundering · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
 | **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
 | **Endgame Trainer** | 26 theoretical positions (basic mates, king and pawn, pawn endings, Lucena, Philidor, queen v pawn…). Every move you make is checked; a slip is shown with the move that kept the result. |
 | **Puzzles** | 4,481 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. **Blind** mode freezes the board after the first move. |
