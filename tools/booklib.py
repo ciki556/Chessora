@@ -249,7 +249,7 @@ def _tree(fen, pgn, src):
                 n['a'] = _arrows(arrows[0].replace(',', ' '))
             if c:
                 if c.startswith('ed:'):
-                    n['c'] = '<span class="dim">[Editor: ' + html.escape(c[3:].strip(), quote=False) + ']</span>'
+                    n['c'] = html.escape(c[3:].strip(), quote=False)
                 elif src and SOURCES[src].get('file'):
                     n['c'] = html.escape(verbatim(src, c), quote=False)
                 else:
@@ -267,7 +267,7 @@ def _tree(fen, pgn, src):
                  t='w' if board.turn else 'b')
         c = var.comment.strip()
         if c:
-            n['c'] = ('<span class="dim">[Editor: ' + html.escape(c[3:].strip(), quote=False) + ']</span>') if c.startswith('ed:') \
+            n['c'] = (html.escape(c[3:].strip(), quote=False)) if c.startswith('ed:') \
                 else html.escape(verbatim(src, c), quote=False)
         rest = walk(var)
         return [n] + rest
@@ -291,7 +291,7 @@ def line(fen, pgn, title=None, cap=None, src=None, orient=None, intro=None, expe
     if intro and not intro.startswith('ed:') and src:
         intro = html.escape(verbatim(src, intro), quote=False)
     elif intro:
-        intro = '<span class="dim">[Editor: ' + intro[3:].strip() + ']</span>'
+        intro = intro[3:].strip()
     if expect:
         CHECKS.append((f"{_cur['chapter']['id']}: {title}", fen, expect))
     _add(dict(t='line', title=title, cap=cap, src=src, cites=cites, fen=fen, line=_tree(fen, pgn, src),
@@ -340,7 +340,7 @@ def diagram(fen, title=None, cap=None, arrows=None, marks=None, text=None, src=N
     if text and src and SOURCES[src].get('file') and not text.startswith('ed:'):
         text = '<p>' + html.escape(verbatim(src, text), quote=False) + '</p>'
     elif text and text.startswith('ed:'):
-        text = '<p class="dim">[Editor: ' + text[3:].strip() + ']</p>'
+        text = '<p>' + text[3:].strip() + '</p>'
     mk = {}
     for m in (marks or '').split():
         mk[m[1:]] = {'G': 'good', 'R': 'bad', 'B': 'hint', 'O': 'mark', 'Y': 'last'}[m[0]]

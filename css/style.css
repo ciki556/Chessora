@@ -561,3 +561,4 @@ sup.fn + sup.fn::before { content: ','; margin-right: 1px; }
   .calc-cats, .calc-tiles { grid-template-columns: repeat(2, 1fr); }
   .calc-opts { padding-left: 8px; }
 }
+.controls.under-board { margin-top: 12px; justify-content: center; }

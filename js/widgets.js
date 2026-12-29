@@ -54,12 +54,14 @@ export function lineViewer(container, block) {
   }
   const next = () => { const n = cur ? cur.next : block.line[0]; if (n) go(n); };
   const prev = () => { if (cur) go(cur.parent); };
-  const controls = h('div', { class: 'controls' },
+  const controls = h('div', { class: 'controls under-board' },
     h('button', { class: 'btn sec sm', onclick: () => go(null) }, '⏮'),
     h('button', { class: 'btn sec sm', onclick: prev }, '◀ Back'),
     h('button', { class: 'btn sm', onclick: next }, 'Next ▶'),
     h('button', { class: 'btn sec sm', onclick: () => board.flip() }, '⇅ Flip'));
-  panel.append(comment, controls, movesEl);
+  // the buttons sit under the board, so they stay put while the comment changes length
+  (root.querySelector('.board-wrap') || root).append(controls);
+  panel.append(comment, movesEl);
   root.tabIndex = 0;
   root.style.outline = 'none';
   root.addEventListener('keydown', e => {
