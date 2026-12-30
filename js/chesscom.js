@@ -29,9 +29,28 @@ export async function player(username) {
 }
 
 /** Clocks from the PGN movetext, one per half-move ([%clk h:mm:ss.s]), in seconds. */
-function clocks(pgn) {
+export function clocks(pgn) {
   const out = [];
   for (const m of pgn.matchAll(/\[%clk (\d+):(\d+):(\d+(?:\.\d+)?)\]/g)) out.push(+m[1] * 3600 + +m[2] * 60 + +m[3]);
+  return out;
+}
+
+/**
+ * The newest standard games, newest first, up to `max`. want(game) says which ones to keep, stop(game) ends the
+ * search (games are in time order). One request at a time, as chess.com asks.
+ */
+export async function recentGames(username, { max = 20, want = () => true, stop = () => false } = {}) {
+  const { archives = [] } = await get(API + encodeURIComponent(username.trim().toLowerCase()) + '/games/archives');
+  const out = [];
+  for (const url of archives.slice().reverse()) {
+    const { games = [] } = await get(url);
+    for (const g of games.sort((a, b) => b.end_time - a.end_time)) {
+      if (stop(g)) return out;
+      if (g.rules !== 'chess' || !g.pgn || !want(g)) continue;
+      out.push(g);
+      if (out.length >= max) return out;
+    }
+  }
   return out;
 }
 

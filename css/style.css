@@ -822,3 +822,4 @@ form.row .auth-in { flex: 1 1 200px; }
 .prof-cc-top .row { flex-wrap: nowrap; } .prof-cc-top .pill { margin: 0; }
 html[data-theme="dark"] :is(.seg, .tabs) button.on, html[data-theme="dark"] .sec-tabs a.on { background: var(--btn2); }
 .theme-btn { border-radius: 12px; font-weight: 600; }
+.finder { margin-bottom: 18px; } .finder h2 { margin: 0 0 6px; font-size: 1.25rem; } .finder p { margin: 0 0 12px; } .finder .bar { margin: 12px 0; } .finder .auth-err { display: block; }

@@ -1,6 +1,6 @@
 // My Mistakes: your own blunders as puzzles (spaced repetition), the patterns behind them, and the opening
-// positions where you keep playing the same bad move. Data: data/coach.json, imported from Šah trener
-// (tools/import_coach.py), which analysed every move of your chess.com games with Stockfish.
+// positions where you keep playing the same bad move. Two sources: the site's own analyzer (js/finder.js), which works
+// for any linked chess.com account, and data/coach.json (tools/import_coach.py), used only for the player it was made from.
 import { h, loadJSON } from '../util.js';
 import { Chess } from '../../vendor/chess.js';
 import { picCard } from '../pictures.js';
@@ -8,6 +8,7 @@ import { store, touchToday, dayKey } from '../store.js';
 import { solveBoard } from '../widgets.js';
 import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
+import { linkedUser, found, start, stop, job, BATCH } from '../finder.js';
 
 const STEPS = [1, 3, 7, 21, 60];   // days until a position comes back, after each first-try solve
 const NEW_PER_DAY = 8;
@@ -96,7 +97,7 @@ function session(main, data, list, title, filtered) {
   let i = 0, ok = 0, widget = null;
   const drawHead = () => {
     head.textContent = '';
-    head.append(h('a', { class: 'btn ghost sm', href: '#/mistakes' }, '← My Mistakes'), h('h2', { style: { margin: 0 } }, title),
+    head.append(h('a', { class: 'btn ghost sm', href: '#/mistakes', 'aria-label': 'My Mistakes' }, h('span', { 'aria-hidden': 'true' }, '←'), h('span', { class: 'wide' }, 'My Mistakes')), h('h2', { style: { margin: 0 } }, title),
       h('span', { class: 'spacer' }), h('span', { class: 'pill' }, `${Math.min(i + 1, items.length)} / ${items.length}`), h('span', { class: 'pill g' }, `${ok} first try`));
   };
   const next = () => {
@@ -150,7 +151,44 @@ function mini(fen, orient, played, best) {
   return el;
 }
 
+const mmss = ms => (ms < 60000 ? `${Math.max(1, Math.round(ms / 1000))} s` : `${Math.floor(ms / 60000)} min ${Math.round(ms % 60000 / 1000)} s`);
+let autoTried = null;   // new games are looked for once per visit to the site
+
+/** "Find mistakes in my games": progress and buttons. Returns the card and a clean-up function. */
+function finderCard(data, onNew) {
+  const el = h('div', { class: 'card finder' });
+  const go = () => start(data.user, { skip: data.skip });
+  let shown = found(data.user).puzzles.length;
+  function draw() {
+    if (!data.user) {
+      el.replaceChildren(h('h2', null, 'Puzzles from your own games'), h('p', { class: 'muted' }, 'Link your chess.com account. Stockfish then goes through your latest games on this device and turns your blunders into puzzles.'),
+        h('a', { class: 'btn', href: '#/profile' }, 'Link chess.com'));
+      return;
+    }
+    const f = found(data.user), mine = job.user === data.user, run = mine && (job.state === 'running' || job.state === 'stopping');
+    const kids = [h('h2', null, run ? 'Looking through your games' : 'Find mistakes in your latest games')];
+    if (run) {
+      const left = f.n && job.total ? (f.ms / f.n) * (job.total - job.i - job.part) : 0;
+      kids.push(h('div', { class: 'bar' }, h('i', { style: { width: (job.total ? 100 * (job.i + job.part) / job.total : 0) + '%' } })),
+        h('p', { class: 'muted' }, !job.total ? 'Reading your games from chess.com…' : `${job.i} of ${job.total} games. ${plural(job.added, 'new puzzle')}.${left ? ` About ${mmss(left)} left.` : ''}`),
+        h('p', { class: 'small muted' }, 'You can train or read meanwhile. Keep the site open; every finished game is saved.'),
+        h('button', { class: 'btn sec sm', disabled: job.state === 'stopping', onclick: stop }, 'Pause'));
+    } else {
+      const msg = !mine ? '' : job.state === 'error' ? job.error : job.state === 'done' ? (job.total ? `Done. ${plural(job.added, 'new puzzle')} from ${plural(job.i, 'game')}.` : 'No new games to look at.') : job.state === 'stopped' ? `Paused. ${plural(job.added, 'new puzzle')} so far.` : '';
+      kids.push(h('p', { class: 'muted' }, f.n ? `${plural(f.n, 'game')} checked for ${data.user}, ${plural(f.puzzles.length, 'puzzle')} found. About ${mmss(f.ms / f.n)} a game on this device.` : `Stockfish goes through the last ${BATCH} rapid, blitz and daily games of ${data.user} on this device and turns the blunders into puzzles.`),
+        msg ? h('p', { role: 'status', class: job.state === 'error' ? 'auth-err' : '' }, msg) : null,
+        h('button', { class: 'btn' + (f.n ? ' sec' : ''), onclick: go }, f.n ? `Check ${BATCH} more games` : `Check my last ${BATCH} games`));
+    }
+    el.replaceChildren(...kids.filter(Boolean));
+  }
+  const on = () => { draw(); const n = found(data.user).puzzles.length; if (n !== shown) { shown = n; onNew(); } };
+  window.addEventListener('p1300-finder', on);
+  draw();
+  return { el, off: () => window.removeEventListener('p1300-finder', on) };
+}
+
 function trainTab(box, data) {
+  if (!data.puzzles.length) { box.append(h('p', { class: 'muted' }, 'Your puzzles appear here as soon as the first ones are found.')); return; }
   const all = data.puzzles;
   const q = queue(all);
   const nDue = all.filter(p => isDue(p.id)).length;
@@ -256,26 +294,52 @@ function patternsTab(box, data) {
 
 function hub(main, data, tab) {
   const wrap = h('div', { class: 'wrap' });
+  let current = 'train';
+  const fc = finderCard(data, () => { data.puzzles = allPuzzles(data); if (current === 'train') show('train'); });
   wrap.append(h('div', { class: 'hero' },
     h('h1', null, 'My Mistakes'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '760px' } }, `Training made from your own ${data.games} chess.com games, analysed move by move with Stockfish by your Šah trener coach (games up to ${data.asOf}). The positions are the ones you actually got wrong; each one links to the chapter of the book that deals with that kind of mistake.`)));
+    h('p', { class: 'muted', style: { margin: 0, maxWidth: '760px' } }, 'The positions you got wrong in your own games. Each one links to the chapter that deals with that kind of mistake.')));
   const tabs = h('div', { class: 'tabs' });
   const box = h('div');
-  const T = [['train', 'Train your blunders'], ['patterns', 'Patterns & habits'], ['openings', 'Opening mistakes']];
+  // patterns and opening mistakes exist only for the player data/coach.json was made from
+  const T = data.coach ? [['train', 'Train your blunders'], ['patterns', 'Patterns & habits'], ['openings', 'Opening mistakes']] : [['train', 'Train your blunders']];
   const show = id => {
+    current = id;
     tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
     box.textContent = '';
     ({ train: trainTab, patterns: patternsTab, openings: openingTab })[id](box, data);
     store.set('my.tab', id);
   };
   for (const [id, label] of T) tabs.append(h('button', { 'data-id': id, onclick: () => show(id) }, label));
-  wrap.append(tabs, box);
+  wrap.append(fc.el, T.length > 1 ? tabs : '', box);
   main.append(wrap);
-  show(T.some(t => t[0] === tab) ? tab : store.get('my.tab', 'train'));
+  const want = T.some(t => t[0] === tab) ? tab : store.get('my.tab', 'train');
+  show(T.some(t => t[0] === want) ? want : 'train');
+  // after the first run, new games are picked up without asking
+  if (data.user && found(data.user).n && autoTried !== data.user) { autoTried = data.user; newGames(data); }
+  return fc.off;
 }
 
+/** Look only at games newer than the newest one already checked. */
+function newGames(data) {
+  const f = found(data.user);
+  if (job.state === 'running' || job.state === 'stopping') return;
+  start(data.user, { skip: data.skip, since: f.newest || 0 });
+}
+
+const allPuzzles = data => {
+  const mine = found(data.user).puzzles, ids = new Set(data.base.map(p => p.id));
+  return [...data.base, ...mine.filter(p => !ids.has(p.id))];
+};
+
 export async function render(main, args) {
-  const [data, ops] = await Promise.all([loadJSON('data/coach.json'), loadJSON('data/opening_lines.json')]);
+  const [coach, ops, owner] = await Promise.all([loadJSON('data/coach.json'), loadJSON('data/opening_lines.json'), loadJSON('data/profile.json')]);
+  const user = linkedUser(), own = !user || user === owner.user.toLowerCase();
+  // someone else's account: none of the built-in player's data
+  const data = own ? { ...coach, coach: true } : { puzzles: [], repeated: [], games: 0 };
+  data.base = data.puzzles; data.user = user;
+  data.skip = g => own && dayKey(new Date(g.end_time * 1000)) <= coach.asOf;   // the coach already went through these
+  data.puzzles = allPuzzles(data);
   data.openings = Object.fromEntries(Object.values(ops.openings).map(o => {
     const g = new Chess();
     o.movesText.replace(/\d+\.+/g, ' ').trim().split(/\s+/).forEach(m => { try { g.move(m); } catch { /* not a move */ } });
@@ -293,6 +357,5 @@ export async function render(main, args) {
     }
     if (list.length) return session(main, data, list, title, !!args[1]);
   }
-  hub(main, data, args[0]);
-  return null;
+  return hub(main, data, args[0]);
 }

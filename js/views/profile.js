@@ -94,6 +94,7 @@ export async function render(main) {
   wrap.append(body);
   const draw = () => {
     nameEl.textContent = shown();
+    store.set('linked', { chesscom: prof.chesscom_username || null, lichess: prof.lichess_username || null });   // read by js/finder.js
     const cc = h('div'), li = h('div'), statsBox = h('div');
     body.replaceChildren(h('div', { class: 'prof-links' }, cc, li), statsBox);
     prof.chesscom_username ? linked(cc, statsBox) : unlinked(cc, CC);

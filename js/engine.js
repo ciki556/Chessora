@@ -4,8 +4,9 @@ import { rand, uciToMove } from './util.js';
 
 const ENGINE_URL = 'vendor/stockfish/stockfish-19-lite-single.js';
 
-class Engine {
+export class Engine {
   constructor() {
+    this.busy = 0;   // searches waiting or running (the game analyzer pauses while the page itself needs Stockfish)
     this.queue = Promise.resolve();
     this.opts = {};
     this.listener = null;
@@ -69,15 +70,18 @@ class Engine {
         this.send(go);
       });
     };
-    const p = this.queue.then(run, run);
+    this.busy++;
+    const p = this.queue.then(run, run).finally(() => { this.busy--; });
     this.queue = p.catch(() => {});
     return p;
   }
   stop() { this.send('stop'); }
+  quit() { this.worker?.terminate(); }
 }
 
 let engine;
 export function getEngine() { if (!engine) engine = new Engine(); return engine; }
+export const engineBusy = () => !!engine && engine.busy > 0;
 
 /** One number for a line: centipawns, with mates mapped far outside the normal range. */
 export function lineScore(l) {
