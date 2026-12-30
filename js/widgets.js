@@ -88,12 +88,13 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
   const prompt = h('div', { style: { fontWeight: 800, fontSize: '1.08rem', marginBottom: '6px' } });
   const fb = h('div', { class: 'feedback info' });
   const extra = h('div', { class: 'small muted' });
-  const btnShow = h('button', { class: 'btn sec sm', onclick: () => reveal() }, 'Show solution');
+  const btnShow = h('button', { class: 'btn sec sm', title: 'Show solution', onclick: () => reveal() }, h('span', { class: 'wide' }, 'Show solution'), h('span', { class: 'slim' }, 'Solution'));
   const btnRetry = h('button', { class: 'btn sec sm', onclick: () => reset() }, '⟲ Again');
-  const btnPeek = h('button', { class: 'btn sec sm', onclick: () => { peeked = true; board.setPosition(chess.fen()); } }, '👁 Peek at the real position');
+  const btnPeek = h('button', { class: 'btn sec sm', onclick: () => { peeked = true; board.setPosition(chess.fen()); }, title: 'Peek at the real position' }, h('span', { class: 'wide' }, '👁 Peek at the real position'), h('span', { class: 'slim' }, '👁 Peek'));
   const controls = h('div', { class: 'controls' }, btnShow, btnRetry);
   if (block.blind) controls.append(btnPeek);
-  if (onNext) controls.append(h('button', { class: 'btn sm', onclick: () => onNext() }, 'Next ▶'));
+  if (onNext) root.classList.add('solve');   // on phones: buttons in one row straight under the board
+  if (onNext) controls.append(h('button', { class: 'btn sm next', onclick: () => onNext() }, 'Next ▶'));
   panel.append(prompt, fb, controls, extra);
 
   let ply = 0, failed = false, done = false, reported = false, peeked = false, dead = false;

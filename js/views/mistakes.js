@@ -85,8 +85,8 @@ function explainHtml(p, data) {
 /* ------------------------------------------------------------------ training session */
 function session(main, data, list, title, filtered) {
   const wrap = h('div', { class: 'wrap' });
-  const head = h('div', { class: 'row', style: { marginBottom: '14px' } });
-  const stage = h('div', { class: 'card' });
+  const head = h('div', { class: 'row solve-head' });
+  const stage = h('div', { class: 'card solve-card' });
   wrap.append(head, stage);
   main.append(wrap);
   let items = queue(list, { extra: filtered });
@@ -113,7 +113,7 @@ function session(main, data, list, title, filtered) {
     const p = items[i];
     const side = sideOf(p.fen) === 'w' ? 'White' : 'Black';
     const c = card(p.id);
-    const meta = h('div', { class: 'small muted', style: { marginBottom: '10px' } },
+    const meta = h('div', { class: 'small muted solve-meta' },
       c ? h('span', { class: 'pill o' }, `review · ${c.ok} solved, ${c.fail} missed`) : h('span', { class: 'pill' }, 'new'), ' ', gameLine(p.game));
     stage.append(meta);
     widget = solveBoard(stage, {

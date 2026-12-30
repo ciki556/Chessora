@@ -58,8 +58,8 @@ function session(main, data, catId, blind) {
   const cat = data.cats[catId];
   const list = data.puzzles[catId];
   const wrap = h('div', { class: 'wrap' });
-  const head = h('div', { class: 'row', style: { marginBottom: '14px' } });
-  const stage = h('div', { class: 'card' });
+  const head = h('div', { class: 'row solve-head' });
+  const stage = h('div', { class: 'card solve-card' });
   wrap.append(head, stage);
   main.append(wrap);
   let widget = null, streakN = 0, solved = 0, tried = 0;

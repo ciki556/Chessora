@@ -669,3 +669,24 @@ form.row .auth-in { flex: 1 1 200px; }
 .pic-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 8px; margin: 5px 0 3px; }
 .pic-btns .pill { margin: 0; }
 .pic-card { scroll-margin-top: 70px; }
+
+/* ------------------------------------------------------------------ solving puzzles: on a phone the board, the buttons and the answer fit without scrolling */
+.solve-head { margin-bottom: 14px; }
+.solve-meta { margin-bottom: 10px; }
+.slim { display: none; }
+@media (max-width: 760px) {
+  .solve .wide { display: none; } .solve .slim { display: inline; }
+  .solve-head { gap: 4px 6px; margin-bottom: 8px; }
+  .solve-head .btn.ghost { padding: 2px 4px 2px 0; }
+  .solve-head h2 { font-size: 1.1rem; }
+  .solve-head .pill { margin: 0; }
+  .solve-card { padding: 10px; display: flex; flex-direction: column; }
+  .solve-meta { order: 1; margin: 10px 0 0; }
+  .board-side.solve { gap: 10px; }
+  .solve > .board-wrap { flex-basis: 100%; }
+  .solve > .panel { display: flex; flex-direction: column; flex-basis: 100%; padding: 0; background: none; }
+  .solve > .panel .feedback { order: -1; margin: 0 0 10px; }
+  .solve > .panel .controls { order: -2; flex-wrap: nowrap; margin: 0 0 10px; }
+  .solve > .panel .controls .btn { flex: 1 1 auto; padding: 10px 8px; white-space: nowrap; }
+  .solve > .panel .controls .next { flex: 2 1 auto; }
+}
