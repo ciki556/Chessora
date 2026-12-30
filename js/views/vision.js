@@ -55,7 +55,7 @@ function runSprint(stage, drill, opts, onEnd) {
     board = new Board(boardHolder, { coords: drill.id !== 'find', orientation: opts.side || 'white', fen: '8/8/8/8/8/8/8/8' });
     boardHolder.firstChild.style.maxWidth = '440px';
   }
-  const flash = ok => { tally.textContent = `${score} correct${wrong ? ` · ${wrong} wrong` : ''}`; q.style.color = ok ? 'var(--green-hi)' : 'var(--red)'; setTimeout(() => { q.style.color = ''; }, 180); };
+  const flash = ok => { tally.textContent = `${score} correct${wrong ? ` · ${wrong} wrong` : ''}`; q.style.color = ok ? 'var(--good-hi)' : 'var(--red)'; setTimeout(() => { q.style.color = ''; }, 180); };
   const answer = val => {
     if (over || lock || !current) return;
     const ok = current.check(val);

@@ -31,7 +31,7 @@ export async function render(main) {
         h('p', { class: 'muted', style: { margin: 0 } }, `chess.com rapid · ${profile?.user || 'you'} · ${streak()} day streak`)),
       h('div', { class: 'spacer' }),
       h('div', { class: 'center' }, h('div', { class: 'stat' }, rating), h('div', { class: 'label' }, 'rapid now')),
-      h('div', { class: 'center' }, h('div', { class: 'stat', style: { color: 'var(--green)' } }, GOAL), h('div', { class: 'label' }, 'goal'))),
+      h('div', { class: 'center' }, h('div', { class: 'stat', style: { color: 'var(--accent)' } }, GOAL), h('div', { class: 'label' }, 'goal'))),
     h('div', { class: 'bar', style: { height: '12px', marginTop: '16px' } }, h('i', { style: { width: pct + '%' } })),
     h('div', { class: 'row small muted', style: { marginTop: '4px' } }, '600', h('span', { class: 'spacer' }), '950', h('span', { class: 'spacer' }), '1300')));
 

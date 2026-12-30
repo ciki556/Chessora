@@ -87,7 +87,7 @@ export async function render(main) {
       ranked.forEach((l, i) => {
         const row = h('div', { style: { marginBottom: '12px' } },
           h('div', { class: 'row' }, h('b', null, `${i + 1}. ${l.name}`), h('span', { class: 'spacer' }), h('span', { class: 'pill ' + (i === 0 ? 'r' : i < 3 ? 'o' : '') }, counts[l.id] + '×')),
-          h('div', { class: 'bar', style: { margin: '5px 0' } }, h('i', { style: { width: (100 * counts[l.id] / max) + '%', background: i === 0 ? 'var(--red)' : i < 3 ? 'var(--orange)' : 'var(--green)' } })));
+          h('div', { class: 'bar', style: { margin: '5px 0' } }, h('i', { style: { width: (100 * counts[l.id] / max) + '%', background: i === 0 ? 'var(--red)' : i < 3 ? 'var(--orange)' : 'var(--good)' } })));
         if (i < 3) { const fix = h('div', { class: 'small' }, 'Train it: '); l.fix.forEach(([href, label], k) => { if (k) fix.append(' · '); fix.append(h('a', { href }, label)); }); row.append(fix); }
         card.append(row);
       });

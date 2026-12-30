@@ -36,6 +36,7 @@ games from chess.com's public API.
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
 | **My Mistakes** | Made from your Šah trener analysis of every move of your games: your own blunders as puzzles (spaced repetition, Stockfish accepts any equally good move), grouped by type of mistake and by opening; the opening moves you keep getting wrong; mistake types per 10 games, one focus for the next 10, and habit numbers (after a loss, first game, fast moves, mistakes while winning). |
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
+| **Settings** | Accent color, light or dark mode, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
 
 ## Where the teaching comes from

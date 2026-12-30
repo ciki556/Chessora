@@ -104,7 +104,7 @@ export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot 
       add('path', { d: `M${c} ${c - .72}V${c}H${c + .5}`, fill: 'none', stroke: ink, 'stroke-width': .13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     } else if (icon === 'book') {
       const page = 'M2.5 1.45C2 1.05 1.3 .95 .6 1.05V3.75C1.3 3.65 2 3.75 2.5 4.15Z';
-      add('path', { d: 'M.4 1.3H4.6V4.1C3.7 3.95 3 4.05 2.5 4.45C2 4.05 1.3 3.95 .4 4.1Z', fill: '#2f8273', stroke: ink, 'stroke-width': .1, 'stroke-linejoin': 'round' });
+      add('path', { d: 'M.4 1.3H4.6V4.1C3.7 3.95 3 4.05 2.5 4.45C2 4.05 1.3 3.95 .4 4.1Z', style: 'fill:var(--accent)', stroke: ink, 'stroke-width': .1, 'stroke-linejoin': 'round' });
       for (const t of ['', 'translate(5 0) scale(-1 1)']) add('path', { d: page, transform: t, fill: '#fffdf7', stroke: ink, 'stroke-width': .09, 'stroke-linejoin': 'round' });
       for (const y of [1.65, 2.1, 2.55, 3]) add('path', { d: `M.95 ${y}Q1.6 ${y - .06} 2.15 ${y + .2}`, fill: 'none', stroke: '#a79c88', 'stroke-width': .1, 'stroke-linecap': 'round' });
       add('image', { href: pieceImg('w', 'n'), x: 2.75, y: 1.45, width: 1.4, height: 1.4 });

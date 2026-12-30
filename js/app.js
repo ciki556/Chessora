@@ -1,6 +1,7 @@
 // App shell: sidebar navigation + hash router. Each page lives in js/views/*.js.
 import { h, esc } from './util.js';
 import { store, streak } from './store.js';
+import { theme, setTheme } from './look.js';
 
 const NAV = [
   { sec: 'Learn' },
@@ -19,6 +20,7 @@ const NAV = [
   { path: 'mistakes', label: 'My Mistakes', icon: 'bQ' },
   { path: 'games', label: 'My Games', icon: 'wR' },
   { path: 'sources', label: 'Sources', icon: 'bR' },
+  { path: 'settings', label: 'Settings', icon: 'bK' },
 ];
 
 const routes = {
@@ -38,6 +40,7 @@ const routes = {
   signup: () => import('./views/signup.js'),
   games: () => import('./views/games.js'),
   sources: () => import('./views/sources.js'),
+  settings: () => import('./views/settings.js'),
 };
 
 const main = document.getElementById('main');
@@ -92,7 +95,7 @@ window.addEventListener('hashchange', route);
 store.onChange(() => drawNav((location.hash.replace(/^#\/?/, '').split('/')[0]) || ''));
 
 // ---- phone menu: a button in the bottom left corner opens a full-screen list, Home nearest the thumb
-const MENU = [['sources', 'Sources'], ['profile', 'Profile'], ['games', 'My games'], ['mistakes', 'Mistakes'], ['vision', 'Vision'], ['spar', 'Sparring'],
+const MENU = [['settings', 'Settings'], ['sources', 'Sources'], ['profile', 'Profile'], ['games', 'My games'], ['mistakes', 'Mistakes'], ['vision', 'Vision'], ['spar', 'Sparring'],
   ['endgames', 'Endgames'], ['safety', 'Blunder check'], ['calc', 'Gym'], ['puzzles', 'Puzzles'], ['openings', 'Openings'], ['book', 'Book'], ['', 'Home']];
 const menu = document.getElementById('menu'), fab = document.getElementById('fab');
 function drawMenu() {
@@ -127,20 +130,16 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preven
 
 document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green');
 store.onChange(() => document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green'));
-// light / dark mode: light unless the visitor chose dark
-const themeBtn = document.getElementById('themeBtn'), menuTheme = document.getElementById('menuTheme');
-function setTheme(t) {
-  document.documentElement.dataset.theme = t;
-  themeBtn.textContent = menuTheme.textContent = t === 'light' ? '☾  Dark mode' : '☀  Light mode';
-  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#e2d9c8' : '#14171d';
-  themeBtn.title = `Switch to ${t === 'light' ? 'dark' : 'light'} mode`;
+// light / dark mode buttons (sidebar and phone menu); accent colour and the rest are on the Settings page
+const themeBtns = ['themeBtn', 'menuTheme'].map(id => document.getElementById(id));
+function drawTheme() {
+  const light = theme() === 'light';
+  for (const b of themeBtns) { b.textContent = light ? '☾  Dark mode' : '☀  Light mode'; b.title = `Switch to ${light ? 'dark' : 'light'} mode`; }
+  document.querySelector('meta[name="theme-color"]').content = light ? '#e2d9c8' : '#14171d';
 }
-setTheme(document.documentElement.dataset.theme || 'light');
-for (const b of [themeBtn, menuTheme]) b.addEventListener('click', () => {
-  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  try { localStorage.setItem('p1300.theme', t); } catch { /* private mode */ }
-  setTheme(t);
-});
+for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
+window.addEventListener('p1300-look', drawTheme);
+drawTheme();
 route();
 
 // ---- accounts: restore the session on load, follow log-in / log-out, save progress now and then
