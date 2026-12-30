@@ -9,10 +9,11 @@ import { mascot } from '../mascot.js';
 import { linkedUser } from '../me.js';
 import { recentGames } from '../chesscom.js';
 import { play } from '../analyze.js';
-import { DEPTH, MOVETIME, KINDS, KEY, BAD, VAL, readPgn, evaluate, derive, classify, terminal, packLines, evalText, whiteWin, openingBook } from '../review/core.js';
-import { comment, retryComment, summary, mainMotif, sayable } from '../review/coach.js';
+import { DEEP, DEEPTIME, DEEPMAX, unsure, deepen, DEPTH, MOVETIME, KINDS, KEY, BAD, VAL, readPgn, evaluate, derive, classify, terminal, packLines, evalText, whiteWin, openingBook } from '../review/core.js';
+import { comment, retryComment, summary, turningPoints, lesson, sayable } from '../review/coach.js';
 import { saved, savedGame, saveGame, openReview } from '../review/saved.js';
 import { MOTIFS } from './mistakes.js';
+import { canSpeak, voiceOn, speak, hush, openVoice } from '../voice.js';
 
 const flipTurn = c => (c === 'w' ? 'b' : 'w');
 const turnOf = fen => fen.split(' ')[1];
@@ -23,23 +24,18 @@ const pct = x => (x == null ? '–' : x.toFixed(1));
 function talker({ size = 84 } = {}) {
   const k = mascot({ size }), head = h('div', { class: 'rv-say-h' }), body = h('div', { class: 'rv-say-t', 'aria-live': 'polite' }), actions = h('div', { class: 'rv-say-a' });
   const el = h('div', { class: 'rv-talk' }, h('div', { class: 'rv-bubble' }, head, body, actions), k.el);
-  const voiceOn = () => store.get('review.voice', false) && 'speechSynthesis' in window;
   return {
     el, actions, k,
-    hush() { if ('speechSynthesis' in window) speechSynthesis.cancel(); k.talk(0); },
+    hush() { hush(); k.talk(0); },
     say({ title = '', text = '', face = 'calm', kind = null, ev = '' }) {
       head.replaceChildren(...[kind && badge(kind), title && h('b', null, title), ev && h('span', { class: 'rv-ev' }, ev)].filter(Boolean));
       head.hidden = !title && !ev;
       body.innerHTML = text; body.scrollTop = 0;
       k.face(face);
-      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      hush();
       const words = sayable(`${title}. ${text}`);
       if (!voiceOn()) { k.talk(Math.min(2600, 300 + words.length * 22)); return; }
-      const u = new SpeechSynthesisUtterance(words);
-      u.lang = 'en-US'; u.rate = 1.05;
-      u.onstart = () => k.talk(Infinity);
-      u.onend = u.onerror = () => k.talk(0);
-      speechSynthesis.speak(u);
+      speak(words, { onStart: () => k.talk(Infinity), onEnd: () => k.talk(0) });
     },
   };
 }
@@ -153,10 +149,11 @@ async function game(main, id, fen) {
   const btn = (label, title, fn, cls = '') => h('button', { type: 'button', class: 'rv-b ' + cls, title, 'aria-label': title, onclick: fn }, label);
   const linesBtn = btn('Engine', 'Show the engine’s best lines', () => { store.set('review.lines', !store.get('review.lines', false)); live(); });
   const nav = h('div', { class: 'rv-nav' }, btn('⏮', 'First position', () => go(0)), btn('◀', 'Back one move', back), btn('▶', 'Forward one move', forward, 'main'), btn('⏭', 'Last position', () => go(last)), linesBtn);
-  const voice = btn('', 'Voice', () => { store.set('review.voice', !store.get('review.voice', false)); drawVoice(); if (store.get('review.voice', false)) show(); else knight.hush(); }, 'text');
-  const drawVoice = () => { const on = store.get('review.voice', false); voice.textContent = on ? 'Voice on' : 'Voice off'; voice.setAttribute('aria-pressed', String(on)); voice.title = on ? 'Turn the voice off' : 'Let the knight read its comments aloud'; voice.setAttribute('aria-label', voice.textContent); };
+  let sheet = null;
+  const voice = btn('', 'Voice', () => { knight.hush(); sheet = openVoice(drawVoice); }, 'text');
+  const drawVoice = () => { voice.textContent = voiceOn() ? 'Voice on' : 'Voice off'; voice.title = 'Choose the voice that reads the comments'; voice.setAttribute('aria-label', voice.textContent + '. Choose a voice'); };
   drawVoice();
-  if (!('speechSynthesis' in window)) voice.hidden = true;
+  if (!canSpeak) voice.hidden = true;
   const H = G.headers, title = free ? 'Analysis board' : `${H.White || 'White'} – ${H.Black || 'Black'}${result !== '*' ? `, ${result.replace('1/2-1/2', '½–½').replace('-', '–')}` : ''}`;
   main.append(h('div', { class: 'rv-page' },
     h('div', { class: 'rv-top' }, h('a', { class: 'tr-back', href: '#/review' }, '← Games'), h('span', { class: 'rv-title' }, title), voice, btn('⇅', 'Turn the board', () => { board.flip(); drawBars(); placeStamp(); drawEval(); }, 'text')),
@@ -208,16 +205,24 @@ async function game(main, id, fen) {
     if (mode === 'moves') board.enableMoves(chess, { color: 'both', onMove: userMove }); else board.disableMoves();
     const p = vm() ? vm().p : va ? null : r?.plies[ply - 1];
     mark(retry != null && !vm() ? null : p?.kind, m?.to);
+    drawArrows(p);
     drawBars(); drawEval(); markList();
     if (!quiet) talk();
     live();
+  }
+
+  /** After a bad move: red is the answer that punishes it, green the move that was better. */
+  function drawArrows(p) {
+    if (mode !== 'moves' || !p || retry != null || (va && va.kind !== 'own') || !(BAD.includes(p.kind) || p.kind === 'inaccuracy')) return;
+    const to = (u, color) => u && { from: u.slice(0, 2), to: u.slice(2, 4), color };
+    board.setArrows([to(p.b.pv[0], 'green'), p.kind !== 'inaccuracy' && to(p.a.pv[0], 'red')].filter(Boolean));
   }
 
   function talk() {
     if (mode === 'report') return report();
     if (mode !== 'moves') return;
     const act = (label, fn, sec = true) => h('button', { type: 'button', class: 'btn sm' + (sec ? ' sec' : ''), onclick: fn }, label);
-    const nextKey = r?.keys.find(i => i >= (retry ?? (va ? va.base : ply)) + (retry != null ? 1 : 0)), toKey = () => act('Next key moment', () => go(nextKey + 1), false);
+    const nextKey = r?.keys.find(i => i >= (retry ?? (va ? va.base : ply)) + (retry != null ? 1 : 0)), toKey = () => act([h('span', { class: 'wide' }, 'Next key moment'), h('span', { class: 'slim' }, 'Next key')], () => go(nextKey + 1), false);
     const evOf = p => evalText(p.a, turnOf(p.m.after));
     const A = [];
     const v = vm();
@@ -237,7 +242,7 @@ async function game(main, id, fen) {
     else {
       const x = r.plies[ply - 1], was = G.fens.slice(0, ply).map(f => eco.name(f)).filter(Boolean).at(-1), now = x.kind === 'book' ? eco.name(x.m.after) : null;
       knight.say({ ...comment(x, { me, prev: G.moves[ply - 2], opening: now !== was ? now : null }), kind: x.kind, ev: evOf(x) });
-      if ((BAD.includes(x.kind) || x.kind === 'inaccuracy') && x.b.pv[0]) { A.push(act('Try again', () => tryAgain(ply - 1)), act('Show best', () => showBest(ply - 1))); }
+      if ((BAD.includes(x.kind) || x.kind === 'inaccuracy') && x.b.pv[0]) { A.push(act('Retry', () => tryAgain(ply - 1)), act('Best', () => showBest(ply - 1))); if (x.a.pv.length > 1) A.push(act('Why?', () => showWhy(ply))); }
       if (nextKey != null) A.push(toKey()); else if (ply === last) A.push(act('Back to the report', () => { mode = 'report'; drawBody(); show(); }));
     }
     knight.actions.replaceChildren(...A);
@@ -251,6 +256,12 @@ async function game(main, id, fen) {
   function showBest(i) {
     ply = i;
     va = { base: i, i: 1, kind: 'best', moves: play(G.fens[i], r.plies[i].b.pv, 6).map(m => ({ m, p: null })) };
+    retry = null; judge(); show();
+  }
+  /** Play out what happens after the move on the board. */
+  function showWhy(i) {
+    ply = i;
+    va = { base: i, i: 1, kind: 'why', moves: play(G.fens[i], evs[i].pv, 6).map(m => ({ m, p: null })) };
     retry = null; judge(); show();
   }
   function userMove(m) {
@@ -277,6 +288,7 @@ async function game(main, id, fen) {
     }
     if (dead || va !== line || line.i !== upto) return;
     mark(line.moves[upto - 1].p.kind, line.moves[upto - 1].m.to);
+    drawArrows(line.moves[upto - 1].p);
     drawEval(); markList(); talk();
   }
 
@@ -310,7 +322,7 @@ async function game(main, id, fen) {
   let gr = null, cells = [];
   const phaseNames = [['opening', 'Opening'], ['middlegame', 'Middlegame'], ['endgame', 'Endgame']];
   function report() {
-    const s = summary(r, { me, result }), motif = me && MOTIFS[mainMotif(r, me)];
+    const s = summary(r, { me, result }), motif = me && MOTIFS[lesson(r, me)?.motif];
     knight.say(s);
     knight.actions.replaceChildren(h('button', { type: 'button', class: 'btn', onclick: () => { touchToday('review'); if (rec.url) store.update('reviewed', x => ({ ...(x || {}), [rec.url]: 1 }), {}); go(0); } }, 'Start review'),
       motif ? h('a', { class: 'btn sec', href: '#/book/' + motif[2], title: `Most of what you lost here: ${motif[0].toLowerCase()}` }, `Read: ${motif[3]}`) : '');
@@ -323,6 +335,14 @@ async function game(main, id, fen) {
     if (mode === 'report') {
       const cols = me === 'b' ? ['b', 'w'] : ['w', 'b'], nm = c => (me ? (c === me ? 'You' : 'Opponent') : H[c === 'w' ? 'White' : 'Black'] || (c === 'w' ? 'White' : 'Black'));
       const row = (label, f, cls = '') => h('tr', { class: cls }, h('th', { scope: 'row' }, label), cols.map(c => h('td', null, f(c))));
+      const turns = turningPoints(r, me), L = me && lesson(r, me);
+      if (turns.length) body.append(h('section', { class: 'rv-card' }, h('h3', null, 'Turning points'), turns.map(t => h('button', { type: 'button', class: 'rv-turn', onclick: () => { go(t.i + 1); window.scrollTo({ top: 0 }); } },
+        badge(t.kind), h('b', null, `${moveNo(t.m)} ${t.m.san}`), h('span', { class: 'muted rv-n' }, me ? (t.m.color === me ? 'You' : 'Opponent') : t.m.color === 'w' ? 'White' : 'Black'), h('span', { class: 'rv-swing' }, `${t.from}% → ${t.to}%`))),
+        h('p', { class: 'small dim' }, me ? 'Your winning chance before and after the move.' : 'Winning chance of the player who moved.')));
+      if (L && MOTIFS[L.motif]) body.append(h('section', { class: 'rv-card' }, h('h3', null, 'Work on this'),
+        h('p', null, h('b', null, MOTIFS[L.motif][0]), `${L.of === 1 ? ', in your one serious mistake' : `, in ${L.n} of your ${L.of} serious mistakes`}. ${MOTIFS[L.motif][1]}`),
+        L.fast ? h('p', null, `${L.of === 1 ? 'You played it' : `You played ${L.fast} of the ${L.of}`} in ${L.fastSecs} seconds or less with plenty of time left. Slow down when something can be taken.`) : null,
+        h('a', { href: '#/mistakes' }, 'Train on your own mistakes')));
       body.append(h('table', { class: 'rv-table' }, h('thead', null, h('tr', null, h('td'), cols.map(c => h('th', { scope: 'col' }, h('span', { class: 'rv-n' }, nm(c)))))),
         h('tbody', null, row('Accuracy', c => h('span', { class: 'rv-acc' }, pct(r[c].acc)), 'big'),
           Object.keys(KINDS).filter(k => k !== 'forced').map(k => row([badge(k), KINDS[k].name], c => r[c].count[k] || 0, (r.w.count[k] || r.b.count[k]) ? '' : 'none')),
@@ -354,7 +374,7 @@ async function game(main, id, fen) {
     cells.forEach((c, i) => c.classList.toggle('on', !va && i === at - 1));
     let el = cells[at - 1];
     if (va?.moves.length) {
-      el = h('div', { class: 'rv-va' }, h('span', { class: 'dim' }, va.kind === 'best' ? 'Best: ' : free ? '' : 'Your line: '), va.moves.map((x, k) => [
+      el = h('div', { class: 'rv-va' }, h('span', { class: 'dim' }, va.kind === 'best' ? 'Best: ' : va.kind === 'why' ? 'What follows: ' : free ? '' : 'Your line: '), va.moves.map((x, k) => [
         !k || x.m.color === 'w' ? h('span', { class: 'dim' }, moveNo(x.m) + ' ') : null,
         h('button', { type: 'button', class: 'mv' + (k === va.i - 1 ? ' on' : ''), onclick: () => { va.i = k + 1; judge(); show(); } }, x.m.san, x.p && KEY.concat('inaccuracy').includes(x.p.kind) ? badge(x.p.kind) : null), ' ']));
       const after = cells[at] || cells[at - 1];                       // under the row of the move it replaces
@@ -389,15 +409,27 @@ async function game(main, id, fen) {
       if (!got) return;
       evs = got;
     }
+    if (unsure(G, evs, eco).length && !rec.deep) {
+      if (!body.querySelector('.bar')) { drawBody(); show({ quiet: true }); body.append(h('div', { class: 'bar' }, h('i', { style: { width: '0%' } }))); }
+      knight.say({ title: 'Now a closer look…', text: 'I am checking the moments that mattered again, more deeply.', face: 'think' });
+      knight.k.talk(0);
+      const bar = body.querySelector('.bar i'), total = Math.min(DEEPMAX, unsure(G, evs, eco).length);
+      bar.style.width = '0%';
+      const deepSearch = f => getEngine().search(f, { depth: DEEP, movetime: DEEPTIME, multipv: 2 }).then(x => x.lines);
+      if (!await deepen(G, evs, eco, deepSearch, { stop: () => dead, onStep: (n, i) => {
+        bar.style.width = Math.min(100, (100 * n) / total) + '%';
+        ply = i; board.setPosition(G.fens[i], { lastMove: i ? [G.moves[i - 1].from, G.moves[i - 1].to] : null }); drawBars(); drawEval();
+      } })) return;
+    }
     r = derive(G, evs, eco);
-    rec = { ...rec, evs, acc: { w: r.w.acc ?? 0, b: r.b.acc ?? 0 } };
+    rec = { ...rec, evs, deep: 1, acc: { w: r.w.acc ?? 0, b: r.b.acc ?? 0 } };
     saveGame(rec);
     mode = 'report'; ply = last;
     drawBody(); show();
   }
   run().catch(e => { if (dead) return; console.error(e); knight.say({ title: 'Something went wrong', text: 'The chess engine did not answer. Reload the page to try again.', face: 'worried' }); toast(String(e.message || e)); });
 
-  return () => { dead = true; knight.hush(); if (living) getEngine().stop(); document.removeEventListener('keydown', onKey); document.body.classList.remove('focus'); };
+  return () => { dead = true; sheet?.close(); knight.hush(); if (living) getEngine().stop(); document.removeEventListener('keydown', onKey); document.body.classList.remove('focus'); };
 }
 
 export async function render(main, args) {

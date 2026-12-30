@@ -948,8 +948,17 @@ html[data-theme="dark"] :is(.seg, .tabs) button.on, html[data-theme="dark"] .sec
   .rv-panel { flex: none; width: 100%; max-width: 640px; height: auto; min-height: 0; padding-bottom: 118px; }
   .rv-panel .mascot { --ms: 58px !important; } .rv-panel .rv-talk { gap: 14px; } .rv-panel .rv-bubble { padding: 9px 12px; min-height: 100px; } .rv-panel .rv-say-t { font-size: .88rem; line-height: 1.36; max-height: 5.5em; }
   /* the knight's buttons sit right above the arrows, so they never move or hide */
-  .rv-panel .rv-say-a { position: fixed; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); z-index: 30; flex-wrap: nowrap; margin: 0; padding: 8px 12px 0; background: var(--focus-bg); }
+  .rv-panel .rv-say-a { position: fixed; left: 0; right: 0; bottom: calc(60px + env(safe-area-inset-bottom)); z-index: 30; flex-wrap: nowrap; margin: 0; padding: 8px 12px 0; background: var(--focus-bg); }
   .rv-panel .rv-say-a .btn { display: block; flex: 0 1 auto; min-width: 0; min-height: 42px; padding: 8px 13px; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rv-panel .rv-say-a .btn:not(.sec) { flex-shrink: 0; }
   .rv-body { overflow: visible; } .rv-moves { max-height: 300px; }
   .rv-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--focus-bg); }
 }
+
+/* choosing the knight's voice, and the extra cards of the game report */
+.voice { display: grid; gap: 10px; } .voice .label { margin-top: 6px; } .voice p { margin: 0; } .voice > .btn { justify-self: start; }
+.voice-list { max-height: 290px; overflow-y: auto; border-radius: 12px; background: var(--card-2); overscroll-behavior: contain; }
+.voice-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 14px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .voice-row:first-child { border-top: 0; }
+.voice-row b { flex: 1; min-width: 0; font-weight: 620; } .voice-play { color: var(--muted); font-size: .8rem; } .voice-row[aria-pressed="true"] { background: var(--accent); color: #fff; } .voice-row[aria-pressed="true"] :is(.muted, .voice-play) { color: inherit; }
+.rv-card { background: var(--card); border-radius: 14px; padding: 12px 14px; } .rv-card h3 { margin: 0 0 6px; font-size: 1.02rem; } .rv-card p { margin: 0 0 8px; font-size: .92rem; } .rv-card p.small { margin: 6px 0 0; font-size: .8rem; }
+.rv-turn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: .94rem; text-align: left; cursor: pointer; } h3 + .rv-turn { border-top: 0; } .rv-turn .rv-n { flex: 1; } .rv-swing { font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .rv-say-a .wide { display: none; } .rv-say-a .slim { display: inline; } .rv-nav .rv-b { padding: 0 4px; } }

@@ -163,8 +163,42 @@ export async function evaluate(fens, search, { onEval, stop = () => false, evs =
   return evs;
 }
 
+export const DEEP = 20, DEEPTIME = 2000, DEEPMAX = 14;
+/** Positions around the moves that got a serious label and were only looked at quickly, the biggest swings first. */
+export function unsure(G, evs, book) {
+  const out = new Set(), { plies } = derive(G, evs, book);
+  for (const p of plies.filter(p => p.lost >= 4 || KEY.includes(p.kind)).sort((x, y) => y.lost - x.lost)) for (const i of [p.i, p.i + 1]) if (!evs[i].deep && evs[i].pv.length) out.add(i);
+  return [...out];
+}
+/**
+ * A second, deeper look at the moves that matter, so a label does not hang on a quick guess. Changes `evs`.
+ * search(fen) -> engine lines. Returns false when stopped.
+ */
+export async function deepen(G, evs, book, search, { onStep, stop = () => false } = {}) {
+  let n = 0;
+  for (let round = 0; round < 2; round++) {                             // a deeper score can put the move next to it in doubt
+    const todo = unsure(G, evs, book).slice(0, DEEPMAX - n);
+    for (const i of todo) {
+      const e = packLines(await search(G.fens[i]));
+      if (stop()) return false;
+      if (e.pv.length) evs[i] = { ...e, deep: 1 };
+      onStep?.(++n, i);
+    }
+  }
+  return true;
+}
+
+/** Seconds spent on each move and left after it, or null: daily games and games without clock times. */
+export function thinking({ moves, clk, headers }) {
+  const tc = headers.TimeControl || '';
+  if (tc.includes('/') || clk.length < moves.length) return moves.map(() => null);
+  const inc = Number(tc.split('+')[1] || 0);
+  return moves.map((m, i) => (i < 2 ? null : { spent: Math.max(0, clk[i - 2] - clk[i] + inc), left: clk[i] }));
+}
+
 /** Labels, accuracy and phases from the evaluations. */
-export function derive({ moves, fens }, evs, book) {
+export function derive({ moves, fens, clk = [], headers = {} }, evs, book) {
+  const time = thinking({ moves, clk, headers });
   const wins = fens.map((f, i) => whiteWin(evs[i], f.split(' ')[1]));
   const plies = [];
   let opening = null, phase = 'opening', inBook = true;
@@ -173,7 +207,7 @@ export function derive({ moves, fens }, evs, book) {
     if (inBook) opening = book.name(m.after) || opening;
     phase = phaseOf(m.before, phase);
     const p = plies[i - 1];
-    plies.push({ m, i, phase, b: evs[i], a: evs[i + 1], ...classify({ m, b: evs[i], a: evs[i + 1], prev: p?.m, prevLost: p?.lost || 0, inBook }) });
+    plies.push({ m, i, phase, time: time[i], b: evs[i], a: evs[i + 1], ...classify({ m, b: evs[i], a: evs[i + 1], prev: p?.m, prevLost: p?.lost || 0, inBook }) });
   });
   const side = c => {
     const mine = plies.filter(p => p.m.color === c), count = {};

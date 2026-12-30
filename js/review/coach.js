@@ -105,6 +105,16 @@ function trouble(p, me) {
 }
 
 const pickBy = (i, a) => a[i % a.length];
+const secs = s => (s < 1 ? 'less than a second' : plural(Math.round(s), 'second'));
+const clockText = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const FAST = 5;
+const rushed = p => p.time && p.time.spent <= FAST && p.time.left >= 60;
+/** What the clock says about a bad move. */
+function hurry(p, us) {
+  if (!p.time) return '';
+  if (p.time.left < 20) return `${Up(us.s)} had only ${secs(p.time.left)} left on the clock.`;
+  return rushed(p) ? `${Up(us.s)} played it in ${secs(p.time.spent)}, with ${clockText(p.time.left)} still on the clock.` : '';
+}
 
 /**
  * The knight's comment on one labelled move (core.derive). me: 'w' | 'b' | null.
@@ -126,6 +136,7 @@ export function comment(p, { me = null, prev = null, opening = null } = {}) {
       const why = facts(best, prev, p.phase === 'endgame')[0];
       if (!out.join(' ').includes(b_(best.san))) out.push(`Better was ${b_(best.san)}.${why ? ' ' + why : ''}`);
     }
+    if (kind !== 'inaccuracy') out.push(hurry(p, us));
   } else if (f[0] === 'It is checkmate.') { face = mine ? 'happy' : 'worried'; out.push(mine && me ? 'Checkmate! That is how you finish a game.' : 'Checkmate. The game is over.'); }
   else if (kind === 'brilliant') {
     face = 'wow';
@@ -171,6 +182,22 @@ export function summary(r, { me, result }) {
   else if (mine.length > 5) out.push(me ? 'You made no serious mistakes.' : 'Neither side made a serious mistake.');
   return { text: out.join(' ').trim(), face: face.v };
 }
+
+/** The moves that changed the game most, in game order: [{ i, m, kind, from, to }], winning chances for `me` (or for the player who moved). */
+export function turningPoints(r, me, max = 4) {
+  return r.plies.filter(p => BAD.includes(p.kind)).sort((x, y) => y.lost - x.lost).slice(0, max).sort((x, y) => x.i - y.i).map(p => {
+    const flip = me && p.m.color !== me;
+    return { i: p.i, m: p.m, kind: p.kind, from: Math.round(flip ? 100 - p.wb : p.wb), to: Math.round(flip ? 100 - p.wa : p.wa) };
+  });
+}
+/** What the reader should work on after this game: { motif, n, of, fast }, or null without serious mistakes. */
+export function lesson(r, me) {
+  const bad = r.plies.filter(p => p.m.color === me && BAD.includes(p.kind));
+  if (!bad.length) return null;
+  const motif = mainMotif(r, me);
+  return { motif, of: bad.length, n: bad.filter(p => kindOf(p) === motif).length, fast: bad.filter(rushed).length, fastSecs: FAST };
+}
+const kindOf = p => (p.a.pv.length && p.b.pv.length ? motifOf({ fen: p.m.before, playedUci: p.uci, before: p.b, after: p.a }) : null);
 
 /** The kind of mistake the reader made most in this game (a key of MOTIFS), or null. */
 export function mainMotif(r, me) {

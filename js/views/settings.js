@@ -3,11 +3,13 @@ import { h, setPieceSet } from '../util.js';
 import { store } from '../store.js';
 import { ACCENTS, accent, setAccent, theme, setTheme } from '../look.js';
 import { picture, PICTURES } from '../pictures.js';
+import { voicePanel } from '../voice.js';
 
 export function render(main) {
   const list = h('div', { class: 'set-list' }), prev = h('div', { class: 'card set-prev' });
   main.append(h('div', { class: 'wrap' }, h('h1', null, 'Settings'), h('div', { class: 'set-grid' }, list, prev)));
 
+  const voice = voicePanel();
   const choice = (options, current, pick) => h('div', { class: 'choice' }, options.map(([v, label, mark]) =>
     h('button', { type: 'button', 'aria-pressed': String(v === current), onclick: () => pick(v) }, mark || null, label)));
   const squares = (a, b) => h('span', { class: 'sqs', style: { '--a': a, '--b': b } });
@@ -20,11 +22,12 @@ export function render(main) {
         h('button', { type: 'button', class: 'swatch', 'data-accent': id, 'aria-pressed': String(id === accent()), onclick: () => setAccent(id) }, h('i'), name)))),
       h('section', { class: 'card' }, h('h2', null, 'Mode'), choice([['light', '☀ Light'], ['dark', '☾ Dark']], theme(), setTheme)),
       h('section', { class: 'card' }, h('h2', null, 'Board'), choice([['brown', 'Brown', squares('#edd6b0', '#b88762')], ['green', 'Green', squares('#ebecd0', '#739552')]], board, v => { store.set('boardTheme', v); draw(); })),
-      h('section', { class: 'card' }, h('h2', null, 'Pieces'), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })));
+      h('section', { class: 'card' }, h('h2', null, 'Pieces'), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })),
+      h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review.'), voice.el));
     prev.replaceChildren(picture(PICTURES.fork, 'Preview'), h('div', { class: 'bar', style: { marginTop: '12px' } }, h('i', { style: { width: '60%' } })),
       h('div', { class: 'row' }, h('b', null, 'Preview'), h('span', { class: 'btn sm' }, 'Button')));
   }
   window.addEventListener('p1300-look', draw);
   draw();
-  return () => window.removeEventListener('p1300-look', draw);
+  return () => { window.removeEventListener('p1300-look', draw); voice.off(); };
 }
