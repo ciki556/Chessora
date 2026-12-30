@@ -2,7 +2,7 @@
 // and speed, each with its own rating, plus a 25-minute daily session and a progress dashboard.
 // Modules live in js/calc/; ratings and history in js/calc/rating.js (localStorage, like the rest of the site).
 import { h } from '../util.js';
-import { store, streak } from '../store.js';
+import { store, streak, dayKey } from '../store.js';
 import { PICTURES, picCard } from '../pictures.js';
 import { CATS, rating, played, overall, history, ratingOn, daysAgo, START } from '../calc/rating.js';
 
@@ -157,8 +157,8 @@ function change(key) {
 function calcStreak() {
   const days = store.get('days', {});
   let n = 0; const d = new Date();
-  if (!days[d.toISOString().slice(0, 10)]?.calc) d.setDate(d.getDate() - 1);
-  while (days[d.toISOString().slice(0, 10)]?.calc) { n++; d.setDate(d.getDate() - 1); }
+  if (!days[dayKey(d)]?.calc) d.setDate(d.getDate() - 1);
+  while (days[dayKey(d)]?.calc) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 

@@ -33,16 +33,21 @@ export const store = {
   reset() { state = {}; write(); },
 };
 
-// One line per day the site was used, for the streak on the home page.
+/** The user's own calendar day, YYYY-MM-DD (not UTC: training after midnight belongs to the new day). */
+export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// One entry per day something was finished: the streak (js/streak.js) and the ticks on the home page.
 export function touchToday(kind) {
-  const day = new Date().toISOString().slice(0, 10);
+  const day = dayKey(), first = !store.get('days', {})[day];
   store.update(`days.${day}.${kind}`, n => (n || 0) + 1, 0);
+  if (first) window.dispatchEvent(new Event('p1300-streak'));
 }
 export function streak() {
   const days = store.get('days', {});
   let n = 0;
   const d = new Date();
-  if (!days[d.toISOString().slice(0, 10)]) d.setDate(d.getDate() - 1);
-  while (days[d.toISOString().slice(0, 10)]) { n++; d.setDate(d.getDate() - 1); }
+  d.setHours(12, 0, 0, 0);
+  if (!days[dayKey(d)]) d.setDate(d.getDate() - 1);
+  while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }

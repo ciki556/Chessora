@@ -2,6 +2,7 @@
 import { h, esc } from './util.js';
 import { store, streak } from './store.js';
 import { theme, setTheme } from './look.js';
+import { flame, doneOn, celebrate } from './streak.js';
 
 const NAV = [
   { sec: 'Learn' },
@@ -17,6 +18,7 @@ const NAV = [
   { path: 'spar', label: 'Sparring', icon: 'bN' },
   { sec: 'Review' },
   { path: 'profile', label: 'Profile', icon: 'wK' },
+  { path: 'streak', label: 'Streak', flame: true },
   { path: 'mistakes', label: 'My Mistakes', icon: 'bQ' },
   { path: 'games', label: 'My Games', icon: 'wR' },
   { path: 'sources', label: 'Sources', icon: 'bR' },
@@ -36,6 +38,7 @@ const routes = {
   spar: () => import('./views/spar.js'),
   mistakes: () => import('./views/mistakes.js'),
   profile: () => import('./views/profile.js'),
+  streak: () => import('./views/streak.js'),
   login: () => import('./views/login.js'),
   signup: () => import('./views/signup.js'),
   games: () => import('./views/games.js'),
@@ -53,9 +56,12 @@ function drawNav(active) {
   for (const it of NAV) {
     if (it.sec) { nav.append(h('div', { class: 'sec' }, it.sec)); continue; }
     nav.append(h('a', { href: '#/' + it.path, class: it.path === active ? 'on' : '' },
-      h('img', { src: `img/pieces/${it.icon}.svg`, alt: '' }), it.label));
+      it.flame ? flame(doneOn(new Date())) : h('img', { src: `img/pieces/${it.icon}.svg`, alt: '' }), it.label));
   }
   const s = streak();
+  const chip = document.getElementById('topStreak');
+  chip.replaceChildren(flame(doneOn(new Date())), String(s));
+  chip.setAttribute('aria-label', `${s} day streak`);
   const acct = store.get('acct.user', null);
   document.getElementById('sideFoot').innerHTML =
     `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> chapters read<br>` +
@@ -72,6 +78,7 @@ async function route() {
   toggleMenu(false);
   try { cleanup?.(); } catch { /* ignore */ }
   cleanup = null;
+  document.getElementById('topTitle').textContent = '';
   main.innerHTML = '<div class="loading">Loading…</div>';
   window.scrollTo(0, 0);
   try {
@@ -111,7 +118,7 @@ const ICONS = {
 const icon = name => h('span', { class: 'mi', 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>` });
 const MENU = [
   { label: 'Settings', icon: 'sliders', pages: [['settings', 'Settings']] },
-  { label: 'Profile', icon: 'person', pages: [['profile', 'Profile'], ['mistakes', 'Mistakes'], ['games', 'My games']] },
+  { label: 'Profile', icon: 'person', pages: [['profile', 'Profile'], ['streak', 'Streak'], ['mistakes', 'Mistakes'], ['games', 'My games']] },
   { label: 'Training', icon: 'target', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['spar', 'Sparring']] },
   { label: 'Puzzles', icon: 'puzzle', pages: [['puzzles', 'Puzzles']] },
   { label: 'Openings', icon: 'rook', pages: [['openings', 'Openings']] },
@@ -137,8 +144,6 @@ function drawMenu() {
   const acct = document.getElementById('menuAcct'), inn = store.get('acct.user', null);
   acct.replaceChildren(icon(inn ? 'person' : 'login'), inn ? 'Account' : 'Log in');
   acct.href = inn ? '#/profile' : '#/login';
-  const it = NAV.find(n => n.path === active);
-  document.getElementById('topTitle').textContent = it && it.path ? it.label : '';
 }
 function toggleMenu(open = !document.body.classList.contains('menu-open')) {
   if (open) drawMenu();
@@ -168,12 +173,12 @@ const themeBtns = ['themeBtn', 'menuTheme'].map(id => document.getElementById(id
 function drawTheme() {
   const light = theme() === 'light';
   for (const b of themeBtns) { b.textContent = light ? '☾  Dark mode' : '☀  Light mode'; b.title = `Switch to ${light ? 'dark' : 'light'} mode`; }
-  // the strip behind the phone's clock: like the top bar, or like the menu while it is open
-  const open = document.body.classList.contains('menu-open');
-  document.querySelector('meta[name="theme-color"]').content = light ? (open ? '#ece6da' : '#e2d9c8') : (open ? '#1b1f27' : '#14171d');
+  // the strip behind the phone's clock matches the page
+  document.querySelector('meta[name="theme-color"]').content = light ? '#f5f1e8' : '#1b1f27';
 }
 for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
 window.addEventListener('p1300-look', drawTheme);
+window.addEventListener('p1300-streak', celebrate);
 drawTheme();
 route();
 

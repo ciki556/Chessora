@@ -1,8 +1,11 @@
-// Profile: your account, the chess.com account linked to it, and "what your own games say" computed from
-// that account's public games. Needs Supabase (js/config.js); see supabase/README.md.
+// Profile: the chess.com and Lichess accounts you link, and "what your own games say" computed from the chess.com
+// games. With Supabase (js/config.js, supabase/README.md) the links belong to your site account; until accounts
+// are switched on they are kept in this browser.
 import { h } from '../util.js';
 import { store } from '../store.js';
-import { configured, client, currentUser, getProfile, updateProfile, verifyChesscom, logOut, pushProgress, pullProgress, acceptProgress, lastSync } from '../auth.js';
+import * as lichess from '../lichess.js';
+import { flame, streakInfo, days } from '../streak.js';
+import { configured, client, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut, pushProgress, pullProgress, acceptProgress, lastSync } from '../auth.js';
 import { player, gameStats } from '../chesscom.js';
 
 const STALE_MS = 12 * 3600 * 1000;   // recompute the game facts after 12 hours
@@ -32,99 +35,138 @@ export function gamesSaySection(st, { onRefresh } = {}) {
   return sec;
 }
 
+const CC = { name: 'chess.com', field: 'chesscom_username', player, ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i, what: 'Shows your ratings and what your own games say.' };
+const LI = { name: 'Lichess', field: 'lichess_username', player: lichess.player, ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i, what: 'Shows your Lichess ratings and puzzle rating.' };
+
 function signedOut(wrap) {
   wrap.append(h('div', { class: 'card auth-cta' },
     h('h1', null, 'Your profile'),
-    h('p', { class: 'muted' }, 'Create a free account to link your chess.com account. Your profile then shows what your own games say — how much clock you leave unused, how early your losses happen, the won games you let slip — and your training progress follows you to every device.'),
+    h('p', { class: 'muted' }, 'Create a free account to link your chess.com and Lichess accounts. Your profile then shows what your own games say — how much clock you leave unused, how early your losses happen, the won games you let slip — and your training progress follows you to every device.'),
     h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/signup' }, 'Sign up'), h('a', { class: 'btn sec', href: '#/login' }, 'Log in'))));
 }
 
 export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
-  if (!configured()) {
-    wrap.append(h('div', { class: 'card' }, h('h1', null, 'Your profile'),
-      h('p', { class: 'muted' }, 'Accounts are not set up yet: the Supabase URL and key still need to go into js/config.js (see supabase/README.md).')));
-    return;
+  const local = !configured();   // no accounts on this site yet: keep the links in this browser
+  let user = null, prof;
+  const updateProfile = async fields => {
+    if (!local) return updateRow(fields);
+    const next = { ...store.get('localProf', {}), ...fields };
+    if ('chesscom_username' in fields) { next.stats = null; next.stats_at = null; }
+    store.set('localProf', next);
+    return next;
+  };
+  if (local) prof = store.get('localProf', {});
+  else {
+    wrap.append(h('div', { class: 'loading' }, 'Loading your profile…'));
+    await client();
+    user = await currentUser();
+    wrap.textContent = '';
+    if (!user) return signedOut(wrap);
+    try { prof = await getProfile(); } catch (e) { wrap.append(h('div', { class: 'card' }, h('p', null, e.message))); return; }
+    if (!prof) { wrap.append(h('div', { class: 'card' }, h('p', null, 'Your profile row is missing. Run supabase/schema.sql in the Supabase SQL editor, then sign up again.'))); return; }
+    // accounts linked in this browser before signing up move to the new profile
+    const old = store.get('localProf', null);
+    if (old && !prof.chesscom_username && !prof.lichess_username && (old.chesscom_username || old.lichess_username)) {
+      try { prof = await updateProfile({ chesscom_username: old.chesscom_username || null, lichess_username: old.lichess_username || null }); store.set('localProf', null); } catch { /* they can be linked by hand */ }
+    }
   }
-  wrap.append(h('div', { class: 'loading' }, 'Loading your profile…'));
-  await client();
-  const user = await currentUser();
-  wrap.textContent = '';
-  if (!user) return signedOut(wrap);
-  let prof;
-  try { prof = await getProfile(); } catch (e) { wrap.append(h('div', { class: 'card' }, h('p', null, e.message))); return; }
-  if (!prof) { wrap.append(h('div', { class: 'card' }, h('p', null, 'Your profile row is missing. Run supabase/schema.sql in the Supabase SQL editor, then sign up again.'))); return; }
 
-  // ---------------------------------------------------------------- account header
-  const nameEl = h('h1', { style: { margin: 0 } }, prof.display_name || user.email.split('@')[0]);
-  const editName = h('button', { class: 'btn ghost sm', title: 'Change your name' }, '✎');
+  // ---------------------------------------------------------------- header
+  const shown = () => prof.display_name || (user ? user.email.split('@')[0] : prof.chesscom_username || prof.lichess_username || 'Your profile');
+  const nameEl = h('h1', { style: { margin: 0 } }, shown());
+  const editName = h('button', { class: 'btn ghost sm', title: 'Change your name', 'aria-label': 'Change your name' }, '✎');
   editName.addEventListener('click', async () => {
     const v = prompt('Your name on this site', prof.display_name || '');
     if (v == null) return;
     prof = await updateProfile({ display_name: v.trim().slice(0, 40) || null });
-    nameEl.textContent = prof.display_name || user.email.split('@')[0];
+    nameEl.textContent = shown();
   });
-  const out = h('button', { class: 'btn sec sm' }, 'Log out');
-  out.addEventListener('click', async () => { await logOut(); location.hash = '#/login'; });
-  wrap.append(h('div', { class: 'prof-head' }, h('div', null, h('div', { class: 'row', style: { gap: '4px' } }, nameEl, editName), h('div', { class: 'small muted' }, user.email)), h('span', { class: 'spacer' }), out));
+  const s = streakInfo();
+  const out = user ? h('button', { class: 'btn sec sm' }, 'Log out') : null;
+  out?.addEventListener('click', async () => { await logOut(); location.hash = '#/login'; });
+  wrap.append(h('div', { class: 'prof-head' }, h('div', null, h('div', { class: 'row', style: { gap: '4px' } }, nameEl, editName),
+    h('div', { class: 'small muted' }, user ? user.email : 'Saved in this browser. Accounts are not switched on yet.')), h('span', { class: 'spacer' }), out),
+  h('a', { class: 'prof-streak', href: '#/streak' }, flame(s.today, 'lg'), h('b', null, `${s.now} day streak`), h('span', null, `Best ${days(s.best)}`)));
 
   const body = h('div');
   wrap.append(body);
-  const draw = () => { body.textContent = ''; prof.chesscom_username ? linked(body) : unlinked(body); progressCard(body); };
+  const draw = () => {
+    nameEl.textContent = shown();
+    const cc = h('div'), li = h('div'), statsBox = h('div');
+    body.replaceChildren(h('div', { class: 'prof-links' }, cc, li), statsBox);
+    prof.chesscom_username ? linked(cc, statsBox) : unlinked(cc, CC);
+    prof.lichess_username ? linkedLichess(li) : unlinked(li, LI);
+    if (user) progressCard(body);
+  };
 
   // ---------------------------------------------------------------- not linked yet
-  function unlinked(el) {
-    const input = h('input', { class: 'auth-in', placeholder: 'chess.com username', autocomplete: 'off', spellcheck: false });
-    const err = h('div', { class: 'auth-err' });
-    const btn = h('button', { class: 'btn', type: 'submit' }, 'Link account');
-    const form = h('form', { class: 'row', style: { alignItems: 'stretch' } }, input, btn);
+  function unlinked(el, site) {
+    const input = h('input', { class: 'auth-in', placeholder: `${site.name} username`, 'aria-label': `${site.name} username`, autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
+    const err = h('div', { class: 'auth-err', role: 'alert' });
+    const btn = h('button', { class: 'btn', type: 'submit' }, 'Link');
+    const form = h('form', { class: 'prof-form' }, input, btn);
     form.addEventListener('submit', async e => {
       e.preventDefault();
       err.textContent = '';
-      const u = input.value.trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?chess\.com\/member\//i, '');
-      if (!/^[A-Za-z0-9_-]{3,25}$/.test(u)) { err.textContent = 'That does not look like a chess.com username.'; return; }
+      const u = input.value.trim().replace(site.url, '').replace(/^@/, '').replace(/[/?#].*$/, '');
+      if (!site.ok.test(u)) { err.textContent = `That does not look like a ${site.name} username.`; return; }
       btn.disabled = true; btn.textContent = 'Checking…';
       try {
-        const p = await player(u);
-        prof = await updateProfile({ chesscom_username: p.username });
+        const p = await site.player(u);
+        prof = await updateProfile({ [site.field]: p.username });
         draw();
-      } catch (e2) { err.textContent = e2.message; } finally { btn.disabled = false; btn.textContent = 'Link account'; }
+      } catch (e2) { err.textContent = e2.message; } finally { btn.disabled = false; btn.textContent = 'Link'; }
     });
-    el.append(h('div', { class: 'card' }, h('div', { class: 'label' }, 'Link your chess.com account'),
-      h('p', { class: 'small muted' }, 'Your profile reads the public games of this account. Nothing is posted to chess.com and no chess.com password is needed.'),
-      form, err));
-    setTimeout(() => input.focus());
+    el.append(h('div', { class: 'card' }, h('h2', null, `Link ${site.name}`),
+      h('p', { class: 'small muted' }, `${site.what} No ${site.name} password is needed.`), form, err));
   }
 
   // ---------------------------------------------------------------- linked
-  async function linked(el) {
+  async function linked(el, statsBox) {
     const card = h('div', { class: 'card prof-cc' }, h('div', { class: 'loading' }, 'Reading chess.com…'));
     el.append(card);
-    const statsBox = h('div');
-    el.append(statsBox);
     let p;
-    try { p = await player(prof.chesscom_username); } catch (e) { card.replaceChildren(h('p', null, e.message), changeBtn()); return; }
+    try { p = await player(prof.chesscom_username); } catch (e) { card.replaceChildren(h('p', null, e.message), changeBtn(CC)); return; }
+    if (p.ratings.rapid) store.set('rating.rapid', p.ratings.rapid);   // the number on the home page
     const rt = (k, label) => h('div', { class: 'prof-r' }, h('small', null, label), h('b', null, p.ratings[k] ?? '—'), p.best[k] ? h('small', { class: 'muted' }, `best ${p.best[k]}`) : null);
-    const badge = prof.chesscom_verified ? h('span', { class: 'pill g' }, '✓ Verified') : h('span', { class: 'pill o' }, 'Not verified');
+    const badge = local ? null : prof.chesscom_verified ? h('span', { class: 'pill g' }, '✓ Verified') : h('span', { class: 'pill o' }, 'Not verified');
     card.replaceChildren(
       h('div', { class: 'prof-cc-top' },
         p.avatar ? h('img', { class: 'prof-av', src: p.avatar, alt: '' }) : h('div', { class: 'prof-av blank' }, p.username[0].toUpperCase()),
         h('div', null,
           h('div', { class: 'row', style: { gap: '8px' } }, p.title ? h('span', { class: 'pill r' }, p.title) : null, h('a', { class: 'prof-user', href: p.url, target: '_blank', rel: 'noopener' }, p.username), badge),
-          h('div', { class: 'small muted' }, [p.name, p.country, p.joined ? 'on chess.com since ' + new Date(p.joined * 1000).getFullYear() : null].filter(Boolean).join(' · '))),
-        h('span', { class: 'spacer' }), changeBtn()),
+          h('div', { class: 'small muted' }, ['chess.com', p.joined ? 'since ' + new Date(p.joined * 1000).getFullYear() : null].filter(Boolean).join(' · '))),
+        h('span', { class: 'spacer' }), changeBtn(CC)),
       h('div', { class: 'prof-rs' }, rt('rapid', 'Rapid'), rt('blitz', 'Blitz'), rt('bullet', 'Bullet'), rt('daily', 'Daily'),
         h('div', { class: 'prof-r' }, h('small', null, 'Puzzles'), h('b', null, p.puzzles ?? '—'), h('small', { class: 'muted' }, 'highest'))));
-    if (!prof.chesscom_verified) card.append(verifyBox());
+    if (!local && !prof.chesscom_verified) card.append(verifyBox());
     stats(statsBox);
   }
 
-  function changeBtn() {
-    const b = h('button', { class: 'btn ghost sm' }, 'Change account');
+  async function linkedLichess(el) {
+    const card = h('div', { class: 'card prof-cc' }, h('div', { class: 'loading' }, 'Reading Lichess…'));
+    el.append(card);
+    let p;
+    try { p = await lichess.player(prof.lichess_username); } catch (e) { card.replaceChildren(h('p', null, e.message), changeBtn(LI)); return; }
+    const rt = (k, label) => { const r = p.ratings[k]; return h('div', { class: 'prof-r' }, h('small', null, label), h('b', null, r ? r.rating + (r.prov ? '?' : '') : '—'), r ? h('small', { class: 'muted' }, `${r.games.toLocaleString('en-US')} ${k === 'puzzle' ? 'solved' : r.games === 1 ? 'game' : 'games'}`) : null); };
+    card.replaceChildren(
+      h('div', { class: 'prof-cc-top' }, h('div', { class: 'prof-av blank' }, p.username[0].toUpperCase()),
+        h('div', null,
+          h('div', { class: 'row', style: { gap: '8px' } }, p.title ? h('span', { class: 'pill r' }, p.title) : null, h('a', { class: 'prof-user', href: p.url, target: '_blank', rel: 'noopener' }, p.username)),
+          h('div', { class: 'small muted' }, ['Lichess', p.joined ? 'since ' + new Date(p.joined).getFullYear() : null].filter(Boolean).join(' · '))),
+        h('span', { class: 'spacer' }), changeBtn(LI)),
+      h('div', { class: 'prof-rs' }, rt('rapid', 'Rapid'), rt('blitz', 'Blitz'), rt('bullet', 'Bullet'), rt('classical', 'Classical'), rt('puzzle', 'Puzzles')),
+      p.games ? h('p', { class: 'small muted', style: { margin: '12px 0 0' } }, `${p.win.toLocaleString('en-US')} won, ${p.loss.toLocaleString('en-US')} lost, ${p.draw.toLocaleString('en-US')} drawn. Lichess ratings usually run higher than chess.com ratings, so do not compare them directly.`) : null);
+  }
+
+  function changeBtn(site) {
+    const b = h('button', { class: 'btn ghost sm' }, 'Change');
+    b.setAttribute('aria-label', `Change the linked ${site.name} account`);
     b.addEventListener('click', async () => {
-      if (!confirm('Unlink this chess.com account? You can link another one straight away.')) return;
-      prof = await updateProfile({ chesscom_username: null });
+      if (!confirm(`Unlink this ${site.name} account? You can link another one straight away.`)) return;
+      prof = await updateProfile({ [site.field]: null });
       draw();
     });
     return b;

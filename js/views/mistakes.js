@@ -4,7 +4,7 @@
 import { h, loadJSON } from '../util.js';
 import { Chess } from '../../vendor/chess.js';
 import { picCard } from '../pictures.js';
-import { store, touchToday } from '../store.js';
+import { store, touchToday, dayKey } from '../store.js';
 import { solveBoard } from '../widgets.js';
 import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
@@ -35,8 +35,8 @@ export const MOTIFS = {
 };
 const motif = k => MOTIFS[k] || MOTIFS.positional;
 const winPct = cp => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
-const today = () => new Date().toISOString().slice(0, 10);
-const addDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const today = () => dayKey();
+const addDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return dayKey(x); };
 const card = id => store.get('my.cards', {})[id];
 const isDue = id => { const c = card(id); return c && c.due <= today(); };
 const sideOf = fen => fen.split(' ')[1];

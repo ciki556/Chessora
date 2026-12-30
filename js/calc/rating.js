@@ -1,6 +1,6 @@
 // Calculation Rating (CR): one Elo-style rating per skill, updated against the difficulty of each exercise,
 // so easy exercises can hardly raise it. The overall CR is the weighted mean of the five skill ratings.
-import { store, touchToday } from '../store.js';
+import { store, touchToday, dayKey } from '../store.js';
 
 export const CATS = {
   acc: { name: 'Calculation accuracy', short: 'Accuracy', w: 0.35, module: 'tactical' },
@@ -10,7 +10,7 @@ export const CATS = {
   speed: { name: 'Speed', short: 'Speed', w: 0.10, module: 'speed' },
 };
 export const START = 1000;
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => dayKey();
 
 export function rating(cat) { return Math.round(store.get(`calc.r.${cat}.r`, START)); }
 export function played(cat) { return store.get(`calc.r.${cat}.n`, 0); }
@@ -54,7 +54,7 @@ export function ratingOn(dateStr, key = 'cr') {
   if (!ds.length) return null;
   return days[ds.at(-1)][key];
 }
-export function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+export function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return dayKey(d); }
 
 /** The exercise to give next: close to the player's rating, slightly above it, not seen recently. */
 export function choose(list, target, diffOf, seenKey) {

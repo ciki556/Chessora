@@ -8,11 +8,15 @@ create table if not exists public.profiles (
   chesscom_username   text check (chesscom_username ~ '^[A-Za-z0-9_-]{3,25}$'),
   chesscom_verified   boolean not null default false,   -- set only by the verify-chesscom edge function
   verify_code         text,                             -- the code to put in the chess.com profile's Location field
+  lichess_username    text check (lichess_username ~ '^[A-Za-z0-9_-]{2,30}$'),
   stats               jsonb,                            -- last computed "what your games say", cached
   stats_at            timestamptz,
   created_at          timestamptz not null default now(),
   updated_at          timestamptz not null default now()
 );
+
+-- For a database set up before Lichess linking existed.
+alter table public.profiles add column if not exists lichess_username text check (lichess_username ~ '^[A-Za-z0-9_-]{2,30}$');
 
 -- A chess.com account can be verified by one site account only.
 create unique index if not exists profiles_verified_chesscom
@@ -30,7 +34,7 @@ create policy "update own profile" on public.profiles for update to authenticate
 -- Users may change these columns only; chesscom_verified and verify_code are written by the server.
 revoke update on public.profiles from authenticated, anon;
 grant select on public.profiles to authenticated;
-grant update (display_name, chesscom_username, stats, stats_at, updated_at) on public.profiles to authenticated;
+grant update (display_name, chesscom_username, lichess_username, stats, stats_at, updated_at) on public.profiles to authenticated;
 
 -- Changing the linked username drops the verification.
 create or replace function public.profiles_before_update() returns trigger

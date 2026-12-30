@@ -1,13 +1,13 @@
 // Opening lines: a step-through viewer that explains every move, and a drill where you play one side from memory.
 import { Chess } from '../vendor/chess.js';
 import { h, loadJSON, sleep, uciToMove, toast } from './util.js';
-import { store, touchToday } from './store.js';
+import { store, touchToday, dayKey } from './store.js';
 import { Board } from './board.js';
 
 export const loadOpenings = () => loadJSON('data/opening_lines.json');
 
 const DAY = 86400000;
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => dayKey();
 const key = (lineId, side) => `op.${lineId}.${side}`;
 export const sideName = s => (s === 'w' ? 'White' : 'Black');
 
@@ -29,7 +29,7 @@ function record(lineId, side, mistakes) {
     if (mistakes === 0) { p.clean++; p.interval = Math.min(32, Math.max(1, (p.interval || 0) * 2 || 1)); }
     else p.interval = 0;
     p.last = today();
-    p.due = new Date(Date.now() + p.interval * DAY).toISOString().slice(0, 10);
+    p.due = dayKey(new Date(Date.now() + p.interval * DAY));
     p.lastMistakes = mistakes;
     return p;
   }, null);

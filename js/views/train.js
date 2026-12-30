@@ -2,7 +2,8 @@
 // asks you to play it from memory. A wrong move gets an arrow to the right square and an explanation.
 import { Chess } from '../../vendor/chess.js';
 import { h, sleep, uciToMove, modal, setPieceSet, pieceImg } from '../util.js';
-import { store, touchToday } from '../store.js';
+import { store, touchToday, dayKey } from '../store.js';
+import { flame } from '../streak.js';
 import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
 import { loadOpenings, drillSides, progress, isDue, sideName, recordRun } from '../openings.js';
@@ -91,7 +92,7 @@ export async function render(main, args) {
   const topbar = h('div', { class: 'tr-top' },
     h('a', { class: 'tr-back', href: '#/openings' }, '← Openings'),
     h('div', { class: 'tr-progress' }, h('i')),
-    h('div', { class: 'tr-streak', title: 'lines completed today' }, '🔥 ', h('b')));
+    h('div', { class: 'tr-streak', title: 'lines completed today' }, flame(true), h('b')));
   const capTop = h('div', { class: 'tr-cap' }), capBot = h('div', { class: 'tr-cap' });
   const evalBar = h('div', { class: 'tr-eval' }, h('i'), h('span'));
   const boardHost = h('div', { class: 'tr-board' });
@@ -182,7 +183,7 @@ export async function render(main, args) {
     capBot.append(capRow(side === 'w' ? mat.lostB : mat.lostW, side === 'w' ? 'b' : 'w', side === 'w' ? mat.diff : -mat.diff));
     setEval(i > 0 ? line.main[i - 1].eval : { cp: 20 });
     topbar.querySelector('.tr-progress i').style.width = (100 * i / line.main.length) + '%';
-    topbar.querySelector('.tr-streak b').textContent = store.get('train.today.' + new Date().toISOString().slice(0, 10), 0);
+    topbar.querySelector('.tr-streak b').textContent = store.get('train.today.' + dayKey(), 0);
   };
 
   function setEval(e, bad) {
@@ -304,8 +305,8 @@ export async function render(main, args) {
     const last = line.main[line.main.length - 1];
     if (lastMv) { clearBadges(); badge(lastMv.to, lastMv.san.includes('#') ? 'mate' : 'ok'); }
     recordRun(line.id, side, mode, mistakes);
-    const dayKey = 'train.today.' + new Date().toISOString().slice(0, 10);
-    store.update(dayKey, n => (n || 0) + 1, 0);
+    const todayKey = 'train.today.' + dayKey();
+    store.update(todayKey, n => (n || 0) + 1, 0);
     touchToday('opening');
     updateBoardInfo();
     stars(boardCol);

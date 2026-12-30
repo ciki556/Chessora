@@ -87,14 +87,18 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
   root.append(panel);
   const prompt = h('div', { style: { fontWeight: 800, fontSize: '1.08rem', marginBottom: '6px' } });
   const fb = h('div', { class: 'feedback info' });
-  const extra = h('div', { class: 'small muted' });
+  const extra = h('div', { class: 'small muted extra' });
   const btnShow = h('button', { class: 'btn sec sm', title: 'Show solution', onclick: () => reveal() }, h('span', { class: 'wide' }, 'Show solution'), h('span', { class: 'slim' }, 'Solution'));
   const btnRetry = h('button', { class: 'btn sec sm', onclick: () => reset() }, '⟲ Again');
   const btnPeek = h('button', { class: 'btn sec sm', onclick: () => { peeked = true; board.setPosition(chess.fen()); }, title: 'Peek at the real position' }, h('span', { class: 'wide' }, '👁 Peek at the real position'), h('span', { class: 'slim' }, '👁 Peek'));
   const controls = h('div', { class: 'controls' }, btnShow, btnRetry);
   if (block.blind) controls.append(btnPeek);
   if (onNext) root.classList.add('solve');   // on phones: buttons in one row straight under the board
-  if (onNext) controls.append(h('button', { class: 'btn sm next', onclick: () => onNext() }, 'Next ▶'));
+  // before the puzzle is over the button skips it; afterwards it is the main button. It never moves.
+  const btnNext = onNext ? h('button', { class: 'btn sm next', onclick: () => onNext() }) : null;
+  const over = v => { if (btnNext) { btnNext.textContent = v ? 'Next puzzle' : 'Skip'; btnNext.classList.toggle('sec', !v); } root.classList.toggle('over', v); };
+  over(false);
+  if (btnNext) controls.append(btnNext);
   panel.append(prompt, fb, controls, extra);
 
   let ply = 0, failed = false, done = false, reported = false, peeked = false, dead = false;
@@ -104,11 +108,11 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
 
   async function reset() {
     chess.load(block.fen);
-    ply = 0; done = false;
+    ply = 0; done = false; over(false);
     board.disableMoves(); board.setArrows([]); board.clearMarks();
     board.setPosition(block.fen, { animate: false, lastMove: null });
-    prompt.textContent = block.prompt || `${sideName} to move — find the best move.`;
-    extra.textContent = '';
+    prompt.textContent = block.prompt || `${sideName} to move. Find the best move.`;
+    extra.textContent = block.hint || '';
     if (lead) {
       say('Watch the opponent\'s move…');
       await sleep(550);
@@ -144,7 +148,7 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     }
     if (ok && note) {
       board.mark(move.to, 'good');
-      done = true;
+      done = true; over(true);
       board.disableMoves();
       say(note, 'ok');
       if (block.explain) extra.innerHTML = block.explain;
@@ -178,17 +182,19 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
   }
 
   function finish() {
-    done = true;
+    done = true; over(true);
     board.disableMoves();
     board.setPosition(chess.fen());
-    say(failed ? 'Solved — after a miss. Run it again until it is automatic.' : (peeked ? 'Solved (with a peek).' : 'Solved!'), 'ok');
+    const last = chess.history().at(-1);
+    say(`<b class="big">Solved</b>${last ? `<span>${last.replace(/[+#]$/, '')} ${chess.isCheckmate() ? 'is mate' : 'was the move'}.${failed ? ' You missed it at first, so run it again.' : peeked ? ' You took a peek.' : ''}</span>` : ''}`, 'ok');
+    extra.textContent = '';
     if (block.explain) extra.innerHTML = block.explain;
     report(true);
   }
 
   async function reveal() {
     failed = true; report(false);
-    done = true; board.disableMoves(); board.clearMarks();
+    done = true; over(true); board.disableMoves(); board.clearMarks();
     const c = new Chess(block.fen);
     board.setPosition(block.fen, { animate: false, lastMove: null });
     const sans = [];

@@ -1,7 +1,7 @@
 // The Book: table of contents and chapter reader. Chapter content is generated into data/book.json
 // by tools/build_book.py from the texts in sources/ — every fact is footnoted to a source.
 import { h, loadJSON, toast } from '../util.js';
-import { store, touchToday } from '../store.js';
+import { store, touchToday, dayKey } from '../store.js';
 import { Board } from '../board.js';
 import { lineViewer, solveBoard } from '../widgets.js';
 import { PlaySession } from '../play.js';
@@ -221,7 +221,7 @@ function chapterView(main, book, id) {
   const btn = h('button', { class: 'btn' + (isRead ? ' sec' : '') }, isRead ? '✓ Read — mark unread' : 'Mark chapter as read');
   btn.addEventListener('click', () => {
     const read = store.get('book.read', {});
-    if (read[ch.id]) delete read[ch.id]; else { read[ch.id] = new Date().toISOString().slice(0, 10); touchToday('book'); toast('Chapter marked as read'); }
+    if (read[ch.id]) delete read[ch.id]; else { read[ch.id] = dayKey(); touchToday('book'); toast('Chapter marked as read'); }
     store.set('book.read', read);
     location.hash = flat[i + 1] && read[ch.id] ? '#/book/' + flat[i + 1].id : '#/book/' + ch.id;
     if (!read[ch.id]) { btn.textContent = 'Mark chapter as read'; btn.classList.remove('sec'); }

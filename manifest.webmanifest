@@ -3,8 +3,8 @@
  "short_name": "Project1300",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#ece5d8",
- "theme_color": "#e2d9c7",
+ "background_color": "#f5f1e8",
+ "theme_color": "#f5f1e8",
  "icons": [
   {
    "src": "img/icon-192.png?v=3",

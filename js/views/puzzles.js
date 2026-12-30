@@ -2,7 +2,8 @@
 import { h, loadJSON, pick } from '../util.js';
 import { store, touchToday } from '../store.js';
 import { solveBoard } from '../widgets.js';
-import { PICTURES, picCard } from '../pictures.js';
+import { PICTURES, picture } from '../pictures.js';
+import { flame } from '../streak.js';
 
 const START_RATING = 1000;
 
@@ -31,26 +32,25 @@ function record(p, catId, firstTry) {
 function menu(main, data) {
   const wrap = h('div', { class: 'wrap' });
   const n = store.get('pz.n', 0);
-  wrap.append(h('div', { class: 'hero' },
-    h('div', { class: 'row' },
-      h('div', null, h('h1', null, 'Puzzles'),
-        h('p', { class: 'muted', style: { margin: 0, maxWidth: '640px' } }, 'Pick a theme and find the best move. Work out the whole line before you play it.')),
-      h('div', { class: 'spacer' }),
-      h('div', { class: 'center' }, h('div', { class: 'stat' }, puzzleRating()), h('div', { class: 'label' }, `puzzle rating · ${n} solved`)))));
-  for (const g of data.groups) {
-    wrap.append(h('h2', null, g.title), g.blurb ? h('p', { class: 'muted', style: { marginTop: '-6px' } }, g.blurb) : null);
-    const grid = h('div', { class: 'pic-grid' });
-    for (const cid of g.cats) {
-      const c = data.cats[cid]; if (!c || !data.puzzles[cid]) continue;
-      const st = store.get('pz.cat.' + cid);
-      grid.append(picCard({ pic: PICTURES[cid], title: c.name, desc: c.desc,
-        meta: st ? `${st.ok}/${st.n} first try` : `${data.puzzles[cid].length} puzzles`,
-        buttons: [h('a', { class: 'btn sm', href: `#/puzzles/${cid}` }, 'Solve'),
-          h('a', { class: 'btn sec sm', href: `#/puzzles/${cid}/blind`, title: 'The board stays frozen after the first move' }, 'Blind')] }));
+  let blind = store.get('pz.blind', false);
+  const box = h('div');
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'How to solve' });
+  function draw() {
+    seg.replaceChildren(...[[false, 'Normal'], [true, 'Blind']].map(([v, label]) => h('button', { type: 'button', class: v === blind ? 'on' : '', 'aria-pressed': String(v === blind), onclick: () => { blind = v; store.set('pz.blind', v); draw(); } }, label)));
+    box.replaceChildren(blind ? h('p', { class: 'muted small' }, 'The board stays frozen after the first move, so you follow the line in your head.') : '');
+    for (const g of data.groups) {
+      const cats = g.cats.filter(c => data.cats[c] && data.puzzles[c]);
+      if (!cats.length) continue;
+      box.append(h('h2', null, g.title), h('div', { class: 'pz-grid' }, cats.map(cid => {
+        const c = data.cats[cid], st = store.get('pz.cat.' + cid);
+        return h('a', { class: 'pz-tile', href: `#/puzzles/${cid}${blind ? '/blind' : ''}`, title: c.desc }, h('div', { class: 'p' }, picture(PICTURES[cid], '')),
+          h('b', null, c.name), h('span', null, st ? `${st.ok} of ${st.n} first try` : `${data.puzzles[cid].length} puzzles`));
+      })));
     }
-    wrap.append(grid);
   }
-  wrap.append(h('p', { class: 'small dim', style: { marginTop: '24px' } }, 'Puzzle ratings are not on the same scale as chess.com ratings.'));
+  draw();
+  wrap.append(h('div', { class: 'pz-top' }, h('h1', null, 'Puzzles'), h('span', null, n ? `Rating ${puzzleRating()}, ${n} solved` : `Rating ${puzzleRating()}`)), seg, box,
+    h('p', { class: 'small dim', style: { marginTop: '24px' } }, 'Puzzle ratings are not on the same scale as chess.com ratings.'));
   main.append(wrap);
 }
 
@@ -66,25 +66,25 @@ function session(main, data, catId, blind) {
 
   function drawHead(delta) {
     head.textContent = '';
-    head.append(h('a', { class: 'btn ghost sm', href: '#/puzzles' }, '← All themes'),
-      h('h2', { style: { margin: 0 } }, cat.name + (blind ? ' — blind' : '')),
+    head.append(h('a', { class: 'btn ghost sm', href: '#/puzzles', 'aria-label': 'All themes' }, h('span', { 'aria-hidden': 'true' }, '←'), h('span', { class: 'wide' }, 'All themes')),
+      h('h2', { style: { margin: 0 } }, cat.name + (blind ? ', blind' : '')),
       h('div', { class: 'spacer' }),
-      h('span', { class: 'pill g' }, `streak ${streakN}`), h('span', { class: 'pill' }, `${solved}/${tried} this session`),
-      h('span', { class: 'pill b' }, `rating ${puzzleRating()}${delta != null ? ` (${delta >= 0 ? '+' : ''}${delta})` : ''}`));
+      h('span', { class: 'in-row' }, streakN ? flame(true) : null, streakN ? `${streakN} in a row` : tried ? `${solved} of ${tried}` : ''),
+      h('span', { class: 'pill wide' }, `rating ${puzzleRating()}${delta != null ? ` (${delta >= 0 ? '+' : ''}${delta})` : ''}`));
   }
   function next() {
     widget?.destroy();
     stage.textContent = '';
     const p = choose(list, puzzleRating(), store.get('pz.seen', {}));
     const meta = h('div', { class: 'small muted', style: { marginTop: '10px' } });
-    widget = solveBoard(stage, { fen: p[1], moves: p[2].split(' '), lead: true, blind }, {
+    widget = solveBoard(stage, { fen: p[1], moves: p[2].split(' '), lead: true, blind, hint: cat.desc }, {
       onResult: r => {
         tried++;
         if (r.firstTry) { solved++; streakN++; } else streakN = 0;
         const d = record(p, catId, r.firstTry);
         drawHead(d);
         meta.textContent = '';
-        meta.append(`Puzzle rating ${p[3]} · themes: ${p[4].replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase()}`);
+        meta.append(`Your rating ${puzzleRating()} (${d >= 0 ? '+' : ''}${d}). Puzzle rating ${p[3]}. Themes: ${p[4].replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase()}`);
       },
       onNext: next,
     });

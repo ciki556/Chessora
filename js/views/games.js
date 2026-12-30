@@ -1,6 +1,6 @@
 // My Games: recent games from chess.com's public API + a mistake log that turns reviews into training tasks.
 import { h, toast, modal } from '../util.js';
-import { store, touchToday } from '../store.js';
+import { store, touchToday, dayKey } from '../store.js';
 
 // Mistake categories and where each one is trained on this site.
 export const LEAKS = [
@@ -32,7 +32,7 @@ function logForm(prefill, onSave) {
     h('div', { class: 'label' }, 'Game'), url,
     h('div', { class: 'label', style: { marginTop: '10px' } }, 'Note'), note,
     h('div', { class: 'controls' }, h('button', { class: 'btn', onclick: () => {
-      store.push('log', { d: new Date().toISOString().slice(0, 10), type: type.value, phase: phase.value, move: Number(moveNo.value) || null, url: url.value.trim(), note: note.value.trim(), opening: prefill?.opening || '' }, 2000);
+      store.push('log', { d: dayKey(), type: type.value, phase: phase.value, move: Number(moveNo.value) || null, url: url.value.trim(), note: note.value.trim(), opening: prefill?.opening || '' }, 2000);
       touchToday('review');
       m.close(); toast('Logged'); onSave();
     } }, 'Save'), h('button', { class: 'btn sec', onclick: () => m.close() }, 'Cancel'))));

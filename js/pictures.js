@@ -11,6 +11,7 @@ const XY = s => [s.charCodeAt(0) - 97, 8 - Number(s[1])];
  * fen; at: bottom-left square of the part shown, n: its size in squares;
  * arrows: ['g:e2e4', 'r:d8h4', 'g1:e2e4'] (colour, optional number); hot: squares marked red;
  * ghost: { square: 'wN' } pieces drawn faintly (only imagined); dots: squares marked with a dot;
+ * rows: height in squares when the part shown is wider than it is high;
  * icon: 'clock', 'book' or 'lens' drawn over the board. Leave out at and n for the whole board.
  */
 export const PICTURES = {
@@ -63,11 +64,11 @@ function el(name, attrs, text) {
   return e;
 }
 
-export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot = [], ghost = {}, dots = [], icon = '' }, label = '') {
-  const [ox, oy] = [XY(at)[0], XY(at)[1] - n + 1];
-  const pos = s => { const [x, y] = XY(s); return flip ? [n - 1 - (x - ox), n - 1 - (y - oy)] : [x - ox, y - oy]; };
-  const svg = el('svg', { viewBox: `0 0 ${n} ${n}`, class: 'pic', role: 'img', 'aria-label': label });
-  const inside = ([x, y]) => x >= 0 && y >= 0 && x < n && y < n;
+export function picture({ fen, at = 'a1', n = 8, rows = n, flip = false, arrows = [], hot = [], ghost = {}, dots = [], icon = '' }, label = '') {
+  const [ox, oy] = [XY(at)[0], XY(at)[1] - rows + 1];
+  const pos = s => { const [x, y] = XY(s); return flip ? [n - 1 - (x - ox), rows - 1 - (y - oy)] : [x - ox, y - oy]; };
+  const svg = el('svg', { viewBox: `0 0 ${n} ${rows}`, class: 'pic', role: 'img', 'aria-label': label });
+  const inside = ([x, y]) => x >= 0 && y >= 0 && x < n && y < rows;
   for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
     const s = 'abcdefgh'[f] + (8 - r), p = pos(s);
     if (inside(p)) svg.append(el('rect', { x: p[0], y: p[1], width: 1.01, height: 1.01, class: (r + f) % 2 ? 'd' : 'l' }));
@@ -95,7 +96,7 @@ export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot 
   }
   for (const d of dots) { const [x, y] = pos(d); svg.append(el('circle', { cx: x + .5, cy: y + .5, r: .2, fill: COLORS.g, opacity: .9 })); }
   if (icon) {
-    const g = el('g', { transform: `scale(${n / 5})` }), ink = '#2a2620', c = 3.65;   // drawn for a 5-square board
+    const g = el('g', { transform: `translate(${(n - rows) / 2} 0) scale(${rows / 5})` }), ink = '#2a2620', c = 3.65;   // drawn for a 5-square board
     const add = (name, a) => g.append(el(name, a));
     if (icon === 'clock') {
       add('rect', { x: c - .16, y: c - 1.32, width: .32, height: .3, rx: .06, fill: ink });
