@@ -180,14 +180,13 @@ for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() ==
 window.addEventListener('p1300-look', drawTheme);
 window.addEventListener('p1300-streak', celebrate);
 drawTheme();
-route();
+const fromEmail = /[#&](access_token|error)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(fromEmail)).catch(() => {}).then(route); else route();
 
 // ---- accounts: restore the session on load, follow log-in / log-out, save progress now and then
 import('./auth.js').then(async auth => {
   if (!auth.configured()) return;
-  const hasSession = !!localStorage.getItem('p1300.auth') || /[?&]code=/.test(location.search);
-  if (hasSession) await auth.client();
-  if (/[?&]code=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  if (localStorage.getItem('p1300.auth')) await auth.client();
   window.addEventListener('p1300-account', () => drawNav(currentNav()));
   drawNav(currentNav());
   let timer = null;

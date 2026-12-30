@@ -1,7 +1,7 @@
 // Log in, sign up, forgotten password and choosing a new password. Routes:
 //   #/login   #/signup   #/login/forgot   #/login/reset (opened from the password-reset email)
 import { h } from '../util.js';
-import { configured, client, currentUser, logIn, signUp, sendReset, setPassword } from '../auth.js';
+import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError } from '../auth.js';
 
 function field(label, attrs) {
   const input = h('input', { class: 'auth-in', ...attrs });
@@ -22,11 +22,11 @@ export async function render(main, args, opts = {}) {
       h('a', { class: 'btn', href: '#/' }, 'Back to the site'));
     return;
   }
-  await client();   // handles the ?code= of a confirmation or reset link
+  await client();
   const user = await currentUser();
   if (user && (mode === 'login' || mode === 'signup')) { location.hash = '#/profile'; return; }
 
-  const err = h('div', { class: 'auth-err', role: 'alert' });
+  const err = h('div', { class: 'auth-err', role: 'alert' }, mode === 'login' ? linkError : '');
   const ok = h('div', { class: 'auth-ok', role: 'status' });
   const form = h('form', { class: 'auth-form', novalidate: true });
   const submit = h('button', { class: 'btn auth-go', type: 'submit' });

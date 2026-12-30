@@ -5,7 +5,7 @@ import { h } from '../util.js';
 import { store } from '../store.js';
 import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
-import { configured, client, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut, pushProgress, pullProgress, acceptProgress, lastSync } from '../auth.js';
+import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut, pushProgress, pullProgress, acceptProgress, lastSync } from '../auth.js';
 import { player, gameStats, STATS_V } from '../chesscom.js';
 import { keepStats } from '../me.js';
 
@@ -39,18 +39,24 @@ export function gamesSaySection(st, { onRefresh } = {}) {
 const CC = { name: 'chess.com', field: 'chesscom_username', player, ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i, what: 'Shows your ratings and what your own games say.' };
 const LI = { name: 'Lichess', field: 'lichess_username', player: lichess.player, ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i, what: 'Shows your Lichess ratings and puzzle rating.' };
 
-function signedOut(wrap) {
-  wrap.append(h('div', { class: 'card auth-cta' },
-    h('h1', null, 'Your profile'),
-    h('p', { class: 'muted' }, 'Create a free account to link your chess.com and Lichess accounts. Your profile then shows what your own games say — how much clock you leave unused, how early your losses happen, the won games you let slip — and your training progress follows you to every device.'),
-    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/signup' }, 'Sign up'), h('a', { class: 'btn sec', href: '#/login' }, 'Log in'))));
+/** For visitors: linking works without an account, but only in this browser. */
+function invite() {
+  return h('div', { class: 'card auth-cta' },
+    h('h2', { style: { marginTop: 0 } }, 'Keep it on every device'),
+    h('p', { class: 'muted' }, 'You are not logged in, so your linked accounts and progress stay in this browser. With a free account they follow you to your phone and your computer.'),
+    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/signup' }, 'Sign up'), h('a', { class: 'btn sec', href: '#/login' }, 'Log in')));
 }
 
 export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
-  const local = !configured();   // no accounts on this site yet: keep the links in this browser
   let user = null, prof;
+  if (configured()) {
+    wrap.append(h('div', { class: 'loading' }, 'Loading your profile…'));
+    try { user = await currentUser(); } catch { /* offline: show what is kept in this browser */ }
+    wrap.textContent = '';
+  }
+  const local = !user;   // not logged in: the links are kept in this browser
   const updateProfile = async fields => {
     if (!local) return updateRow(fields);
     const next = { ...store.get('localProf', {}), ...fields };
@@ -60,11 +66,6 @@ export async function render(main) {
   };
   if (local) prof = store.get('localProf', {});
   else {
-    wrap.append(h('div', { class: 'loading' }, 'Loading your profile…'));
-    await client();
-    user = await currentUser();
-    wrap.textContent = '';
-    if (!user) return signedOut(wrap);
     try { prof = await getProfile(); } catch (e) { wrap.append(h('div', { class: 'card' }, h('p', null, e.message))); return; }
     if (!prof) { wrap.append(h('div', { class: 'card' }, h('p', null, 'Your profile row is missing. Run supabase/schema.sql in the Supabase SQL editor, then sign up again.'))); return; }
     // accounts linked in this browser before signing up move to the new profile
@@ -88,9 +89,10 @@ export async function render(main) {
   const out = user ? h('button', { class: 'btn sec sm' }, 'Log out') : null;
   out?.addEventListener('click', async () => { await logOut(); location.hash = '#/login'; });
   wrap.append(h('div', { class: 'prof-head' }, h('div', null, h('div', { class: 'row', style: { gap: '4px' } }, nameEl, editName),
-    h('div', { class: 'small muted' }, user ? user.email : 'Saved in this browser. Accounts are not switched on yet.')), h('span', { class: 'spacer' }), out),
+    h('div', { class: 'small muted' }, user ? user.email : 'Saved in this browser')), h('span', { class: 'spacer' }), out),
   h('a', { class: 'prof-streak', href: '#/streak' }, flame(s.today, 'lg'), h('b', null, `${s.now} day streak`), h('span', null, `Best ${days(s.best)}`)));
 
+  if (local && configured()) wrap.append(invite());
   const body = h('div');
   wrap.append(body);
   const draw = () => {
