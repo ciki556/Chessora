@@ -2,6 +2,7 @@
 import { h, toast, modal } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
 import { linkedUser } from '../me.js';
+import { openReview } from '../review/saved.js';
 
 // Mistake categories and where each one is trained on this site.
 export const LEAKS = [
@@ -65,7 +66,7 @@ export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
   wrap.append(h('div', { class: 'hero' }, h('h1', null, 'My Games'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'An engine finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
+    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'The Game Review finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
     h('p', { style: { margin: '10px 0 0' } }, h('a', { href: '#/book/analyse-your-games' }, 'Read the chapter: How to analyse your own games →'))));
 
   /* --- leaks --- */
@@ -142,7 +143,7 @@ export async function render(main) {
           h('td', { class: 'small' }, `${white ? 'White' : 'Black'} ${me.rating} v ${opp.rating}`),
           h('td', null, h('span', { class: 'pill ' + (res.startsWith('Won') ? 'g' : res.startsWith('Lost') ? 'r' : 'o') }, res)),
           h('td', { class: 'small muted' }, openingName(g)),
-          h('td', { style: { whiteSpace: 'nowrap' } }, h('a', { class: 'btn ghost sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open'),
+          h('td', { style: { whiteSpace: 'nowrap' } }, g.rules === 'chess' && g.pgn ? h('button', { class: 'btn sm', onclick: () => openReview({ pgn: g.pgn, url: g.url, me: white ? 'w' : 'b' }) }, 'Review') : null, h('a', { class: 'btn ghost sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open'),
             h('button', { class: 'btn ghost sm', onclick: () => logForm({ url: g.url, opening: openingName(g) }, drawLog) }, '+ Log'))));
       }
       card.append(t, h('p', { class: 'small dim', style: { margin: '10px 0 0' } }, 'Tick a game once you have reviewed it. Losses teach the most.'));

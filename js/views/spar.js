@@ -1,4 +1,5 @@
 // Sparring: play a game against a Stockfish-based bot that steers into a chosen opening.
+import { openReview } from '../review/saved.js';
 import { Chess } from '../../vendor/chess.js';
 import { h, loadJSON, sleep, uciToMove, fmtClock, toast } from '../util.js';
 import { store, touchToday } from '../store.js';
@@ -74,7 +75,7 @@ function game(main, data, book, o) {
     h('div', { class: 'controls' },
       h('button', { class: 'btn sec sm', onclick: () => takeBack() }, '↶ Take back'),
       h('button', { class: 'btn sec sm', onclick: () => resign() }, '⚑ Resign'),
-      h('button', { class: 'btn sec sm', onclick: () => { navigator.clipboard?.writeText(pgn()); toast('PGN copied — paste it into your analysis tool'); } }, 'Copy PGN'),
+      h('button', { class: 'btn sec sm', onclick: () => { navigator.clipboard?.writeText(pgn()); toast('PGN copied'); } }, 'Copy PGN'),
       h('button', { class: 'btn sec sm', onclick: () => { location.hash = '#/spar/' + o.id + '/' + Date.now(); } }, 'New game')), tips);
   side.append(left, panel);
   wrap.append(side);
@@ -122,7 +123,8 @@ function game(main, data, book, o) {
     board.disableMoves(); drawClocks();
     store.update('spar.rec.' + o.id, r => ({ w: (r?.w || 0) + (res === 'w' ? 1 : 0), d: (r?.d || 0) + (res === 'd' ? 1 : 0), l: (r?.l || 0) + (res === 'l' ? 1 : 0) }), null);
     touchToday('spar');
-    say(text + ' Copy the PGN and run it through your analysis tool — then log the mistakes under My Games.', res === 'w' ? 'ok' : res === 'l' ? 'no' : 'warn');
+    say(text + ' ', res === 'w' ? 'ok' : res === 'l' ? 'no' : 'warn');
+    if (chess.history().length > 1) fb.append(h('div', { style: { marginTop: '8px' } }, h('button', { class: 'btn sm', onclick: () => openReview({ pgn: pgn(), me: you, result: res === 'd' ? '1/2-1/2' : (res === 'w') === (you === 'w') ? '1-0' : '0-1' }) }, 'Review this game')));
   }
   function checkEnd() {
     if (chess.isCheckmate()) { end(chess.turn() === you ? 'l' : 'w', chess.turn() === you ? 'Checkmate — you lost.' : 'Checkmate — you won!'); return true; }

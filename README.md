@@ -35,6 +35,7 @@ games from chess.com's public API.
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
 | **My Mistakes** | Link a chess.com account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
+| **Game Review** | Pick a chess.com game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. |
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
 | **Settings** | Accent color, light or dark mode, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
@@ -84,6 +85,11 @@ python tools/fetch_wikibooks.py --lines         # store the Wikibooks pages alon
 
 ```bash
 python tools/annotate_openings.py path/to/stockfish.js   # what each opening move does + engine verdicts
+```
+
+```bash
+node tools/build_eco.mjs path/to/lichess-org/chess-openings   # opening names for the Game Review -> data/eco.json
+node tools/test_review.mjs                                    # checks of the Game Review's rules (no engine needed)
 ```
 
 `tools/filter_puzzles.py` and `tools/build_puzzles.py` rebuild the puzzle sets from the Lichess database

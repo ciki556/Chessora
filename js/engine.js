@@ -33,9 +33,9 @@ export class Engine {
 
   /**
    * Search a position. Scores are from the point of view of the side to move.
-   * Returns { best, lines: [{ pv:[uci…], cp, mate, depth }] } (lines sorted best first).
+   * onInfo(lines) is called while the search runs. Returns { best, lines: [{ pv:[uci…], cp, mate, depth }] } (lines sorted best first).
    */
-  search(fen, { depth, movetime, multipv = 1, skill = 20, elo = null, searchmoves = null } = {}) {
+  search(fen, { depth, movetime, multipv = 1, skill = 20, elo = null, searchmoves = null, onInfo = null } = {}) {
     const run = async () => {
       await this.ready;
       this.setOption('MultiPV', multipv);
@@ -54,6 +54,7 @@ export class Engine {
                 mate: m[3] === 'mate' ? Number(m[4]) : null,
                 pv: m[5].trim().split(/\s+/),
               };
+              onInfo?.(lines.filter(Boolean));
             }
           } else if (line.startsWith('bestmove')) {
             this.listener = null;

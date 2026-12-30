@@ -20,6 +20,7 @@ const NAV = [
   { path: 'profile', label: 'Profile', icon: 'wK' },
   { path: 'streak', label: 'Streak', flame: true },
   { path: 'mistakes', label: 'My Mistakes', icon: 'bQ' },
+  { path: 'review', label: 'Game Review', logo: true },
   { path: 'games', label: 'My Games', icon: 'wR' },
   { path: 'sources', label: 'Sources', icon: 'bR' },
   { path: 'settings', label: 'Settings', icon: 'bK' },
@@ -41,6 +42,7 @@ const routes = {
   streak: () => import('./views/streak.js'),
   login: () => import('./views/login.js'),
   signup: () => import('./views/signup.js'),
+  review: () => import('./views/review.js'),
   games: () => import('./views/games.js'),
   sources: () => import('./views/sources.js'),
   settings: () => import('./views/settings.js'),
@@ -56,7 +58,7 @@ function drawNav(active) {
   for (const it of NAV) {
     if (it.sec) { nav.append(h('div', { class: 'sec' }, it.sec)); continue; }
     nav.append(h('a', { href: '#/' + it.path, class: it.path === active ? 'on' : '' },
-      it.flame ? flame(doneOn(new Date())) : h('img', { src: `img/pieces/${it.icon}.svg`, alt: '' }), it.label));
+      it.flame ? flame(doneOn(new Date())) : h('img', { src: it.logo ? 'img/favicon.png?v=3' : `img/pieces/${it.icon}.svg`, alt: '' }), it.label));
   }
   const s = streak();
   const chip = document.getElementById('topStreak');
@@ -118,7 +120,7 @@ const ICONS = {
 const icon = name => h('span', { class: 'mi', 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>` });
 const MENU = [
   { label: 'Settings', icon: 'sliders', pages: [['settings', 'Settings']] },
-  { label: 'Profile', icon: 'person', pages: [['profile', 'Profile'], ['streak', 'Streak'], ['mistakes', 'Mistakes'], ['games', 'My games']] },
+  { label: 'Profile', icon: 'person', pages: [['profile', 'Profile'], ['streak', 'Streak'], ['mistakes', 'Mistakes'], ['review', 'Review'], ['games', 'My games']] },
   { label: 'Training', icon: 'target', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['spar', 'Sparring']] },
   { label: 'Puzzles', icon: 'puzzle', pages: [['puzzles', 'Puzzles']] },
   { label: 'Openings', icon: 'rook', pages: [['openings', 'Openings']] },
@@ -129,7 +131,7 @@ const groupOf = p => MENU.find(g => g.pages.some(x => x[0] === p));
 /** Tabs between the pages of one menu entry; none while solving, playing or reading a chapter. */
 function sectionTabs(name, args) {
   const g = groupOf(name);
-  if (!g || g.pages.length < 2 || (args.length && ['calc', 'spar', 'book'].includes(name)) || args[0] === 'train') return null;
+  if (!g || g.pages.length < 2 || (args.length && ['calc', 'spar', 'book', 'review'].includes(name)) || args[0] === 'train') return null;
   return h('nav', { class: 'sec-tabs', 'aria-label': g.label }, g.pages.map(([p, label]) =>
     h('a', { href: '#/' + p, class: p === name ? 'on' : '', ...(p === name ? { 'aria-current': 'page' } : {}) }, label)));
 }
