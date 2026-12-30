@@ -11,6 +11,7 @@
 | Edward Lasker, *Chess Strategy* (1915) | `sources/` | Public domain; text from Project Gutenberg ebook 5614 |
 | Wikipedia articles | `sources/wikipedia/`, quoted in `data/book.json` | CC BY-SA 4.0 — each article's revision is recorded in `sources/wikipedia/index.json` |
 | Wikibooks, *Chess Opening Theory* | `sources/wikibooks/`, quoted in `data/opening_lines.json` | CC BY-SA 4.0 — page addresses in `sources/wikibooks/index.json` |
+| Lichess chess-openings (opening names) | `data/eco.json` | CC0 — https://github.com/lichess-org/chess-openings |
 | Lichess puzzle database | `data/puzzles.json`, `data/safety.json` | CC0 |
 | chess.com and Lichess player APIs | used live by the Profile page | public APIs |
 | Lichess tablebase API | used live by the Endgame Trainer | public API (Syzygy tablebases) |

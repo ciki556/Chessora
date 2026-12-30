@@ -12,14 +12,14 @@ const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 /** Winning chance in per cent for the side to move, from an engine line. */
 export const winOf = l => (l.mate != null ? (l.mate > 0 ? 100 : 0) : 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * l.cp)) - 1));
 
-function play(fen, ucis, max) {
+export function play(fen, ucis, max) {
   const c = new Chess(fen), out = [];
   for (const u of ucis.slice(0, max)) { try { out.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); } catch { break; } }
   return out;
 }
 const sans = (fen, ucis, max) => play(fen, ucis, max).map(m => m.san).join(' ');
 /** Material the side to move wins over the first moves of a line, ending on a quiet moment. */
-function gain(moves) {
+export function gain(moves) {
   let g = 0;
   moves.forEach((m, i) => { const s = i % 2 ? -1 : 1; if (m.captured) g += s * VAL[m.captured]; if (m.promotion) g += s * (VAL[m.promotion] - 1); });
   return g;
