@@ -65,7 +65,7 @@ function drawNav(active) {
   const acct = store.get('acct.user', null);
   document.getElementById('sideFoot').innerHTML =
     `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> chapters read<br>` +
-    (acct ? `Logged in · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
+    (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
 }
 
 function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
@@ -183,15 +183,16 @@ drawTheme();
 const fromEmail = /[#&](access_token|error)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
 if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(fromEmail)).catch(() => {}).then(route); else route();
 
-// ---- accounts: restore the session on load, follow log-in / log-out, save progress now and then
+// ---- accounts: restore the session on load, follow log-in / log-out, keep progress saved (js/sync.js)
 import('./auth.js').then(async auth => {
   if (!auth.configured()) return;
   if (localStorage.getItem('p1300.auth')) await auth.client();
   window.addEventListener('p1300-account', () => drawNav(currentNav()));
   drawNav(currentNav());
-  let timer = null;
-  store.onChange(() => {
-    if (!store.get('acct.user', null) || timer) return;
-    timer = setTimeout(async () => { timer = null; try { await auth.pushProgress(); } catch { /* offline: try again on the next change */ } }, 3 * 60 * 1000);
-  });
+  (await import('./sync.js')).startSync();
+});
+// progress arrived from another device: show it on the overview pages (never in the middle of an exercise)
+window.addEventListener('p1300-news', () => {
+  const [page, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
+  if (['', 'mistakes', 'games', 'streak', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
 });

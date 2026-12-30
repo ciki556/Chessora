@@ -5,7 +5,8 @@ import { h } from '../util.js';
 import { store } from '../store.js';
 import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
-import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut, pushProgress, pullProgress, acceptProgress, lastSync } from '../auth.js';
+import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut } from '../auth.js';
+import { sync, syncNow } from '../sync.js';
 import { player, gameStats, STATS_V } from '../chesscom.js';
 import { keepStats } from '../me.js';
 
@@ -212,28 +213,23 @@ export async function render(main) {
   }
 
   // ---------------------------------------------------------------- progress sync
+  let off = () => {};
   function progressCard(el) {
-    const info = h('span', { class: 'small muted' });
-    const seen = lastSync(), pushed = seen?.user === user.id ? seen.at : null;
-    info.textContent = pushed ? `In step with your account since ${new Date(pushed).toLocaleString()}.` : 'This browser is not in step with your account yet: save or load once.';
-    const save = h('button', { class: 'btn sec sm' }, 'Save progress to my account');
-    const load = h('button', { class: 'btn ghost sm' }, 'Load it on this device');
-    save.addEventListener('click', async () => { save.disabled = true; try { if (await pushProgress() || (confirm('Your account already holds progress saved from another device. Replace it with the progress in this browser?') && await pushProgress({ force: true }))) info.textContent = 'Saved just now.'; } catch (e) { info.textContent = e.message; } save.disabled = false; });
-    load.addEventListener('click', async () => {
-      try {
-        const r = await pullProgress();
-        if (!r) { info.textContent = 'Nothing saved in your account yet.'; return; }
-        if (!confirm(`Replace the progress in this browser with the copy saved on ${new Date(r.updated_at).toLocaleString()}?`)) return;
-        const acct = store.get('acct', {});
-        store.importJSON(JSON.stringify({ ...r.data, acct }));
-        await acceptProgress(r);
-        info.textContent = 'Loaded.';
-      } catch (e) { info.textContent = e.message; }
-    });
+    off();
+    const info = h('span', { class: 'small muted', role: 'status' });
+    const btn = h('button', { class: 'btn sec sm', onclick: syncNow }, 'Save now');
+    const show = () => {
+      btn.disabled = sync.state === 'saving';
+      info.textContent = sync.state === 'saving' ? 'Saving…' : sync.state === 'error' ? sync.error : sync.at ? `Saved at ${new Date(sync.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : '';
+    };
+    window.addEventListener('p1300-sync', show);
+    off = () => window.removeEventListener('p1300-sync', show);
+    show();
     el.append(h('div', { class: 'card', style: { marginTop: '16px' } }, h('div', { class: 'label' }, 'Training progress'),
-      h('p', { class: 'small muted' }, 'Chapters read, puzzles, openings, endgames and Calculation Gym ratings are kept in this browser. Save them to your account to carry them to another device. After that, changes are saved automatically every few minutes while you are logged in.'),
-      h('div', { class: 'row' }, save, load, info)));
+      h('p', { class: 'small muted' }, 'Saved to your account by itself, a few seconds after every change. Log in on another device and your progress is there too.'),
+      h('div', { class: 'row' }, btn, info)));
   }
 
   draw();
+  return () => off();
 }

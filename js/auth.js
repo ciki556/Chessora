@@ -79,7 +79,12 @@ export async function logIn(email, password) {
   const { error } = await c.auth.signInWithPassword({ email, password });
   if (error) throw new Error(msg(error));
 }
-export async function logOut() { const c = await client(); await c.auth.signOut(); }
+export async function logOut() {
+  const c = await client();
+  // save the last changes first, but do not wait for a bad connection
+  await Promise.race([import('./sync.js').then(s => s.syncNow()), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
+  await c.auth.signOut();
+}
 export async function sendReset(email) {
   const c = await client();
   const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + '#/login/reset' });
@@ -119,43 +124,4 @@ export async function verifyChesscom() {
   }
   if (!data.verified) throw new Error(data.error || 'Not verified yet.');
   return true;
-}
-
-/* ---------------------------------------------------------------- progress sync */
-const SKIP = ['acct'];   // never upload the account cache itself
-// Which copy in the account this browser last saved or loaded: { user, at }.
-const SYNC = 'p1300.sync';
-export function lastSync() { try { return JSON.parse(localStorage.getItem(SYNC)); } catch { return null; } }
-const markSync = (user, at) => localStorage.setItem(SYNC, JSON.stringify({ user, at }));
-
-/**
- * Save this browser's progress to the account. If the account holds a copy this browser has not seen (saved on
- * another device), nothing is overwritten unless `force` is set; returns false in that case.
- */
-export async function pushProgress({ force = false } = {}) {
-  const c = await client();
-  const u = await currentUser();
-  if (!u) return;
-  if (!force) {
-    const { data: r, error: e } = await c.from('progress').select('updated_at').eq('user_id', u.id).maybeSingle();
-    if (e) throw new Error(msg(e));
-    const seen = lastSync();
-    if (r && !(seen?.user === u.id && Date.parse(seen.at) === Date.parse(r.updated_at))) return false;
-  }
-  const at = new Date().toISOString();
-  const data = JSON.parse(store.exportJSON());
-  for (const k of SKIP) delete data[k];
-  const { error } = await c.from('progress').upsert({ user_id: u.id, data, updated_at: at });
-  if (error) throw new Error(msg(error));
-  markSync(u.id, at);
-  return true;
-}
-export async function acceptProgress(row) { const u = await currentUser(); markSync(u.id, row.updated_at); }
-export async function pullProgress() {
-  const c = await client();
-  const u = await currentUser();
-  if (!u) return null;
-  const { data, error } = await c.from('progress').select('data, updated_at').eq('user_id', u.id).maybeSingle();
-  if (error) throw new Error(msg(error));
-  return data;
 }

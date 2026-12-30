@@ -218,7 +218,7 @@ export async function render(main) {
 
   /* --- backup --- */
   wrap.append(h('h2', null, 'Backup'), h('div', { class: 'card row' },
-    h('span', { class: 'muted small' }, 'All progress on this site is stored in this browser only.'), h('span', { class: 'spacer' }),
+    h('span', { class: 'muted small' }, store.get('acct.user', null) ? 'Your progress is saved to your account by itself. You can also keep a copy as a file.' : 'Your progress is saved in this browser only. Log in to save it to your account.'), h('span', { class: 'spacer' }),
     h('button', { class: 'btn sec sm', onclick: () => {
       const a = h('a', { href: URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' })), download: 'project1300-progress.json' });
       a.click();
