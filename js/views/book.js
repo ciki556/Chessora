@@ -7,7 +7,7 @@ import { lineViewer, solveBoard } from '../widgets.js';
 import { PlaySession } from '../play.js';
 import { loadOpenings, lineBlock } from '../openings.js';
 import { meBlock } from '../meblocks.js';
-import { placement } from './place.js';
+import { placement, tickKnown } from './place.js';
 
 export async function loadBook() { return loadJSON('data/book.json'); }
 
@@ -263,6 +263,7 @@ function chapterView(main, book, id, term) {
 
 export async function render(main, args) {
   const book = await loadBook();
+  tickKnown(book);   // for a result from before chapters were ticked off
   if (args[0]) return chapterView(main, book, args[0], args[1]);
   // the first visit starts with a few questions, unless the reader has already begun
   if (!store.get('book.place', null) && !Object.keys(store.get('book.read', {})).length) placement(main, book, () => { main.textContent = ''; toc(main, book); });

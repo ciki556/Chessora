@@ -23,6 +23,17 @@ const LEVELS = [
 
 const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
+/** Tick off the chapters before the starting point. 'known' instead of a date: a new result can take these ticks back, never the reader's own. */
+export function tickKnown(book) {
+  const place = store.get('book.place', null);
+  if (!place?.start || place.ticked) return;
+  const flat = book.parts.flatMap(p => p.chapters), read = { ...store.get('book.read', {}) };
+  for (const id in read) if (read[id] === 'known') delete read[id];
+  for (const c of flat.slice(0, Math.max(0, flat.findIndex(c => c.id === place.start)))) read[c.id] ||= 'known';
+  store.set('book.read', read);
+  store.set('book.place', { ...place, ticked: true });
+}
+
 /** Show the questions in `main`; done() is called when the reader leaves them. */
 export function placement(main, book, done) {
   const flat = book.parts.flatMap(p => p.chapters);
@@ -63,11 +74,12 @@ export function placement(main, book, done) {
     // nothing missed: past the beginner part, at the first chapter most readers of this level need
     const start = gaps[0] || (list.length === Q.length ? 'why-games-are-lost' : 'first-game');
     save({ start, gaps });
+    tickKnown(book);
     const c = chapter(start), more = gaps.slice(1);
     wrap.replaceChildren(h('h1', null, 'Start here'),
       h('a', { class: 'card place-start', href: '#/book/' + start }, h('b', null, c.title), h('span', { class: 'muted' }, c.summary), h('span', { class: 'btn' }, 'Read this chapter')),
       more.length ? h('div', null, h('h2', null, 'Look at these too'), h('ul', null, more.map(id => h('li', null, h('a', { href: '#/book/' + id }, chapter(id).title))))) : null,
-      h('p', { class: 'muted' }, at(start) ? 'The chapters before it are open as well. When a term comes up that an earlier chapter explains, you can tap it to go back there.' : 'You start at the very beginning. When a term comes up again later, you can tap it to go back to its explanation.'),
+      h('p', { class: 'muted' }, at(start) ? 'The chapters before it are ticked off for you. They stay open, so you can still read them. When a term comes up that an earlier chapter explains, you can tap it to go back there.' : 'You start at the very beginning. When a term comes up again later, you can tap it to go back to its explanation.'),
       h('button', { class: 'btn sec', onclick: done }, 'Show all chapters'));
     wrap.parentElement.scrollIntoView();
   }
