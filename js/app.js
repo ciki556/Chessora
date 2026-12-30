@@ -84,6 +84,26 @@ async function route() {
 window.addEventListener('hashchange', route);
 store.onChange(() => drawNav((location.hash.replace(/^#\/?/, '').split('/')[0]) || ''));
 document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+document.getElementById('scrim').addEventListener('click', () => sidebar.classList.remove('open'));
+
+// ---- phone tab bar: the five most used pages; everything else is in the ☰ menu
+const TABS = [['', 'Home', 'wP'], ['book', 'Book', 'wB'], ['openings', 'Openings', 'wQ'], ['calc', 'Gym', 'bK'], ['puzzles', 'Puzzles', 'wN']];
+function drawTabs(active) {
+  const bar = document.getElementById('tabbar');
+  bar.textContent = '';
+  for (const [p, label, icon] of TABS) bar.append(h('a', { href: '#/' + p, class: p === active ? 'on' : '' }, h('img', { src: `img/pieces/${icon}.svg`, alt: '' }), h('span', null, label)));
+  const it = NAV.find(n => n.path === active);
+  document.getElementById('topTitle').textContent = it && it.path ? it.label : '';
+}
+window.addEventListener('hashchange', () => drawTabs((location.hash.replace(/^#\/?/, '').split('/')[0]) === 'train' ? 'openings' : location.hash.replace(/^#\/?/, '').split('/')[0]));
+drawTabs(location.hash.replace(/^#\/?/, '').split('/')[0]);
+
+// ---- no zooming: pinch (Safari gestures), ctrl + wheel, ctrl +/-/0
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+document.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_', '0'].includes(e.key)) e.preventDefault(); });
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
 document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green');
 store.onChange(() => document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green'));
 // light / dark mode: the saved choice wins; without one, follow the system setting
