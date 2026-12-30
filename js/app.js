@@ -1,5 +1,5 @@
 // App shell: sidebar navigation + hash router. Each page lives in js/views/*.js.
-import { h } from './util.js';
+import { h, esc } from './util.js';
 import { store, streak } from './store.js';
 
 const NAV = [
@@ -15,6 +15,7 @@ const NAV = [
   { path: 'vision', label: 'Board Vision', icon: 'bB' },
   { path: 'spar', label: 'Sparring', icon: 'bN' },
   { sec: 'Review' },
+  { path: 'profile', label: 'Profile', icon: 'wK' },
   { path: 'mistakes', label: 'My Mistakes', icon: 'bQ' },
   { path: 'games', label: 'My Games', icon: 'wR' },
   { path: 'sources', label: 'Sources', icon: 'bR' },
@@ -32,6 +33,9 @@ const routes = {
   vision: () => import('./views/vision.js'),
   spar: () => import('./views/spar.js'),
   mistakes: () => import('./views/mistakes.js'),
+  profile: () => import('./views/profile.js'),
+  login: () => import('./views/login.js'),
+  signup: () => import('./views/signup.js'),
   games: () => import('./views/games.js'),
   sources: () => import('./views/sources.js'),
 };
@@ -50,9 +54,13 @@ function drawNav(active) {
       h('img', { src: `img/pieces/${it.icon}.svg`, alt: '' }), it.label));
   }
   const s = streak();
+  const acct = store.get('acct.user', null);
   document.getElementById('sideFoot').innerHTML =
-    `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> chapters read<br>Progress is saved in this browser.`;
+    `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> chapters read<br>` +
+    (acct ? `Logged in · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
 }
+
+function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
 async function route() {
   const my = ++token;
@@ -123,3 +131,18 @@ themeBtn.addEventListener('click', () => {
 });
 mq.addEventListener?.('change', e => { if (!saved()) setTheme(e.matches ? 'light' : 'dark'); });
 route();
+
+// ---- accounts: restore the session on load, follow log-in / log-out, save progress now and then
+import('./auth.js').then(async auth => {
+  if (!auth.configured()) return;
+  const hasSession = !!localStorage.getItem('p1300.auth') || /[?&]code=/.test(location.search);
+  if (hasSession) await auth.client();
+  if (/[?&]code=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  window.addEventListener('p1300-account', () => drawNav(currentNav()));
+  drawNav(currentNav());
+  let timer = null;
+  store.onChange(() => {
+    if (!store.get('acct.user', null) || timer) return;
+    timer = setTimeout(async () => { timer = null; try { await auth.pushProgress(); } catch { /* offline: try again on the next change */ } }, 3 * 60 * 1000);
+  });
+});

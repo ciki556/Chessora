@@ -47,20 +47,9 @@ export async function render(main) {
       task(today.book, '5 · Read', nextCh ? `Next chapter: ${nextCh.title}` : 'Re-read a chapter.', nextCh ? '#/book/' + nextCh.id : '#/book', '10 min'),
       task(today.review, '6 · Play and review', 'Play a 10-minute game, then log the mistakes that decided it.', '#/games', 'after each game')));
 
-  /* what your games say */
-  if (profile) {
-    const f = profile.facts, c = profile.counts;
-    const sec = h('section', { class: 'home-sec' },
-      h('h2', null, 'What your own games say'),
-      h('p', { class: 'muted' }, `From your ${c.rapid} rapid games on chess.com (${c.w} won, ${c.l} lost, ${c.d} drawn), read on ${profile.asOf}.`));
-    const grid = h('div', { class: 'grid g4' });
-    if (f.clockMedianLeft != null) grid.append(fact(f.clockMedianLeft + '%', 'of your clock unused', `In a typical rapid loss you were mated or resigned with about ${f.clockMedianLeft}% of your time still on the clock. ${f.lossesWithHalfClock} of ${f.lossesTimed} losses ended with more than half the time left. You have time to check your moves — use it.`, '#/book/time-management', 'Time in a 10-minute game'));
-    grid.append(fact(`${f.lossesUnder25}/${f.losses}`, 'losses inside 25 moves', 'Most of your losses are over before an endgame is reached: they are decided by pieces dropped and threats missed in the opening and middlegame.', '#/book/safety-check', 'The safety check'));
-    grid.append(fact(String(f.blownLeads), 'won games lost', `In ${f.blownLeads} of your ${f.losses} rapid losses you had been at least a piece ahead at some point. Converting a lead is a skill of its own.`, '#/book/technique', 'Converting an advantage'));
-    grid.append(fact(String(f.stalemates + f.insufficient), 'half-points given away', `${f.stalemates} stalemates and ${f.insufficient} draws by insufficient material; in ${f.drawsWhileAhead} draws you finished a rook or more ahead. The basic mates need to be automatic.`, '#/endgames', 'Endgame Trainer'));
-    sec.append(grid);
-    wrap.append(sec);
-  }
+  /* what your games say: now on the Profile page, for the linked chess.com account */
+  wrap.append(h('a', { class: 'card home-prof', href: '#/profile' }, h('div', null, h('b', null, 'What your own games say'),
+    h('div', { class: 'small muted' }, 'Link your chess.com account on your profile to see how much clock you leave unused, how early your losses happen and which won games slipped away.')), h('span', { class: 'btn sm' }, 'Profile →')));
 
   /* progress */
   wrap.append(h('h2', null, 'Progress'));

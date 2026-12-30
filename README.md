@@ -31,6 +31,7 @@ games from chess.com's public API.
 | **Puzzles** | 4,481 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. **Blind** mode freezes the board after the first move. |
 | **Blunder Check** | *Safe or blunder?* · *Find the loose pieces* · *Count the checks and captures* · *Think it through* (the five-question routine on real positions). |
 | **Calculation Gym** | Five modules (blind calculation, tactical calculation, opponent response, calculation efficiency, speed), a Calculation Rating per skill, a 25-minute daily session and a progress dashboard. Positions from Lichess and your games, every move pre-scored by Stockfish (`tools/build_calc.py` builds `data/calc.json`). |
+| **Profile** | Log in, link a chess.com account and see what that account's games say. Setup: `supabase/README.md`. |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
 | **My Mistakes** | Made from your Šah trener analysis of every move of your games: your own blunders as puzzles (spaced repetition, Stockfish accepts any equally good move), grouped by type of mistake and by opening; the opening moves you keep getting wrong; mistake types per 10 games, one focus for the next 10, and habit numbers (after a loss, first game, fast moves, mistakes while winning). |
