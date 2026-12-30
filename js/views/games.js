@@ -2,6 +2,7 @@
 import { h, toast, modal } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
 import { linkedUser } from '../me.js';
+import { openReview, savedGame } from '../review/saved.js';
 
 // Mistake categories and where each one is trained on this site.
 export const LEAKS = [
@@ -94,7 +95,10 @@ const acc = v => (typeof v === 'number' ? v.toFixed(1) : null);
 function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
   const white = g.white.username.toLowerCase() === user.toLowerCase();
   const me = white ? g.white : g.black, opp = white ? g.black : g.white;
-  const mine = acc(g.accuracies?.[white ? 'white' : 'black']), theirs = acc(g.accuracies?.[white ? 'black' : 'white']);
+  // chess.com's accuracy, or the one from this site's own Game Review
+  const own = g.accuracies ? null : savedGame(g.url.split('/').pop())?.acc;
+  const mine = acc(own ? own[white ? 'w' : 'b'] : g.accuracies?.[white ? 'white' : 'black']), theirs = acc(own ? own[white ? 'b' : 'w'] : g.accuracies?.[white ? 'black' : 'white']);
+  const analyze = g.rules === 'chess' && g.pgn ? e => { e.preventDefault(); openReview({ pgn: g.pgn, url: g.url, me: white ? 'w' : 'b' }); } : null;
   const [kind, words] = outcome(me, opp), when = new Date(g.end_time * 1000);
   const cb = h('input', { type: 'checkbox' });
   cb.checked = isReviewed();
@@ -104,19 +108,22 @@ function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
       h('span', { class: 'g-side ' + (white ? 'w' : 'b'), role: 'img', 'aria-label': white ? 'You had White' : 'You had Black', title: white ? 'You had White' : 'You had Black' }),
       h('span', { class: 'g-opp' }, h('span', { class: 'g-name' }, h('b', null, opp.username), h('span', { class: 'muted g-r1' }, `(${opp.rating})`)), h('span', { class: 'g-open' }, h('span', { class: 'g-r2' }, `${opp.rating} · `), openingName(g))),
       h('span', { class: 'g-res ' + kind, role: 'img', 'aria-label': words, title: words }, { win: '+', draw: '=', loss: '−' }[kind]),
-      h('span', { class: 'g-acc' + (mine ? '' : ' none'), title: mine ? 'Your accuracy' : 'No Game Review on chess.com yet' }, mine || '–'),
+      h('span', { class: 'g-acc' + (mine ? '' : ' none'), title: mine ? `Your accuracy (${own ? 'this site' : 'chess.com'})` : 'Not analyzed yet' }, mine || '–'),
       h('time', { class: 'g-date', datetime: when.toISOString(), title: when.toLocaleString() }, when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })),
+      analyze ? h('button', { class: 'g-an', type: 'button', title: 'Analyze', 'aria-label': `Analyze the game against ${opp.username}`, onclick: analyze,
+        html: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20.5 20.5"/></svg>' }) : h('span'),
       h('span', { class: 'g-chev', 'aria-hidden': 'true' })),
     h('div', { class: 'g-more' },
       h('dl', { class: 'g-facts' }, [
         ['Opponent', opp.username, 1], ['Opening', openingName(g), 1], ['Result', words, 1],
         ['Your rating', me.rating], ['Their rating', opp.rating],
-        ['Your accuracy', mine || 'No Game Review yet'], ['Their accuracy', theirs || (mine ? '–' : 'No Game Review yet')],
+        ['Your accuracy', mine || 'Not analyzed yet'], ['Their accuracy', theirs || (mine ? '–' : 'Not analyzed yet')],
         ['Time', [g.time_class, clock(g.time_control)].filter(Boolean).join(', ')], ['Moves', moveCount(g.pgn)],
         ['Played', when.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }), 1],
       ].filter(f => f[1]).map(([k, v, wide]) => h('div', { class: wide ? 'wide' : '' }, h('dt', null, k), h('dd', null, v)))),
       h('div', { class: 'row' },
-        h('a', { class: 'btn sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open on chess.com'),
+        analyze ? h('button', { class: 'btn sm', onclick: analyze }, 'Analyze') : null,
+        h('a', { class: 'btn sec sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open on chess.com'),
         h('button', { class: 'btn sec sm', onclick: onLog }, 'Log a mistake'),
         h('label', { class: 'g-check' }, cb, 'Reviewed'))));
   cb.addEventListener('change', () => { setReviewed(cb.checked); row.classList.toggle('seen', cb.checked); });
@@ -127,7 +134,7 @@ export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
   wrap.append(h('div', { class: 'hero' }, h('h1', null, 'My Games'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'An engine finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
+    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'The Game Review finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
     h('p', { style: { margin: '10px 0 0' } }, h('a', { href: '#/book/analyse-your-games' }, 'Read the chapter: How to analyse your own games →'))));
 
   /* --- leaks --- */
@@ -200,7 +207,7 @@ export async function render(main) {
         card.querySelectorAll('.g-row').forEach(d => { d.open = on; });
       } }, 'Advanced info');
       card.append(h('div', { class: 'g-ratings' }, rated.map(k => h('span', null, typeIcon(k), h('b', null, last(k)))), adv));
-      card.append(h('div', { class: 'g-line g-head', 'aria-hidden': 'true' }, h('span', { class: 'g-opp' }, 'Opponent'), h('span', { class: 'g-acc' }, 'Accuracy'), h('span', { class: 'g-date' }, 'Date'), h('span')));
+      card.append(h('div', { class: 'g-line g-head', 'aria-hidden': 'true' }, h('span', { class: 'g-opp' }, 'Opponent'), h('span', { class: 'g-acc' }, 'Accuracy'), h('span', { class: 'g-date' }, 'Date'), h('span'), h('span')));
       for (const g of games) {
         card.append(gameRow(g, user, {
           isReviewed: () => !!reviewed()[g.url],
@@ -208,7 +215,7 @@ export async function render(main) {
           onLog: () => logForm({ url: g.url, opening: openingName(g) }, drawLog),
         }));
       }
-      card.append(h('p', { class: 'small dim g-foot' }, 'Tap a game for its advanced info, to tick it as reviewed or to log a mistake. Accuracy comes from chess.com and is there for games you ran Game Review on.'));
+      card.append(h('p', { class: 'small dim g-foot' }, 'Tap the magnifying glass to analyze a game, or the game itself for its advanced info. Accuracy comes from chess.com when it has one, otherwise from the analysis here.'));
     } catch (err) {
       card.textContent = '';
       card.append(h('p', { class: 'muted', style: { margin: 0 } }, 'Could not reach chess.com right now (you may be offline). The mistake log works without it.'));
@@ -218,7 +225,7 @@ export async function render(main) {
 
   /* --- backup --- */
   wrap.append(h('h2', null, 'Backup'), h('div', { class: 'card row' },
-    h('span', { class: 'muted small' }, 'All progress on this site is stored in this browser only.'), h('span', { class: 'spacer' }),
+    h('span', { class: 'muted small' }, store.get('acct.user', null) ? 'Your progress is saved to your account by itself. You can also keep a copy as a file.' : 'Your progress is saved in this browser only. Log in to save it to your account.'), h('span', { class: 'spacer' }),
     h('button', { class: 'btn sec sm', onclick: () => {
       const a = h('a', { href: URL.createObjectURL(new Blob([store.exportJSON()], { type: 'application/json' })), download: 'project1300-progress.json' });
       a.click();
