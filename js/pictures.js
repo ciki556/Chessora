@@ -1,0 +1,91 @@
+// Small square pictures for menu cards: part of a board that shows what a set trains, drawn as one SVG.
+// These are bare teaching diagrams, not puzzles. tools/check_pictures.mjs verifies them with chess.js.
+import { h, pieceImg } from './util.js';
+import { parsePlacement } from './board.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const COLORS = { g: '#4f9d4a', r: '#d8402f', o: '#ef9a1a' };
+const XY = s => [s.charCodeAt(0) - 97, 8 - Number(s[1])];
+
+/**
+ * fen; at: bottom-left square of the part shown, n: its size in squares;
+ * arrows: ['g:e2e4', 'r:d8h4', 'g1:e2e4'] (colour, optional number); hot: squares marked red.
+ */
+export const PICTURES = {
+  hanging: { fen: '6k1/5ppp/8/4n3/8/3P4/5PPP/4R1K1 w - - 0 1', at: 'c1', n: 5, arrows: ['g:e1e5'], hot: ['e5'] },
+  trapped: { fen: '6k1/5ppp/8/8/8/1P6/b1PP4/2K5 w - - 0 1', at: 'a1', n: 4, arrows: ['g:c1b2'], hot: ['a2'] },
+  defensive: { fen: '6k1/2b2ppp/8/4q3/8/8/5PPP/5RK1 w - - 0 1', at: 'd1', n: 5, arrows: ['r:e5h2', 'g:g2g3'], hot: ['h2'] },
+  mate1: { fen: '6k1/8/5K1Q/8/8/8/8/8 w - - 0 1', at: 'e5', n: 4, arrows: ['g:h6g7'], hot: ['g8'] },
+  mate2: { fen: '4k3/8/R7/1R6/8/8/8/6K1 w - - 0 1', at: 'a4', n: 5, arrows: ['g1:b5b7', 'g2:a6a8'], hot: ['e8'] },
+  mate3: { fen: '8/8/7k/3R4/2R5/8/8/K7 w - - 0 1', at: 'c3', n: 6, arrows: ['g1:c4c6', 'g2:d5d7', 'g3:c6c8'], hot: ['h6'] },
+  backrank: { fen: '6k1/5ppp/8/8/4R3/8/8/6K1 w - - 0 1', at: 'd4', n: 5, arrows: ['g:e4e8'], hot: ['g8'] },
+  smothered: { fen: '6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1', at: 'e5', n: 4, arrows: ['g:g5f7'], hot: ['h8'] },
+  fork: { fen: 'r3k3/ppN5/8/8/8/8/8/6K1 b - - 0 1', at: 'a4', n: 5, arrows: ['r:c7a8', 'r:c7e8'], hot: ['a8', 'e8'] },
+  pin: { fen: '4k3/ppp5/2n5/1B6/8/8/8/6K1 b - - 0 1', at: 'a4', n: 5, arrows: ['r:b5e8'], hot: ['c6'] },
+  skewer: { fen: '8/8/R1k1q3/8/8/8/8/6K1 b - - 0 1', at: 'a4', n: 5, arrows: ['r:a6e6'], hot: ['c6', 'e6'] },
+  discovered: { fen: '3r2k1/8/8/R1N1q3/8/8/8/6K1 w - - 0 1', at: 'a4', n: 5, arrows: ['r:a5e5', 'g:c5b7'], hot: ['e5'] },
+  doublecheck: { fen: '4k3/2N5/8/8/4R3/8/8/6K1 b - - 0 1', at: 'c4', n: 5, arrows: ['r:c7e8', 'r:e4e8'], hot: ['e8'] },
+  removedefender: { fen: '6k1/8/2n5/1B6/3b4/5N2/8/7K w - - 0 1', at: 'b3', n: 5, arrows: ['g1:b5c6', 'g2:f3d4'], hot: ['c6'] },
+  deflection: { fen: '3q2k1/5ppp/8/6Q1/4R3/8/8/7K b - - 0 1', at: 'd4', n: 5, arrows: ['o1:d8g5', 'g2:e4e8'], hot: ['d8'] },
+  intermezzo: { fen: '6k1/5pp1/2N5/8/3b4/4R3/8/7K w - - 0 1', at: 'c3', n: 6, arrows: ['g1:e3e8', 'g2:c6d4'], hot: ['d4'] },
+  f2f7: { fen: 'rnbqkb1r/pppp1ppp/8/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 1', at: 'c4', n: 5, arrows: ['r:c4f7', 'r:g5f7'], hot: ['f7'] },
+  exposedking: { fen: '5rk1/5p2/8/7Q/4B3/8/8/6K1 w - - 0 1', at: 'd4', n: 5, arrows: ['r:h5h7', 'r:e4h7'], hot: ['g8'] },
+  sacrifice: { fen: '5rk1/5ppp/8/8/4B3/8/8/6K1 w - - 0 1', at: 'd4', n: 5, arrows: ['g:e4h7'], hot: ['h7'] },
+  pawnend: { fen: '4k3/8/4K3/4P3/8/8/8/8 b - - 0 1', at: 'c4', n: 5 },
+  rookend: { fen: '1k6/8/4r3/1PK5/3R4/8/8/8 w - - 0 1', at: 'a4', n: 5 },
+  queenend: { fen: '1k6/4q3/8/1P6/K1Q5/8/8/8 w - - 0 1', at: 'a4', n: 5 },
+  bishopend: { fen: '8/2kb4/8/1PK5/2B5/8/8/8 w - - 0 1', at: 'a4', n: 5 },
+  knightend: { fen: '8/2k1n3/8/1PK5/3N4/8/8/8 w - - 0 1', at: 'a4', n: 5 },
+  promotion: { fen: '8/1P4k1/2K5/8/8/8/8/8 w - - 0 1', at: 'a5', n: 4, arrows: ['g:b7b8'], hot: [] },
+  zugzwang: { fen: '8/8/8/4pK2/3kP3/8/8/8 b - - 0 1', at: 'c2', n: 5, arrows: ['r:d4c3', 'r:d4d3', 'r:d4c4'], hot: ['e5'] },
+  long: { fen: '8/8/8/1P6/5k2/8/8/6K1 w - - 0 1', at: 'a3', n: 6, arrows: ['g1:b5b6', 'g2:b6b7', 'g3:b7b8'], hot: [] },
+  verylong: { fen: '8/8/8/7k/1R6/R7/8/6K1 w - - 0 1', at: 'a1', n: 8, arrows: ['g1:a3a5', 'g2:b4b6', 'g3:a5a7', 'g4:b6b8'], hot: ['h5'] },
+  quiet: { fen: '7k/3R4/8/5K2/8/8/8/8 w - - 0 1', at: 'd4', n: 5, arrows: ['g1:f5g6', 'o2:d7d8'], hot: [] },
+};
+
+function el(name, attrs, text) {
+  const e = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot = [] }, label = '') {
+  const [ox, oy] = [XY(at)[0], XY(at)[1] - n + 1];
+  const pos = s => { const [x, y] = XY(s); return flip ? [n - 1 - (x - ox), n - 1 - (y - oy)] : [x - ox, y - oy]; };
+  const svg = el('svg', { viewBox: `0 0 ${n} ${n}`, class: 'pic', role: 'img', 'aria-label': label });
+  const inside = ([x, y]) => x >= 0 && y >= 0 && x < n && y < n;
+  for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
+    const s = 'abcdefgh'[f] + (8 - r), p = pos(s);
+    if (inside(p)) svg.append(el('rect', { x: p[0], y: p[1], width: 1.01, height: 1.01, class: (r + f) % 2 ? 'd' : 'l' }));
+  }
+  for (const s of hot) { const [x, y] = pos(s); svg.append(el('rect', { x, y, width: 1, height: 1, fill: COLORS.r, opacity: .5 })); }
+  for (const [s, p] of parsePlacement(fen)) {
+    const [x, y] = pos(s);
+    if (inside([x, y])) svg.append(el('image', { href: pieceImg(p.color, p.type), x: x + .03, y: y + .03, width: .94, height: .94 }));
+  }
+  const list = arrows.map(a => { const [c, m] = a.split(':'); return { col: COLORS[c[0]], num: c[1], from: m.slice(0, 2), to: m.slice(2, 4) }; });
+  const badges = [];
+  for (const a of list) {
+    const [x1, y1] = pos(a.from), [x2, y2] = pos(a.to), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    const off = list.some(b => b.from === a.to && b.to === a.from) ? .17 : 0;   // there and back: two parallel arrows
+    const X = (t, w = 0) => x1 + .5 + ux * t - uy * (w + off), Y = (t, w = 0) => y1 + .5 + uy * t + ux * (w + off);
+    const w = .012 * n + .03, end = d - .12, neck = end - .34;
+    svg.append(el('polygon', { points: [[.3, w], [neck, w], [neck, w * 2.4], [end, 0], [neck, -w * 2.4], [neck, -w], [.3, -w]].map(([t, v]) => `${X(t, v)},${Y(t, v)}`).join(' '), fill: a.col, opacity: .88 }));
+    if (a.num) badges.push([X(d * .5), Y(d * .5), a]);
+  }
+  for (const [x, y, a] of badges) {
+    const r = .05 * n;
+    svg.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: a.col, 'stroke-width': r * .22 }),
+      el('text', { x, y: y + r * .5, 'text-anchor': 'middle', 'font-size': r * 1.4, 'font-weight': 800, fill: '#222' }, a.num));
+  }
+  return svg;
+}
+
+/** Card with a square picture on the left; title, text and buttons on the right. */
+export function picCard({ pic, title, desc, meta, buttons, href }) {
+  return h(href ? 'a' : 'div', { class: 'pic-card' + (href ? ' link' : ''), ...(href ? { href } : {}) },
+    h('div', { class: 'pic-box' }, pic ? picture(pic, title) : null),
+    h('div', { class: 'pic-body' }, h('h3', null, title), desc ? h('p', { class: 'muted' }, desc) : null,
+      h('div', { class: 'pic-foot' }, meta ? h('div', { class: 'small dim' }, meta) : null, buttons ? h('div', { class: 'pic-btns' }, buttons) : null)));
+}

@@ -3,6 +3,7 @@ import { Chess } from '../../vendor/chess.js';
 import { h, loadJSON, sleep, uciToMove, fmtClock, toast } from '../util.js';
 import { store, touchToday } from '../store.js';
 import { Board } from '../board.js';
+import { picCard } from '../pictures.js';
 import { botMove, BOT_LEVELS, getEngine, lineScore, fmtScore } from '../engine.js';
 import { loadBook, citeChip } from './book.js';
 
@@ -27,15 +28,16 @@ function lobby(main, data, book) {
     h('label', { class: 'chk' }, alarm, 'Blunder alarm (asks "are you sure?" when a move loses material)')));
   for (const g of data.groups) {
     wrap.append(h('h2', null, g.title), g.blurb ? h('p', { class: 'muted', style: { marginTop: '-6px' } }, g.blurb) : null);
-    const grid = h('div', { class: 'grid g3' });
+    const grid = h('div', { class: 'pic-grid' });
     for (const o of g.items) {
       const rec = store.get('spar.rec.' + o.id);
-      grid.append(h('a', { class: 'tile', href: '#/spar/' + o.id },
-        h('h3', null, o.name),
-        h('div', { class: 'muted small' }, o.moves || 'Starting position'),
-        h('div', { class: 'small', style: { marginTop: '6px' } }, h('span', { class: 'pill ' + (o.you === 'w' ? '' : 'b') }, 'You are ' + (o.you === 'w' ? 'White' : 'Black')),
+      const g0 = new Chess(); (o.line || []).forEach(m => g0.move(m));
+      const last = g0.history({ verbose: true }).at(-1);
+      grid.append(picCard({ href: '#/spar/' + o.id, title: o.name, desc: o.moves || 'Starting position',
+        pic: { fen: g0.fen(), flip: o.you === 'b', arrows: last ? ['g:' + last.from + last.to] : [] },
+        buttons: [h('span', { class: 'pill ' + (o.you === 'w' ? '' : 'b') }, 'You are ' + (o.you === 'w' ? 'White' : 'Black')),
           o.freq ? h('span', { class: 'pill o' }, o.freq) : null,
-          rec ? h('span', { class: 'pill g' }, `+${rec.w} =${rec.d} −${rec.l}`) : null)));
+          rec ? h('span', { class: 'pill g' }, `+${rec.w} =${rec.d} −${rec.l}`) : null] }));
     }
     wrap.append(grid);
   }

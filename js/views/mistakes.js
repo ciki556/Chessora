@@ -2,6 +2,8 @@
 // positions where you keep playing the same bad move. Data: data/coach.json, imported from Šah trener
 // (tools/import_coach.py), which analysed every move of your chess.com games with Stockfish.
 import { h, loadJSON } from '../util.js';
+import { Chess } from '../../vendor/chess.js';
+import { picCard } from '../pictures.js';
 import { store, touchToday } from '../store.js';
 import { solveBoard } from '../widgets.js';
 import { Board } from '../board.js';
@@ -162,26 +164,27 @@ function trainTab(box, data) {
   // by motif
   const byMotif = {};
   for (const p of all) (byMotif[p.motif] ||= []).push(p);
-  const grid = h('div', { class: 'grid g3' });
+  const grid = h('div', { class: 'pic-grid' });
   for (const [k, list] of Object.entries(byMotif).sort((a, b) => b[1].length - a[1].length)) {
     const [title, what, ch, chTitle] = motif(k);
     const done = list.filter(p => card(p.id)).length;
-    grid.append(h('div', { class: 'tile', style: { cursor: 'default' } },
-      h('h3', null, title), h('div', { class: 'muted small', style: { minHeight: '3.1em' } }, what),
-      h('div', { class: 'small dim', style: { margin: '6px 0 10px' } }, `${list.length} in your games · ${done} trained`),
-      h('div', { class: 'row' }, h('a', { class: 'btn sm', href: `#/mistakes/train/motif/${k}` }, 'Train'),
-        h('a', { class: 'btn sec sm', href: `#/book/${ch}` }, 'Read'))));
+    // the picture is one of your own positions with the move you played in red (the better move is not shown)
+    const ex = list[0];
+    grid.append(picCard({ pic: { fen: ex.fen, flip: sideOf(ex.fen) === 'b', arrows: ['r:' + ex.playedUci.slice(0, 4)] }, title, desc: what,
+      meta: `${done}/${list.length} trained`,
+      buttons: [h('a', { class: 'btn sm', href: `#/mistakes/train/motif/${k}` }, 'Train'),
+        h('a', { class: 'btn sec sm', href: `#/book/${ch}` }, 'Read')] }));
   }
   box.append(h('h2', null, 'By type of mistake'), grid);
   // by opening
   const byOp = {};
   for (const p of all) if (p.opening && p.moveNo <= 20) (byOp[p.opening] ||= []).push(p);
-  const og = h('div', { class: 'grid g3' });
+  const og = h('div', { class: 'pic-grid' });
   for (const [k, list] of Object.entries(byOp).sort((a, b) => b[1].length - a[1].length)) {
-    og.append(h('div', { class: 'tile', style: { cursor: 'default' } },
-      h('h3', null, data.openNames[k]), h('div', { class: 'small dim', style: { margin: '6px 0 10px' } }, `${plural(list.length, 'blunder')} in the first 20 moves`),
-      h('div', { class: 'row' }, h('a', { class: 'btn sm', href: `#/mistakes/train/op/${k}` }, 'Train'),
-        h('a', { class: 'btn sec sm', href: `#/book/op-${k}` }, 'Study the opening'))));
+    const op = data.openings[k];
+    og.append(picCard({ pic: op && { fen: op.fen, flip: op.flip }, title: data.openNames[k], desc: `${plural(list.length, 'blunder')} in the first 20 moves`,
+      buttons: [h('a', { class: 'btn sm', href: `#/mistakes/train/op/${k}` }, 'Train'),
+        h('a', { class: 'btn sec sm', href: `#/book/op-${k}`, title: 'Study the opening' }, 'Study')] }));
   }
   box.append(h('h2', null, 'By opening'), h('p', { class: 'muted', style: { marginTop: '-6px' } }, 'Blunders in the first 20 moves of games that started with one of the openings in this book.'), og);
 }
@@ -273,6 +276,11 @@ function hub(main, data, tab) {
 
 export async function render(main, args) {
   const [data, ops] = await Promise.all([loadJSON('data/coach.json'), loadJSON('data/opening_lines.json')]);
+  data.openings = Object.fromEntries(Object.values(ops.openings).map(o => {
+    const g = new Chess();
+    o.movesText.replace(/\d+\.+/g, ' ').trim().split(/\s+/).forEach(m => { try { g.move(m); } catch { /* not a move */ } });
+    return [o.id, { fen: g.fen(), flip: o.side === 'b' }];
+  }));
   data.openNames = Object.fromEntries(Object.values(ops.openings).map(o => [o.id, o.name]));
   if (args[0] === 'train') {
     let list = data.puzzles, title = 'Your blunders';

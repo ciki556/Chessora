@@ -2,6 +2,7 @@
 import { h, loadJSON, pick } from '../util.js';
 import { store, touchToday } from '../store.js';
 import { solveBoard } from '../widgets.js';
+import { PICTURES, picCard } from '../pictures.js';
 
 const START_RATING = 1000;
 
@@ -38,17 +39,14 @@ function menu(main, data) {
       h('div', { class: 'center' }, h('div', { class: 'stat' }, puzzleRating()), h('div', { class: 'label' }, `puzzle rating · ${n} solved`)))));
   for (const g of data.groups) {
     wrap.append(h('h2', null, g.title), g.blurb ? h('p', { class: 'muted', style: { marginTop: '-6px' } }, g.blurb) : null);
-    const grid = h('div', { class: 'grid g3' });
+    const grid = h('div', { class: 'pic-grid' });
     for (const cid of g.cats) {
       const c = data.cats[cid]; if (!c || !data.puzzles[cid]) continue;
       const st = store.get('pz.cat.' + cid);
-      grid.append(h('div', { class: 'tile', style: { cursor: 'default' } },
-        h('h3', null, c.name),
-        h('div', { class: 'muted small', style: { minHeight: '3.1em' } }, c.desc || ''),
-        h('div', { class: 'small dim', style: { margin: '6px 0 10px' } }, st ? `${st.ok}/${st.n} first try` : `${data.puzzles[cid].length} puzzles`),
-        h('div', { class: 'row' },
-          h('a', { class: 'btn sm', href: `#/puzzles/${cid}` }, 'Solve'),
-          h('a', { class: 'btn sec sm', href: `#/puzzles/${cid}/blind`, title: 'The board stays frozen after the first move' }, 'Blind'))));
+      grid.append(picCard({ pic: PICTURES[cid], title: c.name, desc: c.desc,
+        meta: st ? `${st.ok}/${st.n} first try` : `${data.puzzles[cid].length} puzzles`,
+        buttons: [h('a', { class: 'btn sm', href: `#/puzzles/${cid}` }, 'Solve'),
+          h('a', { class: 'btn sec sm', href: `#/puzzles/${cid}/blind`, title: 'The board stays frozen after the first move' }, 'Blind')] }));
     }
     wrap.append(grid);
   }

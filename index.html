@@ -7,16 +7,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Project 1300</title>
-<link rel="icon" type="image/svg+xml" href="img/pieces/wP.svg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>/* theme before first paint: saved choice, else the system setting */
 try { var t = localStorage.getItem('p1300.theme'); if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
-<link rel="stylesheet" href="css/style.css?v=202612300031">
+<link rel="stylesheet" href="css/style.css?v=202612300037">
 </head>
 <body>
 <div id="app">
   <aside id="sidebar">
     <a class="brand" href="#/">
-      <img src="img/pieces/wN.svg" alt="">
+      <img src="img/logo.png" alt="">
       <span>Project<b>1300</b></span>
     </a>
     <nav id="nav"></nav>
@@ -25,7 +26,7 @@ try { var t = localStorage.getItem('p1300.theme'); if (t !== 'light' && t !== 'd
   </aside>
   <header id="topbar">
     <button id="menuBtn" aria-label="Menu">☰</button>
-    <a class="brand" href="#/"><img src="img/pieces/wN.svg" alt=""><span>Project<b>1300</b></span></a>
+    <a class="brand" href="#/"><img src="img/logo.png" alt=""><span>Project<b>1300</b></span></a>
     <span id="topTitle"></span>
   </header>
   <div id="scrim"></div>
@@ -33,6 +34,6 @@ try { var t = localStorage.getItem('p1300.theme'); if (t !== 'light' && t !== 'd
   <nav id="tabbar"></nav>
 </div>
 <noscript>This site needs JavaScript. Start it with start.bat / start.sh and open http://localhost:1300</noscript>
-<script type="module" src="js/app.js?v=202612300031"></script>
+<script type="module" src="js/app.js?v=202612300037"></script>
 </body>
 </html>
