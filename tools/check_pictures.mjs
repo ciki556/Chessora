@@ -35,4 +35,9 @@ ok(P.deflection && (() => { const g = new Chess(P.deflection.fen); play(g, 'd8g5
 ok((() => { const g = new Chess(P.intermezzo.fen); play(g, 'e3e8'); return g.isCheck() && g.moves().every(m => { const k = new Chess(g.fen()); k.move(m); try { play(k, 'c6d4'); return true; } catch { return false; } }); })(), 'intermezzo');
 const queens = (fen, line) => { const g = new Chess(fen); play(g, line[0]); return g.moves().every(m => { const k = new Chess(g.fen()); k.move(m); return line.length > 1 ? k.get(line[0].slice(2)) && queens(k.fen(), line.slice(1)) : k.get(line[0].slice(2))?.type === 'q'; }); };
 ok(queens(P.long.fen, P.long.arrows.map(a => a.slice(-4))), 'long: the pawn can be stopped');
+const after = (k, wins) => { const g = new Chess(P[k].fen); P[k].arrows.forEach(a => play(g, a.slice(-4))); return wins(g); };
+ok(after('gym_tactical', g => !g.board().flat().some(x => x?.type === 'r')), 'gym_tactical does not win the rook');
+ok(after('gym_response', g => g.isCheckmate()), 'gym_response is not mate');
+ok(P.gym_blind.arrows.every(a => { const [f, t] = [a.slice(-4, -2), a.slice(-2)], d = [Math.abs(f.charCodeAt(0) - t.charCodeAt(0)), Math.abs(f[1] - t[1])]; return d[0] * d[1] === 2; }), 'gym_blind: not knight moves');
+ok(!new Chess(P.gym_efficiency.fen).attackers('e5', 'b').length, 'gym_efficiency: the knight is defended');
 console.log(bad ? bad + ' problems' : 'all pictures check out');

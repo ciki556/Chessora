@@ -533,12 +533,9 @@ sup.fn.more::before { content: ','; margin-right: 1px; }
 .calc-cat > small:first-child { font-weight: 700; color: var(--muted); }
 .calc-meter { height: 6px; background: var(--card-2); border-radius: 3px; overflow: hidden; }
 .calc-meter i { display: block; height: 100%; background: var(--green); border-radius: 3px; }
-.calc-modules { display: flex; flex-direction: column; gap: 8px; }
-.calc-mod { display: flex; gap: 14px; align-items: center; background: var(--card); border-radius: var(--radius); padding: 12px 16px; color: var(--text); }
-.calc-mod:hover { background: var(--card-hi); }
-.calc-mod img { width: 44px; height: 44px; }
-.calc-mod p { margin: 2px 0 4px; }
-.calc-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 0 8px 6px 74px; margin-top: -4px; }
+.calc-modules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; align-items: start; }
+.gym-card { background: var(--card); border-radius: var(--radius); }
+.calc-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 3px; padding: 8px 10px 10px; margin: 0 2px; border-top: 1px solid var(--line, rgba(128,128,128,.2)); }
 .calc-opts .pill { color: var(--text); }
 .calc-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
 .calc-tile { background: var(--card); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
@@ -561,7 +558,6 @@ sup.fn.more::before { content: ','; margin-right: 1px; }
   .calc-body { grid-template-columns: 1fr; }
   .calc-board { max-width: 100%; }
   .calc-cats, .calc-tiles { grid-template-columns: repeat(2, 1fr); }
-  .calc-opts { padding-left: 8px; }
 }
 .controls.under-board { margin-top: 12px; justify-content: center; }
 

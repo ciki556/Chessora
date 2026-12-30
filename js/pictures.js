@@ -9,7 +9,8 @@ const XY = s => [s.charCodeAt(0) - 97, 8 - Number(s[1])];
 
 /**
  * fen; at: bottom-left square of the part shown, n: its size in squares;
- * arrows: ['g:e2e4', 'r:d8h4', 'g1:e2e4'] (colour, optional number); hot: squares marked red.
+ * arrows: ['g:e2e4', 'r:d8h4', 'g1:e2e4'] (colour, optional number); hot: squares marked red;
+ * ghost: { square: 'wN' } pieces drawn faintly (only imagined); clock: draw a stopwatch in the empty corner.
  */
 export const PICTURES = {
   hanging: { fen: '6k1/5ppp/8/4n3/8/3P4/5PPP/4R1K1 w - - 0 1', at: 'c1', n: 5, arrows: ['g:e1e5'], hot: ['e5'] },
@@ -41,6 +42,12 @@ export const PICTURES = {
   long: { fen: '8/8/8/1P6/5k2/8/8/6K1 w - - 0 1', at: 'a3', n: 6, arrows: ['g1:b5b6', 'g2:b6b7', 'g3:b7b8'], hot: [] },
   verylong: { fen: '8/8/8/7k/1R6/R7/8/6K1 w - - 0 1', at: 'a1', n: 8, arrows: ['g1:a3a5', 'g2:b4b6', 'g3:a5a7', 'g4:b6b8'], hot: ['h5'] },
   quiet: { fen: '7k/3R4/8/5K2/8/8/8/8 w - - 0 1', at: 'd4', n: 5, arrows: ['g1:f5g6', 'o2:d7d8'], hot: [] },
+  // Calculation Gym
+  gym_blind: { fen: '6k1/8/8/8/8/8/1P1P4/1N4K1 w - - 0 1', at: 'a1', n: 5, arrows: ['g1:b1c3', 'g2:c3d5'], ghost: { c3: 'wN', d5: 'wN' } },
+  gym_tactical: { fen: 'r3k3/pp6/8/3N4/8/8/8/6K1 w - - 0 1', at: 'a4', n: 5, arrows: ['g1:d5c7', 'r2:e8d8', 'g3:c7a8'], hot: ['a8'] },
+  gym_response: { fen: '6k1/8/8/4r3/3p4/8/5PPP/3R2K1 w - - 0 1', at: 'd1', n: 5, arrows: ['o1:d1d4', 'r2:e5e1'], hot: ['g1'] },
+  gym_efficiency: { fen: '6k1/5ppp/8/4n3/2B5/5N2/8/6K1 w - - 0 1', at: 'c3', n: 6, arrows: ['oA:c4f7', 'oB:f3g5', 'gC:f3e5'], hot: ['e5'] },
+  gym_speed: { fen: '6k1/5ppp/8/8/4R3/8/8/6K1 w - - 0 1', at: 'd4', n: 5, arrows: ['g:e4e8'], hot: ['g8'], clock: true },
 };
 
 function el(name, attrs, text) {
@@ -50,7 +57,7 @@ function el(name, attrs, text) {
   return e;
 }
 
-export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot = [] }, label = '') {
+export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot = [], ghost = {}, clock = false }, label = '') {
   const [ox, oy] = [XY(at)[0], XY(at)[1] - n + 1];
   const pos = s => { const [x, y] = XY(s); return flip ? [n - 1 - (x - ox), n - 1 - (y - oy)] : [x - ox, y - oy]; };
   const svg = el('svg', { viewBox: `0 0 ${n} ${n}`, class: 'pic', role: 'img', 'aria-label': label });
@@ -64,6 +71,7 @@ export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot 
     const [x, y] = pos(s);
     if (inside([x, y])) svg.append(el('image', { href: pieceImg(p.color, p.type), x: x + .03, y: y + .03, width: .94, height: .94 }));
   }
+  for (const [s, p] of Object.entries(ghost)) { const [x, y] = pos(s); svg.append(el('image', { href: pieceImg(p[0], p[1].toLowerCase()), x: x + .03, y: y + .03, width: .94, height: .94, opacity: .45 })); }
   const list = arrows.map(a => { const [c, m] = a.split(':'); return { col: COLORS[c[0]], num: c[1], from: m.slice(0, 2), to: m.slice(2, 4) }; });
   const badges = [];
   for (const a of list) {
@@ -78,6 +86,13 @@ export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot 
     const r = .05 * n;
     svg.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: a.col, 'stroke-width': r * .22 }),
       el('text', { x, y: y + r * .5, 'text-anchor': 'middle', 'font-size': r * 1.4, 'font-weight': 800, fill: '#222' }, a.num));
+  }
+  if (clock) {
+    const c = n - 1.35, r = 1.02, ink = '#2a2620';
+    svg.append(el('rect', { x: c - .16, y: c - r - .3, width: .32, height: .3, rx: .06, fill: ink }),
+      el('circle', { cx: c, cy: c, r, fill: '#fffdf7', stroke: ink, 'stroke-width': .15 }),
+      el('path', { d: `M${c} ${c}V${c - r + .08}A${r - .08} ${r - .08} 0 0 1 ${c + r - .08} ${c}Z`, fill: COLORS.o, opacity: .75 }),
+      el('path', { d: `M${c} ${c - .72}V${c}H${c + .5}`, fill: 'none', stroke: ink, 'stroke-width': .13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   }
   return svg;
 }

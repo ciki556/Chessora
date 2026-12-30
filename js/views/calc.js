@@ -3,14 +3,15 @@
 // Modules live in js/calc/; ratings and history in js/calc/rating.js (localStorage, like the rest of the site).
 import { h } from '../util.js';
 import { store, streak } from '../store.js';
+import { PICTURES, picCard } from '../pictures.js';
 import { CATS, rating, played, overall, history, ratingOn, daysAgo, START } from '../calc/rating.js';
 
 const MODULES = {
-  blind: { name: 'Blind calculation', cat: 'vis', icon: 'wB', blurb: 'Read a line, keep the board still, then set up the position at the end of it.', load: () => import('../calc/blind.js') },
-  tactical: { name: 'Tactical calculation', cat: 'acc', icon: 'wN', blurb: 'Your move, their strongest reply, your next move — all before anything moves.', load: () => import('../calc/tact.js') },
-  response: { name: 'Opponent response', cat: 'opp', icon: 'bN', blurb: 'A move is on the table. What is the most dangerous answer to it?', load: () => import('../calc/resp.js') },
-  efficiency: { name: 'Calculation efficiency', cat: 'eff', icon: 'wQ', blurb: 'Up to three candidates, the reply to each, a verdict — and knowing when to stop.', load: () => import('../calc/eff.js') },
-  speed: { name: 'Calculation speed', cat: 'speed', icon: 'wK', blurb: 'Timed sets: 10, 30 or 90 seconds a position. Accuracy is scored apart from speed.', load: () => import('../calc/speed.js') },
+  blind: { name: 'Blind calculation', cat: 'vis', blurb: 'Read a line, keep the board still, then set up the position at the end of it.', load: () => import('../calc/blind.js') },
+  tactical: { name: 'Tactical calculation', cat: 'acc', blurb: 'Your move, their strongest reply, your next move — all before anything moves.', load: () => import('../calc/tact.js') },
+  response: { name: 'Opponent response', cat: 'opp', blurb: 'A move is on the table. What is the most dangerous answer to it?', load: () => import('../calc/resp.js') },
+  efficiency: { name: 'Calculation efficiency', cat: 'eff', blurb: 'Up to three candidates, the reply to each, a verdict — and knowing when to stop.', load: () => import('../calc/eff.js') },
+  speed: { name: 'Calculation speed', cat: 'speed', blurb: 'Timed sets: 10, 30 or 90 seconds a position. Accuracy is scored apart from speed.', load: () => import('../calc/speed.js') },
 };
 
 // The daily session: 5 + 5 + 10 + 5 minutes.
@@ -67,28 +68,27 @@ async function hub(main) {
   const [blind, tact] = await Promise.all([import('../calc/blind.js'), import('../calc/tact.js')]);
   const speedMod = await import('../calc/speed.js');
   for (const [k, m] of Object.entries(MODULES)) {
-    const card = h('a', { class: 'calc-mod', href: `#/calc/${k}` },
-      h('img', { src: `img/pieces/${m.icon}.svg`, alt: '' }),
-      h('div', null, h('b', null, m.name), h('p', { class: 'small muted' }, m.blurb),
-        h('span', { class: 'small' }, played(m.cat) ? `${CATS[m.cat].short} ${rating(m.cat)}` : 'Not started')));
-    grid.append(card);
+    const block = h('div', { class: 'gym-card' }, picCard({ pic: PICTURES['gym_' + k], title: m.name, desc: m.blurb,
+      meta: played(m.cat) ? `${CATS[m.cat].short} ${rating(m.cat)}` : 'Not started',
+      buttons: [h('a', { class: 'btn sm', href: `#/calc/${k}` }, 'Start')] }));
+    grid.append(block);
     // module options
     if (k === 'blind') {
       const row = h('div', { class: 'calc-opts' }, h('small', { class: 'muted' }, 'Level: '));
       blind.LEVELS.forEach(l => row.append(h('a', { class: 'pill' + (l.n === blind.level() ? ' g' : ''), href: `#/calc/blind/${l.n}` }, `${l.n} · ${l.plies}`)));
       row.append(h('small', { class: 'muted' }, ` half-moves · deepest seen: ${blind.stats().maxDepth || '—'}`));
-      card.after(row); grid.append(row);
+      block.append(row);
     }
     if (k === 'tactical') {
       const row = h('div', { class: 'calc-opts' }, h('small', { class: 'muted' }, 'Theme: '));
       const cur = store.get('calc.tact.theme', 'all');
       tact.THEMES.forEach(([t, name]) => row.append(h('a', { class: 'pill' + (t === cur ? ' g' : ''), href: `#/calc/tactical/${t}` }, name)));
-      grid.append(row);
+      block.append(row);
     }
     if (k === 'speed') {
       const row = h('div', { class: 'calc-opts' }, h('small', { class: 'muted' }, 'Mode: '));
       Object.entries(speedMod.MODES).forEach(([id, md]) => row.append(h('a', { class: 'pill', href: `#/calc/speed/${id}` }, `${md.name} · ${md.secs}s`)));
-      grid.append(row);
+      block.append(row);
     }
   }
   wrap.append(h('h2', null, 'Train one skill'), grid);
