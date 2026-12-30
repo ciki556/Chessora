@@ -8,7 +8,7 @@ import { store, touchToday, dayKey } from '../store.js';
 import { solveBoard } from '../widgets.js';
 import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
-import { found, start, stop, job, PER_DAY, leftToday, myPuzzles } from '../finder.js';
+import { found, start, stop, job, PER_DAY, leftToday, myPuzzles, latestPuzzles } from '../finder.js';
 import { linkedUser, COACH_USER, myStats, ensureStats } from '../me.js';
 
 const STEPS = [1, 3, 7, 21, 60];   // days until a position comes back, after each first-try solve
@@ -42,6 +42,9 @@ const addDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.get
 const card = id => store.get('my.cards', {})[id];
 const isDue = id => { const c = card(id); return c && c.due <= today(); };
 const sideOf = fen => fen.split(' ')[1];
+
+/** Puzzles from the latest check that have not been tried yet. */
+const untried = user => latestPuzzles(user).filter(p => !card(p.id));
 
 function record(id, firstTry) {
   store.update('my.cards', cards => {
@@ -84,7 +87,7 @@ function explainHtml(p, data) {
 }
 
 /* ------------------------------------------------------------------ training session */
-function session(main, data, list, title, filtered) {
+function session(main, data, list, title, filtered, max = 20) {
   const wrap = h('div', { class: 'wrap' });
   const head = h('div', { class: 'row solve-head' });
   const stage = h('div', { class: 'card solve-card' });
@@ -93,7 +96,7 @@ function session(main, data, list, title, filtered) {
   let items = queue(list, { extra: filtered });
   if (!items.length) items = queue(list, { extra: true });
   if (!items.length) items = list.slice().sort((a, b) => (card(a.id).due < card(b.id).due ? -1 : 1));
-  items = items.slice(0, 20);
+  items = items.slice(0, max);
   let i = 0, ok = 0, widget = null;
   const drawHead = () => {
     head.textContent = '';
@@ -164,17 +167,20 @@ function finderCard(data, onNew) {
       return;
     }
     const f = found(data.user), mine = job.user === data.user, run = mine && (job.state === 'running' || job.state === 'stopping');
+    const fresh = untried(data.user).length;
+    const train = fresh ? h('a', { class: 'btn' + (run ? ' sm' : ''), href: '#/mistakes/train/new' }, `Solve ${plural(fresh, 'new puzzle')} now`) : null;
     const kids = [h('h2', null, run ? 'Looking through your games' : 'Find mistakes in your latest games')];
     if (run) {
       const left = f.n && job.total ? (f.ms / f.n) * (job.total - job.i - job.part) : 0;
       kids.push(h('div', { class: 'bar' }, h('i', { style: { width: (job.total ? 100 * (job.i + job.part) / job.total : 0) + '%' } })),
         h('p', { class: 'muted' }, !job.total ? 'Reading your games from chess.com…' : `${job.i} of ${job.total} games. ${plural(job.added, 'new puzzle')}.${left ? ` About ${mmss(left)} left.` : ''}`),
         h('p', { class: 'small muted' }, 'You can train or read meanwhile. Keep the site open; every finished game is saved.'),
-        h('button', { class: 'btn sec sm', disabled: job.state === 'stopping', onclick: stop }, 'Pause'));
+        h('div', { class: 'row' }, train, h('button', { class: 'btn sec sm', disabled: job.state === 'stopping', onclick: stop }, 'Pause')));
     } else {
       const msg = !mine ? '' : job.state === 'error' ? job.error : job.state === 'done' ? (job.total ? `Done. ${plural(job.added, 'new puzzle')} from ${plural(job.i, 'game')}.` : 'No new games to look at.') : job.state === 'stopped' ? `Paused. ${plural(job.added, 'new puzzle')} so far.` : '';
       kids.push(h('p', { class: 'muted' }, f.n ? `${plural(f.n, 'game')} checked for ${data.user}, ${plural(f.puzzles.length, 'puzzle')} found. About ${mmss(f.ms / f.n)} a game on this device.` : `Stockfish goes through the latest rapid, blitz and daily games of ${data.user} on this device and turns the blunders into puzzles. ${PER_DAY} games a day, newest first.`),
         msg ? h('p', { role: 'status', class: job.state === 'error' ? 'auth-err' : '' }, msg) : null,
+        train ? h('p', null, train) : null,
         leftToday() ? h('button', { class: 'btn' + (f.n ? ' sec' : ''), onclick: go }, leftToday() < PER_DAY ? `Make puzzles from ${plural(leftToday(), 'more game')}` : `Make puzzles from ${PER_DAY} games`)
           : h('p', { style: { margin: 0 } }, `That was today's ${PER_DAY} games. You can check ${PER_DAY} more tomorrow.`));
     }
@@ -377,7 +383,8 @@ export async function render(main, args) {
       if (args[2]) list = list.filter(r => r.opening === args[2]);
       title = 'Opening mistakes you repeat';
     }
-    if (list.length) return session(main, data, list, title, !!args[1]);
+    if (args[1] === 'new') { list = untried(user); title = 'New puzzles'; }
+    if (list.length) return session(main, data, list, title, !!args[1], args[1] === 'new' ? list.length : undefined);
   }
   return hub(main, data, args[0]);
 }

@@ -18,6 +18,14 @@ function save(user, fn) { store.update('found', all => ({ ...(all || {}), [user]
 /** How many games can still be checked today. */
 export function leftToday() { const d = store.get('gamesDay', null); return d?.day === dayKey() ? Math.max(0, PER_DAY - d.n) : PER_DAY; }
 
+/** The puzzles made on the last day games were checked (today's, right after a run): those games are the last ones in 'done'. */
+export function latestPuzzles(user) {
+  const n = store.get('gamesDay', null)?.n, f = found(user);
+  if (!n) return [];
+  const ids = new Set(f.done.slice(-n));
+  return f.puzzles.filter(p => ids.has(gid(p.game)));
+}
+
 export const job = { state: 'idle', user: null, i: 0, total: 0, part: 0, added: 0, error: null };
 const tell = () => window.dispatchEvent(new Event('p1300-finder'));
 let stopped = false, engine = null;
