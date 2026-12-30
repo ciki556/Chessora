@@ -249,6 +249,8 @@ async function game(main, id, fen) {
   }
 
   /* --- moving around --- */
+  /** Bring the board back when the reader has scrolled past it (the body scrolls here, not the window). */
+  function toBoard() { if (holder.getBoundingClientRect().top < 0) main.querySelector('.rv-top').scrollIntoView(); }
   function go(n) { va = null; retry = null; ply = Math.max(0, Math.min(last, n)); if (mode === 'report') { mode = 'moves'; drawBody(); } show(); }
   function back() { if (va) { if (va.i > 0) { va.i--; if (!va.i && !free && retry == null) va = null; show(); } return; } go(retry ?? ply - 1); }
   function forward() { if (va) { if (va.i < va.moves.length) { va.i++; judge(); show(); } return; } if (ply < last) go(ply + 1); }
@@ -336,7 +338,7 @@ async function game(main, id, fen) {
       const cols = me === 'b' ? ['b', 'w'] : ['w', 'b'], nm = c => (me ? (c === me ? 'You' : 'Opponent') : H[c === 'w' ? 'White' : 'Black'] || (c === 'w' ? 'White' : 'Black'));
       const row = (label, f, cls = '') => h('tr', { class: cls }, h('th', { scope: 'row' }, label), cols.map(c => h('td', null, f(c))));
       const turns = turningPoints(r, me), L = me && lesson(r, me);
-      if (turns.length) body.append(h('section', { class: 'rv-card' }, h('h3', null, 'Turning points'), turns.map(t => h('button', { type: 'button', class: 'rv-turn', onclick: () => { go(t.i + 1); window.scrollTo({ top: 0 }); } },
+      if (turns.length) body.append(h('section', { class: 'rv-card' }, h('h3', null, 'Turning points'), turns.map(t => h('button', { type: 'button', class: 'rv-turn', onclick: () => { go(t.i + 1); toBoard(); } },
         badge(t.kind), h('b', null, `${moveNo(t.m)} ${t.m.san}`), h('span', { class: 'muted rv-n' }, me ? (t.m.color === me ? 'You' : 'Opponent') : t.m.color === 'w' ? 'White' : 'Black'), h('span', { class: 'rv-swing' }, `${t.from}% → ${t.to}%`))),
         h('p', { class: 'small dim' }, me ? 'Your winning chance before and after the move.' : 'Winning chance of the player who moved.')));
       if (L && MOTIFS[L.motif]) body.append(h('section', { class: 'rv-card' }, h('h3', null, 'Work on this'),
@@ -360,7 +362,7 @@ async function game(main, id, fen) {
     G.moves.forEach((m, i) => {
       if (m.color === 'w' || !i) { box.append(h('span', { class: 'num' }, m.before.split(' ')[5] + '.')); if (m.color === 'b') box.append(h('span')); }
       const k = r?.plies[i].kind, show = k && (KEY.includes(k) || k === 'inaccuracy' || k === 'best');
-      const b = h('button', { type: 'button', class: 'mv', onclick: () => { go(i + 1); if (holder.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'smooth' }); }, 'aria-label': `${m.san}${k ? ', ' + KINDS[k].name.toLowerCase() : ''}` }, show ? badge(k) : h('span', { class: 'rv-k' }), m.san);
+      const b = h('button', { type: 'button', class: 'mv', onclick: () => { go(i + 1); toBoard(); }, 'aria-label': `${m.san}${k ? ', ' + KINDS[k].name.toLowerCase() : ''}` }, show ? badge(k) : h('span', { class: 'rv-k' }), m.san);
       box.append(b); cells.push(b);
     });
   }
