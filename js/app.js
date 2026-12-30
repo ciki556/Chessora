@@ -127,22 +127,20 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preven
 
 document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green');
 store.onChange(() => document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green'));
-// light / dark mode: the saved choice wins; without one, follow the system setting
+// light / dark mode: light unless the visitor chose dark
 const themeBtn = document.getElementById('themeBtn'), menuTheme = document.getElementById('menuTheme');
-const mq = matchMedia('(prefers-color-scheme: light)');
-const saved = () => { try { return localStorage.getItem('p1300.theme'); } catch { return null; } };
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
   themeBtn.textContent = menuTheme.textContent = t === 'light' ? '☾  Dark mode' : '☀  Light mode';
+  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#e2d9c8' : '#14171d';
   themeBtn.title = `Switch to ${t === 'light' ? 'dark' : 'light'} mode`;
 }
-setTheme(document.documentElement.dataset.theme || (mq.matches ? 'light' : 'dark'));
+setTheme(document.documentElement.dataset.theme || 'light');
 for (const b of [themeBtn, menuTheme]) b.addEventListener('click', () => {
   const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('p1300.theme', t); } catch { /* private mode */ }
   setTheme(t);
 });
-mq.addEventListener?.('change', e => { if (!saved()) setTheme(e.matches ? 'light' : 'dark'); });
 route();
 
 // ---- accounts: restore the session on load, follow log-in / log-out, save progress now and then
