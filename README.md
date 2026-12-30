@@ -20,6 +20,9 @@ backup). Two things use the internet when it is there: the Endgame Trainer asks 
 perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* reads your recent
 games from chess.com's public API.
 
+The public website that presents the app is in `website/` (see `website/README.md`); with the local site running it is at
+http://localhost:1300/website/.
+
 ## What is in it
 
 | Page | What it does |

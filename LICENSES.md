@@ -2,11 +2,12 @@
 
 | What | Where | Licence |
 | --- | --- | --- |
-| Inter Tight typeface by The Inter Project Authors | `css/fonts/` | SIL Open Font License 1.1, see `css/fonts/inter-tight-LICENSE.txt` |
+| Inter Tight typeface by The Inter Project Authors | `css/fonts/`, `website/assets/fonts/` | SIL Open Font License 1.1, see `css/fonts/inter-tight-LICENSE.txt` |
 | Stockfish 19 (WebAssembly build "stockfish.js" by Nathan Rugg) | `vendor/stockfish/` | GPL-3.0 — see `vendor/stockfish/COPYING.txt`; source: https://github.com/nmrugg/stockfish.js |
 | chess.js 1.4.0 by Jeff Hlywa | `vendor/chess.js` | BSD-2-Clause — see `vendor/chess.js.LICENSE` |
-| "Staunty" chess pieces by sadsnake1 (from the Lichess project) — the default set | `img/pieces/staunty/` | CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/ (non-commercial use with attribution) |
+| "Staunty" chess pieces by sadsnake1 (from the Lichess project) — the default set | `img/pieces/staunty/`, `website/assets/pieces/` | CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/ (non-commercial use with attribution) |
 | Chess piece images by Colin M. L. Burnett ("Cburnett") — the "Classic" set and the menu icons | `img/pieces/` | BSD-3-Clause / GFDL / GPL (tri-licensed), from Wikimedia Commons |
+| three.js 0.170.0 by the three.js authors (website only) | `website/vendor/three/` | MIT, see `website/vendor/three/LICENSE` |
 | J. R. Capablanca, *Chess Fundamentals* (1921) | `sources/` | Public domain; text from Project Gutenberg ebook 33870 |
 | Edward Lasker, *Chess Strategy* (1915) | `sources/` | Public domain; text from Project Gutenberg ebook 5614 |
 | Wikipedia articles | `sources/wikipedia/`, quoted in `data/book.json` | CC BY-SA 4.0 — each article's revision is recorded in `sources/wikipedia/index.json` |
@@ -15,7 +16,7 @@
 | chess.com and Lichess player APIs | used live by the Profile page | public APIs |
 | Lichess tablebase API | used live by the Endgame Trainer | public API (Syzygy tablebases) |
 
-The site's own code (`js/`, `css/`, `tools/`, `content/`) may be used under the MIT licence. Text quoted
+The site's own code (`js/`, `css/`, `website/`, `tools/`, `content/`) may be used under the MIT licence. Text quoted
 from Wikipedia and Wikibooks inside `data/` stays under CC BY-SA 4.0.
 
 No chess.com code, artwork or trademarks are used,
