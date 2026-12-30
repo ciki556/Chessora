@@ -3,6 +3,7 @@ import { h, loadJSON } from '../util.js';
 import { store, streak } from '../store.js';
 import { loadBook } from './book.js';
 import { puzzleRating } from './puzzles.js';
+import { PICTURES, picCard } from '../pictures.js';
 
 const START = 800, GOAL = 1300;
 
@@ -35,17 +36,16 @@ export async function render(main) {
     h('div', { class: 'row small muted', style: { marginTop: '4px' } }, '600', h('span', { class: 'spacer' }), '950', h('span', { class: 'spacer' }), '1300')));
 
   /* today */
-  const task = (done, title, sub, href, cta) => h('a', { class: 'tile', href },
-    h('div', { class: 'row' }, h('span', { class: 'st', style: { width: '22px', height: '22px', borderRadius: '50%', background: done ? 'var(--green)' : 'var(--card-hi)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '.75rem' } }, done ? '✓' : ''), h('h3', { style: { margin: 0 } }, title)),
-    h('div', { class: 'muted small', style: { margin: '6px 0 10px', minHeight: '2.8em' } }, sub), h('span', { class: 'btn sm' }, cta));
+  const task = (done, title, desc, href, time, pic, cta = 'Start') => picCard({ pic: PICTURES[pic], title, desc, href,
+    meta: done ? h('b', { class: 'day-done' }, '✓ Done today') : time, buttons: [h('span', { class: 'btn sm' + (done ? ' sec' : '') }, done ? 'Again' : cta)] });
   wrap.append(h('h2', null, 'Today\'s session'), h('p', { class: 'muted', style: { marginTop: '-6px' } }, 'About 40 minutes. Short and regular beats long and rare.'),
-    h('div', { class: 'grid g3' },
-      task(today.vision, '1 · Warm up', 'Two board-vision sprints.', '#/vision', '2 min'),
-      task(today.safety, '2 · Blunder check', 'Ten rounds of "Safe or blunder?" and loose pieces.', '#/safety', '5 min'),
-      task(today.puzzle, '3 · Calculate', 'Puzzles: solve the full line before you move. Mix in blind ones.', '#/puzzles', '10 min'),
-      task(today.endgame, '4 · Endgame', `One or two positions against perfect defence. ${egDone}/${egAll.length} mastered.`, '#/endgames', '10 min'),
-      task(today.book, '5 · Read', nextCh ? `Next chapter: ${nextCh.title}` : 'Re-read a chapter.', nextCh ? '#/book/' + nextCh.id : '#/book', '10 min'),
-      task(today.review, '6 · Play and review', 'Play a 10-minute game, then log the mistakes that decided it.', '#/games', 'after each game')));
+    h('div', { class: 'pic-grid' },
+      task(today.vision, '1 · Warm up', 'Two board-vision sprints.', '#/vision', '2 min', 'day_vision'),
+      task(today.safety, '2 · Blunder check', 'Ten rounds of "Safe or blunder?" and loose pieces.', '#/safety', '5 min', 'day_safety'),
+      task(today.puzzle, '3 · Calculate', 'Puzzles: solve the full line before you move. Mix in blind ones.', '#/puzzles', '10 min', 'mate2'),
+      task(today.endgame, '4 · Endgame', `One or two positions against perfect defence. ${egDone}/${egAll.length} mastered.`, '#/endgames', '10 min', 'pawnend'),
+      task(today.book, '5 · Read', nextCh ? `Next chapter: ${nextCh.title}` : 'Re-read a chapter.', nextCh ? '#/book/' + nextCh.id : '#/book', '10 min', 'day_book', 'Read'),
+      task(today.review, '6 · Play and review', 'Play a 10-minute game, then log the mistakes that decided it.', '#/games', 'after each game', 'day_review', 'Review')));
 
   /* what your games say: now on the Profile page, for the linked chess.com account */
   wrap.append(h('a', { class: 'card home-prof', href: '#/profile' }, h('div', null, h('b', null, 'What your own games say'),

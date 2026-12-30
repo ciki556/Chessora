@@ -10,7 +10,8 @@ const XY = s => [s.charCodeAt(0) - 97, 8 - Number(s[1])];
 /**
  * fen; at: bottom-left square of the part shown, n: its size in squares;
  * arrows: ['g:e2e4', 'r:d8h4', 'g1:e2e4'] (colour, optional number); hot: squares marked red;
- * ghost: { square: 'wN' } pieces drawn faintly (only imagined); clock: draw a stopwatch in the empty corner.
+ * ghost: { square: 'wN' } pieces drawn faintly (only imagined); dots: squares marked with a dot;
+ * icon: 'clock', 'book' or 'lens' drawn over the board. Leave out at and n for the whole board.
  */
 export const PICTURES = {
   hanging: { fen: '6k1/5ppp/8/4n3/8/3P4/5PPP/4R1K1 w - - 0 1', at: 'c1', n: 5, arrows: ['g:e1e5'], hot: ['e5'] },
@@ -47,7 +48,12 @@ export const PICTURES = {
   gym_tactical: { fen: 'r3k3/pp6/8/3N4/8/8/8/6K1 w - - 0 1', at: 'a4', n: 5, arrows: ['g1:d5c7', 'r2:e8d8', 'g3:c7a8'], hot: ['a8'] },
   gym_response: { fen: '6k1/8/8/4r3/3p4/8/5PPP/3R2K1 w - - 0 1', at: 'd1', n: 5, arrows: ['o1:d1d4', 'r2:e5e1'], hot: ['g1'] },
   gym_efficiency: { fen: '6k1/5ppp/8/4n3/2B5/5N2/8/6K1 w - - 0 1', at: 'c3', n: 6, arrows: ['oA:c4f7', 'oB:f3g5', 'gC:f3e5'], hot: ['e5'] },
-  gym_speed: { fen: '6k1/5ppp/8/8/4R3/8/8/6K1 w - - 0 1', at: 'd4', n: 5, arrows: ['g:e4e8'], hot: ['g8'], clock: true },
+  gym_speed: { fen: '6k1/5ppp/8/8/4R3/8/8/6K1 w - - 0 1', at: 'd4', n: 5, arrows: ['g:e4e8'], hot: ['g8'], icon: 'clock' },
+  // Home: today's session
+  day_vision: { fen: '7k/8/8/8/3N4/8/8/K7 w - - 0 1', at: 'b2', n: 5, dots: ['b3', 'b5', 'c2', 'c6', 'e2', 'e6', 'f3', 'f5'] },
+  day_safety: { fen: '6k1/8/6p1/7p/8/8/5PPP/3Q2K1 w - - 0 1', at: 'd1', n: 5, arrows: ['o?:d1g4', 'r:h5g4'], hot: ['g4'] },
+  day_book: { fen: '7k/8/8/8/8/8/8/K7 w - - 0 1', at: 'b3', n: 5, icon: 'book' },
+  day_review: { fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', icon: 'lens' },
 };
 
 function el(name, attrs, text) {
@@ -57,7 +63,7 @@ function el(name, attrs, text) {
   return e;
 }
 
-export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot = [], ghost = {}, clock = false }, label = '') {
+export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot = [], ghost = {}, dots = [], icon = '' }, label = '') {
   const [ox, oy] = [XY(at)[0], XY(at)[1] - n + 1];
   const pos = s => { const [x, y] = XY(s); return flip ? [n - 1 - (x - ox), n - 1 - (y - oy)] : [x - ox, y - oy]; };
   const svg = el('svg', { viewBox: `0 0 ${n} ${n}`, class: 'pic', role: 'img', 'aria-label': label });
@@ -87,12 +93,27 @@ export function picture({ fen, at = 'a1', n = 8, flip = false, arrows = [], hot 
     svg.append(el('circle', { cx: x, cy: y, r, fill: '#fff', stroke: a.col, 'stroke-width': r * .22 }),
       el('text', { x, y: y + r * .5, 'text-anchor': 'middle', 'font-size': r * 1.4, 'font-weight': 800, fill: '#222' }, a.num));
   }
-  if (clock) {
-    const c = n - 1.35, r = 1.02, ink = '#2a2620';
-    svg.append(el('rect', { x: c - .16, y: c - r - .3, width: .32, height: .3, rx: .06, fill: ink }),
-      el('circle', { cx: c, cy: c, r, fill: '#fffdf7', stroke: ink, 'stroke-width': .15 }),
-      el('path', { d: `M${c} ${c}V${c - r + .08}A${r - .08} ${r - .08} 0 0 1 ${c + r - .08} ${c}Z`, fill: COLORS.o, opacity: .75 }),
-      el('path', { d: `M${c} ${c - .72}V${c}H${c + .5}`, fill: 'none', stroke: ink, 'stroke-width': .13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+  for (const d of dots) { const [x, y] = pos(d); svg.append(el('circle', { cx: x + .5, cy: y + .5, r: .2, fill: COLORS.g, opacity: .9 })); }
+  if (icon) {
+    const g = el('g', { transform: `scale(${n / 5})` }), ink = '#2a2620', c = 3.65;   // drawn for a 5-square board
+    const add = (name, a) => g.append(el(name, a));
+    if (icon === 'clock') {
+      add('rect', { x: c - .16, y: c - 1.32, width: .32, height: .3, rx: .06, fill: ink });
+      add('circle', { cx: c, cy: c, r: 1.02, fill: '#fffdf7', stroke: ink, 'stroke-width': .15 });
+      add('path', { d: `M${c} ${c}V${c - .94}A.94 .94 0 0 1 ${c + .94} ${c}Z`, fill: COLORS.o, opacity: .75 });
+      add('path', { d: `M${c} ${c - .72}V${c}H${c + .5}`, fill: 'none', stroke: ink, 'stroke-width': .13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    } else if (icon === 'book') {
+      const page = 'M2.5 1.45C2 1.05 1.3 .95 .6 1.05V3.75C1.3 3.65 2 3.75 2.5 4.15Z';
+      add('path', { d: 'M.4 1.3H4.6V4.1C3.7 3.95 3 4.05 2.5 4.45C2 4.05 1.3 3.95 .4 4.1Z', fill: '#2f8273', stroke: ink, 'stroke-width': .1, 'stroke-linejoin': 'round' });
+      for (const t of ['', 'translate(5 0) scale(-1 1)']) add('path', { d: page, transform: t, fill: '#fffdf7', stroke: ink, 'stroke-width': .09, 'stroke-linejoin': 'round' });
+      for (const y of [1.65, 2.1, 2.55, 3]) add('path', { d: `M.95 ${y}Q1.6 ${y - .06} 2.15 ${y + .2}`, fill: 'none', stroke: '#a79c88', 'stroke-width': .1, 'stroke-linecap': 'round' });
+      add('image', { href: pieceImg('w', 'n'), x: 2.75, y: 1.45, width: 1.4, height: 1.4 });
+      add('path', { d: 'M2.85 3.2Q3.4 2.94 4.05 3', fill: 'none', stroke: '#a79c88', 'stroke-width': .1, 'stroke-linecap': 'round' });
+    } else if (icon === 'lens') {
+      add('path', { d: 'M3.45 3.45L4.45 4.45', stroke: ink, 'stroke-width': .42, 'stroke-linecap': 'round' });
+      add('circle', { cx: 2.65, cy: 2.65, r: 1.05, fill: 'rgba(255,255,255,.22)', stroke: ink, 'stroke-width': .2 });
+    }
+    svg.append(g);
   }
   return svg;
 }

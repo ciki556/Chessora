@@ -690,3 +690,4 @@ form.row .auth-in { flex: 1 1 200px; }
   .solve > .panel .controls .btn { flex: 1 1 auto; padding: 10px 8px; white-space: nowrap; }
   .solve > .panel .controls .next { flex: 2 1 auto; }
 }
+.day-done { color: var(--green); }

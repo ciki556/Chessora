@@ -16,7 +16,7 @@ const forced = (fen, line) => {
   return rs.length > 0 && rs.every(r => { const k = new Chess(g.fen()); k.move(r); return forced(k.fen(), line.slice(1)); });
 };
 for (const [k, p] of Object.entries(P)) {
-  const g = new Chess(p.fen), n = p.n, x0 = p.at.charCodeAt(0), y0 = +p.at[1];
+  const g = new Chess(p.fen), n = p.n || 8, at = p.at || 'a1', x0 = at.charCodeAt(0), y0 = +at[1];
   ok(x0 - 97 + n <= 8 && y0 - 1 + n <= 8, k + ' crop');
   const other = new Chess(p.fen.replace(/ [wb] /, g.turn() === 'w' ? ' b ' : ' w ').replace(/ \S+ - 0 1$/, ' - - 0 1'));
   ok(!other.isCheck(), k + ' side not to move is in check');
@@ -40,4 +40,6 @@ ok(after('gym_tactical', g => !g.board().flat().some(x => x?.type === 'r')), 'gy
 ok(after('gym_response', g => g.isCheckmate()), 'gym_response is not mate');
 ok(P.gym_blind.arrows.every(a => { const [f, t] = [a.slice(-4, -2), a.slice(-2)], d = [Math.abs(f.charCodeAt(0) - t.charCodeAt(0)), Math.abs(f[1] - t[1])]; return d[0] * d[1] === 2; }), 'gym_blind: not knight moves');
 ok(!new Chess(P.gym_efficiency.fen).attackers('e5', 'b').length, 'gym_efficiency: the knight is defended');
+ok(new Chess(P.day_vision.fen).moves({ square: 'd4', verbose: true }).map(m => m.to).sort().join() === P.day_vision.dots.slice().sort().join(), 'day_vision dots');
+ok((() => { const g = new Chess(P.day_safety.fen); play(g, 'd1g4'); return play(g, 'h5g4').captured === 'q'; })(), 'day_safety');
 console.log(bad ? bad + ' problems' : 'all pictures check out');
