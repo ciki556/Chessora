@@ -61,6 +61,68 @@ const openingName = g => {
   return m ? m[1].replace(/-\d.*$/, '').replace(/-/g, ' ') : '—';
 };
 
+// Time-control icons in the style chess.com uses: green stopwatch, yellow bolt, yellow bullet, daily sun.
+const TYPE_ICONS = {
+  rapid: ['#81b64c', '<circle cx="12" cy="13.7" r="7.6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M8.7 1.6h6.6v2.6h-1.9v2h-2.8v-2H8.7z" fill="currentColor"/><path d="M12 9.2l1.5 4.6a1.55 1.55 0 1 1-3 0z" fill="currentColor"/>'],
+  blitz: ['#f0b400', '<path d="M14.8 1.5L4.6 13.6h6.1L9 22.5l10.4-12.6h-6.2z" fill="currentColor"/>'],
+  bullet: ['#e0a100', '<path d="M21.6 2.4c-5.2-.3-9.3 1.3-12.4 4.4l-2.6 2.6 8 8 2.6-2.6c3.1-3.1 4.7-7.2 4.4-12.4zM5.3 10.7l-2.9 2.9 8 8 2.9-2.9z" fill="currentColor"/>'],
+  daily: ['#f0a020', '<circle cx="12" cy="12" r="4.8" fill="currentColor"/><path d="M12 1.6v3.2M12 19.2v3.2M1.6 12h3.2M19.2 12h3.2M4.65 4.65l2.26 2.26M17.1 17.1l2.25 2.25M4.65 19.35l2.26-2.26M17.1 6.9l2.25-2.25" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'],
+};
+function typeIcon(type) {
+  const [color, svg] = TYPE_ICONS[type] || TYPE_ICONS.rapid;
+  return h('span', { class: 'g-type', role: 'img', 'aria-label': type, title: type, style: { color }, html: `<svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>` });
+}
+const DRAWS = { agreed: 'by agreement', repetition: 'by repetition', stalemate: 'by stalemate', insufficient: 'not enough material', '50move': '50-move rule', timevsinsufficient: 'time v not enough material' };
+const LOSSES = { resigned: 'by resignation', checkmated: 'by checkmate', timeout: 'on time', abandoned: 'game abandoned' };
+/** ['win' | 'draw' | 'loss', in words] for the player whose side is `me`. */
+function outcome(me, opp) {
+  if (me.result === 'win') return ['win', ['Won', LOSSES[opp.result]].filter(Boolean).join(' ')];
+  if (DRAWS[me.result]) return ['draw', 'Draw, ' + DRAWS[me.result]];
+  return ['loss', ['Lost', LOSSES[me.result]].filter(Boolean).join(' ')];
+}
+/** chess.com's time control ("600", "180+2", "1/86400") in words. */
+function clock(tc = '') {
+  if (tc.includes('/')) { const d = Math.round(tc.split('/')[1] / 86400); return `${d} day${d === 1 ? '' : 's'} a move`; }
+  const [base, inc] = tc.split('+').map(Number);
+  if (!base) return null;
+  return (base < 60 ? `${base} s` : `${+(base / 60).toFixed(1)} min`) + (inc ? ` + ${inc} s a move` : '');
+}
+const moveCount = pgn => Number([...(pgn || '').replace(/^\[.*$/gm, '').replace(/\{[^}]*\}/g, '').matchAll(/(\d+)\.\s/g)].at(-1)?.[1]) || null;
+const acc = v => (typeof v === 'number' ? v.toFixed(1) : null);
+
+/** One game: a line to scan; tapping it opens the details, the review tick and the links. */
+function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
+  const white = g.white.username.toLowerCase() === user.toLowerCase();
+  const me = white ? g.white : g.black, opp = white ? g.black : g.white;
+  const mine = acc(g.accuracies?.[white ? 'white' : 'black']), theirs = acc(g.accuracies?.[white ? 'black' : 'white']);
+  const [kind, words] = outcome(me, opp), when = new Date(g.end_time * 1000);
+  const cb = h('input', { type: 'checkbox' });
+  cb.checked = isReviewed();
+  const row = h('details', { class: 'g-row' + (cb.checked ? ' seen' : '') },
+    h('summary', { class: 'g-line' },
+      typeIcon(g.time_class),
+      h('span', { class: 'g-side ' + (white ? 'w' : 'b'), role: 'img', 'aria-label': white ? 'You had White' : 'You had Black', title: white ? 'You had White' : 'You had Black' }),
+      h('span', { class: 'g-opp' }, h('span', { class: 'g-name' }, h('b', null, opp.username), h('span', { class: 'muted g-r1' }, `(${opp.rating})`)), h('span', { class: 'g-open' }, h('span', { class: 'g-r2' }, `${opp.rating} · `), openingName(g))),
+      h('span', { class: 'g-res ' + kind, role: 'img', 'aria-label': words, title: words }, { win: '+', draw: '=', loss: '−' }[kind]),
+      h('span', { class: 'g-acc' + (mine ? '' : ' none'), title: mine ? 'Your accuracy' : 'No Game Review on chess.com yet' }, mine || '–'),
+      h('time', { class: 'g-date', datetime: when.toISOString(), title: when.toLocaleString() }, when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })),
+      h('span', { class: 'g-chev', 'aria-hidden': 'true' })),
+    h('div', { class: 'g-more' },
+      h('dl', { class: 'g-facts' }, [
+        ['Opponent', opp.username, 1], ['Opening', openingName(g), 1], ['Result', words, 1],
+        ['Your rating', me.rating], ['Their rating', opp.rating],
+        ['Your accuracy', mine || 'No Game Review yet'], ['Their accuracy', theirs || (mine ? '–' : 'No Game Review yet')],
+        ['Time', [g.time_class, clock(g.time_control)].filter(Boolean).join(', ')], ['Moves', moveCount(g.pgn)],
+        ['Played', when.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }), 1],
+      ].filter(f => f[1]).map(([k, v, wide]) => h('div', { class: wide ? 'wide' : '' }, h('dt', null, k), h('dd', null, v)))),
+      h('div', { class: 'row' },
+        h('a', { class: 'btn sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open on chess.com'),
+        h('button', { class: 'btn sec sm', onclick: onLog }, 'Log a mistake'),
+        h('label', { class: 'g-check' }, cb, 'Reviewed'))));
+  cb.addEventListener('change', () => { setReviewed(cb.checked); row.classList.toggle('seen', cb.checked); });
+  return row;
+}
+
 export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
@@ -112,13 +174,12 @@ export async function render(main) {
   /* --- recent games --- */
   const gamesBox = h('div');
   wrap.append(gamesBox, logBox);
-  const userInput = h('input', { type: 'text', value: (store.get('user', '') || linkedUser() || ''), style: { width: '160px' } });
+  const userInput = h('input', { type: 'text', value: (store.get('user', '') || linkedUser() || ''), 'aria-label': 'chess.com username', placeholder: 'chess.com username', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
   const reviewed = () => store.get('reviewed', {});
   async function drawGames() {
     gamesBox.textContent = '';
-    gamesBox.append(h('div', { class: 'row', style: { marginTop: '26px' } }, h('h2', { style: { margin: 0 } }, 'Recent games'), h('span', { class: 'spacer' }),
-      h('span', { class: 'small muted' }, 'chess.com user'), userInput,
-      h('button', { class: 'btn sec sm', onclick: () => { store.set('user', userInput.value.trim()); drawGames(); } }, 'Load')));
+    gamesBox.append(h('h2', { class: 'g-title' }, 'Recent games'),
+      h('form', { class: 'g-user', onsubmit: e => { e.preventDefault(); store.set('user', userInput.value.trim()); drawGames(); } }, userInput, h('button', { class: 'btn sec sm' }, 'Load')));
     const card = h('div', { class: 'card', style: { marginTop: '10px' } }, h('span', { class: 'muted' }, 'Loading from chess.com…'));
     gamesBox.append(card);
     const user = (store.get('user', '') || linkedUser() || '');
@@ -126,26 +187,28 @@ export async function render(main) {
     try {
       const { games, stats } = await fetchGames(user);
       card.textContent = '';
-      if (stats?.chess_rapid?.last) { if (user.toLowerCase() === linkedUser()) store.set('rating.rapid', stats.chess_rapid.last.rating); card.append(h('p', { class: 'small muted' }, `Rapid ${stats.chess_rapid.last.rating}${stats.chess_blitz?.last ? ' · Blitz ' + stats.chess_blitz.last.rating : ''} (live from chess.com)`)); }
+      const last = k => stats?.['chess_' + k]?.last?.rating;
+      if (last('rapid') && user.toLowerCase() === linkedUser()) store.set('rating.rapid', last('rapid'));
+      const rated = ['rapid', 'blitz', 'bullet', 'daily'].filter(last);
       if (!games.length) { card.append(h('p', { class: 'muted' }, 'No recent games found.')); return; }
-      const t = h('table', { class: 't', style: { margin: 0 } }, h('tr', null, ['', 'Date', 'Type', 'You', 'Result', 'Opening', ''].map(x => h('th', null, x))));
+      card.classList.add('g-card');
+      // opens or closes the details of every game at once; one game opens with a tap on its line
+      const adv = h('button', { class: 'btn sec sm g-adv', 'aria-pressed': 'false', onclick: () => {
+        const on = adv.getAttribute('aria-pressed') !== 'true';
+        adv.setAttribute('aria-pressed', String(on));
+        adv.textContent = on ? 'Hide advanced info' : 'Advanced info';
+        card.querySelectorAll('.g-row').forEach(d => { d.open = on; });
+      } }, 'Advanced info');
+      card.append(h('div', { class: 'g-ratings' }, rated.map(k => h('span', null, typeIcon(k), h('b', null, last(k)))), adv));
+      card.append(h('div', { class: 'g-line g-head', 'aria-hidden': 'true' }, h('span', { class: 'g-opp' }, 'Opponent'), h('span', { class: 'g-acc' }, 'Accuracy'), h('span', { class: 'g-date' }, 'Date'), h('span')));
       for (const g of games) {
-        const white = g.white.username.toLowerCase() === user.toLowerCase();
-        const me = white ? g.white : g.black, opp = white ? g.black : g.white;
-        const res = me.result === 'win' ? 'Won' : ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'].includes(me.result) ? 'Draw (' + me.result + ')' : 'Lost (' + me.result + ')';
-        const cb = h('input', { type: 'checkbox', title: 'Reviewed' });
-        cb.checked = !!reviewed()[g.url];
-        cb.addEventListener('change', () => { const r = reviewed(); if (cb.checked) r[g.url] = 1; else delete r[g.url]; store.set('reviewed', r); if (cb.checked) touchToday('review'); });
-        t.append(h('tr', null, h('td', null, cb),
-          h('td', { class: 'small', style: { whiteSpace: 'nowrap' } }, new Date(g.end_time * 1000).toISOString().slice(0, 10)),
-          h('td', { class: 'small' }, g.time_class),
-          h('td', { class: 'small' }, `${white ? 'White' : 'Black'} ${me.rating} v ${opp.rating}`),
-          h('td', null, h('span', { class: 'pill ' + (res.startsWith('Won') ? 'g' : res.startsWith('Lost') ? 'r' : 'o') }, res)),
-          h('td', { class: 'small muted' }, openingName(g)),
-          h('td', { style: { whiteSpace: 'nowrap' } }, h('a', { class: 'btn ghost sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open'),
-            h('button', { class: 'btn ghost sm', onclick: () => logForm({ url: g.url, opening: openingName(g) }, drawLog) }, '+ Log'))));
+        card.append(gameRow(g, user, {
+          isReviewed: () => !!reviewed()[g.url],
+          setReviewed: on => { const r = reviewed(); if (on) r[g.url] = 1; else delete r[g.url]; store.set('reviewed', r); if (on) touchToday('review'); },
+          onLog: () => logForm({ url: g.url, opening: openingName(g) }, drawLog),
+        }));
       }
-      card.append(t, h('p', { class: 'small dim', style: { margin: '10px 0 0' } }, 'Tick a game once you have reviewed it. Losses teach the most.'));
+      card.append(h('p', { class: 'small dim g-foot' }, 'Tap a game for its advanced info, to tick it as reviewed or to log a mistake. Accuracy comes from chess.com and is there for games you ran Game Review on.'));
     } catch (err) {
       card.textContent = '';
       card.append(h('p', { class: 'muted', style: { margin: 0 } }, 'Could not reach chess.com right now (you may be offline). The mistake log works without it.'));
