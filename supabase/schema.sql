@@ -34,6 +34,7 @@ create policy "update own profile" on public.profiles for update to authenticate
 -- Users may change these columns only; chesscom_verified and verify_code are written by the server.
 revoke update on public.profiles from authenticated, anon;
 grant select on public.profiles to authenticated;
+grant select, update on public.profiles to service_role;   -- for the verify-chesscom function
 grant update (display_name, chesscom_username, lichess_username, stats, stats_at, updated_at) on public.profiles to authenticated;
 
 -- Changing the linked username drops the verification.
