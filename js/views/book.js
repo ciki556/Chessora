@@ -17,7 +17,7 @@ export function citeChip(book, id) {
 
 function fnRefs(b) {
   const span = h('span');
-  (b.notes || []).forEach(n => span.append(h('sup', { class: 'fn' }, h('a', { href: '#fn-' + n }, n))));
+  (b.notes || []).forEach((n, i) => span.append(h('sup', { class: i ? 'fn more' : 'fn' }, h('a', { href: '#fn-' + n }, n))));
   return span;
 }
 
@@ -103,12 +103,13 @@ function renderBlock(b, book, chapter, cleanups) {
     case 'diagram': case 'line': case 'solve': case 'play': {
       const box = h('div', { class: 'board-block' });
       if (b.fig) box.append(h('div', { class: 'fig-n' }, `Diagram ${b.fig}`));
-      if (b.title) box.append(h('h4', null, b.title));
+      const refsInTitle = chapter.prose && b.title && !b.cap;
+      if (b.title) box.append(h('h4', null, b.title, refsInTitle ? fnRefs(b) : null));
       const cap = h('div', { class: 'cap' });
       if (b.cap) cap.append(h('span', { html: b.cap }));
-      if (chapter.prose) cap.append(fnRefs(b));
+      if (chapter.prose) { if (!refsInTitle) cap.append(fnRefs(b)); }
       else (b.cites || (b.src ? [b.src] : [])).forEach(c => cap.append(citeChip(book, c)));
-      box.append(cap);
+      if (cap.childNodes.length) box.append(cap);
       if (b.t === 'diagram') {
         const side = h('div', { class: 'board-side' });
         const bd = new Board(side, { fen: b.fen, orientation: b.orient || 'white' });

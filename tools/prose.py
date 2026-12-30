@@ -45,6 +45,7 @@ def _inline(text, notes, sources, where):
         n = notes[key]
         return f'<sup class="fn"><a href="#fn-{n}" id="fr-{n}">{n}</a></sup>'
     text = re.sub(r'\[\^([^\]|]+)(?:\|([^\]]*))?\]', fn, text)
+    text = text.replace('</sup><sup class="fn">', '</sup><sup class="fn more">')   # directly after another number: gets a comma
     text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
     text = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<i>\1</i>', text)
     return text

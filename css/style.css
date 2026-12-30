@@ -464,7 +464,7 @@ sup.fn a { color: var(--ink-link) !important; padding: 0 1px; }
 .theme-btn { margin: auto 14px 0; background: var(--card); color: var(--nav-text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: 700 .86rem var(--font); cursor: pointer; text-align: left; }
 .theme-btn:hover { background: var(--card-hi); }
 .theme-btn + .side-foot { margin-top: 0; }
-sup.fn + sup.fn::before { content: ','; margin-right: 1px; }
+sup.fn.more::before { content: ','; margin-right: 1px; }
 
 /* ------------------------------------------------------------------ Calculation Trainer */
 .calc { max-width: 1180px; }
@@ -637,3 +637,23 @@ form.row .auth-in { flex: 1 1 200px; }
 .home-prof > div { flex: 1; }
 @media (max-width: 900px) { .prof-rs { grid-template-columns: repeat(3, 1fr); } .auth-card { padding: 24px 20px; } .auth { min-height: 0; } }
 .home-sec > .row + p { margin-top: 10px; }
+
+/* ------------------------------------------------------------------ the book on a phone: tighter lines, full-width page */
+@media (max-width: 760px) {
+  .chapter.prose { margin: -12px -12px 0; padding: 20px 18px 28px; border-radius: 0; box-shadow: none !important; }
+  .chapter.prose h1 { font-size: 1.75rem; line-height: 1.15; text-wrap: balance; }
+  .chapter.prose .lead { font-size: 1.05rem; line-height: 1.38; padding-bottom: 12px; margin-bottom: 14px; }
+  .chapter.prose h2 { font-size: 1.3rem; line-height: 1.2; margin: 1.35em 0 .4em; text-wrap: balance; }
+  .chapter.prose h3 { font-size: 1.1rem; margin: 1.1em 0 .35em; }
+  .chapter.prose p.bp, .chapter.prose ul.bl { font-size: 1.06rem; line-height: 1.45; margin-bottom: .7em; text-align: left; hyphens: manual; }
+  .chapter.prose p.bp + p.bp { text-indent: 0; margin-top: 0; }
+  .chapter.prose .lead + p.bp::first-letter { font-size: inherit; float: none; line-height: inherit; padding: 0; font-weight: inherit; }
+  .chapter.prose ul.bl { padding-left: 1.2em; }
+  .chapter.prose blockquote.bq { font-size: 1.04rem; line-height: 1.42; margin: .8em 0 .8em 1em; }
+  .chapter.prose sup.fn { line-height: 0; font-size: .68em; }
+  .chapter.prose .bfig { margin: 1em auto; }
+  .chapter.prose figcaption { font-size: .95rem; line-height: 1.38; }
+  .chapter.prose .board-block { margin: 1.1em -6px; padding: 14px 12px; }
+  .chapter.prose ol.notes { font-size: .88rem; line-height: 1.38; }
+}
+.board-block h4:not(:has(+ .cap)) { margin-bottom: 10px; }
