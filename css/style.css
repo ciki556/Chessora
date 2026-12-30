@@ -556,7 +556,7 @@ sup.fn + sup.fn::before { content: ','; margin-right: 1px; }
 .calc-sbar { display: flex; gap: 4px; margin: 14px 0; }
 .calc-sbar i { height: 8px; border-radius: 4px; background: var(--card-2); }
 .calc-sbar i.on { background: var(--green); } .calc-sbar i.done { background: var(--green-lo); }
-.wrap .card + .card { margin-top: 14px; }
+.wrap > .card + .card { margin-top: 14px; }
 @media (max-width: 900px) {
   .calc-body { grid-template-columns: 1fr; }
   .calc-board { max-width: 100%; }
@@ -595,3 +595,10 @@ button, a, .board { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 900px) { #topbar, #tabbar { display: flex; } }
 body.focus #topbar, body.focus #tabbar, body.focus #scrim { display: none !important; }
 @media (max-width: 900px) { body.focus #main { padding: calc(10px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom)); } }
+
+.home-sec { background: var(--card-2); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: 20px 22px 22px; margin: 28px 0 8px; }
+.home-sec > h2 { margin-top: 0; }
+.home-sec > p { margin-top: -4px; }
+.home-sec .card { background: var(--card); height: 100%; display: flex; flex-direction: column; }
+.home-sec .card > div:last-child:has(a) { margin-top: auto !important; padding-top: 10px; }
+@media (max-width: 900px) { .home-sec { padding: 16px 14px; } }

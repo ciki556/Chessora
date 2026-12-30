@@ -50,23 +50,16 @@ export async function render(main) {
   /* what your games say */
   if (profile) {
     const f = profile.facts, c = profile.counts;
-    wrap.append(h('h2', null, 'What your own games say'),
-      h('p', { class: 'muted', style: { marginTop: '-6px' } }, `From your ${c.rapid} rapid games on chess.com (${c.w} won, ${c.l} lost, ${c.d} drawn), read on ${profile.asOf}.`));
+    const sec = h('section', { class: 'home-sec' },
+      h('h2', null, 'What your own games say'),
+      h('p', { class: 'muted' }, `From your ${c.rapid} rapid games on chess.com (${c.w} won, ${c.l} lost, ${c.d} drawn), read on ${profile.asOf}.`));
     const grid = h('div', { class: 'grid g4' });
     if (f.clockMedianLeft != null) grid.append(fact(f.clockMedianLeft + '%', 'of your clock unused', `In a typical rapid loss you were mated or resigned with about ${f.clockMedianLeft}% of your time still on the clock. ${f.lossesWithHalfClock} of ${f.lossesTimed} losses ended with more than half the time left. You have time to check your moves — use it.`, '#/book/time-management', 'Time in a 10-minute game'));
     grid.append(fact(`${f.lossesUnder25}/${f.losses}`, 'losses inside 25 moves', 'Most of your losses are over before an endgame is reached: they are decided by pieces dropped and threats missed in the opening and middlegame.', '#/book/safety-check', 'The safety check'));
     grid.append(fact(String(f.blownLeads), 'won games lost', `In ${f.blownLeads} of your ${f.losses} rapid losses you had been at least a piece ahead at some point. Converting a lead is a skill of its own.`, '#/book/technique', 'Converting an advantage'));
     grid.append(fact(String(f.stalemates + f.insufficient), 'half-points given away', `${f.stalemates} stalemates and ${f.insufficient} draws by insufficient material; in ${f.drawsWhileAhead} draws you finished a rook or more ahead. The basic mates need to be automatic.`, '#/endgames', 'Endgame Trainer'));
-    wrap.append(grid);
-
-    const faced = h('div', { class: 'grid g2', style: { marginTop: '16px' } });
-    const tbl = (title, rowsData, col) => {
-      const t = h('table', { class: 't', style: { margin: 0 } }, h('tr', null, [col, 'Games', 'Won', 'Lost'].map(x => h('th', null, x))));
-      rowsData.forEach(r => t.append(h('tr', null, h('td', null, r.line || r.name), h('td', null, r.n), h('td', null, r.w), h('td', null, r.l))));
-      return h('div', { class: 'card pad0' }, h('div', { style: { padding: '14px 18px 8px', fontWeight: 800 } }, title), t);
-    };
-    faced.append(tbl('As White (you play 1.e4) — what you face', profile.asWhite.replies, 'Reply'), tbl('As Black — what you face', profile.asBlack.lines.slice(0, 6), 'First moves'));
-    wrap.append(faced, h('p', { class: 'small', style: { marginTop: '8px' } }, h('a', { href: '#/book/opening-map' }, 'How to meet the openings you actually face →'), ' · ', h('a', { href: '#/spar' }, 'Spar against them →')));
+    sec.append(grid);
+    wrap.append(sec);
   }
 
   /* progress */
