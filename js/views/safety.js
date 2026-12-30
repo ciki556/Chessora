@@ -20,7 +20,7 @@ const scoreText = id => { const s = store.get('safety.' + id); return s ? `${s.o
 
 /* ------------------------------------------------------------ 1. safe or blunder */
 function safeOrBlunder(stage, data, redraw) {
-  const [fen, blunder, safe, refute, rating, pid] = pick(data.items);
+  const [fen, blunder, safe, refute, rating] = pick(data.items);
   const showBlunder = Math.random() < 0.5;
   const shown = showBlunder ? blunder : safe;
   const chess = new Chess(fen);
@@ -39,7 +39,6 @@ function safeOrBlunder(stage, data, redraw) {
   stage.append(side);
   const say = (t, c) => { fb.className = 'feedback ' + c; fb.innerHTML = t; };
   const nextBtn = () => h('button', { class: 'btn', onclick: redraw }, 'Next ▶');
-  const link = h('a', { class: 'small', href: 'https://lichess.org/training/' + pid, target: '_blank', rel: 'noopener' }, 'source position on Lichess');
 
   function answer(saysBlunder) {
     btns.textContent = '';
@@ -49,7 +48,7 @@ function safeOrBlunder(stage, data, redraw) {
       const bl = new Chess(fen).move(uciToMove(blunder)).san;
       say(right ? `Correct — <b>${san}</b> is fine here. (In the game, <b>${bl}</b> was played instead and lost material.)`
         : `<b>${san}</b> is actually safe; Stockfish prefers it. The move that loses here is <b>${bl}</b>. Seeing ghosts costs time — check concretely.`, right ? 'ok' : 'warn');
-      btns.append(nextBtn()); panel.append(link);
+      btns.append(nextBtn());
       return;
     }
     if (!right) {
@@ -74,7 +73,7 @@ function safeOrBlunder(stage, data, redraw) {
           if (scored) score('safe', tries === 0);
           board.disableMoves(); board.mark(mv.to, 'good');
           say(`<b>${mv.san}</b> — that is the punishment. Before every move, ask what the opponent's forcing replies are.`, 'ok');
-          btns.textContent = ''; btns.append(nextBtn()); panel.append(link);
+          btns.textContent = ''; btns.append(nextBtn());
         } else {
           tries++;
           chess.undo(); board.sync([blunder.slice(0, 2), blunder.slice(2, 4)]);
@@ -91,7 +90,7 @@ function safeOrBlunder(stage, data, redraw) {
   }
   btns.append(h('button', { class: 'btn', onclick: () => answer(false) }, '✓ Safe'),
     h('button', { class: 'btn', style: { background: '#c9402f', boxShadow: '0 4px 0 #8a2a1f' }, onclick: () => answer(true) }, '✗ Blunder'));
-  panel.append(h('div', { class: 'small dim' }, `Lichess puzzle rating ${rating}`));
+  panel.append(h('div', { class: 'small dim' }, `Puzzle rating ${rating}`));
 }
 
 /* ----------------------------------------------------------------- shared */
@@ -323,7 +322,7 @@ function routine(stage, pz, redraw) {
     body.append(fb(`The key move in this position was <b>${sol.san}</b>. `
       + 'In a game, step 5 is the moment before you let go: mate in one against you? Anything simply hanging?', firstTry && ok ? 'ok' : 'warn'),
       h('div', { class: 'controls' }, h('button', { class: 'btn', onclick: redraw }, 'Next position ▶')),
-      h('p', { class: 'small dim' }, `Position from the Lichess puzzle database (rating ${p[3]}).`));
+      h('p', { class: 'small dim' }, `Puzzle rating ${p[3]}`));
   }
   step1();
   return () => { dead = true; board.onSquareClick = null; };

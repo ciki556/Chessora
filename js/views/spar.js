@@ -78,7 +78,7 @@ function game(main, data, book, o) {
   main.append(wrap);
 
   if (o.tips?.length) {
-    tips.append(h('div', { class: 'label', style: { marginBottom: '6px' } }, 'What the sources say about meeting this'));
+    tips.append(h('div', { class: 'label', style: { marginBottom: '6px' } }, 'How to meet this'));
     const ul = h('ul', { style: { margin: 0, paddingLeft: '18px' }, class: 'small' });
     for (const t of o.tips) { const li = h('li', { html: t.html, style: { marginBottom: '6px' } }); (t.cites || []).forEach(c => li.append(citeChip(book, c))); ul.append(li); }
     tips.append(ul);

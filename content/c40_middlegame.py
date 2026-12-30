@@ -108,7 +108,7 @@ note('Against a passive opponent the win usually comes from a pawn, not from mat
      'the extra pawn then wins the ending by the methods in the Endgames part.')
 
 # =============================================================================================
-chapter('technique', 'Converting an advantage', f'You have lost {F["blownLeads"]} rapid games from a piece ahead. What the sources say about bringing a won game home.', 15)
+chapter('technique', 'Converting an advantage', f'You have lost {F["blownLeads"]} rapid games from a piece ahead. How to bring a won game home.', 15)
 
 points([
     ('<b>Trade pieces, not pawns.</b> "Exchanging pieces is usually desirable to a player with an existing advantage in material, since it brings the endgame closer and thereby leaves the opponent with less ability to recover ground."', [W_STR, W_END]),

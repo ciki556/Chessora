@@ -49,7 +49,7 @@ async function hub(main) {
     h('div', null,
       h('div', { class: 'label' }, 'Calculation Trainer'),
       h('h1', null, 'The calculation gym'),
-      h('p', null, 'Calculate faster, see further and stop when you have seen enough. Every position is a real one — from Lichess games and from your own — and every move you try is checked by Stockfish, so any equally good answer counts.'),
+      h('p', null, 'Calculate faster, see further and stop when you have seen enough. Any equally good move counts as correct.'),
       h('div', { class: 'calc-row' },
         h('a', { class: 'btn', href: '#/calc/session' }, today ? 'Daily session ✓ — again?' : 'Start today\'s session (25 min)'),
         h('a', { class: 'btn sec', href: '#/calc/stats' }, 'Progress'))),

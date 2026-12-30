@@ -48,7 +48,7 @@ note('The checklist wording is mine; each item is one of the sourced steps above
 drill('#/games', 'Open My Games', 'Recent games from chess.com, the mistake log, and what it says you should train.', 'wR')
 
 # =============================================================================================
-chapter('training-plan', 'A training plan to 1300', 'What to do with the hours you have, and what the sources say counts as training.', 12)
+chapter('training-plan', 'A training plan to 1300', 'What to do with the hours you have, and what counts as training.', 12)
 
 quote(W_PRAC, 'it is now quite clear that the number of hours of merely engaging in activities', 'than deliberate practice', loc='K. Anders Ericsson, quoted in Wikipedia')
 quote('cap', 'Once again I must call attention to the fact that a book cannot by itself teach how to play.', 'will the student be able to learn.', loc='Part I, ch. II, §12')

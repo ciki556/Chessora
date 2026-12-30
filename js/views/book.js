@@ -151,7 +151,7 @@ function toc(main, book) {
   const done = Object.keys(read).filter(id => book.parts.some(p => p.chapters.some(c => c.id === id))).length;
   wrap.append(h('div', { class: 'hero' },
     h('h1', null, 'The Book'),
-    h('p', { class: 'muted', style: { marginBottom: '12px' } }, 'Every chapter is retold from named outside sources (public-domain classics, Wikipedia, Wikibooks and chess coaches), with a footnote for every fact and positions checked with Stockfish and the endgame tablebase.'),
+    h('p', { class: 'muted', style: { marginBottom: '12px' } }, 'Short chapters with diagrams, from the first moves to the endgame. Read them in order or jump to what you need.'),
     h('div', { class: 'bar' }, h('i', { style: { width: (100 * done / Math.max(1, total)) + '%' } })),
     h('div', { class: 'small muted', style: { marginTop: '6px' } }, `${done} of ${total} chapters read`)));
   let n = 0;

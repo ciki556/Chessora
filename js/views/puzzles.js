@@ -34,7 +34,7 @@ function menu(main, data) {
   wrap.append(h('div', { class: 'hero' },
     h('div', { class: 'row' },
       h('div', null, h('h1', null, 'Puzzles'),
-        h('p', { class: 'muted', style: { margin: 0, maxWidth: '640px' } }, 'Real positions from real games, taken from the open Lichess puzzle database. Solve the whole line in your head before you touch a piece — accuracy first, speed later. Blind mode freezes the board after the first move so you have to visualise.')),
+        h('p', { class: 'muted', style: { margin: 0, maxWidth: '640px' } }, 'Pick a theme and find the best move. Work out the whole line before you play it.')),
       h('div', { class: 'spacer' }),
       h('div', { class: 'center' }, h('div', { class: 'stat' }, puzzleRating()), h('div', { class: 'label' }, `puzzle rating · ${n} solved`)))));
   for (const g of data.groups) {
@@ -50,7 +50,7 @@ function menu(main, data) {
     }
     wrap.append(grid);
   }
-  wrap.append(h('p', { class: 'small dim', style: { marginTop: '24px' } }, 'Puzzle data: Lichess puzzle database (database.lichess.org), released under CC0. Ratings shown are Lichess puzzle ratings, which are not the same scale as chess.com.'));
+  wrap.append(h('p', { class: 'small dim', style: { marginTop: '24px' } }, 'Puzzle ratings are not on the same scale as chess.com ratings.'));
   main.append(wrap);
 }
 
@@ -84,8 +84,7 @@ function session(main, data, catId, blind) {
         const d = record(p, catId, r.firstTry);
         drawHead(d);
         meta.textContent = '';
-        meta.append(`Puzzle rating ${p[3]} · themes: ${p[4].replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase()} · `,
-          h('a', { href: 'https://lichess.org/training/' + p[0], target: '_blank', rel: 'noopener' }, 'open on Lichess'));
+        meta.append(`Puzzle rating ${p[3]} · themes: ${p[4].replace(/([a-z])([A-Z0-9])/g, '$1 $2').toLowerCase()}`);
       },
       onNext: next,
     });
