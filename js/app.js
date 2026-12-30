@@ -42,7 +42,6 @@ const routes = {
 
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');
-const sidebar = document.getElementById('sidebar');
 let cleanup = null;
 let token = 0;
 
@@ -67,7 +66,7 @@ async function route() {
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const name = routes[parts[0]] ? parts[0] : '';
   drawNav(name === 'train' ? 'openings' : name);
-  sidebar.classList.remove('open');
+  toggleMenu(false);
   try { cleanup?.(); } catch { /* ignore */ }
   cleanup = null;
   main.innerHTML = '<div class="loading">Loading…</div>';
@@ -91,20 +90,34 @@ async function route() {
 
 window.addEventListener('hashchange', route);
 store.onChange(() => drawNav((location.hash.replace(/^#\/?/, '').split('/')[0]) || ''));
-document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
-document.getElementById('scrim').addEventListener('click', () => sidebar.classList.remove('open'));
 
-// ---- phone tab bar: the five most used pages; everything else is in the ☰ menu
-const TABS = [['', 'Home', 'wP'], ['book', 'Book', 'wB'], ['openings', 'Openings', 'wQ'], ['calc', 'Gym', 'bK'], ['puzzles', 'Puzzles', 'wN']];
-function drawTabs(active) {
-  const bar = document.getElementById('tabbar');
-  bar.textContent = '';
-  for (const [p, label, icon] of TABS) bar.append(h('a', { href: '#/' + p, class: p === active ? 'on' : '' }, h('img', { src: `img/pieces/${icon}.svg`, alt: '' }), h('span', null, label)));
+// ---- phone menu: a button in the bottom left corner opens a full-screen list, Home nearest the thumb
+const MENU = [['sources', 'Sources'], ['profile', 'Profile'], ['games', 'My games'], ['mistakes', 'Mistakes'], ['vision', 'Vision'], ['spar', 'Sparring'],
+  ['endgames', 'Endgames'], ['safety', 'Blunder check'], ['calc', 'Gym'], ['puzzles', 'Puzzles'], ['openings', 'Openings'], ['book', 'Book'], ['', 'Home']];
+const menu = document.getElementById('menu'), fab = document.getElementById('fab');
+function drawMenu() {
+  const active = currentNav(), list = document.getElementById('menuList');
+  list.textContent = '';
+  MENU.forEach(([p, label], i) => list.append(h('a', { href: '#/' + p, class: p === active ? 'on' : '', style: { '--i': MENU.length - 1 - i }, ...(p === active ? { 'aria-current': 'page' } : {}) }, label)));
+  const acct = document.getElementById('menuAcct'), inn = store.get('acct.user', null);
+  acct.textContent = inn ? 'Account' : 'Log in';
+  acct.href = inn ? '#/profile' : '#/login';
   const it = NAV.find(n => n.path === active);
   document.getElementById('topTitle').textContent = it && it.path ? it.label : '';
 }
-window.addEventListener('hashchange', () => drawTabs((location.hash.replace(/^#\/?/, '').split('/')[0]) === 'train' ? 'openings' : location.hash.replace(/^#\/?/, '').split('/')[0]));
-drawTabs(location.hash.replace(/^#\/?/, '').split('/')[0]);
+function toggleMenu(open = !document.body.classList.contains('menu-open')) {
+  if (open) drawMenu();
+  document.body.classList.toggle('menu-open', open);
+  menu.setAttribute('aria-hidden', String(!open));
+  fab.setAttribute('aria-expanded', String(open));
+  fab.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
+}
+fab.addEventListener('click', () => toggleMenu());
+menu.addEventListener('click', e => { if (!e.target.closest('button')) toggleMenu(false); });   // a page, or the empty space
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { toggleMenu(false); fab.focus(); } });
+matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) toggleMenu(false); });
+window.addEventListener('hashchange', drawMenu);
+drawMenu();
 
 // ---- no zooming: pinch (Safari gestures), ctrl + wheel, ctrl +/-/0
 for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
@@ -115,16 +128,16 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preven
 document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green');
 store.onChange(() => document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green'));
 // light / dark mode: the saved choice wins; without one, follow the system setting
-const themeBtn = document.getElementById('themeBtn');
+const themeBtn = document.getElementById('themeBtn'), menuTheme = document.getElementById('menuTheme');
 const mq = matchMedia('(prefers-color-scheme: light)');
 const saved = () => { try { return localStorage.getItem('p1300.theme'); } catch { return null; } };
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
-  themeBtn.textContent = t === 'light' ? '☾  Dark mode' : '☀  Light mode';
+  themeBtn.textContent = menuTheme.textContent = t === 'light' ? '☾  Dark mode' : '☀  Light mode';
   themeBtn.title = `Switch to ${t === 'light' ? 'dark' : 'light'} mode`;
 }
 setTheme(document.documentElement.dataset.theme || (mq.matches ? 'light' : 'dark'));
-themeBtn.addEventListener('click', () => {
+for (const b of [themeBtn, menuTheme]) b.addEventListener('click', () => {
   const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('p1300.theme', t); } catch { /* private mode */ }
   setTheme(t);

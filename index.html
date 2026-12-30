@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script>/* theme before first paint: saved choice, else the system setting */
 try { var t = localStorage.getItem('p1300.theme'); if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; document.documentElement.dataset.theme = t; } catch (e) { document.documentElement.dataset.theme = 'dark'; }</script>
-<link rel="stylesheet" href="css/style.css?v=202612300051">
+<link rel="stylesheet" href="css/style.css?v=202612300053">
 </head>
 <body>
 <div id="app">
@@ -28,15 +28,19 @@ try { var t = localStorage.getItem('p1300.theme'); if (t !== 'light' && t !== 'd
     <div class="side-foot" id="sideFoot"></div>
   </aside>
   <header id="topbar">
-    <button id="menuBtn" aria-label="Menu">☰</button>
     <a class="brand" href="#/"><img src="img/logo.png" alt=""><span>Project<b>1300</b></span></a>
     <span id="topTitle"></span>
   </header>
-  <div id="scrim"></div>
   <main id="main"><div class="loading">Loading…</div></main>
-  <nav id="tabbar"></nav>
+  <div id="menu" aria-hidden="true">
+    <nav id="menuList" aria-label="Pages"></nav>
+    <div class="menu-side"><a id="menuAcct" href="#/login">Log in</a><button id="menuTheme" type="button"></button></div>
+  </div>
+  <button id="fab" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="dots"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></g><path class="x" d="M6 6L18 18M18 6L6 18"/></svg>
+  </button>
 </div>
 <noscript>This site needs JavaScript. Start it with start.bat / start.sh and open http://localhost:1300</noscript>
-<script type="module" src="js/app.js?v=202612300051"></script>
+<script type="module" src="js/app.js?v=202612300053"></script>
 </body>
 </html>
