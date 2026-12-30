@@ -5,7 +5,7 @@
 
 1.Nf3 is the third most popular first move. It is highly flexible and often transposes into lines better known from other move orders, though some lines are its own. White reckons that a knight on f3 will almost certainly be useful sooner or later, whereas every pawn move is a commitment that cannot be taken back, so 1.Nf3 keeps the options open.[^wikibooks] That makes it a tool for transposition: White can feel out how Black wants to play and then steer into a preferred line. And because the knight controls e5, the reply 1...e5? is quite bad, so this move order lets White avoid certain lines with ...e5.[^wikibooks]
 
-Names are used loosely here. Depending on whom you ask, 1.Nf3 is the Zukertort and 1.Nf3 d5 2.c4 is the Réti, or 1.Nf3 itself is the Réti.[^wikibooks] Richard Réti championed hypermodernism, the idea that the centre should be controlled from the wings rather than occupied directly, and the opening reflects his style: White often fianchettoes both bishops, castles kingside and avoids playing e4 and d4.[^wp:R_ti_Opening] Your own games against 1.Nf3 have all been with Black, so this chapter is above all about meeting it.[^your-games]
+Names are used loosely here. Depending on whom you ask, 1.Nf3 is the Zukertort and 1.Nf3 d5 2.c4 is the Réti, or 1.Nf3 itself is the Réti.[^wikibooks] Richard Réti championed hypermodernism, the idea that the centre should be controlled from the wings rather than occupied directly, and the opening reflects his style: White often fianchettoes both bishops, castles kingside and avoids playing e4 and d4.[^wp:R_ti_Opening] This chapter is above all about meeting it with Black.
 
 # How to use this chapter
 
@@ -27,7 +27,7 @@ The pawn on d5 is defended, but if Black ignores it, for example with 2...Nf6?!,
 
 @use b6
 
-# 1...Nc6 2.d4 d5 3.c4: your usual reply
+# 1...Nc6 2.d4 d5 3.c4: the knight in front of the pawn
 
 1...Nc6 is the move you usually choose. It invites White to go back to normal paths with 2.e4 e5, but it does not stop 2.d4, because the d4-square is at once protected by White's queen.[^wikibooks]
 

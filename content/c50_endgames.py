@@ -1,21 +1,19 @@
 """Part: Endgames. Sources: Capablanca (public domain), Wikipedia endgame articles, tablebase-checked."""
 from booklib import *
-from c00_sources import wp, PROFILE, F, O, rec, pl
+from c00_sources import wp
 
-part('endgames', 'Endgames', 'Your stated weak spot — and the part of chess where exact knowledge pays most.')
+part('endgames', 'Endgames', 'The part of chess where exact knowledge pays most.')
 
 W_END, W_KPK, W_OPP, W_KEY = wp('Chess endgame'), wp('King and pawn versus king endgame'), wp('Opposition (chess)'), wp('Key square')
 W_LUC, W_PHI, W_STALE = wp('Lucena position'), wp('Philidor position'), wp('Stalemate')
 
 # =============================================================================================
-chapter('endgames-first', 'Why the endgame comes first', 'What changes when the pieces come off, and the short list of positions you need by 1300.', 12)
+chapter('endgames-first', 'Why the endgame comes first', 'What changes when the pieces come off, and the short list of positions you need.', 12)
 
 quote('cap', 'The first thing a student should do, is to familiarise', 'some of the simple mates.', loc='Part I, ch. I')
 quote(W_END, 'The line between the middlegame and the endgame is often not clear', 'restrict the movement of the enemy king.')
 quote(W_END, 'Alburt and Krogius give three characteristics of an endgame:', 'rarely in other stages of the game.')
-note(f'Your own games agree with this order of study. In your rapid games on chess.com you have drawn by stalemate {F["stalemates"]} times and by '
-     f'"insufficient material" {F["insufficient"]} times, and in {F["drawsWhileAhead"]} draws you finished at least a rook ahead. Those are half-points that the basic '
-     'checkmates in the next chapter turn into wins. (Statistics computed from your games — see Home.)')
+note('Stalemates and draws by insufficient material are half-points that the basic checkmates in the next chapter turn into wins.')
 h2('How much an extra pawn is worth')
 quote(W_END, 'Max Euwe and Walter Meiden give these five generalizations:', 'they are as powerful as a rook.')
 h2('The positions to know')
@@ -29,7 +27,7 @@ points([
 drill('#/endgames', 'Open the Endgame Trainer', 'Every position from these chapters, to be played out against perfect defence.', 'wK')
 
 # =============================================================================================
-chapter('basic-mates', 'The basic checkmates', 'King and rook, king and queen — Capablanca\'s first lesson, with the stalemate traps that have already cost you half-points.', 20)
+chapter('basic-mates', 'The basic checkmates', 'King and rook, king and queen — Capablanca\'s first lesson, with the stalemate traps that cost half-points.', 20)
 
 h2('Rook and king against king')
 quote('cap', 'EXAMPLE 1.--The ending Rook and King against King.', 'last line on any side of the board.', loc='Part I, ch. I, §1')

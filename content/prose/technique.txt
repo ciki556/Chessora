@@ -1,7 +1,9 @@
 % Converting an advantage — book-style text. Facts from: Capablanca (Part I, ch. I and V), Wikipedia (Chess strategy,
-% Chess endgame, Time trouble), and the owner's own game statistics.
+% Chess endgame, Time trouble), and advice on using the numbers from the reader's own games.
 
-You have lost 14 rapid games from positions in which you were a piece ahead.[^your-games] Winning material is only half the job; the other half is bringing the game home, and that has its own rules.
+Winning material is only half the job; the other half is bringing the game home, and that has its own rules.
+
+@me leads
 
 # Five rules for a won game
 
@@ -13,7 +15,7 @@ The third is to keep running the safety check. Being ahead changes nothing about
 
 The fourth is to bring your king. Once the pieces are off, the king becomes an attacking piece, and its handling is of the first importance once the endgame is reached.[^cap|Part I, ch. I, §5]
 
-The fifth is to know the finish cold. The basic mates and the king-and-pawn rules are what your extra material eventually turns into.[^cap] Four of your draws were stalemates.[^your-games]
+The fifth is to know the finish cold. The basic mates and the king-and-pawn rules are what your extra material eventually turns into.[^cap]
 
 # The danger of a safe position
 

@@ -1,14 +1,15 @@
 // My Mistakes: your own blunders as puzzles (spaced repetition), the patterns behind them, and the opening
 // positions where you keep playing the same bad move. Two sources: the site's own analyzer (js/finder.js), which works
-// for any linked chess.com account, and data/coach.json (tools/import_coach.py), used only for the player it was made from.
-import { h, loadJSON } from '../util.js';
+// for any linked chess.com account, and data/coach.json (tools/import_coach.py), used only when the player it was made from is linked.
+import { h, loadJSON, plural } from '../util.js';
 import { Chess } from '../../vendor/chess.js';
 import { picCard } from '../pictures.js';
 import { store, touchToday, dayKey } from '../store.js';
 import { solveBoard } from '../widgets.js';
 import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
-import { linkedUser, found, start, stop, job, BATCH } from '../finder.js';
+import { found, start, stop, job, PER_DAY, leftToday, myPuzzles } from '../finder.js';
+import { linkedUser, COACH_USER, myStats, ensureStats } from '../me.js';
 
 const STEPS = [1, 3, 7, 21, 60];   // days until a position comes back, after each first-try solve
 const NEW_PER_DAY = 8;
@@ -41,7 +42,6 @@ const addDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.get
 const card = id => store.get('my.cards', {})[id];
 const isDue = id => { const c = card(id); return c && c.due <= today(); };
 const sideOf = fen => fen.split(' ')[1];
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 function record(id, firstTry) {
   store.update('my.cards', cards => {
@@ -152,8 +152,6 @@ function mini(fen, orient, played, best) {
 }
 
 const mmss = ms => (ms < 60000 ? `${Math.max(1, Math.round(ms / 1000))} s` : `${Math.floor(ms / 60000)} min ${Math.round(ms % 60000 / 1000)} s`);
-let autoTried = null;   // new games are looked for once per visit to the site
-
 /** "Find mistakes in my games": progress and buttons. Returns the card and a clean-up function. */
 function finderCard(data, onNew) {
   const el = h('div', { class: 'card finder' });
@@ -161,7 +159,7 @@ function finderCard(data, onNew) {
   let shown = found(data.user).puzzles.length;
   function draw() {
     if (!data.user) {
-      el.replaceChildren(h('h2', null, 'Puzzles from your own games'), h('p', { class: 'muted' }, 'Link your chess.com account. Stockfish then goes through your latest games on this device and turns your blunders into puzzles.'),
+      el.replaceChildren(h('h2', null, 'Puzzles from your own games'), h('p', { class: 'muted' }, 'Link your chess.com account. You can then turn up to ' + PER_DAY + ' of your games a day into puzzles, on this device.'),
         h('a', { class: 'btn', href: '#/profile' }, 'Link chess.com'));
       return;
     }
@@ -175,9 +173,10 @@ function finderCard(data, onNew) {
         h('button', { class: 'btn sec sm', disabled: job.state === 'stopping', onclick: stop }, 'Pause'));
     } else {
       const msg = !mine ? '' : job.state === 'error' ? job.error : job.state === 'done' ? (job.total ? `Done. ${plural(job.added, 'new puzzle')} from ${plural(job.i, 'game')}.` : 'No new games to look at.') : job.state === 'stopped' ? `Paused. ${plural(job.added, 'new puzzle')} so far.` : '';
-      kids.push(h('p', { class: 'muted' }, f.n ? `${plural(f.n, 'game')} checked for ${data.user}, ${plural(f.puzzles.length, 'puzzle')} found. About ${mmss(f.ms / f.n)} a game on this device.` : `Stockfish goes through the last ${BATCH} rapid, blitz and daily games of ${data.user} on this device and turns the blunders into puzzles.`),
+      kids.push(h('p', { class: 'muted' }, f.n ? `${plural(f.n, 'game')} checked for ${data.user}, ${plural(f.puzzles.length, 'puzzle')} found. About ${mmss(f.ms / f.n)} a game on this device.` : `Stockfish goes through the latest rapid, blitz and daily games of ${data.user} on this device and turns the blunders into puzzles. ${PER_DAY} games a day, newest first.`),
         msg ? h('p', { role: 'status', class: job.state === 'error' ? 'auth-err' : '' }, msg) : null,
-        h('button', { class: 'btn' + (f.n ? ' sec' : ''), onclick: go }, f.n ? `Check ${BATCH} more games` : `Check my last ${BATCH} games`));
+        leftToday() ? h('button', { class: 'btn' + (f.n ? ' sec' : ''), onclick: go }, leftToday() < PER_DAY ? `Make puzzles from ${plural(leftToday(), 'more game')}` : `Make puzzles from ${PER_DAY} games`)
+          : h('p', { style: { margin: 0 } }, `That was today's ${PER_DAY} games. You can check ${PER_DAY} more tomorrow.`));
     }
     el.replaceChildren(...kids.filter(Boolean));
   }
@@ -188,6 +187,7 @@ function finderCard(data, onNew) {
 }
 
 function trainTab(box, data) {
+  if (!data.user) return;
   if (!data.puzzles.length) { box.append(h('p', { class: 'muted' }, 'Your puzzles appear here as soon as the first ones are found.')); return; }
   const all = data.puzzles;
   const q = queue(all);
@@ -230,7 +230,7 @@ function trainTab(box, data) {
 function openingTab(box, data) {
   box.append(h('div', { class: 'card' },
     h('h2', { style: { marginTop: 0 } }, 'Opening mistakes you repeat'),
-    h('p', { class: 'muted' }, `Positions in the first 14 moves that you reached more than once and where you played the same weak move each time (on average 5 or more points of winning chance lost). Red arrow: your move. Green arrow: Stockfish's move.`),
+    h('p', { class: 'muted' }, `Positions in the first 14 moves that you reached more than once and where you played the same weak move each time. Red arrow: your move. Green arrow: Stockfish's move.`),
     h('a', { class: 'btn', href: '#/mistakes/train/repeated' }, `Practise all ${data.repeated.length}`)));
   const grid = h('div', { class: 'rep-grid' });
   for (const r of data.repeated) {
@@ -239,7 +239,7 @@ function openingTab(box, data) {
       mini(r.fen, sideOf(r.fen) === 'w' ? 'white' : 'black', r.playedUci, r.bestUci),
       h('div', null,
         h('div', { style: { fontWeight: 800 } }, `Move ${r.moveNo}: you played ${r.played} ${r.count}×`),
-        h('div', { class: 'small muted' }, `Reached ${plural(r.reached, 'time')}. Stockfish: ${r.best} (${r.line}). Average loss ${r.drop} points.`),
+        h('div', { class: 'small muted' }, `${r.reached ? `Reached ${plural(r.reached, 'time')}. ` : ''}Stockfish: ${r.best} (${r.line}). Average loss ${r.drop} points.`),
         op ? h('div', { class: 'small' }, h('a', { href: `#/book/op-${r.opening}` }, op)) : null,
         h('div', { class: 'small dim' }, r.games.map(g => `${g.opp} ${g.date}`).join(' · ')))));
   }
@@ -257,7 +257,11 @@ function patternsTab(box, data) {
       h('div', { class: 'row' }, h('a', { class: 'btn', href: `#/mistakes/train/motif/${f.key}` }, 'Train these positions'),
         h('a', { class: 'btn sec', href: `#/book/${ch}` }, 'Read: ' + chTitle))));
   }
-  // trend table
+  if (data.trend) trendTable(box, data);
+  if (data.habits) habitCards(box, data.habits);
+}
+
+function trendTable(box, data) {
   const t = data.trend;
   const max = Math.max(1, ...t.rows.flatMap(r => r.counts));
   const total0 = data.games - t.sizes.reduce((a, b) => a + b, 0);
@@ -271,18 +275,20 @@ function patternsTab(box, data) {
   box.append(h('div', { class: 'card' }, h('h2', { style: { marginTop: 0 } }, 'Mistake types over time'),
     h('p', { class: 'muted small' }, `Mistakes and blunders per type, in blocks of 10 games (game numbers, oldest left, last block = your newest games up to ${data.asOf}). Fewer is better.`),
     h('div', { style: { overflowX: 'auto' } }, tbl)));
-  // habits: the numbers, each with the chapter that deals with it
-  const H = data.habits;
+}
+
+/** The numbers, each with the chapter that deals with it. */
+function habitCards(box, H) {
   const pc = (a, b) => b ? Math.round(100 * a / b) : 0;
   const cards = [];
   if (H.tempo.rapid[1] >= 5 && H.tempo.blitz[1] >= 5) cards.push(['Rapid or blitz', `${pc(...H.tempo.rapid)}% : ${pc(...H.tempo.blitz)}%`, `You win ${pc(...H.tempo.rapid)}% of your rapid games (${H.tempo.rapid[1]}) and ${pc(...H.tempo.blitz)}% of your blitz games (${H.tempo.blitz[1]}).`, 'time-management', pc(...H.tempo.rapid) > pc(...H.tempo.blitz) + 4]);
   if (H.tilt.afterLoss >= 8) cards.push(['After a loss', `${pc(H.tilt.lostAfterLoss, H.tilt.afterLoss)}%`, `When you start a new game straight after a loss, you lose it ${pc(H.tilt.lostAfterLoss, H.tilt.afterLoss)}% of the time (${H.tilt.lostAfterLoss} of ${H.tilt.afterLoss}). After a win: ${pc(H.tilt.lostAfterWin, H.tilt.afterWin)}%.`, 'training-plan', pc(H.tilt.lostAfterLoss, H.tilt.afterLoss) > pc(H.tilt.lostAfterWin, H.tilt.afterWin) + 5]);
   if (H.first.first[1] >= 8) cards.push(['First game of a session', `${pc(...H.first.first)}%`, `You win ${pc(...H.first.first)}% of the first games after a break (${H.first.first[1]}), and ${pc(...H.first.later)}% of the later ones.`, 'training-plan', pc(...H.first.first) < pc(...H.first.later) - 4]);
-  if (H.resign.resigned) cards.push(['Resignations', `${H.resign.resigned} / ${H.resign.losses}`, `${H.resign.resigned} of your ${H.resign.losses} losses were resignations; in ${H.resign.early} of them Stockfish still gave you 30% or more after your last move.`, 'defence', H.resign.early >= 2]);
-  if (H.speed.bad) cards.push(['Fast moves', `${pc(H.speed.fastBad, H.speed.bad)}%`, `${H.speed.fastBad} of your ${H.speed.bad} mistakes and blunders were played in under ${H.speed.fast} seconds. Per 100 moves: ${H.speed.fastRate} mistakes when you move in under ${H.speed.fast} s, ${H.speed.slowRate} when you think ${H.speed.slow} s or longer.`, 'time-management', pc(H.speed.fastBad, H.speed.bad) >= 35 || H.speed.slowRate > H.speed.fastRate]);
-  if (H.winning.bad) cards.push(['Mistakes while winning', `${pc(H.winning.whileWinning, H.winning.bad)}%`, `${H.winning.whileWinning} of your ${H.winning.bad} mistakes and blunders came when your winning chance was over 70%.`, 'technique', pc(H.winning.whileWinning, H.winning.bad) >= 30]);
+  if (H.resign.resigned) cards.push(['Resignations', `${H.resign.resigned} / ${H.resign.losses}`, `${H.resign.resigned} of your ${H.resign.losses} losses were resignations${H.resign.early == null ? '.' : `; in ${H.resign.early} of them Stockfish still gave you 30% or more after your last move.`}`, 'defence', H.resign.early >= 2]);
+  if (H.speed?.bad) cards.push(['Fast moves', `${pc(H.speed.fastBad, H.speed.bad)}%`, `${H.speed.fastBad} of your ${H.speed.bad} mistakes and blunders were played in under ${H.speed.fast} seconds. Per 100 moves: ${H.speed.fastRate} mistakes when you move in under ${H.speed.fast} s, ${H.speed.slowRate} when you think ${H.speed.slow} s or longer.`, 'time-management', pc(H.speed.fastBad, H.speed.bad) >= 35 || H.speed.slowRate > H.speed.fastRate]);
+  if (H.winning?.bad) cards.push(['Mistakes while winning', `${pc(H.winning.whileWinning, H.winning.bad)}%`, `${H.winning.whileWinning} of your ${H.winning.bad} mistakes and blunders came when your winning chance was over 70%.`, 'technique', pc(H.winning.whileWinning, H.winning.bad) >= 30]);
   const grid = h('div', { class: 'grid g3' });
-  const titles = { 'time-management': 'Time in a 10-minute game', 'training-plan': 'A training plan to 1300', defence: 'Facing an aggressive opponent', technique: 'Converting an advantage' };
+  const titles = { 'time-management': 'Time in a 10-minute game', 'training-plan': 'A training plan', defence: 'Facing an aggressive opponent', technique: 'Converting an advantage' };
   for (const [title, value, detail, ch, bad] of cards) {
     grid.append(h('div', { class: 'card habit' + (bad ? ' bad' : '') },
       h('div', { class: 'label' }, title), h('div', { class: 'stat' }, value),
@@ -295,14 +301,19 @@ function patternsTab(box, data) {
 function hub(main, data, tab) {
   const wrap = h('div', { class: 'wrap' });
   let current = 'train';
-  const fc = finderCard(data, () => { data.puzzles = allPuzzles(data); if (current === 'train') show('train'); });
+  const fc = finderCard(data, () => { refresh(data).then(() => { if (box.isConnected && current === 'train') { drawTabs(); show('train'); } }); });
   wrap.append(h('div', { class: 'hero' },
     h('h1', null, 'My Mistakes'),
     h('p', { class: 'muted', style: { margin: 0, maxWidth: '760px' } }, 'The positions you got wrong in your own games. Each one links to the chapter that deals with that kind of mistake.')));
   const tabs = h('div', { class: 'tabs' });
   const box = h('div');
-  // patterns and opening mistakes exist only for the player data/coach.json was made from
-  const T = data.coach ? [['train', 'Train your blunders'], ['patterns', 'Patterns & habits'], ['openings', 'Opening mistakes']] : [['train', 'Train your blunders']];
+  // the last two tabs appear once there is something to show in them
+  let T;
+  const drawTabs = () => {
+    T = [['train', 'Train your blunders'], data.habits || data.focus ? ['patterns', 'Patterns & habits'] : null, data.repeated.length ? ['openings', 'Opening mistakes'] : null].filter(Boolean);
+    tabs.replaceChildren(...T.map(([id, label]) => h('button', { 'data-id': id, onclick: () => show(id) }, label)));
+    tabs.hidden = T.length < 2;
+  };
   const show = id => {
     current = id;
     tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
@@ -310,36 +321,47 @@ function hub(main, data, tab) {
     ({ train: trainTab, patterns: patternsTab, openings: openingTab })[id](box, data);
     store.set('my.tab', id);
   };
-  for (const [id, label] of T) tabs.append(h('button', { 'data-id': id, onclick: () => show(id) }, label));
-  wrap.append(fc.el, T.length > 1 ? tabs : '', box);
+  drawTabs();
+  wrap.append(fc.el, tabs, box);
   main.append(wrap);
   const want = T.some(t => t[0] === tab) ? tab : store.get('my.tab', 'train');
   show(T.some(t => t[0] === want) ? want : 'train');
-  // after the first run, new games are picked up without asking
-  if (data.user && found(data.user).n && autoTried !== data.user) { autoTried = data.user; newGames(data); }
-  return fc.off;
+  // habits come from the game facts, which may still be loading
+  const onStats = () => { if (!data.coach) { data.habits = myStats()?.habits; drawTabs(); tabs.querySelector(`[data-id="${current}"]`)?.classList.add('on'); } };
+  window.addEventListener('p1300-stats', onStats);
+  if (data.user) ensureStats();
+  return () => { fc.off(); window.removeEventListener('p1300-stats', onStats); };
 }
 
-/** Look only at games newer than the newest one already checked. */
-function newGames(data) {
-  const f = found(data.user);
-  if (job.state === 'running' || job.state === 'stopping') return;
-  start(data.user, { skip: data.skip, since: f.newest || 0 });
+/** Positions of the first 14 moves in which the same bad move was played more than once. */
+function repeatedOf(list) {
+  const by = {};
+  for (const p of list) if (p.moveNo <= 14) (by[p.fen.split(' ').slice(0, 4).join(' ') + p.playedUci] ||= []).push(p);
+  return Object.values(by).filter(l => l.length > 1).sort((a, b) => b.length - a.length).map(l => {
+    const p = l.at(-1), avg = k => l.reduce((s, x) => s + x[k], 0) / l.length;
+    return { ...p, id: 'r:' + p.id, count: l.length, drop: Math.round(avg('winBefore') - avg('winAfter')), color: p.game.color, games: l.map(x => x.game) };
+  });
 }
 
-const allPuzzles = data => {
-  const mine = found(data.user).puzzles, ids = new Set(data.base.map(p => p.id));
-  return [...data.base, ...mine.filter(p => !ids.has(p.id))];
-};
+/** The puzzles, and for everyone but the coach's player also what is derived from them. */
+async function refresh(data) {
+  data.puzzles = await myPuzzles();
+  if (data.coach) return;
+  data.repeated = repeatedOf(data.puzzles);
+  data.habits = data.user ? myStats()?.habits : null;
+  const n = found(data.user).n, count = {};
+  for (const p of data.puzzles) if (!['punished', 'positional'].includes(p.motif)) count[p.motif] = (count[p.motif] || 0) + 1;   // these two say too little to work on
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
+  data.focus = n >= 10 && top && top[1] >= 3 ? { key: top[0], games: n, count: top[1], per10: +(10 * top[1] / n).toFixed(1), target: Math.floor(6 * top[1] / n) } : null;
+}
 
 export async function render(main, args) {
-  const [coach, ops, owner] = await Promise.all([loadJSON('data/coach.json'), loadJSON('data/opening_lines.json'), loadJSON('data/profile.json')]);
-  const user = linkedUser(), own = !user || user === owner.user.toLowerCase();
-  // someone else's account: none of the built-in player's data
-  const data = own ? { ...coach, coach: true } : { puzzles: [], repeated: [], games: 0 };
-  data.base = data.puzzles; data.user = user;
+  const user = linkedUser(), own = user === COACH_USER;
+  const [ops, coach] = await Promise.all([loadJSON('data/opening_lines.json'), own ? loadJSON('data/coach.json') : null]);
+  const data = own ? { ...coach, coach: true } : { puzzles: [], repeated: [] };
+  data.user = user;
   data.skip = g => own && dayKey(new Date(g.end_time * 1000)) <= coach.asOf;   // the coach already went through these
-  data.puzzles = allPuzzles(data);
+  await refresh(data);
   data.openings = Object.fromEntries(Object.values(ops.openings).map(o => {
     const g = new Chess();
     o.movesText.replace(/\d+\.+/g, ' ').trim().split(/\s+/).forEach(m => { try { g.move(m); } catch { /* not a move */ } });

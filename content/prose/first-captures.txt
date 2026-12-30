@@ -1,0 +1,30 @@
+% Values, protected and unprotected pieces. Facts from: Edward Lasker, Part I, ch. I; Wikipedia (Chess piece relative value).
+
+You now know how the pieces move. The next question decides most games between beginners: is it safe to take that?
+
+# What the pieces are worth
+
+The best-known scale gives a pawn 1 point, a knight or a bishop 3, a rook 5 and the queen 9. The king has no number, because he can never be given up.[^wp:Chess_piece_relative_value] The numbers are not part of the rules and nobody counts them at the end. They only help you to judge an exchange.[^wp:Chess_piece_relative_value]
+
+So a knight for a bishop is an even trade, a rook for a knight is a good trade for the side that wins the rook, and a queen for a pawn is a disaster.
+
+# Protected and unprotected
+
+A piece is *protected* when, if it is captured, you can capture back.[^edl|Part I, ch. I] A piece that is attacked and not protected can simply be taken. Beginners often call that a *hanging* piece.
+
+@fig 6k1/5ppp/4p3/3p4/8/1n6/8/3Q2K1 w - - 0 1 | The knight on b3 is not protected and can be taken. The pawn on d5 is protected by the pawn on e6.[^edl|Part I, ch. I] | arrows=d1b3,e6d5:red | marks=b3:good,d5:bad
+
+@use b1
+
+# One question before every capture
+
+Before you take something, ask: *what will be taken back?* If the answer is "nothing", take it. If something is taken back, compare the values. A knight that takes a protected pawn wins 1 and loses 3.
+
+Ask the same question about the other side. After every move of your opponent, look at what it attacks. If one of your pieces is attacked and unprotected, you can move it, protect it, take the attacker or put something in between.
+
+@use b2
+
+The chapter on counting shows what to do when several pieces attack the same square. For now, an easy set of puzzles and a short drill will make the habit stick.
+
+@use b3
+@use b4

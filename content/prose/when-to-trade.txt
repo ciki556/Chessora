@@ -9,7 +9,7 @@ The general rule is that exchanges ease the task of the defender, who usually ha
 
 The mirror image follows. If you are behind in material, or you are the one attacking, avoid trades, since every exchange makes the defender's life easier.[^wp:Chess_strategy] And if you are the one under attack, or the one with less space, or the one with the better pawn structure, exchanges are on your side.[^wp:Chess_strategy]
 
-Your own results bear out the first rule. You have lost 14 rapid games from positions in which you had been at least a piece ahead.[^your-games] When you are a piece up, each pair of pieces that comes off makes the extra one count for more, and takes away the opponent's chances to complicate.
+When you are a piece up, each pair of pieces that comes off makes the extra one count for more, and takes away the opponent's chances to complicate.
 
 # Which pieces to trade
 

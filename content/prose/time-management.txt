@@ -1,11 +1,13 @@
 % Time in a 10-minute game — book-style text. Facts from: Wikipedia (Time trouble, Alexander Kotov), Heisman and
-% Grigoryan as cited, and the owner's own game statistics. No static diagram: the chapter has no position to show.
+% Grigoryan as cited, and advice on using the numbers from the reader's own games. No static diagram: the chapter has no position to show.
 
 In a game with a time control, *time trouble* (also time pressure, or in German *Zeitnot*) is the situation in which a player has little time left for the moves still to be made. Forced to play quickly, a player blunders more often, so handling the clock is an important part of playing chess. The last move before the time control, often move 40, is especially prone to blunders when there are only seconds left for it, and many games have been lost through poor time management under pressure.[^wp:Time_trouble]
 
-# Your problem is the opposite one
+# The other clock problem
 
-For you, time trouble is not the problem; the opposite is. In your rapid losses that ended in mate or resignation, the median clock at the end showed 71% of your time still left, and 54 of 70 such games ended with more than half of it unused. You lost on time once in 73 losses.[^your-games] Ten minutes spread over a 30-move game is 20 seconds a move, and the four-question safety check takes less than that.
+Running short of time is one way to misuse the clock. Losing with most of it unused is the opposite one: the time for a check was there and was not spent. Ten minutes spread over a 30-move game is 20 seconds a move, and the four-question safety check takes less than that.
+
+@me clock
 
 The goal, as Heisman puts it, is to have used almost all of your time by the end of the game: moving too fast and moving too slowly are both errors.[^heisman] The way to get there is to spend unevenly. Play quick, principled moves when nothing is happening, and take real time when pieces are in contact or a king is in danger. Heisman says much the same (decide non-critical moves quickly and critical ones slowly), and so does Avetik Grigoryan, who treats the clock as a budget.[^heisman][^grigoryan] The other side of the same advice is that spending a long time in simple positions on non-forcing matters is often excessive.[^wp:Time_trouble]
 

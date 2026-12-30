@@ -1,0 +1,46 @@
+% Check, checkmate, draws. Facts from: Edward Lasker, Part I, ch. I; Wikipedia (Rules of chess, Check, Stalemate, Fool's mate, Checkmate).
+
+The aim of the game is to trap the enemy king. Everything else, winning pieces included, is a way of getting there.
+
+# Check
+
+The king is in *check* when an enemy piece attacks him. You must deal with it at once, and you may never make a move that leaves your own king in check.[^wp:Check_chess] There are three ways out:[^wp:Rules_of_chess][^edl|Part I, ch. I]
+
+@list
+- Move the king to a square that is not attacked.
+- Capture the piece that gives check.
+- Put a piece in between.
+
+@fig 4k3/8/8/8/1b6/8/3P1PPP/3QKBNR b - - 0 1 | The bishop on b4 looks at the white king, but the pawn on d2 stands in between. This is what blocking a check looks like.[^wp:Check_chess] | arrows=b4d2:red
+
+A check from a knight cannot be blocked, because the knight jumps. A check from a pawn cannot be blocked either.[^edl|Part I, ch. I]
+
+# Checkmate
+
+If the king is in check and none of the three ways works, it is *checkmate* and the game is over.[^wp:Rules_of_chess][^edl|Part I, ch. I] The king himself is never captured.[^wp:Rules_of_chess]
+
+@use b1
+
+@use b2
+
+The fastest checkmate possible takes two moves. White has to help by opening the diagonal to his own king.[^wp:Fool_s_mate]
+
+@use b3
+
+You can also win because the opponent gives up, which is called *resigning*, or because his time runs out.[^wp:Rules_of_chess]
+
+# Stalemate and other draws
+
+If the player to move is *not* in check but has no legal move at all, that is *stalemate*. The game is a draw, however many pieces the other side has.[^wp:Stalemate][^wp:Rules_of_chess]
+
+@fig 7k/5Q2/6K1/8/8/8/8/8 b - - 0 1 | Stalemate. Black is not in check, but every square around his king is attacked. White has thrown away a win.[^wp:Stalemate] | marks=g8:bad,g7:bad,h7:bad
+
+A game is also drawn when:[^wp:Rules_of_chess]
+
+@list
+- Neither side has enough pieces left to give mate, for example king against king, or king and bishop against king.
+- Both players agree to it.
+- The same position comes up three times and a player claims it.
+- Fifty moves by each side pass without a capture or a pawn move and a player claims it.
+
+When you are far ahead, look twice before every quiet move: does the enemy king still have a square to go to?

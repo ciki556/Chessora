@@ -1,0 +1,29 @@
+% Algebraic notation. Facts from: Edward Lasker, Part I, ch. I, II "Notation"; Wikipedia (Algebraic notation).
+
+Chess moves are written in a short code called *algebraic notation*. This book uses it on every page, and so do chess sites and almost all other books.[^wp:Algebraic_notation_chess]
+
+# The name of a square
+
+The files are lettered a to h from White's left to his right, and the ranks are numbered 1 to 8 from White's side. A square is the letter and then the number.[^wp:Algebraic_notation_chess][^edl|Part I, ch. I] The names stay the same when you play Black.
+
+@fig 4k3/8/8/8/4P3/8/8/4K3 w - - 0 1 | The pawn stands on e4: file e, rank 4. The white king is on e1 and the black king on e8.[^wp:Algebraic_notation_chess] | marks=e4:good
+
+# The name of a move
+
+Each piece has a letter: K for king, Q for queen, R for rook, B for bishop and N for knight. A move is the letter and the square the piece goes to, so Nf3 means "knight to f3". A pawn has no letter: e4 means "pawn to e4".[^wp:Algebraic_notation_chess]
+
+@list
+- x means a capture: Bxe5 is "bishop takes on e5".
+- A pawn capture starts with the file the pawn came from: exd5.
+- + means check, and # means checkmate.
+- 0-0 or O-O is castling on the king's side, 0-0-0 or O-O-O on the queen's side.
+- e8=Q means that a pawn reached e8 and became a queen.
+- If two knights can reach the same square, the file is added: Nbd2 is the knight from the b-file.
+
+All of these are standard notation.[^wp:Algebraic_notation_chess] The number in front counts the moves: 1.e4 e5 is White's first move and Black's answer. When only Black's move is given, three dots stand for White's: 1...e5.
+
+@use b1
+
+You will also see marks for how good a move is. One question mark is a mistake, two are a blunder, and an exclamation mark is a good move.[^wp:Chess_annotation_symbols]
+
+@use b2

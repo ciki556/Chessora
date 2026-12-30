@@ -14,6 +14,7 @@ Markup, one item per paragraph (paragraphs are separated by a blank line):
                                     orient=black   (the caption may contain footnotes)
     @use b12                        an existing block of the chapter (board, drill, table, line...)
     @drop b13                       an existing interactive block that is deliberately left out
+    @me KEY                         the reader's own numbers (js/meblocks.js); empty until chess.com is linked
     @list                           the lines that follow, each starting with "- ", form a list
     % comment                       ignored
 
@@ -26,7 +27,7 @@ import chess
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / 'content' / 'prose'
-KEEP = {'line', 'solve', 'play', 'oline', 'drill', 'checklist', 'diagram', 'table', 'html'}
+KEEP = {'line', 'solve', 'play', 'oline', 'drill', 'checklist', 'diagram', 'table', 'html', 'me'}
 BOARDS = {'line', 'solve', 'play', 'diagram', 'oline', 'fig'}
 
 
@@ -113,6 +114,9 @@ def apply_one(ch, text, sources):
                     cites = list(b.get('cites') or []) + ([b['src']] if b.get('src') and b['t'] != 'quote' else [])
                     b['notes'] = [_note(notes, c) for c in dict.fromkeys(cites) if c in sources]
                     out.append(b)
+            continue
+        if p.startswith('@me '):
+            out.append(dict(t='me', key=p[4:].strip()))
             continue
         if p.startswith('@fig '):
             out.append(_fig(p[5:].replace('\n', ' '), notes, sources, where))

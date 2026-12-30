@@ -6,6 +6,9 @@ import { Board } from '../board.js';
 import { picCard } from '../pictures.js';
 import { botMove, BOT_LEVELS, getEngine, lineScore, fmtScore } from '../engine.js';
 import { loadBook, citeChip } from './book.js';
+import { live } from '../me.js';
+import { meetShort, meBlock } from '../meblocks.js';
+import { MEET } from '../patterns.js';
 
 const key = fen => fen.split(' ').slice(0, 4).join(' ');
 
@@ -36,7 +39,7 @@ function lobby(main, data, book) {
       grid.append(picCard({ href: '#/spar/' + o.id, title: o.name, desc: o.moves || 'Starting position',
         pic: { fen: g0.fen(), flip: o.you === 'b', arrows: last ? ['g:' + last.from + last.to] : [] },
         buttons: [h('span', { class: 'pill ' + (o.you === 'w' ? '' : 'b') }, 'You are ' + (o.you === 'w' ? 'White' : 'Black')),
-          o.freq ? h('span', { class: 'pill o' }, o.freq) : null,
+          MEET[o.id] ? live(st => meetShort(st, o.id) || null, { tag: 'span', cls: 'pill o' }) : null,
           rec ? h('span', { class: 'pill g' }, `+${rec.w} =${rec.d} −${rec.l}`) : null] }));
     }
     wrap.append(grid);
@@ -77,6 +80,7 @@ function game(main, data, book, o) {
   wrap.append(side);
   main.append(wrap);
 
+  if (MEET[o.id]) tips.before(meBlock('meet:' + o.id));
   if (o.tips?.length) {
     tips.append(h('div', { class: 'label', style: { marginBottom: '6px' } }, 'How to meet this'));
     const ul = h('ul', { style: { margin: 0, paddingLeft: '18px' }, class: 'small' });

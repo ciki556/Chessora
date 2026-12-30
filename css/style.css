@@ -409,9 +409,9 @@ body.focus #main { padding: 14px 20px 40px; }
 body.focus #main { padding: 12px 24px 16px; }
 .tr-top { max-width: calc(var(--tr-size) + 360px); margin: 0 auto 14px; }
 .tr-panel { flex: 0 0 320px; }
-.yours-box { background: var(--card); border-left: 4px solid var(--muted); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 0 0 1em; font-size: .95rem; }
-.yours-box.featured { border-left-color: var(--gold); background: var(--gold-bg); }
-.yours-box .dim { font-size: .8rem; }
+.me-box { background: var(--card); border-radius: 14px; padding: 12px 16px; margin: 0 0 1.1em; font-size: .95rem; }
+.me-box b { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 2px; } .me-box p { margin: 0; }
+[hidden] { display: none !important; }
 .yours-tag { margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--muted); }
 .yours-tag.featured { color: var(--gold); }
 
@@ -823,3 +823,9 @@ form.row .auth-in { flex: 1 1 200px; }
 html[data-theme="dark"] :is(.seg, .tabs) button.on, html[data-theme="dark"] .sec-tabs a.on { background: var(--btn2); }
 .theme-btn { border-radius: 12px; font-weight: 600; }
 .finder { margin-bottom: 18px; } .finder h2 { margin: 0 0 6px; font-size: 1.25rem; } .finder p { margin: 0 0 12px; } .finder .bar { margin: 12px 0; } .finder .auth-err { display: block; }
+.chapter a.term { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--accent, currentColor); text-underline-offset: 3px; }
+.back-bar { position: fixed; right: 18px; bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 60; max-width: calc(100vw - 118px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 20px rgb(0 0 0 / .22); }
+.place-a { display: grid; gap: 10px; margin: 14px 0; } .place-a button { text-align: left; background: var(--card); color: var(--text); border: 0; border-radius: 14px; padding: 15px 16px; font: inherit; font-weight: 600; cursor: pointer; } .place-a button:hover { background: var(--card-hi); } .place-a .dunno { background: none; color: var(--muted); font-weight: 500; }
+.place-q { display: grid; gap: 18px; } .place-q .pic { width: 100%; max-width: min(340px, 34vh); border-radius: 12px; } .place-q h2 { margin: 0; font-size: 1.2rem; } @media (min-width: 760px) { .place-q { grid-template-columns: 340px 1fr; align-items: start; } }
+.place-start { display: grid; gap: 6px; color: var(--text); margin: 14px 0; text-decoration: none; } .place-start b { font-size: 1.2rem; } .place-start .btn { justify-self: start; margin-top: 8px; }
+.chapter a.btn:not(.sec):not(.ghost) { color: #fff; }

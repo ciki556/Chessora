@@ -6,7 +6,8 @@ import { store } from '../store.js';
 import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
 import { configured, client, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut, pushProgress, pullProgress, acceptProgress, lastSync } from '../auth.js';
-import { player, gameStats } from '../chesscom.js';
+import { player, gameStats, STATS_V } from '../chesscom.js';
+import { keepStats } from '../me.js';
 
 const STALE_MS = 12 * 3600 * 1000;   // recompute the game facts after 12 hours
 
@@ -193,14 +194,15 @@ export async function render(main) {
   }
 
   async function stats(el, force = false) {
-    const fresh = prof.stats && prof.stats.user === prof.chesscom_username.toLowerCase() && prof.stats_at && Date.now() - new Date(prof.stats_at).getTime() < STALE_MS;
-    if (fresh && !force) { el.replaceChildren(gamesSaySection(prof.stats, { onRefresh: () => stats(el, true) })); return; }
+    const fresh = prof.stats?.v === STATS_V && prof.stats.user === prof.chesscom_username.toLowerCase() && prof.stats_at && Date.now() - new Date(prof.stats_at).getTime() < STALE_MS;
+    if (fresh && !force) { if (store.get('mystats', null)?.user !== prof.stats.user) keepStats(prof.stats); el.replaceChildren(gamesSaySection(prof.stats, { onRefresh: () => stats(el, true) })); return; }
     const bar = h('div', { class: 'bar' }, h('i', { style: { width: '0%' } }));
     const note = h('div', { class: 'small muted' }, 'Reading your games from chess.com…');
     el.replaceChildren(h('section', { class: 'home-sec' }, h('h2', { style: { marginTop: 0 } }, 'What your own games say'), note, bar));
     try {
       const st = await gameStats(prof.chesscom_username, { onProgress: (d, t) => { bar.firstChild.style.width = (t ? (100 * d) / t : 100) + '%'; note.textContent = `Reading your games from chess.com… month ${Math.min(d + 1, t)} of ${t}`; } });
       try { prof = await updateProfile({ stats: st, stats_at: new Date().toISOString() }); } catch { prof.stats = st; prof.stats_at = new Date().toISOString(); }
+      keepStats(st);
       el.replaceChildren(gamesSaySection(st, { onRefresh: () => stats(el, true) }));
     } catch (e) {
       el.replaceChildren(h('section', { class: 'home-sec' }, h('h2', { style: { marginTop: 0 } }, 'What your own games say'), h('p', null, e.message), h('button', { class: 'btn sec sm', onclick: () => stats(el, true) }, 'Try again')));

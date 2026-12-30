@@ -3,6 +3,7 @@
 // in order: checks, captures, threats. Every reply was scored by Stockfish in advance.
 import { h } from '../util.js';
 import { store } from '../store.js';
+import { linkedUser, COACH_USER } from '../me.js';
 import { calcData, FrozenBoard, sanOf, equallyGood, bestOf, fmtCp, moveKind, fenAfter,
   stage, stepper, scoreBadge, ratingLine, miniBoard, conceptFor, winPct , add } from './core.js';
 import { record, rating, choose, markSeen, CATS } from './rating.js';
@@ -29,7 +30,7 @@ export async function run(main, opts = {}) {
   fb.board.setArrows([{ from: ex.cand.slice(0, 2), to: ex.cand.slice(2, 4), color: 'blue' }]);
   const box = h('div', { class: 'calc-box' });
   ui.panel.append(box);
-  if (ex.src === 'yours') add(box, h('div', { class: 'pill o', style: { marginBottom: '8px' } }, 'From your games — you played this'));
+  if (ex.src === 'yours' && linkedUser() === COACH_USER) add(box, h('div', { class: 'pill o', style: { marginBottom: '8px' } }, 'From your games — you played this'));
   steps.set(0);
   add(box, 
     h('p', { class: 'calc-q' }, `${side} is thinking of playing ${candSan} (the arrow). What is ${other}'s strongest response?`),

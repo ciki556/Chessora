@@ -1,0 +1,61 @@
+% The board and the pieces — for complete beginners. Facts from: Edward Lasker, Chess Strategy, Part I, ch. I; Wikipedia (Rules of chess).
+
+Chess is played by two people on a board of 64 squares, light and dark in turn. Each side has sixteen pieces: a king, a queen, two rooks, two bishops, two knights and eight pawns.[^edl|Part I, ch. I][^wp:Rules_of_chess] White makes the first move, and after that the players take turns. You must move when it is your turn; passing is not allowed.[^wp:Rules_of_chess]
+
+# Setting up
+
+Turn the board so that each player has a light square in the near right corner. The rooks go in the corners, the knights next to them, then the bishops. The queen stands on the central square of her own colour, white queen on light and black queen on dark, and the king takes the square that is left. The pawns fill the row in front.[^wp:Rules_of_chess][^edl|Part I, ch. I]
+
+@fig rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 | The starting position. Each queen stands on her own colour.[^wp:Rules_of_chess] | marks=d1:good,d8:good
+
+The rows across the board are called *ranks* and the columns are called *files*.[^wp:Rules_of_chess]
+
+# How a piece captures
+
+You capture by moving onto a square where an enemy piece stands. That piece leaves the board for good, and yours takes its place. You can never land on your own piece, and apart from the knight no piece may jump over another.[^wp:Rules_of_chess][^edl|Part I, ch. I]
+
+# The rook
+
+The rook moves in a straight line, forwards, backwards or sideways, as far as the way is free.[^wp:Rules_of_chess][^edl|Part I, ch. I]
+
+@fig 7k/8/8/8/3R4/8/8/7K w - - 0 1 | The rook on d4 reaches every square on its file and on its rank.[^wp:Rules_of_chess] | arrows=d4d8,d4d1,d4a4,d4h4
+
+@use b1
+
+# The bishop
+
+The bishop moves diagonally, as far as the way is free. A bishop that starts on a light square stays on light squares for the whole game, and the other one stays on dark squares.[^wp:Rules_of_chess][^edl|Part I, ch. I]
+
+@fig k7/8/8/8/3B4/8/8/7K w - - 0 1 | A bishop on d4. It will never stand on a light square.[^wp:Rules_of_chess] | arrows=d4a7,d4h8,d4a1,d4g1
+
+@use b2
+
+# The queen
+
+The queen combines the rook and the bishop: she moves in a straight line or diagonally, as far as the way is free.[^edl|Part I, ch. I][^wp:Rules_of_chess]
+
+@fig 6k1/8/8/8/3Q4/8/8/7K w - - 0 1 | The queen on d4 has eight directions to choose from.[^wp:Rules_of_chess] | arrows=d4d8,d4d1,d4a4,d4h4,d4a7,d4h8,d4a1,d4g1
+
+# The king
+
+The king moves in the same directions as the queen, but only one square at a time.[^edl|Part I, ch. I] He may never step onto a square that an enemy piece attacks.[^wp:Rules_of_chess]
+
+@fig 7k/8/8/8/3K4/8/8/8 w - - 0 1 | The king on d4 can go to any of the eight squares around him.[^wp:Rules_of_chess] | arrows=d4d5,d4e5,d4e4,d4e3,d4d3,d4c3,d4c4,d4c5
+
+# The knight
+
+The knight moves in an L: two squares in one direction and then one square to the side. It is the only piece that jumps, so it does not matter what stands in between.[^wp:Rules_of_chess] Every knight move goes from a light square to a dark one or from dark to light.[^edl|Part I, ch. I]
+
+@fig 7k/8/8/8/3N4/8/8/7K w - - 0 1 | The eight squares a knight on d4 can reach. All of them are light, because d4 is dark.[^edl|Part I, ch. I] | arrows=d4e6,d4f5,d4f3,d4e2,d4c2,d4b3,d4b5,d4c6
+
+@use b3
+
+# The pawn
+
+The pawn moves straight forward, one square at a time. From its starting square it may go two squares, if both are empty. It never moves backwards.[^wp:Rules_of_chess] It is the only piece that captures in a different way from how it moves: one square *diagonally* forward.[^edl|Part I, ch. I][^wp:Rules_of_chess] A piece standing directly in front of a pawn blocks it.
+
+@fig 7k/8/8/8/8/3n1b2/4P3/7K w - - 0 1 | The pawn on e2 may step to e3 or e4, or capture on d3 or f3.[^wp:Rules_of_chess] | arrows=e2e4,e2d3:red,e2f3:red
+
+@use b4
+
+That is all you need to move the pieces. The next chapter adds three special moves, and the one after it explains how a game is won.

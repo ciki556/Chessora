@@ -7,7 +7,7 @@ The Vienna Game begins 1.e4 e5 2.Nc3. White develops the queen's knight instead 
 
 White's wish is to push the f-pawn two squares, remove Black's strong pawn on e5 and strike at the heart of Black's position. Playing f4 at once, the King's Gambit, is possible, but before any black piece has shown its intentions there is a degree of hit-and-hope about it; the Vienna waits for Black to build the bridge before blowing it up.[^wikibooks] For the moment Black has nothing to answer except the threat of f4, which cannot reasonably be prevented, and when in doubt, Black develops a knight.[^wikibooks]
 
-Your own games in the Vienna have nearly all been with Black, so the advice for that side matters most: keep your nerve. The harder White tries to mate you, the less time there is for natural development and control of territory, and if you survive the opening your hands are a little freer than in the Ruy Lopez.[^your-games][^wikibooks] With best play by both sides, Nick de Firmian concludes in *Modern Chess Openings* that the opening leads to equality.[^wp:Vienna_Game]
+The advice for Black matters most: keep your nerve. The harder White tries to mate you, the less time there is for natural development and control of territory, and if you survive the opening your hands are a little freer than in the Ruy Lopez.[^wikibooks] With best play by both sides, Nick de Firmian concludes in *Modern Chess Openings* that the opening leads to equality.[^wp:Vienna_Game]
 
 # How to use this chapter
 

@@ -3,7 +3,7 @@ Fully read: Capablanca, Wikipedia. Modern coaches: reported, not quoted."""
 from booklib import *
 from c00_sources import wp
 
-part('improve', 'Getting better', 'Your analysis tool finds the mistakes. This part is about turning them into rating points.')
+part('improve', 'Getting better', 'An engine finds your mistakes. This part is about turning them into rating points.')
 
 W_BOT, W_PRAC, W_ANN, W_BL, W_TT = wp('Mikhail Botvinnik'), wp('Deliberate practice'), wp('Chess annotation symbols'), wp('Blunder (chess)'), wp('Time trouble')
 
@@ -48,7 +48,7 @@ note('The checklist wording is mine; each item is one of the sourced steps above
 drill('#/games', 'Open My Games', 'Recent games from chess.com, the mistake log, and what it says you should train.', 'wR')
 
 # =============================================================================================
-chapter('training-plan', 'A training plan to 1300', 'What to do with the hours you have, and what counts as training.', 12)
+chapter('training-plan', 'A training plan', 'What to do with the hours you have, and what counts as training.', 12)
 
 quote(W_PRAC, 'it is now quite clear that the number of hours of merely engaging in activities', 'than deliberate practice', loc='K. Anders Ericsson, quoted in Wikipedia')
 quote('cap', 'Once again I must call attention to the fact that a book cannot by itself teach how to play.', 'will the student be able to learn.', loc='Part I, ch. II, §12')

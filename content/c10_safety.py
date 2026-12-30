@@ -1,7 +1,7 @@
 """Part: Stop blundering. Sources: Wikipedia (Blunder, Glossary, Time trouble, de Groot, Kotov), Edward Lasker (public domain);
 modern coaches are cited as reported, not quoted."""
 from booklib import *
-from c00_sources import wp, PROFILE, F, O, rec, pl
+from c00_sources import wp
 
 part('safety', 'Stop blundering', 'The fastest rating points available to you: a short check before every move.')
 
@@ -14,13 +14,10 @@ chapter('why-games-are-lost', 'Why games are lost at this level', 'Not openings,
 quote(W_BL, 'In chess, a blunder is a critically bad mistake', 'is an important skill in chess.')
 quote(W_BL, 'Especially among amateur and novice players', 'simple tactical errors.')
 quote(W_TA, 'The blunders are all there on the board', 'next-to-last mistake.', loc='quotations attributed to Tartakower')
-note(f'Your own games say the same. Of your {F["losses"]} rapid losses on chess.com, {F["lossesUnder25"]} were over inside 25 moves; {F["mated"]} ended in checkmate and {F["resigned"]} in resignation; '
-     f'and in the typical loss you still had about {F["clockMedianLeft"]}% of your clock. In {F["blownLeads"]} of them you had been at least a piece ahead at some point. '
-     'The time to look was there — the look was not. (Computed from your games; see Home.)')
+note('Look at your own losses: how early they ended, and how much time was left.')
 points([
     ('Dan Heisman, whose beginner column Wikipedia credits for the checks–captures–threats principle, is reported as putting it this way: most games between lower-rated players are won, or could be won, on tactics — so piece safety comes before everything else.', ['heisman', W_BL]),
     ('"Beginners are more likely to succumb to back-rank checkmate, as they are more likely to miss threats in general."', [W_BR]),
-    ('No reliable published statistics were found for exactly what decides games under 1400; the numbers above from your own games are better evidence for you than anything in print.', ['your-games']),
 ])
 h2('It happens to world champions too')
 quote(W_BL, 'What qualifies as a blunder rather than a normal mistake', 'might be called a blunder.')
@@ -134,12 +131,10 @@ drill('#/safety/count', 'Drill: checks & captures', 'Count every forcing move in
 drill('#/puzzles/removedefender', 'Puzzles: capture the defender', '', 'wN')
 
 # =============================================================================================
-chapter('time-management', 'Time in a 10-minute game', 'You are losing with three-quarters of your clock unused. Spend it on the check.', 12)
+chapter('time-management', 'Time in a 10-minute game', 'Ten minutes is enough to check every move. Spend it on the check.', 12)
 
 quote(W_TT, 'In chess played with a time control, time trouble', 'poor time management in time pressure.')
-note(f'Time trouble is not your problem — the opposite is. In your rapid losses that ended in mate or resignation, the median clock at the end showed {F["clockMedianLeft"]}% of your time left, '
-     f'and {F["lossesWithHalfClock"]} of {F["lossesTimed"]} such games ended with more than half of it unused; you lost on time {F["flagged"]} time{"s" if F["flagged"] != 1 else ""} in {F["losses"]} losses. '
-     'Ten minutes over a 30-move game is 20 seconds a move. A four-question safety check takes less than that.')
+note('Ten minutes over a 30-move game is 20 seconds a move. A four-question safety check takes less than that.')
 points([
     ('The goal, as reported from Heisman: use <i>almost all</i> of your time by the end of the game. Moving too fast and moving too slowly are both errors.', ['heisman']),
     ('Spend unevenly: quick, principled moves when nothing is happening; real time when pieces are in contact or the king is in danger. Reported in almost the same terms from Heisman (decide non-critical moves quickly and critical ones slowly) and from GM Avetik Grigoryan\'s clock-as-budget method.', ['heisman', 'grigoryan']),

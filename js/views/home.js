@@ -4,9 +4,10 @@ import { store, dayKey } from '../store.js';
 import { loadBook } from './book.js';
 import { puzzleRating } from './puzzles.js';
 import { PICTURES, picture } from '../pictures.js';
+import { live, linkedUser } from '../me.js';
 import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
-const START = 800, GOAL = 1300;
+const START_GOAL = 1300;
 // the wide part of each picture shown on the "next" card
 const WIDE = {
   day_vision: { at: 'a2', n: 8, rows: 5 }, day_safety: { at: 'a1', n: 8, rows: 5 }, mate2: { at: 'a5', n: 8, rows: 4 },
@@ -14,15 +15,17 @@ const WIDE = {
 };
 
 export async function render(main) {
-  const [book, profile, eg] = await Promise.all([loadBook(), loadJSON('data/profile.json').catch(() => null), loadJSON('data/endgames.json').catch(() => null)]);
+  const [book, eg] = await Promise.all([loadBook(), loadJSON('data/endgames.json').catch(() => null)]);
   const wrap = h('div', { class: 'wrap home' });
   main.append(wrap);
-  const rating = store.get('rating.rapid', profile?.rapid || START);
+  const rating = linkedUser() ? store.get('rating.rapid', null) : null;   // unknown until chess.com is linked
+  const GOAL = !rating || rating < START_GOAL ? START_GOAL : 100 * (Math.floor(rating / 100) + 1);   // past 1300: the next hundred
   const pct = Math.max(0, Math.min(100, (100 * (rating - 600)) / (GOAL - 600)));
   const today = store.get('days', {})[dayKey()] || {};
   const chapters = book.parts.flatMap(p => p.chapters);
   const read = store.get('book.read', {});
-  const nextCh = chapters.find(c => !read[c.id]) || chapters[0];
+  const from = Math.max(0, chapters.findIndex(c => c.id === store.get('book.place', null)?.start));   // chosen by the starting questions
+  const nextCh = chapters.slice(from).find(c => !read[c.id]) || chapters.find(c => !read[c.id]) || chapters[0];
   const egAll = eg ? eg.groups.flatMap(g => g.items) : [];
   const egDone = egAll.filter(i => store.get('eg.' + i.id, 0) === 2).length;
 
@@ -43,8 +46,9 @@ export async function render(main) {
   wrap.append(h('h1', { class: 'sr' }, 'Home'),
     h('div', { class: 'home-top' },
       h('section', null,
-        h('div', { class: 'home-rate' }, h('b', null, rating), h('span', null, rating >= GOAL ? 'rapid, goal reached' : `rapid, ${GOAL - rating} to go`)),
-        h('div', { class: 'bar' }, h('i', { style: { width: pct + '%' } }))),
+        rating ? [h('div', { class: 'home-rate' }, h('b', null, rating), h('span', null, `rapid, ${GOAL - rating} to ${GOAL}`)),
+          h('div', { class: 'bar' }, h('i', { style: { width: pct + '%' } }))]
+          : h('p', { style: { margin: 0 } }, h('a', { href: '#/profile' }, linkedUser() ? 'Open your profile' : 'Link chess.com'), ' to follow your rating here.')),
       h('a', { class: 'home-streak', href: '#/streak', 'aria-label': `${s.now} day streak. ${streakLine(s)}` },
         h('div', { class: 'hs-n' }, flame(s.today, 'lg'), h('div', null, h('b', null, `${s.now} day streak`), h('span', null, streakLine(s)))), weekRow())),
     h('div', { class: 'home-main' },
@@ -57,7 +61,8 @@ export async function render(main) {
 
   /* what your games say: on the Profile page, for the linked account */
   wrap.append(h('a', { class: 'card home-prof', href: '#/profile' }, h('div', null, h('b', null, 'What your own games say'),
-    h('div', { class: 'small muted' }, 'Link your chess.com and Lichess accounts to see your ratings, how much clock you leave unused and which won games slipped away.')), h('span', { class: 'btn sec sm' }, 'Profile')));
+    live(st => { const f = st?.facts; return f && f.losses >= 5 ? `${f.lossesUnder25} of your ${f.losses} rapid losses were over inside 25 moves, and you lost ${f.blownLeads} from a piece ahead.`
+      : linkedUser() ? 'Your ratings, how much clock you leave unused and which won games slipped away.' : 'Link your chess.com and Lichess accounts to see your ratings, how much clock you leave unused and which won games slipped away.'; }, { always: true, cls: 'small muted' })), h('span', { class: 'btn sec sm' }, 'Profile')));
 
   /* progress */
   const prog = (label, a, b, href) => h('a', { href }, h('b', null, a, b != null ? h('small', null, ' / ' + b) : null), h('span', null, label),

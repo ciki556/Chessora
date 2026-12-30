@@ -34,7 +34,7 @@ games from chess.com's public API.
 | **Profile** | Log in, link a chess.com account and see what that account's games say. Setup: `supabase/README.md`. |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
-| **My Mistakes** | Made from your Šah trener analysis of every move of your games: your own blunders as puzzles (spaced repetition, Stockfish accepts any equally good move), grouped by type of mistake and by opening; the opening moves you keep getting wrong; mistake types per 10 games, one focus for the next 10, and habit numbers (after a loss, first game, fast moves, mistakes while winning). |
+| **My Mistakes** | Link a chess.com account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
 | **Settings** | Accent color, light or dark mode, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
@@ -59,7 +59,7 @@ only parts written for this site, and they are labelled.
 
 ## Rebuilding (optional)
 
-Only needed if you want to change the content. Requires Python 3 with `pip install chess`.
+Only needed if you want to change the content. Requires Python 3 with `pip install "chess<1.12"`.
 
 ```bash
 python tools/build_book.py                      # content/*.py + sources/  ->  data/book.json, endgames.json, openings.json
@@ -67,10 +67,6 @@ python tools/build_book.py                      # content/*.py + sources/  ->  d
 
 ```bash
 python tools/verify.py path/to/stockfish.js     # tablebase + engine check of every position (engine runs under node)
-```
-
-```bash
-python tools/build_profile.py ciki_3            # refresh data/profile.json from your public chess.com games
 ```
 
 ```bash

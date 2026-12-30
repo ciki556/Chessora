@@ -1,0 +1,28 @@
+% A plan for the first games. Facts from: Capablanca, Part I, ch. I, §6-7; Wikipedia (Chess opening, Scholar's mate).
+
+You do not need to memorise openings to start playing. A few rules carry you through the first ten moves, and one question protects you from most accidents after that.
+
+# The first moves
+
+Start by moving a central pawn. 1.e4 and 1.d4 both open lines for the queen and for a bishop.[^cap|Part I, ch. I, §6] Then bring your pieces out quickly, the knights before the bishops, and do not move the same piece twice without a good reason.[^cap|§6] Castle early: it makes the king safer and brings a rook into play.[^wp:Chess_opening] Leave the queen at home for now, because she can be attacked and chased.[^wp:Chess_opening]
+
+@use b1
+
+Compare that with moves such as h3 and a3. Capablanca names exactly these as the ones beginners waste time on.[^cap|§7]
+
+# The trap everyone meets
+
+Sooner or later someone will bring the queen out at once and aim at the pawn on f7, which only your king protects. It is called *Scholar's mate*, and it is easy to stop. Once you have stopped it, the attacker's position usually gets worse.[^wp:Scholar_s_mate]
+
+@use b2
+
+# Before every move
+
+Ask two questions. What does my opponent's last move attack? And if I play my move, what can be taken? The next part of the book turns these into a full routine, but these two are enough to begin with.
+
+# After the game
+
+Look at the moment where you lost your first piece, and find out how it happened. One lesson from each game is plenty.
+
+@use b3
+@use b4

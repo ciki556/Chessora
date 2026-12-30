@@ -5,6 +5,7 @@
 // was clear). Every legal move in each position was scored by Stockfish in advance (data/calc.json).
 import { h } from '../util.js';
 import { store } from '../store.js';
+import { linkedUser, COACH_USER } from '../me.js';
 import { calcData, FrozenBoard, sanOf, sanLine, fenAfter, scoreOne, equallyGood, bestOf, judgeOf, JUDGE, fmtCp, moveKind,
   stage, stepper, scoreBadge, ratingLine, miniBoard, conceptFor , add } from './core.js';
 import { record, rating, choose, markSeen, CATS } from './rating.js';
@@ -43,7 +44,7 @@ export async function run(main, opts = {}) {
   const box = h('div', { class: 'calc-box' });
   ui.panel.append(box);
   const t0 = Date.now();
-  if (ex.src === 'yours') add(box, h('div', { class: 'pill o', style: { marginBottom: '8px' } }, 'From your games'));
+  if (ex.src === 'yours' && linkedUser() === COACH_USER) add(box, h('div', { class: 'pill o', style: { marginBottom: '8px' } }, 'From your games'));
 
   // ---------------- 1. candidates
   steps.set(0);

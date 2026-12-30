@@ -21,6 +21,7 @@ export function h(tag, attrs, ...kids) {
 }
 
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const rand = n => Math.floor(Math.random() * n);
 export const pick = arr => arr[rand(arr.length)];

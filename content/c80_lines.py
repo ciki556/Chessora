@@ -212,7 +212,7 @@ LINES = [
          moves='1. Nf3 d5 2. g3 Nf6 3. Bg2 c6 4. O-O Bg4 5. d3 Nbd7 6. h3 Bh5'),
     dict(id='reti-c4', opening='reti', name='1…d5 2.c4 — the Réti proper',
          moves='1. Nf3 d5 2. c4 e6 3. g3 Nf6 4. Bg2 Be7 5. O-O O-O 6. d4 dxc4'),
-    dict(id='reti-nc6', opening='reti', name='1…Nc6 2.d4 d5 3.c4 — your usual reply',
+    dict(id='reti-nc6', opening='reti', name='1…Nc6 2.d4 d5 3.c4: knight before the c-pawn',
          moves='1. Nf3 Nc6 2. d4 d5 3. c4 Bg4 4. cxd5 Bxf3 5. gxf3 Qxd5 6. e3 e6'),
 
     # ---------------------------------------------------------------- Pirc and Modern

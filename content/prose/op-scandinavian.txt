@@ -11,7 +11,7 @@ The first move is very forcing. White could defend the pawn or gambit it, but al
 
 # How to use this chapter
 
-The Scandinavian is Black's opening, and each line below is something White can do against it, so every line teaches two jobs: playing the defence and facing it. All your own games in it so far have been as White.[^your-games] Step through a line once with ▶ and read what each move does. Then press "Practise as Black" or "Practise as White" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
+The Scandinavian is Black's opening, and each line below is something White can do against it, so every line teaches two jobs: playing the defence and facing it. Step through a line once with ▶ and read what each move does. Then press "Practise as Black" or "Practise as White" and make every move yourself; a wrong move shows an arrow to the right one, with the reason. A line marked as a trap can be practised only from the side that springs it. Your progress and reviews are on the Openings page.
 
 # The main line: 3...Qa5
 

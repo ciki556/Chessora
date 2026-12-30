@@ -3,7 +3,7 @@
 
 @use b1
 
-This is the opening that has troubled you most as White: of your twelve games against it, you won three and lost seven.[^your-games] It is worth understanding what Black is doing.
+Before looking at moves, it is worth understanding what Black is doing.
 
 The Pirc Defence begins 1.e4 d6 2.d4 Nf6 3.Nc3 g6, although it can be reached by several move orders.[^wp:Pirc_Defence] It is a hypermodern defence: instead of filling the centre with pawns, Black lets White build a centre with pawns on d4 and e4 and plans to undermine it later, putting pressure on it from a distance with pieces.[^wp:Pirc_Defence][^wikibooks] Black would like a knight on f6 controlling e4, but played at once, ...Nf6 could be chased away by e5. So 1...d6 comes first, controlling e5 and making ...Nf6 safe, and then ...g6 and ...Bg7 put the bishop on the long diagonal, aimed at the centre.[^wikibooks]
 

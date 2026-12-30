@@ -9,7 +9,9 @@ There is seldom a clear line where the middlegame stops and the endgame starts: 
 
 Lev Alburt and Nikolai Krogius sum the difference up in three characteristics. Endgames favour an aggressive king; passed pawns become much more important; and zugzwang is often a factor in the endgame and rarely in other stages of the game.[^wp:Chess_endgame] Zugzwang, from the German for "compulsion to move", is the situation in which having to move is itself a disadvantage, because any legal move weakens the position.[^wp:Glossary_of_chess]
 
-Your own games show why this part of the book comes early. In your rapid games on chess.com you have drawn by stalemate 4 times and by "insufficient material" 4 times, and in 3 draws you finished at least a rook ahead.[^your-games] Those are half-points thrown away in positions that were already won, and the basic checkmates in the next chapter are what turn them into wins.
+Stalemates and draws by "insufficient material" are often half-points thrown away in positions that were already won, and the basic checkmates in the next chapter are what turn them into wins. That is why this part of the book comes early.
+
+@me halfpoints
 
 # How much an extra pawn is worth
 
@@ -17,7 +19,7 @@ Max Euwe and Walter Meiden give five generalisations that are worth keeping in m
 
 # The positions to know
 
-The list of what you need by 1300 is short. First come the basic checkmates, king and queen and king and rook against a lone king; Capablanca puts them at the very start of his book, before anything else.[^cap] Next is king and pawn against king, which is one of the most important and fundamental endgames after the basic mates, because most other endings can turn into it through exchanges of pieces.[^wp:King_and_pawn_versus_king_endgame] Two ideas decide that ending: the opposition and the key squares.[^wp:Opposition_chess][^wp:Key_square][^cap]
+The list of what you need first is short. First come the basic checkmates, king and queen and king and rook against a lone king; Capablanca puts them at the very start of his book, before anything else.[^cap] Next is king and pawn against king, which is one of the most important and fundamental endgames after the basic mates, because most other endings can turn into it through exchanges of pieces.[^wp:King_and_pawn_versus_king_endgame] Two ideas decide that ending: the opposition and the key squares.[^wp:Opposition_chess][^wp:Key_square][^cap]
 
 @fig 8/8/5k2/8/5K2/8/4P3/8 w - - 0 1 | The king in front of its pawn, with a square between them: Capablanca's winning set-up in king and pawn against king. White to move wins.[^cap][^lichess-tb]
 

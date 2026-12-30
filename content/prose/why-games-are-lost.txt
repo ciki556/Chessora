@@ -17,7 +17,9 @@ Often the piece that is lost was not even unguarded. A piece is *en prise* not o
 
 # What your own games say
 
-Your own games tell the same story. Of your 73 rapid losses on chess.com, 45 were over inside 25 moves; 28 ended in checkmate and 42 in resignation. In the typical loss you still had about 71% of your clock left, and in 14 of those games you had been at least a piece ahead at some point.[^your-games] The time to look was there; the look was not. No reliable published statistics exist for exactly what decides games below 1400, so these figures from your own games are better evidence for you than anything in print.[^your-games]
+No reliable published statistics exist for exactly what decides games below 1400, so your own games are better evidence for you than anything in print. Look at how many of your losses were over early, how many ended in mate, and how much time was still on your clock. If the time to look was there and the look was not, this part of the book is the place to start.
+
+@me losses
 
 # It happens to world champions too
 

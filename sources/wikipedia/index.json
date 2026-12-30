@@ -838,5 +838,40 @@
   "timestamp": "2026-12-07T04:24:04Z",
   "url": "https://en.wikipedia.org/w/index.php?title=King%27s_Indian_Defence&oldid=1386910853",
   "chars": 18669
+ },
+ "Rules_of_chess": {
+  "title": "Rules of chess",
+  "revid": 1390744287,
+  "timestamp": "2026-12-30T13:18:00Z",
+  "url": "https://en.wikipedia.org/w/index.php?title=Rules_of_chess&oldid=1390744287",
+  "chars": 35630
+ },
+ "Algebraic_notation_chess": {
+  "title": "Algebraic notation (chess)",
+  "revid": 1392513177,
+  "timestamp": "2026-12-30T13:18:11Z",
+  "url": "https://en.wikipedia.org/w/index.php?title=Algebraic_notation_%28chess%29&oldid=1392513177",
+  "chars": 31150
+ },
+ "En_passant": {
+  "title": "En passant",
+  "revid": 1393601794,
+  "timestamp": "2026-12-30T13:18:14Z",
+  "url": "https://en.wikipedia.org/w/index.php?title=En_passant&oldid=1393601794",
+  "chars": 6171
+ },
+ "Chessboard": {
+  "title": "Chessboard",
+  "revid": 1391667710,
+  "timestamp": "2026-12-30T13:19:00Z",
+  "url": "https://en.wikipedia.org/w/index.php?title=Chessboard&oldid=1391667710",
+  "chars": 10368
+ },
+ "Fool_s_mate": {
+  "title": "Fool's mate",
+  "revid": 1392265965,
+  "timestamp": "2026-12-30T13:20:00Z",
+  "url": "https://en.wikipedia.org/w/index.php?title=Fool%27s_mate&oldid=1392265965",
+  "chars": 6600
  }
 }

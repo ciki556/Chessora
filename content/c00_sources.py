@@ -2,21 +2,6 @@
 import json, re
 from booklib import source, SOURCES, SRC, ROOT
 
-# Statistics from your own games (tools/build_profile.py writes data/profile.json); chapters quote them from here.
-PROFILE = json.loads((ROOT / 'data' / 'profile.json').read_text(encoding='utf-8'))
-F, O = PROFILE['facts'], PROFILE['openings']
-
-
-def pl(n, word):
-    """2 wins / 1 win"""
-    return f"{n} {word}" + ("" if n == 1 else ("es" if word.endswith("s") else "s"))
-
-
-def rec(r, games=True):
-    """'5 games · 2 won, 3 lost' style summary of a {n, w, l} record."""
-    return f"{r['n']} game{'s' if r['n'] != 1 else ''}" + (f" · {r['w']} won, {r['l']} lost" if games else '')
-
-
 # ---- read in full: public-domain books ------------------------------------------------------
 source('cap', short='Capablanca', author='José Raúl Capablanca', title='Chess Fundamentals', year=1921,
        file='capablanca_chess_fundamentals.txt', kind='book', license='Public domain',
@@ -83,11 +68,6 @@ source('stockfish', short='Stockfish', author='The Stockfish developers', title=
        license='GPL-3.0', url='https://github.com/nmrugg/stockfish.js',
        trust='The strongest open-source chess engine; the same engine family chess.com and Lichess use for analysis.',
        used='The sparring bot, the blunder alarm, and checking middlegame positions and opening lines.', checked='')
-source('your-games', short='Your games', author='chess.com public API', title='Your own rapid and blitz games', year=2026, access='data', kind='data',
-       license='Your data', url='https://www.chess.com/member/ciki_3',
-       trust=f"Your actual games: {PROFILE['counts']['all']} rapid and blitz games, read on {PROFILE['asOf']}.",
-       used='The statistics on the home page and the choice of openings covered.', checked='Recomputed by tools/build_profile.py.')
-
 # ---- cited, not read in full --------------------------------------------------------------------
 def cited(id, short, author, title, year, trust, via, url=None):
     source(id, short=short, author=author, title=title, year=year, access='cited', kind='book', license='In copyright — not reproduced here',

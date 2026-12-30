@@ -23,7 +23,7 @@ The most common attack you will face is the simplest. In Scholar's mate the quee
 
 @fig r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3 | After 1.e4 e5 2.Qh5 Nc6 3.Bc4 the queen and bishop both aim at f7, which only the king defends. 3...Nf6?? now allows 4.Qxf7#.[^wp:Scholar_s_mate] | arrows=h5f7:red,c4f7:red | marks=f7:bad
 
-The attack is used almost exclusively by beginners. Defending against it is very simple, and once it has been parried the attacker's position usually gets worse.[^wp:Scholar_s_mate] You meet 1.e4 e5 2.Qh5 regularly: 5 of your 97 games with Black against 1.e4.[^your-games] The queen attacks e5 and, once a bishop arrives on c4, f7 as well. Defend both with developing moves and the queen ends up misplaced; each time it is attacked you gain a move. The Openings part gives the exact replies. To practise, spar against a bot that plays 2.Qh5 and 3.Bc4 at you, and then work through puzzles in which the only good move is a defensive one.
+The attack is used almost exclusively by beginners. Defending against it is very simple, and once it has been parried the attacker's position usually gets worse.[^wp:Scholar_s_mate] After 1.e4 e5 2.Qh5 the queen attacks e5 and, once a bishop arrives on c4, f7 as well. Defend both with developing moves and the queen ends up misplaced; each time it is attacked you gain a move. The Openings part gives the exact replies. To practise, spar against a bot that plays 2.Qh5 and 3.Bc4 at you, and then work through puzzles in which the only good move is a defensive one.
 
 @use b10
 

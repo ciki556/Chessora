@@ -21,7 +21,7 @@ METHOD = """
 <p class="small">2. <b>The text is retold from those sources, not invented.</b> Each chapter reads as one continuous text, but every fact in it carries a footnote number; the notes at the end of the chapter say which book or article it comes from and where. Comments on the boards are still copied word for word from their sources, and the build stops if one does not match.</p>
 <p class="small">3. <b>Positions are checked by machine.</b> Each endgame position was compared with the seven-piece tablebase, each tactical solution with Stockfish. Where a century-old line turns out not to be the best, the page says so.</p>
 <p class="small">4. <b>Cross-checking.</b> Where several sources state the same point, the footnote names all of them. Books that could not be opened during the build are marked in the notes as known only through a source that was read; treat those as a reading list.</p>
-<p class="small" style="margin:0">5. <b>What is not from a source.</b> The choice and order of the material, the practical instructions for using the site, the statistics from your games, and the software. Diagrams were drawn for the text and each caption was checked by a program.</p>
+<p class="small" style="margin:0">5. <b>What is not from a source.</b> The choice and order of the material, the practical instructions for using the site, the statistics from your linked games, and the software. Diagrams were drawn for the text and each caption was checked by a program.</p>
 """
 
 for f in sorted((HERE.parent / 'content').glob('c*.py')):
@@ -58,4 +58,6 @@ except prose.ProseError as e:
     print(f'\nBUILD FAILED: {e}')
     raise SystemExit(1)
 print(f'prose: {n} chapters in book style')
+import terms  # noqa: E402
+print(f'terms: {terms.apply(booklib.PARTS)} links back to explanations')
 booklib.write_all(METHOD)

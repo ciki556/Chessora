@@ -34,7 +34,8 @@ Fifty-move rule|Threefold repetition|Promotion (chess)|Chess title|School of che
 Windmill (chess)|Interference (chess)|Double check|Rook lift|Pawn break|Space (chess)|King safety|Counterattack""".replace('\n', '|').split('|')
 
 EXTRA = ['Time trouble', 'Savielly Tartakower', 'Spaced repetition', 'Testing effect', 'Michael de la Maza', 'Bobby Fischer Teaches Chess',
-         'Cecil Purdy', 'Benjamin Blumenfeld', 'Double attack', 'Trapped piece', 'Richard Réti', 'Paul Morphy', 'Vladimir Vuković', 'Chess.com']
+         'Cecil Purdy', 'Benjamin Blumenfeld', 'Double attack', 'Trapped piece', 'Richard Réti', 'Paul Morphy', 'Vladimir Vuković', 'Chess.com',
+         'Rules of chess', 'Algebraic notation (chess)', 'Check (chess)', 'En passant', 'Chessboard', "Fool's mate"]
 
 FIRST = ['Glossary of chess', 'Time trouble', 'Alexander Kotov', 'Adriaan de Groot', 'Savielly Tartakower', 'Chess opening', 'Chess strategy',
          'Wilhelm Steinitz', 'Initiative (chess)', 'Tempo (chess)', 'Development (chess)', 'Fast chess', 'Time control', 'Dan Heisman',

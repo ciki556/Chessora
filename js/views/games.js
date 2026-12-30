@@ -1,6 +1,7 @@
 // My Games: recent games from chess.com's public API + a mistake log that turns reviews into training tasks.
 import { h, toast, modal } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
+import { linkedUser } from '../me.js';
 
 // Mistake categories and where each one is trained on this site.
 export const LEAKS = [
@@ -64,7 +65,7 @@ export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
   wrap.append(h('div', { class: 'hero' }, h('h1', null, 'My Games'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'Your analysis tool finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
+    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'An engine finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
     h('p', { style: { margin: '10px 0 0' } }, h('a', { href: '#/book/analyse-your-games' }, 'Read the chapter: How to analyse your own games →'))));
 
   /* --- leaks --- */
@@ -111,7 +112,7 @@ export async function render(main) {
   /* --- recent games --- */
   const gamesBox = h('div');
   wrap.append(gamesBox, logBox);
-  const userInput = h('input', { type: 'text', value: store.get('user', 'ciki_3'), style: { width: '160px' } });
+  const userInput = h('input', { type: 'text', value: (store.get('user', '') || linkedUser() || ''), style: { width: '160px' } });
   const reviewed = () => store.get('reviewed', {});
   async function drawGames() {
     gamesBox.textContent = '';
@@ -120,11 +121,12 @@ export async function render(main) {
       h('button', { class: 'btn sec sm', onclick: () => { store.set('user', userInput.value.trim()); drawGames(); } }, 'Load')));
     const card = h('div', { class: 'card', style: { marginTop: '10px' } }, h('span', { class: 'muted' }, 'Loading from chess.com…'));
     gamesBox.append(card);
-    const user = store.get('user', 'ciki_3');
+    const user = (store.get('user', '') || linkedUser() || '');
+    if (!user) { card.replaceChildren(h('p', { style: { margin: 0 } }, h('a', { href: '#/profile' }, 'Link your chess.com account'), ' or type a username above to see the latest games.')); return; }
     try {
       const { games, stats } = await fetchGames(user);
       card.textContent = '';
-      if (stats?.chess_rapid?.last) { store.set('rating.rapid', stats.chess_rapid.last.rating); card.append(h('p', { class: 'small muted' }, `Rapid ${stats.chess_rapid.last.rating}${stats.chess_blitz?.last ? ' · Blitz ' + stats.chess_blitz.last.rating : ''} (live from chess.com)`)); }
+      if (stats?.chess_rapid?.last) { if (user.toLowerCase() === linkedUser()) store.set('rating.rapid', stats.chess_rapid.last.rating); card.append(h('p', { class: 'small muted' }, `Rapid ${stats.chess_rapid.last.rating}${stats.chess_blitz?.last ? ' · Blitz ' + stats.chess_blitz.last.rating : ''} (live from chess.com)`)); }
       if (!games.length) { card.append(h('p', { class: 'muted' }, 'No recent games found.')); return; }
       const t = h('table', { class: 't', style: { margin: 0 } }, h('tr', null, ['', 'Date', 'Type', 'You', 'Result', 'Opening', ''].map(x => h('th', null, x))));
       for (const g of games) {

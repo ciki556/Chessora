@@ -2,26 +2,12 @@
 // Two passes: a quick look at every position, then a deeper one only around moves that seem to lose a lot.
 import { Chess } from '../vendor/chess.js';
 import { clocks } from './chesscom.js';
+import { openingOf } from './patterns.js';
 
 export const QUICK = 9, DEEP = 14;      // search depths
 const SUSPECT = 6;                      // quick drop (points of winning chance) that earns a deeper look
 const DROP = 20, ALIVE = 25;            // a puzzle: 20+ points lost from a position that was not already lost
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-
-// First moves of the openings in the Openings part ('*' = any move); same patterns as content/c80_lines.py.
-const OPENINGS = {
-  ruy: ['e4 e5 Nf3 Nc6 Bb5'], italian: ['e4 e5 Nf3 Nc6 Bc4'], scotch: ['e4 e5 Nf3 Nc6 d4'], vienna: ['e4 e5 Nc3'], 'kings-gambit': ['e4 e5 f4'],
-  'queens-gambit': ['d4 d5 c4'], london: ['d4 * Bf4', 'd4 * Nf3 * Bf4'], 'caro-kann': ['e4 c6'], scandinavian: ['e4 d5'],
-  'four-knights': ['e4 e5 Nf3 Nc6 Nc3', 'e4 e5 Nc3 Nc6 Nf3', 'e4 e5 Nc3 Nf6 Nf3'], 'early-queen': ['e4 e5 Qh5', 'e4 e5 Qf3', 'e4 e5 Bc4 * Qh5', 'e4 e5 Bc4 * Qf3'], reti: ['Nf3'], pirc: ['e4 d6', 'e4 g6'], 'kings-indian': ['d4 Nf6 c4 g6', 'd4 Nf6 Nf3 g6', 'd4 Nf6 Bf4 g6', 'd4 g6'],
-};
-export function openingOf(sans) {
-  let best = null;
-  for (const [id, pats] of Object.entries(OPENINGS)) for (const p of pats) {
-    const t = p.split(' ');
-    if (sans.length >= t.length && t.every((x, i) => x === '*' || x === sans[i]) && (!best || t.length > best[0])) best = [t.length, id];
-  }
-  return best ? best[1] : null;
-}
 
 /** Winning chance in per cent for the side to move, from an engine line. */
 export const winOf = l => (l.mate != null ? (l.mate > 0 ? 100 : 0) : 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * l.cp)) - 1));

@@ -6,6 +6,8 @@ import { Board } from '../board.js';
 import { lineViewer, solveBoard } from '../widgets.js';
 import { PlaySession } from '../play.js';
 import { loadOpenings, lineBlock } from '../openings.js';
+import { meBlock } from '../meblocks.js';
+import { placement } from './place.js';
 
 export async function loadBook() { return loadJSON('data/book.json'); }
 
@@ -36,6 +38,7 @@ function renderBlock(b, book, chapter, cleanups) {
       return f;
     }
     case 'h': return h(b.level === 3 ? 'h3' : 'h2', null, b.text);
+    case 'me': return meBlock(b.key);
     case 'html': return h('div', { html: b.html });
     case 'note': return h('div', { class: 'note', html: b.html });
     case 'quote': {
@@ -144,6 +147,16 @@ function renderBlock(b, book, chapter, cleanups) {
   }
 }
 
+// on phones the body scrolls, on a computer the window
+const scroller = () => (document.body.scrollHeight > document.body.clientHeight + 1 && getComputedStyle(document.body).overflowY !== 'visible' ? document.body : document.scrollingElement);
+let back = null;   // where a tapped term was read: { hash, y, title }
+
+/** Tapping a term goes to its explanation; a bar at the bottom leads back to the same place. */
+function backBar(main) {
+  const b = back;
+  main.append(h('a', { class: 'btn back-bar', href: b.hash, onclick: () => { back = { ...b, returning: true }; } }, '← Back to ' + b.title));
+}
+
 function toc(main, book) {
   const wrap = h('div', { class: 'narrow' });
   const read = store.get('book.read', {});
@@ -154,6 +167,9 @@ function toc(main, book) {
     h('p', { class: 'muted', style: { marginBottom: '12px' } }, 'Short chapters with diagrams, from the first moves to the endgame. Read them in order or jump to what you need.'),
     h('div', { class: 'bar' }, h('i', { style: { width: (100 * done / Math.max(1, total)) + '%' } })),
     h('div', { class: 'small muted', style: { marginTop: '6px' } }, `${done} of ${total} chapters read`)));
+  const place = store.get('book.place', null), start = book.parts.flatMap(p => p.chapters).find(c => c.id === place?.start);
+  if (start && !read[start.id]) wrap.append(h('a', { class: 'card place-start', href: '#/book/' + start.id }, h('span', { class: 'label' }, 'Your starting point'), h('b', null, start.title), h('span', { class: 'muted' }, start.summary)));
+  wrap.append(h('button', { class: 'btn ghost sm', onclick: () => { main.textContent = ''; placement(main, book, () => { main.textContent = ''; toc(main, book); }); } }, place?.start ? 'Answer the starting questions again' : 'Find out where to start'));
   let n = 0;
   for (const part of book.parts) {
     wrap.append(h('div', { class: 'toc-part' }, h('h2', null, part.title), h('span', { class: 'muted small' }, part.blurb || '')));
@@ -168,7 +184,7 @@ function toc(main, book) {
   main.append(wrap);
 }
 
-function chapterView(main, book, id) {
+function chapterView(main, book, id, term) {
   const flat = book.parts.flatMap(p => p.chapters.map(c => ({ ...c, part: p })));
   const i = flat.findIndex(c => c.id === id);
   if (i < 0) { toc(main, book); return null; }
@@ -178,7 +194,13 @@ function chapterView(main, book, id) {
   wrap.append(h('div', { class: 'crumbs' }, h('a', { href: '#/book' }, 'The Book'), ' › ' + ch.part.title));
   wrap.append(h('h1', null, ch.title));
   if (ch.summary) wrap.append(h('p', { class: 'lead' }, ch.summary));
-  for (const b of ch.blocks) wrap.append(renderBlock(b, book, ch, cleanups));
+  let target = null;
+  for (const b of ch.blocks) {
+    const el = renderBlock(b, book, ch, cleanups);
+    if (term && b.terms?.includes(term)) target = el;
+    wrap.append(el);
+  }
+  wrap.addEventListener('click', e => { if (e.target.closest('a.term')) back = { hash: '#/book/' + ch.id, y: scroller().scrollTop, title: ch.title }; });
   if (ch.prose) {
     wrap.classList.add('prose');
     // footnote links would change the router's hash: scroll instead
@@ -231,12 +253,19 @@ function chapterView(main, book, id) {
     btn,
     flat[i + 1] ? h('a', { class: 'btn sec', href: '#/book/' + flat[i + 1].id }, 'Next: ' + flat[i + 1].title + ' ▶') : null));
   main.append(wrap);
+  if (back?.returning && back.hash === '#/book/' + ch.id) { const y = back.y; back = null; requestAnimationFrame(() => requestAnimationFrame(() => { scroller().scrollTop = y; })); }
+  else if (term && target) {
+    if (back) backBar(main);
+    requestAnimationFrame(() => requestAnimationFrame(() => { target.scrollIntoView({ block: 'center' }); target.classList.add('flash'); setTimeout(() => target.classList.remove('flash'), 1600); }));
+  } else back = null;
   return () => cleanups.forEach(fn => { try { fn(); } catch { /* ignore */ } });
 }
 
 export async function render(main, args) {
   const book = await loadBook();
-  if (args[0]) return chapterView(main, book, args[0]);
-  toc(main, book);
+  if (args[0]) return chapterView(main, book, args[0], args[1]);
+  // the first visit starts with a few questions, unless the reader has already begun
+  if (!store.get('book.place', null) && !Object.keys(store.get('book.read', {})).length) placement(main, book, () => { main.textContent = ''; toc(main, book); });
+  else toc(main, book);
   return null;
 }

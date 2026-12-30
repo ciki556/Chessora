@@ -1,6 +1,9 @@
 // Openings hub: every opening and line, what you have learned, and a review queue of lines that are due.
-import { h } from '../util.js';
+import { h, plural } from '../util.js';
+import { live, linkPrompt } from '../me.js';
 import { loadOpenings, LineDrill, drillSides, progress, learned, isDue, sideName } from '../openings.js';
+
+const MANY = 5;   // games from which an opening counts as one you meet often
 
 function dot(lineId, s) {
   const p = progress(lineId, s);
@@ -30,19 +33,22 @@ function hub(main, data) {
       h('a', { class: 'btn' + (q.due.length ? '' : ' sec'), href: '#/train/review' }, q.due.length ? `Review ${q.due.length} due line${q.due.length === 1 ? '' : 's'}` : 'Nothing due — review anyway'),
       q.fresh.length ? h('a', { class: 'btn sec', href: `#/train/${q.fresh[0].l.id}/${q.fresh[0].s}` }, 'Learn a new line') : null,
       h('span', { class: 'small muted' }, 'W / B = drill as White / Black. Green = learned, brown = started, gold ring = due.'))));
-  const yoursText = y => [y.w.n ? `as White ${y.w.n} (${y.w.w}–${y.w.l})` : '', y.b.n ? `as Black ${y.b.n} (${y.b.w}–${y.b.l})` : ''].filter(Boolean).join(' · ');
-  const ops = Object.values(data.openings);
-  const sections = [['⭐ From your games', 'The openings you meet most in your own chess.com games, most frequent first. Start here.', ops.filter(o => o.featured)],
-    ['More openings', '', ops.filter(o => !o.featured)]];
+  const yoursText = y => [y.w.n ? `as White ${y.w.n} (${y.w.w} won, ${y.w.l} lost)` : '', y.b.n ? `as Black ${y.b.n} (${y.b.w} won, ${y.b.l} lost)` : ''].filter(Boolean).join(' · ');
+  // the openings the linked player meets most come first
+  const draw = st => {
+  const rec = st?.opening.op || {}, all = Object.values(data.openings), out = [];
+  const often = all.filter(o => rec[o.id]?.n >= MANY).sort((a, b) => rec[b.id].n - rec[a.id].n);
+  const sections = [[often.length ? 'From your games' : '', 'The openings you meet most in your own chess.com games, most frequent first. Start here.', often], [often.length ? 'More openings' : '', '', all.filter(o => !often.includes(o))]];
   for (const [title, blurb, list] of sections) {
     if (!list.length) continue;
-    wrap.append(h('h2', { style: { margin: '22px 0 4px' } }, title), blurb ? h('p', { class: 'muted', style: { margin: '0 0 12px' } }, blurb) : null);
-  for (const op of list) {
-    const card = h('div', { class: 'op-card' + (op.featured ? ' featured' : '') },
+    if (title) out.push(h('h2', { style: { margin: '22px 0 4px' } }, title), blurb ? h('p', { class: 'muted', style: { margin: '0 0 12px' } }, blurb) : '');
+    for (const op of list) {
+    const y = rec[op.id];
+    const card = h('div', { class: 'op-card' + (y && title ? ' featured' : '') },
       h('div', { class: 'row' }, h('h2', { style: { margin: 0 } }, op.name), h('span', { class: 'muted' }, op.movesText), h('span', { class: 'spacer' }),
         h('span', { class: 'pill ' + (op.side === 'w' ? '' : 'b') }, op.side === 'w' ? 'played by White' : 'played by Black'),
         h('a', { class: 'btn sm', href: '#/book/' + op.chapter }, 'Study the chapter')));
-    if (op.yours && op.yours.n) card.append(h('div', { class: 'yours-tag' + (op.featured ? ' featured' : '') }, (op.featured ? '⭐ From your games: ' : 'In your games: ') + `${op.yours.n} games — ` + yoursText(op.yours)));
+    if (y) card.append(h('div', { class: 'yours-tag' + (title ? ' featured' : '') }, `In your games: ${plural(y.n, 'game')}, ` + yoursText(y)));
     const lines = h('div', { class: 'lines' });
     for (const id of op.lines) {
       const l = data.lines[id];
@@ -54,9 +60,12 @@ function hub(main, data) {
         ...sides.map(s => dot(id, s))));
     }
     card.append(lines);
-    wrap.append(card);
+    out.push(card);
+    }
   }
-  }
+  return out;
+  };
+  wrap.append(live(draw, { always: true, none: () => h('p', { class: 'me-box' }, linkPrompt('to see which openings you meet most and how you score in them.')) }));
   main.append(wrap);
 }
 
