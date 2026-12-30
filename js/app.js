@@ -78,6 +78,8 @@ async function route() {
     const mod = await routes[name]();
     if (my !== token) return;
     main.textContent = '';
+    const tabs = sectionTabs(name, parts.slice(1));
+    if (tabs) main.append(tabs);
     const c = await mod.render(main, parts.slice(1));
     if (my !== token) { try { c?.(); } catch { /* ignore */ } return; }
     cleanup = c || null;
@@ -94,16 +96,46 @@ async function route() {
 window.addEventListener('hashchange', route);
 store.onChange(() => drawNav((location.hash.replace(/^#\/?/, '').split('/')[0]) || ''));
 
-// ---- phone menu: a button in the bottom left corner opens a full-screen list, Home nearest the thumb
-const MENU = [['settings', 'Settings'], ['sources', 'Sources'], ['profile', 'Profile'], ['games', 'My games'], ['mistakes', 'Mistakes'], ['vision', 'Vision'], ['spar', 'Sparring'],
-  ['endgames', 'Endgames'], ['safety', 'Blunder check'], ['calc', 'Gym'], ['puzzles', 'Puzzles'], ['openings', 'Openings'], ['book', 'Book'], ['', 'Home']];
+// ---- phone menu: a button in the bottom left corner opens a full-screen list, Home nearest the thumb.
+// Related pages share one entry; tabs at the top of those pages switch between them.
+const ICONS = {
+  home: 'M4 11L12 4.5L20 11M6.3 9.5V19.5H17.7V9.5M10 19.5V14.5H14V19.5',
+  book: 'M12 6.8C10 5.1 7 4.7 3.6 5V18.2C7 17.9 10 18.3 12 20C14 18.3 17 17.9 20.4 18.2V5C17 4.7 14 5.1 12 6.8ZM12 6.8V20',
+  rook: 'M6.2 4.5V9.2L8.6 11.2V16.2H15.4V11.2L17.8 9.2V4.5H14.8V6.6H13.4V4.5H10.6V6.6H9.2V4.5ZM5.8 19.8H18.2',
+  puzzle: 'M4.5 8H9.1A2.35 2.35 0 1 1 13.3 8H17V12.1A2.35 2.35 0 1 1 17 16.3V20H4.5V15.9A2.1 2.1 0 1 0 4.5 12.1Z',
+  target: 'M12 3.8A8.2 8.2 0 1 0 12 20.2A8.2 8.2 0 1 0 12 3.8ZM12 8.2A3.8 3.8 0 1 0 12 15.8A3.8 3.8 0 1 0 12 8.2ZM12 11.95V12.05',
+  person: 'M12 4A3.9 3.9 0 1 0 12 11.8A3.9 3.9 0 1 0 12 4ZM4.6 20C5.2 16.6 8.2 14.8 12 14.8C15.8 14.8 18.8 16.6 19.4 20',
+  sliders: 'M4 7.5H12.6M17.4 7.5H20M4 16.5H6.6M11.4 16.5H20M15 5.1A2.4 2.4 0 1 0 15 9.9A2.4 2.4 0 1 0 15 5.1ZM9 14.1A2.4 2.4 0 1 0 9 18.9A2.4 2.4 0 1 0 9 14.1Z',
+  login: 'M13.5 4.5H19V19.5H13.5M4 12H14M10.3 8.2L14 12L10.3 15.8',
+};
+const icon = name => h('span', { class: 'mi', 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>` });
+const MENU = [
+  { label: 'Settings', icon: 'sliders', pages: [['settings', 'Settings']] },
+  { label: 'Profile', icon: 'person', pages: [['profile', 'Profile'], ['mistakes', 'Mistakes'], ['games', 'My games']] },
+  { label: 'Training', icon: 'target', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['spar', 'Sparring']] },
+  { label: 'Puzzles', icon: 'puzzle', pages: [['puzzles', 'Puzzles']] },
+  { label: 'Openings', icon: 'rook', pages: [['openings', 'Openings']] },
+  { label: 'Book', icon: 'book', pages: [['book', 'Chapters'], ['sources', 'Sources']] },
+  { label: 'Home', icon: 'home', pages: [['', 'Home']] },
+];
+const groupOf = p => MENU.find(g => g.pages.some(x => x[0] === p));
+/** Tabs between the pages of one menu entry; none while solving, playing or reading a chapter. */
+function sectionTabs(name, args) {
+  const g = groupOf(name);
+  if (!g || g.pages.length < 2 || (args.length && ['calc', 'spar', 'book'].includes(name)) || args[0] === 'train') return null;
+  return h('nav', { class: 'sec-tabs', 'aria-label': g.label }, g.pages.map(([p, label]) =>
+    h('a', { href: '#/' + p, class: p === name ? 'on' : '', ...(p === name ? { 'aria-current': 'page' } : {}) }, label)));
+}
 const menu = document.getElementById('menu'), fab = document.getElementById('fab');
 function drawMenu() {
   const active = currentNav(), list = document.getElementById('menuList');
   list.textContent = '';
-  MENU.forEach(([p, label], i) => list.append(h('a', { href: '#/' + p, class: p === active ? 'on' : '', style: { '--i': MENU.length - 1 - i }, ...(p === active ? { 'aria-current': 'page' } : {}) }, label)));
+  MENU.forEach((g, i) => {
+    const on = g === groupOf(active);
+    list.append(h('a', { href: '#/' + g.pages[0][0], class: on ? 'on' : '', style: { '--i': MENU.length - 1 - i }, ...(on ? { 'aria-current': 'page' } : {}) }, icon(g.icon), g.label));
+  });
   const acct = document.getElementById('menuAcct'), inn = store.get('acct.user', null);
-  acct.textContent = inn ? 'Account' : 'Log in';
+  acct.replaceChildren(icon(inn ? 'person' : 'login'), inn ? 'Account' : 'Log in');
   acct.href = inn ? '#/profile' : '#/login';
   const it = NAV.find(n => n.path === active);
   document.getElementById('topTitle').textContent = it && it.path ? it.label : '';
@@ -111,6 +143,7 @@ function drawMenu() {
 function toggleMenu(open = !document.body.classList.contains('menu-open')) {
   if (open) drawMenu();
   document.body.classList.toggle('menu-open', open);
+  drawTheme();
   menu.setAttribute('aria-hidden', String(!open));
   fab.setAttribute('aria-expanded', String(open));
   fab.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
@@ -135,7 +168,9 @@ const themeBtns = ['themeBtn', 'menuTheme'].map(id => document.getElementById(id
 function drawTheme() {
   const light = theme() === 'light';
   for (const b of themeBtns) { b.textContent = light ? '☾  Dark mode' : '☀  Light mode'; b.title = `Switch to ${light ? 'dark' : 'light'} mode`; }
-  document.querySelector('meta[name="theme-color"]').content = light ? '#e2d9c8' : '#14171d';
+  // the strip behind the phone's clock: like the top bar, or like the menu while it is open
+  const open = document.body.classList.contains('menu-open');
+  document.querySelector('meta[name="theme-color"]').content = light ? (open ? '#ece6da' : '#e2d9c8') : (open ? '#1b1f27' : '#14171d');
 }
 for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
 window.addEventListener('p1300-look', drawTheme);

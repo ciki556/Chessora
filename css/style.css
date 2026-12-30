@@ -581,15 +581,17 @@ button, a, .board { -webkit-tap-highlight-color: transparent; }
 .menu-open #fab { box-shadow: 0 0 44px 8px var(--accent); }
 .menu-open #fab .dots { opacity: 0; transform: rotate(90deg); }
 .menu-open #fab .x { opacity: 1; transform: none; }
-#menu { --row: min(50px, calc((100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 14)); display: none; position: fixed; inset: 0; z-index: 60; flex-direction: column; justify-content: flex-end; padding: calc(12px + env(safe-area-inset-top)) 22px calc(92px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s;
-  background: radial-gradient(circle at 45px calc(100% - 45px), color-mix(in srgb, var(--accent) 38%, transparent), transparent 300px), color-mix(in srgb, var(--bg) 98%, transparent); }
+#menu { --row: min(66px, calc((100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 7)); display: none; position: fixed; inset: 0; z-index: 60; flex-direction: column; justify-content: flex-end; padding: calc(12px + env(safe-area-inset-top)) 22px calc(92px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s;
+  background: radial-gradient(circle at 45px calc(100% - 45px), color-mix(in srgb, var(--accent) 38%, transparent), transparent 300px), var(--bg); }
 .menu-open #menu { opacity: 1; visibility: visible; transition: opacity .2s; }
 #menuList { display: flex; flex-direction: column; align-items: flex-start; }
-#menuList a { flex: none; height: var(--row); display: flex; align-items: center; color: var(--text); opacity: .78; font-size: calc(var(--row) * .68); line-height: 1; font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
-#menuList a.on { color: var(--accent); opacity: 1; text-shadow: 0 0 26px color-mix(in srgb, var(--accent) 60%, transparent); }
-#menuList a:active { color: var(--accent); opacity: 1; }
+#menuList a { flex: none; height: var(--row); display: flex; align-items: center; gap: calc(var(--row) * .26); color: var(--menu-text); font-size: calc(var(--row) * .53); line-height: 1; font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+#menu { --menu-text: color-mix(in srgb, var(--text) 80%, var(--bg)); }
+.mi { display: inline-grid; } .mi svg { width: 1.12em; height: 1.12em; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+#menuList a.on { color: var(--accent); text-shadow: 0 0 26px color-mix(in srgb, var(--accent) 60%, transparent); }
+#menuList a:active { color: var(--accent); }
 .menu-side { position: absolute; right: 18px; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; gap: 8px; }
-.menu-side > * { background: var(--card); color: var(--text); border: 0; border-radius: 10px; padding: 10px 13px; font: 700 .88rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
+.menu-side > * { display: inline-flex; align-items: center; gap: 7px; background: var(--card); color: var(--text); border: 0; border-radius: 10px; padding: 10px 13px; font: 700 .88rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   .menu-open #menuList a { animation: menu-in .28s calc(var(--i) * 18ms) both cubic-bezier(.2, .8, .3, 1); }
   @keyframes menu-in { from { transform: translateY(18px); opacity: 0; } }
@@ -724,3 +726,12 @@ form.row .auth-in { flex: 1 1 200px; }
 .set-prev { position: sticky; top: 20px; } .set-prev .pic { border-radius: 8px; }
 .set-prev .row { margin-top: 12px; justify-content: space-between; }
 @media (max-width: 900px) { .set-grid { grid-template-columns: 1fr; } .set-prev { position: static; } }
+
+/* ------------------------------------------------------------------ phones: tabs between the pages of one menu entry (the sidebar lists them all on a PC) */
+.sec-tabs { display: none; }
+@media (max-width: 900px) {
+  .sec-tabs { display: flex; gap: 2px; margin: -12px -12px 14px; padding: 0 8px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .sec-tabs::-webkit-scrollbar { display: none; }
+  .sec-tabs a { flex: 1 0 auto; padding: 13px 8px 10px; text-align: center; color: var(--muted); font-weight: 700; font-size: .88rem; border-bottom: 3px solid transparent; text-decoration: none; white-space: nowrap; }
+  .sec-tabs a.on { color: var(--text); border-bottom-color: var(--accent); }
+}
