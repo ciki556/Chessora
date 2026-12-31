@@ -3,6 +3,7 @@ import { h } from '../util.js';
 import { clock, ease, mix, CUT } from './clock.js';
 import { knight } from './knight.js';
 import { effects } from './fx.js';
+import { acts, dropProps } from './acts.js';
 import { holeFor, place, scrollFor, scroller } from './layout.js';
 import { steps as makeSteps } from './steps.js';
 
@@ -27,14 +28,14 @@ export async function tour({ name = '', onEnd } = {}) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const steps = makeSteps(name).filter(s => !s.on || target(s));
   const app = document.getElementById('app'), back = document.activeElement;
-  let i = -1, lit = false, open = true;
+  let i = -1, lit = false, open = true, leaving = false;
 
-  const title = h('h2', { id: 'tourT' }), text = h('p', { id: 'tourP' }), dots = h('div', { class: 'tour-dots', 'aria-hidden': 'true' }, steps.map(() => h('i')));
-  const next = h('button', { class: 'btn sm', type: 'button', onclick: () => go(i + 1) }), prev = h('button', { class: 'btn sec sm', type: 'button', onclick: () => go(i - 1) }, 'Back');
+  const title = h('h2', { id: 'tourT' }), text = h('p', { id: 'tourP' }), dots = h('div', { class: 'tour-dots', 'aria-hidden': 'true' }, steps.map(() => h('i')), h('img', { src: 'img/pieces/staunty/bN.svg', alt: '' }));
+  const next = h('button', { class: 'btn sm', type: 'button', onclick: () => (bubble.classList.contains('in') || calm ? go(i + 1) : hurry()) }), prev = h('button', { class: 'btn sec sm', type: 'button', onclick: () => go(i - 1) }, 'Back');
   const alt = h('a', { class: 'btn sec sm', onclick: () => end() });
   const skip = h('button', { class: 'tour-skip', type: 'button', onclick: () => end() }, 'Skip');
   const bubble = h('div', { class: 'tour-bubble', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tourT', 'aria-describedby': 'tourP' }, skip, title, text, h('div', { class: 'tour-row' }, dots, prev, alt, next));
-  const clk = clock((dt, now) => { track(); k.draw(dt, now); fx.draw(dt, now); });
+  const clk = clock((dt, now) => { track(); k.draw(dt, now); fx.draw(dt, now); root.style.transform = fx.shake > .3 ? `translate(${Math.sin(now * 71) * fx.shake}px, ${Math.cos(now * 83) * fx.shake}px)` : ''; });
   const k = knight(innerWidth < 600 ? 84 : 116, clk);
   const fx = k.fx = effects(k);
   const poke = h('button', { class: 'tk-poke', type: 'button', tabindex: -1, 'aria-hidden': 'true', onclick: tickle });
@@ -62,14 +63,16 @@ export async function tour({ name = '', onEnd } = {}) {
     alt.hidden = !step.alt;
     if (step.alt) { alt.textContent = step.alt[0]; alt.href = step.alt[1]; }
     skip.hidden = i === steps.length - 1;
-    [...dots.children].forEach((d, j) => d.classList.toggle('on', j <= i));
+    [...dots.querySelectorAll('i')].forEach((d, j) => d.classList.toggle('on', j <= i));
+    dots.style.setProperty('--at', i); dots.lastChild.getAnimations().forEach(a => { a.cancel(); a.play(); });
     return n * 16;
   }
 
+  function hurry() { clk.speed = 3; }   // tapped while he is still on his way
   async function go(n) {
-    if (!open || n < 0) return;
-    if (n >= steps.length) { const el = visible(steps[i].end); end(); el?.click(); return; }
-    clk.cut();
+    if (!open || leaving || n < 0) return;
+    if (n >= steps.length) return dive(visible(steps[i].end));
+    clk.cut(); dropProps(root);
     lit = false;
     i = n;
     const step = steps[i];
@@ -83,34 +86,60 @@ export async function tour({ name = '', onEnd } = {}) {
     try {
       if (calm) { page.scrollTop = y0 + dy; k.x = p.kx; k.y = p.ky; k.sx = k.sy = 1; k.rot = 0; lit = !!el; } else {
         if (dy) clk.tween(620, t => { page.scrollTop = mix(y0, y0 + dy, t); }, ease.io).catch(() => {});
-        await k.jump(p.kx, p.ky, { flips: step.flips || 0, ms: step.flips ? 780 : 640 });
-        if (el) { const r = holeFor(shift(el, 0), innerWidth, innerHeight); fx.light(r, { x: Math.max(r.x, Math.min(r.x + r.w, k.x)), y: Math.max(r.y, Math.min(r.y + r.h, k.y)) }); lit = true; }
+        const lamp = () => { if (el && !lit) { fx.light(holeFor(shift(el, 0), innerWidth, innerHeight), { x: k.x, y: k.y }); lit = true; } };
+        const a = acts[step.act] || {}, stage = { k, fx, clk, root, el, p, lamp, dy };
+        await (a.come ? a.come(stage) : k.travel(p.kx, p.ky, step.flips ?? 1));
+        lamp();
         await k.turn(p.side === 'left' ? -1 : 1);
       }
       k.dir = p.side === 'left' ? -1 : 1;
       k.face(step.face);
+      clk.speed = 1;
       putBubble(p);
       bubble.classList.add('in');
       if (calm) return;
       k.talk(ms);
-      if (step.fest) { fx.confetti(k.x, k.y - k.size, 110); fx.ring(k.x, k.y - k.size * .6, 420, { flat: 1, life: .9 }); }
-      for (let j = 0; j < (step.hops || 0); j++) await k.hop(step.fest ? 60 : 34);
+      await acts[step.act]?.show?.({ k, fx, clk, root, el });
     } catch (e) { if (e !== CUT) throw e; }
+  }
+
+  /** The last button: he jumps right into the exercise. */
+  async function dive(el) {
+    leaving = true;
+    clk.cut(); dropProps(root); bubble.classList.remove('in');
+    const b = el?.querySelector('.btn') || el;
+    if (b && !calm) try {
+      const dy = scrollFor(b, k.size * 2, innerHeight), page = scroller(), y0 = page.scrollTop, r = shift(b, dy);
+      if (dy) clk.tween(420, t => { page.scrollTop = mix(y0, y0 + dy, t); }, ease.io).catch(() => {});
+      k.face('happy');
+      await k.jump((r.left + r.right) / 2, r.top + 6, { ms: 720, flips: 1, power: 1.3 });
+      fx.light(holeFor(b.getBoundingClientRect(), innerWidth, innerHeight), { x: k.x, y: k.y });
+      fx.shake = 9; fx.sparks(k.x, k.y, 40, 1.5);
+      await clk.tween(260);
+    } catch (e) { if (e !== CUT) throw e; }
+    if (!open) return;
+    end(); el?.click();
   }
 
   function end() {
     if (!open) return;
     open = false;
-    clk.cut();
+    clk.cut(); dropProps(root); bubble.classList.remove('in');
     app.inert = false;
     window.removeEventListener('resize', fit); window.removeEventListener('hashchange', end); document.removeEventListener('keydown', key, true);
     onEnd?.();
     root.classList.add('out');
-    setTimeout(() => { clk.stop(); root.remove(); }, calm ? 0 : 350);
+    lit = false; fx.light(null);
+    // the board falls apart from where he stands, and he is off through the top
+    Object.assign(fx.board, { from: { x: k.x, y: k.y }, t: 0, dir: -1 });
+    const y0 = k.y;
+    if (!calm) clk.tween(480, t => { k.y = y0 - (y0 + 80) * t; k.sy = 1 + .35 * t; k.sx = 1 / k.sy; fx.shadow = 1 - t; }, ease.in).catch(() => {});
+    setTimeout(() => { clk.stop(); root.remove(); }, calm ? 0 : 1000);
     back?.focus?.({ preventScroll: true });
   }
   function fit() {
-    clk.cut();
+    if (leaving) return;
+    clk.cut(); dropProps(root); fx.dim = 1; fx.board.dir = 0;
     k.size = innerWidth < 600 ? 84 : 116; k.m.el.style.setProperty('--ms', k.size + 'px');
     const p = spot(steps[i]);
     fx.size(); fx.ground = p.ky; lit = !!steps[i].on; if (!lit) fx.light(null);
@@ -120,13 +149,17 @@ export async function tour({ name = '', onEnd } = {}) {
   /** Poke him: he giggles and jumps. */
   let giggling = false;
   async function tickle() {
-    if (giggling || calm || !bubble.classList.contains('in')) return;
+    if (giggling || calm || leaving || !bubble.classList.contains('in')) return;
     giggling = true;
     k.face('wow'); fx.sparks(k.x, k.y - k.size * .7, 16);
     try { await k.hop(56, 380); k.face(steps[i].face); } catch (e) { if (e !== CUT) throw e; } finally { giggling = false; }
   }
   function key(e) {
     if (e.key === 'Escape') end();
+    else if (e.key === 'Tab') {   // stay inside the bubble
+      const all = [...bubble.querySelectorAll('button, a')].filter(x => x.getClientRects().length), at = all.indexOf(document.activeElement);
+      all.at((at + (e.shiftKey ? -1 : 1) + all.length) % all.length).focus();
+    }
     else if (e.key === 'ArrowRight') go(Math.min(i + 1, steps.length - 1));
     else if (e.key === 'ArrowLeft') go(i - 1);
     else if (!['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) return;
@@ -135,12 +168,12 @@ export async function tour({ name = '', onEnd } = {}) {
   for (const ev of ['wheel', 'touchmove']) root.addEventListener(ev, e => e.preventDefault(), { passive: false });
   root.addEventListener('pointermove', e => { k.look = { x: e.clientX, y: e.clientY }; });
   // a tap on the lit-up part goes on
-  fx.el.addEventListener('click', e => { const o = fx.hole; if (lit && e.clientX > o.l.v && e.clientX < o.r.v && e.clientY > o.t.v && e.clientY < o.b.v) go(i + 1); });
+  fx.el.addEventListener('click', e => { if (!bubble.classList.contains('in')) return hurry(); const o = fx.hole; if (lit && e.clientX > o.l.v && e.clientX < o.r.v && e.clientY > o.t.v && e.clientY < o.b.v) go(i + 1); });
   window.addEventListener('resize', fit); window.addEventListener('hashchange', end); document.addEventListener('keydown', key, true);
 
   app.inert = true;
   document.body.append(root);
-  k.x = innerWidth / 2; k.y = -40; fx.shadow = 1;
-  if (calm) fx.dim = 1; else clk.tween(450, t => { fx.dim = t; }).catch(() => { fx.dim = 1; });
+  k.x = innerWidth / 2; k.y = -60;
+  if (calm) fx.dim = 1; else Object.assign(fx.board, { from: { x: innerWidth / 2, y: innerHeight / 2 }, dir: 1 });
   go(0);
 }

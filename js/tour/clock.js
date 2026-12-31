@@ -12,9 +12,10 @@ export const mix = (a, b, t) => a + (b - a) * t;
 export function clock(frame) {
   const live = new Set();
   let last = performance.now(), id = 0, on = true;
+  const me = { speed: 1, tween, cut, stop };   // speed: below 1 is slow motion
   const tick = now => {
     if (!on) return;
-    const dt = Math.min(.05, Math.max(0, now - last) / 1000);   // a tab that was in the background does not jump ahead
+    const dt = Math.min(.05, Math.max(0, now - last) / 1000) * me.speed;   // a tab that was in the background does not jump ahead
     last = now;
     for (const a of [...live]) {
       a.t += dt * 1000;
@@ -26,10 +27,9 @@ export function clock(frame) {
     id = requestAnimationFrame(tick);
   };
   id = requestAnimationFrame(tick);
-  return {
-    tween: (ms, fn = () => {}, e = ease.linear) => new Promise((done, cut) => live.add({ t: 0, ms, fn, ease: e, done, cut })),
-    /** Stop every tween where it is; whoever awaits one gets CUT. */
-    cut() { for (const a of live) a.cut(CUT); live.clear(); },
-    stop() { on = false; cancelAnimationFrame(id); this.cut(); },
-  };
+  function tween(ms, fn = () => {}, e = ease.linear) { return new Promise((done, no) => live.add({ t: 0, ms, fn, ease: e, done, cut: no })); }
+  /** Stop every tween where it is; whoever awaits one gets CUT. */
+  function cut() { for (const a of live) a.cut(CUT); live.clear(); me.speed = 1; }
+  function stop() { on = false; cancelAnimationFrame(id); cut(); }
+  return me;
 }
