@@ -4,17 +4,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 import { store } from './store.js';
 
 export const configured = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);
-const SESSION = 'p1300.auth';   // where the Supabase client keeps the session; index.html reads it too
 let clientP = null;
-
-/** Is someone logged in here? Read from the kept session, so it also answers at once and without a connection.
- *  The Supabase client removes the session when it is no longer valid. */
-export const loggedIn = () => { try { return !!localStorage.getItem(SESSION); } catch { return false; } };
-
-/** The page someone asked for before they had to log in; opened once they are in. */
-let wanted = '';
-export const askFor = hash => { wanted = hash; };
-export function afterLogIn(dflt = '#/') { const to = wanted || dflt; wanted = ''; return to; }
 
 function loadScript(src) {
   return new Promise((res, rej) => {
@@ -30,10 +20,11 @@ export async function client() {
   if (!clientP) clientP = loadScript('vendor/supabase/supabase.js').then(() => {
     const c = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       // implicit: a link from an email also works in another browser than the one that asked for it (home-screen app, then Safari)
-      auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: SESSION },
+      auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'p1300.auth' },
     });
     c.auth.onAuthStateChange((event, session) => {
-      if (!session && loggedIn()) return;   // could not refresh without a connection: still logged in
+      // offline with an expired session: still the same person, not a log-out
+      if (!session && event !== 'SIGNED_OUT' && localStorage.getItem('p1300.auth')) return;
       const was = store.get('acct.user', null);
       store.set('acct.user', session?.user ? { id: session.user.id, email: session.user.email } : null);
       if (event === 'PASSWORD_RECOVERY') location.hash = '#/login/reset';
@@ -95,12 +86,11 @@ export async function logOut() {
   // save the last changes first, but do not wait for a bad connection
   await Promise.race([import('./sync.js').then(s => s.syncNow()), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
   const { error } = await c.auth.signOut();
-  if (error && loggedIn()) {   // the server could not be reached: log out in this browser anyway
-    localStorage.removeItem(SESSION);
+  if (error && localStorage.getItem('p1300.auth')) {   // the server could not be reached: log out in this browser anyway
+    localStorage.removeItem('p1300.auth');
     store.set('acct.user', null);
     window.dispatchEvent(new Event('chessora-account'));
   }
-  wanted = '';   // logged out on purpose: the next log-in starts at Home
 }
 export async function sendReset(email) {
   const c = await client();

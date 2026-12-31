@@ -1,4 +1,5 @@
 /* The welcome page (js/views/welcome.js). --b is the board's width; the page around it carries on the board's squares. */
+.locked #app::after { display: none !important; }
 .locked #main:has(.wl) { padding: 0; }
 .wl { --b: min(43vw, calc(100vh - 250px), 620px); max-width: 1240px; margin: 0 auto; padding: 0 40px; }
 .wl h1, .wl h2, .wl h3, .wl p { margin: 0; }

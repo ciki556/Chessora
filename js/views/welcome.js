@@ -5,7 +5,7 @@ import { Chess } from '../../vendor/chess.js';
 import { Board } from '../board.js';
 import { mascot } from '../mascot.js';
 import { flame } from '../streak.js';
-import { configured, loggedIn } from '../auth.js';
+import { locked } from '../gate.js';
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 // from data/puzzles.json (Lichess puzzle database, CC0): the position after the first move, and the solution
@@ -31,7 +31,7 @@ const MORE = [
 const STOP = Symbol('stop');
 
 export async function render(main) {
-  if (loggedIn() || !configured()) { location.replace('#/'); return; }
+  if (!locked()) { location.replace('#/'); return; }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------------------------------------------------------------- page

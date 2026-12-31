@@ -1,7 +1,8 @@
 // Log in, sign up, forgotten password and choosing a new password. Routes:
 //   #/login   #/signup   #/login/forgot   #/login/reset (opened from the password-reset email)
 import { h } from '../util.js';
-import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError, afterLogIn, loggedIn } from '../auth.js';
+import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError } from '../auth.js';
+import { next, hasProgress, locked } from '../gate.js';
 
 function field(label, attrs) {
   const input = h('input', { class: 'auth-in', ...attrs });
@@ -14,7 +15,7 @@ export async function render(main, args, opts = {}) {
   main.append(wrap);
   const card = h('div', { class: 'auth-card' });
   wrap.append(card);
-  card.append(h('a', { class: 'auth-brand', href: configured() && !loggedIn() ? '#/welcome' : '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Chess', h('b', null, 'ora'))));
+  card.append(h('a', { class: 'auth-brand', href: locked() ? '#/welcome' : '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Chess', h('b', null, 'ora'))));
 
   if (!configured()) {
     card.append(h('h1', null, 'Accounts are not set up yet'),
@@ -24,7 +25,7 @@ export async function render(main, args, opts = {}) {
   }
   await client();
   const user = await currentUser();
-  if (user && (mode === 'login' || mode === 'signup')) { location.replace(afterLogIn()); return; }
+  if (user && (mode === 'login' || mode === 'signup')) { location.replace(next()); return; }
 
   const err = h('div', { class: 'auth-err', role: 'alert' }, mode === 'login' ? linkError : '');
   const ok = h('div', { class: 'auth-ok', role: 'status' });
@@ -37,7 +38,7 @@ export async function render(main, args, opts = {}) {
   };
 
   if (mode === 'signup') {
-    card.append(h('h1', null, 'Create an account'), h('p', { class: 'muted' }, 'Link your chess.com account, see what your games say, and keep your progress on every device.'));
+    card.append(h('h1', null, 'Create an account'), h('p', { class: 'muted' }, hasProgress() ? 'Chessora now needs an account. The progress already in this browser moves into it.' : 'You need one to use the app. It links your chess.com games and keeps your progress on every device.'));
     const [l1, name] = field('Name', { type: 'text', autocomplete: 'nickname', maxlength: 40, placeholder: 'What should we call you?' });
     const [l2, email] = field('Email', { type: 'email', autocomplete: 'email', required: true });
     const [l3, pw] = field('Password', { type: 'password', autocomplete: 'new-password', minlength: 8, required: true });
@@ -53,7 +54,7 @@ export async function render(main, args, opts = {}) {
         const r = await signUp(email.value.trim(), pw.value, name.value.trim());
         if (r.needsConfirm) {
           form.replaceChildren(h('div', { class: 'auth-ok' }, `Almost done: we sent a link to ${email.value.trim()}. Open it to confirm your email, and you will be logged in. Nothing there? Look in the spam folder. If you already have an account with this email, log in instead.`));
-        } else { afterLogIn(); location.replace('#/'); }   // Home, where the tour starts
+        } else { next(); location.replace('#/'); }   // Home, where the tour starts
       });
     });
     card.append(form, h('p', { class: 'auth-alt' }, 'Already have an account? ', h('a', { href: '#/login' }, 'Log in')));
@@ -88,7 +89,7 @@ export async function render(main, args, opts = {}) {
     });
     card.append(form);
   } else {
-    card.append(h('h1', null, 'Log in'), h('p', { class: 'muted' }, 'You need an account to use Chessora. It keeps your progress on every device.'));
+    card.append(h('h1', null, 'Log in'), h('p', { class: 'muted' }, 'Welcome back.'));
     const [l1, email] = field('Email', { type: 'email', autocomplete: 'email', required: true });
     const [l2, pw] = field('Password', { type: 'password', autocomplete: 'current-password', required: true });
     submit.textContent = 'Log in';
@@ -98,7 +99,7 @@ export async function render(main, args, opts = {}) {
       busy(async () => {
         if (!email.value || !pw.value) throw new Error('Enter your email and password.');
         await logIn(email.value.trim(), pw.value);
-        location.replace(afterLogIn());
+        location.replace(next());
       });
     });
     card.append(form, h('p', { class: 'auth-alt' }, 'New here? ', h('a', { href: '#/signup' }, 'Create an account')));
