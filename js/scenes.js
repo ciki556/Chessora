@@ -241,6 +241,71 @@ export function sparScene(sub) {
     <g transform="translate(1056 132)"><g class="sp-pow"><path d="M0 -25L7 -11L21 -17L16 -3L29 4L14 9L17 23L4 15L-6 26L-9 12L-25 14L-16 2L-27 -9L-11 -9Z" fill="#ffd23f" stroke="#e2394a" stroke-width="3" stroke-linejoin="round"/></g></g>`));
 }
 
+// ---------------------------------------------------------------- the coach, version A: a player at the board in red smoke
+export function coachPhotoScene(sub) {
+  const P = {
+    p: 'M-9 0Q-10 -5 -5 -7Q-4 -14 -3 -17H-6V-20H-3.500A6 6 0 1 1 3.500 -20H6V-17H3Q4 -14 5 -7Q10 -5 9 0Z',
+    r: 'M-10 0Q-11 -6 -6 -8L-5 -24H-8V-35H-4V-31H-2V-35H2V-31H4V-35H8V-24H5L6 -8Q11 -6 10 0Z',
+    b: 'M-10 0Q-11 -6 -5 -8L-3 -23H-6V-26H-4Q-8 -34 0 -42Q8 -34 4 -26H6V-23H3L5 -8Q11 -6 10 0Z',
+    q: 'M-11 0Q-12 -7 -6 -9L-3 -31H-7V-34H-4L-8 -46L-3 -42L0 -49L3 -42L8 -46L4 -34H7V-31H3L6 -9Q12 -7 11 0Z',
+    k: 'M-11 0Q-12 -7 -6 -9L-3 -32H-7V-35H-4L-7 -46H-2V-49H-5V-53H-2V-57H2V-53H5V-49H2V-46H7L4 -35H7V-32H3L6 -9Q12 -7 11 0Z',
+  };
+  const set = (list, y, k, c, e) => list.map(([t, x]) => `<path transform="translate(${x} ${y}) scale(${k})" d="${P[t]}" fill="${c}" stroke="${e}" stroke-width="1.600"/>`).join('');
+  const puff = (x, y, r, i) => `<circle class="co-puff" style="--d:${-i * 1.7}s" cx="${x}" cy="${y}" r="${r}" fill="url(#co-s${i % 2})"/>`;
+  const skin = 'fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  return scene('sc-coa', `<defs>${grad('co-bg', [[0, '#12060a'], [.5, '#5a0d18'], [1, '#1c070c']])}${glow('co-r', '#ff2b3a', .95)}${glow('co-s0', '#ff6470', .42)}${glow('co-s1', '#d9a3ab', .3)}${grad('co-sh', [[0, '#3d3d47'], [1, '#24242c']])}</defs>
+    <rect width="${W}" height="${H}" fill="url(#co-bg)"/><ellipse cx="1100" cy="150" rx="230" ry="130" fill="url(#co-r)"/><ellipse cx="560" cy="180" rx="330" ry="120" fill="url(#co-r)" opacity=".6"/>
+    ${[[880, 130, 70], [930, 190, 80], [1010, 90, 60], [1180, 80, 75], [1190, 170, 70], [850, 60, 60], [700, 150, 100], [560, 90, 90], [420, 170, 110], [260, 110, 90], [110, 170, 110]].map(([x, y, r], i) => puff(x, y, r, i)).join('')}
+    <rect y="212" width="${W}" height="18" fill="#120a0c"/><path d="M0 212H${W}" stroke="#7a2a30" stroke-width="1.500"/>
+    <g transform="translate(990 24) scale(.46)">
+      <path d="M150 260V200Q152 160 190 160H290Q318 162 320 200V260Z" fill="#15131a"/>
+      <path d="M212 165V236Q245 272 278 234V165Z" fill="#d99f80"/><path d="M212 188Q240 214 278 184V200Q244 232 212 206Z" fill="#b97a5c" opacity=".7"/>
+      <path d="M48 342Q74 250 122 216Q165 203 206 190L245 268L284 190Q330 204 368 220Q414 252 448 326L398 366L372 326V420H132V324L90 370Z" fill="url(#co-sh)" stroke="#0e0d12" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 324Q134 290 142 268M372 326Q370 292 360 268" fill="none" stroke="#0e0d12" stroke-width="4" stroke-linecap="round"/>
+      <path d="M205 184L182 214L220 282L246 260Z" fill="#4a4a56" stroke="#0e0d12" stroke-width="4" stroke-linejoin="round"/><path d="M285 184L306 214L272 282L246 260Z" fill="#4a4a56" stroke="#0e0d12" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M246 262V340" stroke="#0e0d12" stroke-width="3"/><circle cx="252" cy="292" r="4" fill="#0e0d12"/><circle cx="252" cy="322" r="4" fill="#0e0d12"/>
+      <g class="co-head"><ellipse cx="186" cy="126" rx="10" ry="17" fill="#d99f80"/><ellipse cx="297" cy="124" rx="10" ry="17" fill="#d99f80"/>
+        <path d="M189 92Q186 146 204 171Q222 195 243 195Q266 194 282 168Q297 142 294 92Q288 58 240 58Q193 60 189 92Z" fill="#efbd9f"/><path d="M294 92Q297 142 282 168Q266 194 243 195Q270 176 276 140Q280 110 272 74Z" fill="#d99f80" opacity=".55"/>
+        <path d="M181 114Q170 74 186 58Q186 42 206 42Q214 27 234 32Q250 22 264 34Q284 32 290 50Q308 62 303 112L294 114Q295 90 283 76Q274 84 262 76Q250 86 238 77Q224 86 212 77Q204 82 199 78Q189 92 190 115Z" fill="#4a2c1c"/><path d="M200 60Q208 48 220 52M232 48Q244 40 254 48M266 52Q278 50 282 62" fill="none" stroke="#6f4630" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#fff"><path d="M200 126Q212 116 226 126Q212 133 200 126Z"/><path d="M250 124Q264 114 278 124Q264 131 250 124Z"/></g><g class="co-eyes" fill="#3b2a22"><circle cx="213" cy="125" r="4.600"/><circle cx="264" cy="123" r="4.600"/></g>
+        <path d="M199 125Q212 114 227 125M249 123Q264 112 279 123" fill="none" stroke="#7a4a35" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#fff" fill-opacity=".1" stroke="#17151b" stroke-width="5"><rect x="191" y="110" width="42" height="28" rx="8"/><rect x="244" y="108" width="43" height="28" rx="8"/></g><path d="M233 119Q238 115 244 118M191 118L182 114M287 116L299 112" fill="none" stroke="#17151b" stroke-width="5" stroke-linecap="round"/><path d="M199 131L209 115M253 129L263 113" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M197 103Q211 96 229 102" fill="none" stroke="#4a2c1c" stroke-width="6" stroke-linecap="round"/><path class="co-brow" d="M249 99Q266 86 286 97" fill="none" stroke="#4a2c1c" stroke-width="6" stroke-linecap="round"/>
+        <path d="M238 128Q230 147 233 151Q240 157 249 151" fill="none" stroke="#b97a5c" stroke-width="4" stroke-linecap="round"/><path d="M221 165Q232 159 241 162Q250 159 260 163" fill="none" stroke="#7a4f38" stroke-width="4.500" stroke-linecap="round" opacity=".55"/><path d="M222 173Q246 187 265 168M263 164Q268 167 268 171" fill="none" stroke="#9c4f42" stroke-width="4.500" stroke-linecap="round"/></g>
+      <path d="M100 396H396L416 416H80Z" fill="#c98f55"/>${Array.from({ length: 8 }, (_, i) => `<path d="M${104 + i * 36.5} ${i % 2 ? 397 : 406}h36l${i < 4 ? -2 : 2} 9h-37Z" fill="#6b3218"/>`).join('')}
+      ${set([['r', 122], ['b', 152], ['p', 182], ['p', 214], ['p', 292], ['q', 316], ['p', 340], ['r', 362]], 402, .95, '#f3e2bd', '#9c7a48')}
+      <path d="M420 342L464 392L432 404" ${skin} stroke="#c98a6b" stroke-width="42"/><path d="M420 342L464 392L432 404" ${skin} stroke="#efbd9f" stroke-width="36"/><path d="M446 326L398 364L375 328V285L410 275Z" fill="#2e2e37"/><path d="M448 326L398 366L373 327" fill="none" stroke="#0e0d12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="402" y="384" width="54" height="38" rx="17" fill="#efbd9f" stroke="#c98a6b" stroke-width="3"/><path d="M416 390V408M429 388V408M442 390V408" stroke="#c98a6b" stroke-width="3" stroke-linecap="round"/>
+      <g class="co-arm"><path d="M76 350L42 388L176 342" ${skin} stroke="#c98a6b" stroke-width="42"/><path d="M76 350L42 388L176 342" ${skin} stroke="#efbd9f" stroke-width="36"/>
+        ${set([['k', 264]], 414, 1.15, '#7d1f1a', '#2e0808')}<path d="M166 326Q196 308 232 320Q262 330 272 356Q274 370 266 370Q258 368 254 356Q250 372 240 370Q222 364 200 362L170 361" fill="#efbd9f" stroke="#c98a6b" stroke-width="3" stroke-linejoin="round"/><path d="M254 356Q248 342 234 338M240 368Q238 354 222 348" fill="none" stroke="#c98a6b" stroke-width="3" stroke-linecap="round"/></g>
+      <path d="M50 338Q50 354 90 370L131 326V280L84 270Z" fill="#2e2e37"/><path d="M48 340Q50 356 90 370L132 325" fill="none" stroke="#0e0d12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      ${set([['p', 128], ['b', 164], ['q', 196], ['q', 230], ['b', 300], ['p', 332], ['p', 364]], 416, 1.05, '#7d1f1a', '#2e0808')}
+      <rect x="80" y="415" width="336" height="18" rx="3" fill="#dba765"/><path d="M80 420H416" stroke="#f3cf97" stroke-width="2"/><circle cx="150" cy="425" r="3" fill="#7a4a20"/><circle cx="346" cy="425" r="3" fill="#7a4a20"/>
+    </g>`,
+  'Play the Coach', sub);
+}
+
+// ---------------------------------------------------------------- the coach, version B: the knight explains a fork to three pawns
+export function coachScene(sub) {
+  const C = 24, X = 1058, Y = 62, at = (c, r) => [X + c * C + C / 2, Y + r * C + C / 2];
+  const pc = (p, c, r) => img(p, X + c * C, Y + r * C, C);
+  let sq = ''; for (let i = 0; i < 25; i++) sq += `<rect x="${X + (i % 5) * C}" y="${Y + Math.floor(i / 5) * C}" width="${C}" height="${C}" fill="${(i + Math.floor(i / 5) * 0) % 2 ? '#b5835a' : '#f0dcb4'}"/>`;
+  const [ax, ay] = at(1, 3), [bx, by] = at(2, 1), ring = (c, r) => { const [x, y] = at(c, r); return `<circle class="cb-ring" cx="${x}" cy="${y}" r="13" fill="none" stroke="#ff5a4d" stroke-width="3"/>`; };
+  const m = knightAt(944, 216, { size: 88, face: 'calm', flip: true, hop: false }).el;
+  m.classList.add('cb-kn');
+  m.querySelector('.hd').insertAdjacentHTML('beforeend', `<path d="M47 84Q70 104 98 84" fill="none" stroke="#e2483d" stroke-width="4"/><path d="M68 95V101" stroke="#e2483d" stroke-width="3"/><circle cx="70" cy="107" r="7.500" fill="#ffc93c" stroke="#7a3410" stroke-width="2.500"/><path d="M66 100H54V106H64Z" fill="#ffc93c" stroke="#7a3410" stroke-width="2.500" stroke-linejoin="round"/><circle cx="70" cy="107" r="2.500" fill="#7a3410"/>
+    <path d="M34 32Q34 -4 62 -4Q84 -1 82 30Q58 16 34 32Z" fill="#e2483d" stroke="#7a1f18" stroke-width="3.500" stroke-linejoin="round"/><path d="M36 31Q20 28 8 38Q26 42 46 27Z" fill="#b5352e" stroke="#7a1f18" stroke-width="3.500" stroke-linejoin="round"/><circle cx="61" cy="-5" r="3.500" fill="#7a1f18"/><path d="M57 -3Q48 8 48 22" fill="none" stroke="#7a1f18" stroke-width="2" opacity=".6"/>`);
+  const books = (x, k) => `<g transform="translate(${x} 0)"><path d="M0 128H${k * 13 + 14}" stroke="#7a4a2a" stroke-width="6" stroke-linecap="round"/>${Array.from({ length: k }, (_, i) => `<rect x="${7 + i * 13}" y="${125 - 26 - (i * 7) % 11}" width="11" height="${26 + (i * 7) % 11}" rx="1.500" fill="${['#e2483d', '#f2b632', '#4f8fd8', '#f1ede4', '#58b368'][i % 5]}"/>`).join('')}</g>`;
+  return scene('sc-cob', `<defs>${grad('cb-w', [[0, '#0f3b3a'], [1, '#2b7a68']])}${glow('cb-g', '#ffe9b0', .5)}</defs>
+    <rect width="${W}" height="206" fill="url(#cb-w)"/><circle cx="1110" cy="110" r="150" fill="url(#cb-g)"/><rect y="204" width="${W}" height="26" fill="#6e4326"/><rect y="204" width="${W}" height="3" fill="#a56b3e"/>
+    ${books(700, 6)}${books(560, 5)}${books(380, 8)}${books(120, 7)}${img('bK', 660, 88, 40)}${img('wR', 300, 88, 40)}
+    <path d="M1080 180L1064 222M1156 180L1172 222" stroke="#5a3620" stroke-width="6" stroke-linecap="round"/><rect x="${X - 7}" y="${Y - 7}" width="${5 * C + 14}" height="${5 * C + 14}" rx="6" fill="#5a3620"/>${sq}
+    ${pc('bR', 0, 0)}${pc('bK', 4, 0)}${pc('bP', 3, 1)}${pc('bP', 0, 1)}${pc('wK', 3, 4)}<path class="cb-arrow" pathLength="1" d="M${ax} ${ay}L${bx - 3} ${by + 7}" stroke="#ffb52e" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <g class="cb-move" style="--x:${C}px;--y:${-2 * C}px">${pc('wN', 1, 3)}</g>${ring(0, 0)}${ring(4, 0)}`,
+  'Play the Coach', sub, m,
+  front(`<g class="cb-stick" style="transform-origin:984px 163px"><path d="M976 164L1096 145" stroke="#3a2212" stroke-width="5" stroke-linecap="round"/><path d="M976 164L1096 145" stroke="#e0b077" stroke-width="2.500" stroke-linecap="round"/><circle cx="1097" cy="145" r="4" fill="#e2483d"/></g>
+    ${[[1050, 0], [1098, .5], [1146, 1.1]].map(([x, d]) => `<g class="cb-pawn" style="--d:${-d}s">${img('wP', x - 22, 188, 46)}</g>`).join('')}`));
+}
+
 // ---------------------------------------------------------------- small pictures
 /** A square picture of a position: only the part of the board where the pieces stand, at least 5 squares wide. */
 export function thumb(fen, label = '', flip = false) {
