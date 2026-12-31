@@ -74,7 +74,7 @@ export function lineViewer(container, block) {
 
 /* ------------------------------------------------------------------ solve board */
 // block: { fen, moves:[uci…], lead (true: moves[0] is the opponent's move that is played first),
-//          prompt, explain, alts:{ply:[uci…]} , blind }
+//          prompt, explain, alts:{ply:[uci…]} , blind, once (timed runs: one try, no buttons) }
 // Calls onResult({ok, firstTry}) once.
 export function solveBoard(container, block, { onResult, onNext } = {}) {
   const root = h('div', { class: 'board-side' });
@@ -93,7 +93,8 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
   const btnPeek = h('button', { class: 'btn sec sm', onclick: () => { peeked = true; board.setPosition(chess.fen()); }, title: 'Peek at the real position' }, h('span', { class: 'wide' }, '👁 Peek at the real position'), h('span', { class: 'slim' }, '👁 Peek'));
   const controls = h('div', { class: 'controls' }, btnShow, btnRetry);
   if (block.blind) controls.append(btnPeek);
-  if (onNext) root.classList.add('solve');   // on phones: buttons in one row straight under the board
+  if (block.once) controls.hidden = true;
+  if (onNext || block.once) root.classList.add('solve');   // on phones: buttons in one row straight under the board
   // before the puzzle is over the button skips it; afterwards it is the main button. It never moves.
   const btnNext = onNext ? h('button', { class: 'btn sm next', onclick: () => onNext() }) : null;
   const over = v => { if (btnNext) { btnNext.textContent = v ? 'Next puzzle' : 'Skip'; btnNext.classList.toggle('sec', !v); } root.classList.toggle('over', v); };
@@ -115,7 +116,7 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     extra.textContent = block.hint || '';
     if (lead) {
       say('Watch the opponent\'s move…');
-      await sleep(550);
+      await sleep(block.once ? 300 : 550);
       if (dead) return;
       const mv = chess.move(uciToMove(block.moves[0]));
       ply = 1;
@@ -157,8 +158,10 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     }
     if (!ok) {
       failed = true;
+      if (block.once) { done = true; board.disableMoves(); }
       report(false);
       if (!block.blind) board.mark(move.to, 'bad');
+      if (block.once) { say(`<b>${move.san}</b> is not it.`, 'no'); return; }
       say(`<b>${move.san}</b> is not it. Look at every check, capture and threat — then try again.`, 'no');
       await sleep(650);
       if (dead) return;
@@ -171,7 +174,7 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     if (ply >= block.moves.length || chess.isCheckmate()) return finish();
     say(`<b>${move.san}</b> — correct. Keep going.`, 'ok');
     board.setMoveColor('none');
-    await sleep(450);
+    await sleep(block.once ? 250 : 450);
     if (dead) return;
     const reply = chess.move(uciToMove(block.moves[ply]));
     ply++;

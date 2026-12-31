@@ -71,6 +71,6 @@ table(['Milestone', 'What should be true'], [
     ['About 900', 'The safety check runs on most moves: the Blunder Alarm in sparring games fires less than once a game. Queen and rook mates are clean in the trainer.'],
     ['About 1050', 'King-and-pawn positions in the trainer are mastered. You use more than half your clock in a typical game. "Hung a piece" is no longer the top line of your mistake log.'],
     ['About 1200', 'Lucena and Philidor are mastered. Three-move puzzles go at 70% or better, blind mates in two at 80%. You have a set reply to each opening in the map.'],
-    ['1300', 'Won positions get won: the "failed to convert" line in the log is rare. Most of your losses are now to better play rather than to one-move oversights.'],
+    ['About 1300', 'Won positions get won: the "failed to convert" line in the log is rare. Most of your losses are now to better play rather than to one-move oversights.'],
 ], cap='These checkpoints are mine, tied to the tools on this site rather than to any source; ratings are approximate.')
 drill('#/', 'Back to Home: today\'s session', '', 'wP')

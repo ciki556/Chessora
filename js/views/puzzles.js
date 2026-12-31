@@ -1,13 +1,17 @@
 // Puzzles from the Lichess puzzle database (CC0), grouped by what they train.
-import { h, loadJSON, pick } from '../util.js';
-import { store, touchToday } from '../store.js';
+import { h, loadJSON, pick, plural } from '../util.js';
+import { store, touchToday, dayKey } from '../store.js';
 import { solveBoard } from '../widgets.js';
 import { PICTURES, picture } from '../pictures.js';
 import { flame } from '../streak.js';
+import { myRating } from '../me.js';
+import * as redo from '../redo.js';
+import { run, MODES, bestOf } from './puzzlerun.js';
 
-const START_RATING = 1000;
+/** Where to start: near the player's own rating when it is known (puzzle ratings run about 200 higher than chess.com's). */
+function startRating() { const r = myRating(); return r ? Math.max(500, Math.min(2300, r.value + (r.site === 'chess.com' ? 200 : 0))) : 1000; }
 
-export function puzzleRating() { return Math.round(store.get('pz.rating', START_RATING)); }
+export function puzzleRating() { return Math.round(store.get('pz.rating', null) ?? startRating()); }
 
 function choose(list, target, seen) {
   const fresh = list.filter(p => seen[p[0]] === undefined);
@@ -16,14 +20,16 @@ function choose(list, target, seen) {
 }
 
 function record(p, catId, firstTry) {
-  const r = store.get('pz.rating', START_RATING);
+  const r = store.get('pz.rating', null) ?? startRating();
   const n = store.get('pz.n', 0);
   const exp = 1 / (1 + 10 ** ((p[3] - r) / 400));
   const k = n < 30 ? 40 : 24;
   const nr = r + k * ((firstTry ? 1 : 0) - exp);
   store.set('pz.rating', nr);
   store.set('pz.n', n + 1);
+  store.set('pz.days.' + dayKey(), Math.round(nr));   // for the graph on the Progress page
   store.set('pz.seen.' + p[0], firstTry ? 1 : 0);
+  if (!firstTry) redo.miss(p[0], catId);
   store.update('pz.cat.' + catId, c => ({ n: (c?.n || 0) + 1, ok: (c?.ok || 0) + (firstTry ? 1 : 0) }), null);
   touchToday('puzzle');
   return Math.round(nr - r);
@@ -49,7 +55,12 @@ function menu(main, data) {
     }
   }
   draw();
-  wrap.append(h('div', { class: 'pz-top' }, h('h1', null, 'Puzzles'), h('span', null, n ? `Rating ${puzzleRating()}, ${n} solved` : `Rating ${puzzleRating()}`)), seg, box,
+  const back = redo.due().length, wait = redo.waiting();
+  const mode = (href, title, text, sub) => h('a', { class: 'card pz-mode', href }, h('b', null, title), h('span', null, text), sub ? h('small', null, sub) : null);
+  const modes = h('div', { class: 'pz-modes' },
+    mode('#/puzzles/redo', 'To redo', back ? `${plural(back, 'puzzle')} you missed ${back === 1 ? 'is' : 'are'} due` : wait ? 'Nothing due today' : 'Puzzles you miss come back here', wait ? `${wait} waiting in all` : 'After 1, 3 and 7 days'),
+    Object.entries(MODES).map(([id, m]) => mode('#/puzzles/' + id, m.title, m.text, bestOf(id) ? `Best ${bestOf(id)}` : 'Not played yet')));
+  wrap.append(h('div', { class: 'pz-top' }, h('h1', null, 'Puzzles'), h('span', null, n ? `Rating ${puzzleRating()}, ${n} solved` : `Rating ${puzzleRating()}`)), modes, h('h2', null, 'By theme'), seg, box,
     h('p', { class: 'small dim', style: { marginTop: '24px' } }, 'Puzzle ratings are not on the same scale as chess.com ratings.'));
   main.append(wrap);
 }
@@ -95,8 +106,48 @@ function session(main, data, catId, blind) {
   return () => widget?.destroy();
 }
 
+/** The puzzles that were missed earlier and are due again. They do not change the puzzle rating. */
+function redoSession(main, data) {
+  const byId = new Map(Object.values(data.puzzles).flat().map(p => [p[0], p]));
+  const list = redo.due().filter(x => byId.has(x.id)).slice(0, 20);
+  const wrap = h('div', { class: 'wrap' }), head = h('div', { class: 'row solve-head' }), stage = h('div', { class: 'card solve-card' });
+  wrap.append(head, stage);
+  main.append(wrap);
+  let widget = null, i = 0, ok = 0;
+  const drawHead = () => head.replaceChildren(h('a', { class: 'btn ghost sm', href: '#/puzzles', 'aria-label': 'All puzzles' }, h('span', { 'aria-hidden': 'true' }, '←'), h('span', { class: 'wide' }, 'All puzzles')),
+    h('h2', { style: { margin: 0 } }, 'To redo'), h('span', { class: 'spacer' }), ...(list.length ? [h('span', { class: 'pill' }, `${Math.min(i + 1, list.length)} / ${list.length}`), h('span', { class: 'pill g' }, `${ok} first try`)] : []));
+  function next() {
+    widget?.destroy(); widget = null;
+    stage.textContent = '';
+    drawHead();
+    if (i >= list.length) {
+      const more = redo.due().length;
+      stage.append(h('h2', { style: { marginTop: 0 } }, list.length ? 'Done for now' : 'Nothing to redo today'),
+        h('p', { class: 'muted' }, list.length ? `${ok} of ${list.length} solved on the first try. Missed ones are back tomorrow.` : redo.waiting() ? `${plural(redo.waiting(), 'puzzle')} will come back on later days.` : 'When you miss a puzzle, it comes back here after 1, 3 and 7 days.'),
+        h('a', { class: 'btn', href: more ? '#/puzzles/redo/' + Date.now() : '#/puzzles' }, more ? `${plural(more, 'more puzzle')} due` : 'Back to the puzzles'));
+      return;
+    }
+    const { id, cat } = list[i], p = byId.get(id), meta = h('div', { class: 'small muted', style: { marginTop: '10px' } });
+    widget = solveBoard(stage, { fen: p[1], moves: p[2].split(' '), lead: true, hint: data.cats[cat]?.desc }, {
+      onResult: r => {
+        const d = redo.answer(id, r.firstTry);
+        if (r.firstTry) ok++;
+        touchToday('puzzle');
+        drawHead();
+        meta.textContent = r.firstTry ? (d ? `Solved. It comes back in ${plural(d, 'day')}.` : 'Solved for good. It will not come back.') : 'It is back tomorrow.';
+      },
+      onNext: () => { i++; next(); },
+    });
+    stage.append(meta);
+  }
+  next();
+  return () => widget?.destroy();
+}
+
 export async function render(main, args) {
   const data = await loadJSON('data/puzzles.json');
+  if (args[0] === 'redo') return redoSession(main, data);
+  if (MODES[args[0]]) return run(main, data, args[0], puzzleRating());
   if (args[0] && data.puzzles[args[0]]) return session(main, data, args[0], args[1] === 'blind');
   menu(main, data);
   return null;

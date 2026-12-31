@@ -1,0 +1,154 @@
+<!-- Deep Blue versus Kasparov, 1996, Game 1 | revision 1375948275 | 2026-09-21T02:07:15Z -->
+{{Short description|Computer vs. human chess match}}
+{{stack|
+[[File:Deep Blue versus Kasparov, 1996, Game 1.gif|thumb|upright=1.1|Animation of the game]]
+}}
+{{stack|
+{{multiple image |total_width=290 |caption_align=center
+ |image1 = Deep Blue.jpg
+ |width1 = 400 |height1 = 601
+ |caption1 = IBM's [[Deep Blue (chess computer)|Deep Blue]] <br/>(model) = White
+ |image2 = Kasparov-26.jpg
+ |width2 = 349 |height2 = 500
+ |caption2 = World Champion [[Garry Kasparov]] = Black
+}}
+}}
+
+'''Deep Blue–Kasparov, 1996, Game 1''' is a famous [[chess]] game in which a computer played against a human being. It was the first game played in the 1996 [[Deep Blue versus Garry Kasparov]] match, and the first time that a [[Computer chess|chess-playing computer]] defeated a reigning [[World Chess Championship|world champion]] under normal chess tournament conditions (in particular, standard [[time control]]; in this case 40 moves in two hours).
+{{AN chess|pos=toc}}
+
+==Overview==
+[[Deep Blue (chess computer)|Deep Blue]] was a computer developed by [[IBM]] to beat grandmaster [[Garry Kasparov]], the top chess player in the world at the time according to [[Elo rating system|Elo rating]]s.  Playing White, Deep Blue won this first game in the match on February 10, 1996, in [[Philadelphia]], [[Pennsylvania]]. Kasparov rebounded over the next five games, winning three and [[draw (chess)|drawing]] two, to soundly beat the machine in the 1996 match.
+
+==The game==
+White: Deep Blue {{pad|2}} Black: Kasparov {{pad|2}} [[Chess opening|Opening]]: [[Sicilian Defense, Alapin Variation]] (''[[Encyclopaedia of Chess Openings|ECO]]'' [[B22 (chess opening)|B22]])
+
+'''1. e4 c5 2. c3'''
+:It is more common to play 2.Nf3, but Kasparov has deep experience with that line, so White's [[opening book]] goes in a different direction. The IBM team determined the opening moves played by Deep Blue.
+
+{{Chess diagram small
+ |floatright
+ |
+ |rd|  |  |  |kd|  |  |rd
+ |pd|pd|  |  |  |pd|pd|pd
+ |  |  |nd|  |pd|nd|  |  
+ |  |  |  |qd|  |  |  |bd
+ |  |bd|  |pl|  |  |  |  
+ |  |  |  |  |bl|nl|  |pl
+ |pl|pl|  |  |bl|pl|pl|  
+ |rl|nl|  |ql|  |rl|kl|  
+ |Position after 10...Bb4
+}}
+'''2... d5 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 Bg4 6. Be2 e6 7. h3 Bh5 8. 0-0 Nc6 9. Be3 cxd4 10. cxd4 Bb4''' (diagram)
+:A more common move here is Be7. This was a new approach by Kasparov, developing the [[bishop (chess)|bishop]] in an unusual way. If 11.Nc3 Qa5 12.Qb3 then the game transposes into a game Kasparov previously played against [[Vladimir Kramnik|Kramnik]]. The merit of the new move is debated. After this move, the computer left its opening book and began calculating its moves.
+
+'''11. a3 Ba5 12. Nc3 Qd6 13. Nb5 Qe7 14. Ne5{{chesspunc|!}} Bxe2 15. Qxe2 0-0 16. Rac1 Rac8 17. Bg5'''
+:Black now has a problem with the [[pin (chess)|pinned]] [[Knight (chess)|knight]] on f6.
+
+'''17... Bb6 18. Bxf6 gxf6'''
+:Kasparov avoids ...Qxf6{{chesspunc|?}} because White would gain {{chessgloss|material}} with 19.Nd7 by forking the queen and rook. Note that Kasparov's [[king (chess)|king]] is now far more exposed.
+
+'''19. Nc4!'''
+:Black cannot take the d4-pawn due to Qg4+.
+
+'''19... Rfd8 20. Nxb6! axb6 21. Rfd1{{chesspunc|!?}} f5 22. Qe3!?'''
+:Two speculative moves by Deep Blue. 21.Qg4+ Kh8 22.Rcd1 was better, bringing White's queen and {{chessgloss|queen rook}} to attack Black's {{chessgloss|kingside}}.
+
+{{Chess diagram small
+ |floatright
+ |
+ |  |  |rd|rd|  |  |kd|  
+ |  |pd|  |  |  |pd|  |pd
+ |  |pd|nd|  |pd|qd|  |  
+ |  |nl|  |  |  |pd|  |  
+ |  |  |  |pl|  |  |  |  
+ |pl|  |  |  |ql|  |  |pl
+ |  |pl|  |  |  |pl|pl|  
+ |  |  |rl|rl|  |  |kl|  
+ |Position after 22...Qf6
+}}
+'''22... Qf6''' (diagram) '''23. d5!'''
+:This type of [[pawn (chess)|pawn]] [[sacrifice (chess)|sacrifice]] is typical of Kasparov's style of play. Kasparov commented that he might have played 23.d5 himself in this position, since it hurts Black's [[pawn structure]] and opens up the board, and Black's exposed king suggests that there is probably a way to exploit the result.<ref>Burgess, Nunn, & Emms, 2004, p. 538</ref> Kasparov has been attacking White's d-pawn, and the computer wisely decides to advance it for an attack instead of trying to defend it.
+
+'''23... Rxd5 24. Rxd5 exd5 25. b3! Kh8{{chesspunc|?}}'''
+:Kasparov attempts to prepare a counterattack by preparing to move his [[rook (chess)|rook]] to the g-{{chessgloss|file}}, but it will not work. Burgess suggests that 25...Ne7 26.Rxc8+ would have been better, though White would still have some advantage.<ref>Burgess, Nunn, & Emms, 2004, p. 539</ref> [[Raymond Keene|Keene]] suggests that 25...Rd8! 26.Qxb6 Rd7 was Black's best try, strengthening his [[Passed pawn|passed]] d-pawn and {{chessgloss|queenside}}.<ref>Keene (2005), p. 112</ref>
+
+'''26. Qxb6 Rg8 27. Qc5'''
+:Black was threatening 27...Qg5 forking g2 and the white rook.
+
+'''27... d4? 28. Nd6 f4 29. Nxb7'''
+:This is a very materialistic move, typical of computers at the time; White grabs a pawn for a small gain in material. Deep Blue has not identified any threat of [[checkmate]] from Black, however, so it simply acquires the material.
+
+'''29... Ne5 30. Qd5'''
+:30.Qxd4{{chesspunc|??}} would lose to 30...Nf3+. If White tries 30.Nd6 with the idea of 31.Qxe5 winning the knight, Black gets decisive pressure on the g-file after 30...Nf3+ 31.Kh1 Qg6. Kasparov later commented on his opponent: "My late game attack would intimidate many players into making a mistake or two, but not this one."
+
+{{Chess diagram small
+ |floatright
+ |
+ |  |  |  |  |  |  |rd|kd
+ |  |nl|  |  |  |pd|  |pd
+ |  |  |  |  |  |qd|  |  
+ |  |  |  |ql|nd|  |  |  
+ |  |  |  |pd|  |  |  |  
+ |pl|pl|  |  |  |pd|pl|pl
+ |  |  |  |  |  |pl|  |  
+ |  |  |rl|  |  |  |kl|  
+ |Position after 31.g3. The seemingly crushing move 31...Qf4 doesn't work, so Kasparov plays 31...Nd3 instead.
+}}
+'''30... f3? 31. g3''' (see diagram) '''Nd3'''
+:It seems as though Black could annihilate White with 31...Qf4, threatening both ...Qxc1+ and 32.Kh2 Rxg3{{chesspunc|!!}} winning. But instead White could play 32.Rc8!! and turn the tables on Black. Kasparov may have seen this and planned 32...Qg5 33.h4 Rxc8!! 34.hxg5 Rc1+ 35.Kh2 Ng4+ 36.Kh3 Nxf2+ and mate next move, however Deep Blue could then spoil everything with 33.Rc5.<ref>Keene (2005), pp. 112–13</ref>
+
+'''32. Rc7 Re8??'''
+:Kasparov makes a huge blunder, thinking he can muster an attack on White's king. Deep Blue realizes this is not a real threat and continues to gobble material.
+
+'''33. Nd6 Re1+ 34. Kh2 Nxf2 35. Nxf7+ Kg7'''
+:35...Qxf7 36.Qd8+ and White wins.
+
+'''36. Ng5+ Kh6 37. Rxh7+ {{chessAN|1–0}}'''
+:After 37...Kg6 38.Qg8+ Kf5 39.Nxf3, Black cannot meet the simultaneous threats of 40.Nxe1, 40.Rf7, and 40.Qd5+. Kasparov [[Resign (chess)|resigned]].
+{{Chess diagram
+ |floatleft
+ |
+ |  |  |  |  |  |  |  |  
+ |  |  |  |  |  |  |  |rl
+ |  |  |  |  |  |qd|  |kd
+ |  |  |  |ql|  |  |nl|  
+ |  |  |  |pd|  |  |  |  
+ |pl|pl|  |  |  |pd|pl|pl
+ |  |  |  |  |  |nd|  |kl
+ |  |  |  |  |rd|  |  |  
+ |Final position after 37.Rxh7+
+}}
+{{clear}}
+
+==See also==
+* [[Deep Blue versus Kasparov, 1997, Game 6]]
+* [[List of chess games]]
+
+==References==
+{{Reflist}}
+
+'''Bibliography'''
+*[[Graham Burgess|Burgess, Graham]], [[John Nunn]], & [[John Emms (chess player)|John Emms]]. ''The Mammoth Book of the World's Greatest Chess Games'', 2nd ed. 2004. New York: Carroll and Graf Publishers, Inc. {{ISBN|0-7867-1411-5}}.
+*Eade, James. ''Chess for Dummies''.  1996. Foster City, CA: IDG Books Worldwide, Inc. {{ISBN|0-7645-5003-9}}.
+*{{cite book
+ | author=Raymond Keene
+ | author-link=Raymond Keene
+ | title=Chess Terminators
+ | publisher=Hardinge Simpole Publishing
+ | year=2005
+ | isbn=1-84382-171-0}}
+
+==External links==
+*Wheeler, David A. Deep Blue – Kasparov, 1996, Game 1.  http://www.dwheeler.com/misc/deepblue-kasparov.txt {{Webarchive|url=https://web.archive.org/web/20060207145116/http://dwheeler.com/misc/deepblue-kasparov.txt |date=2006-02-07 }} (in [[Portable Game Notation]])
+*[https://web.archive.org/web/20070208180310/http://www.bobby-fischer.net/Garry_Kasparov_vs_Deep_Blue_1996_games.html Game 1 and the other games from 1996]
+*[http://www.research.ibm.com/deepblue/watch/html/c.10.1.html Deep Blue opens the match with a victory] ([[IBM]].com)
+*[http://www.chessmaniac.com/Games/MyChessViewer/Deep_Blue.htm View all the games in the match versus Deep Blue.] {{Webarchive|url=https://web.archive.org/web/20060527202530/http://www.chessmaniac.com/Games/MyChessViewer/Deep_Blue.htm |date=2006-05-27 }}
+
+[[Category:Computer chess]]
+[[Category:Chess games]]
+[[Category:History of chess]]
+[[Category:1996 in chess]]
+[[Category:1996 in sports in Pennsylvania]]
+[[Category:February 1996 sports events in the United States]]
+[[Category:Garry Kasparov]]
