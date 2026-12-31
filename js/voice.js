@@ -11,7 +11,10 @@ const ODD = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good new
 const GOOD = /premium|enhanced|natural|neural|siri|google|online/i;
 
 const region = v => (v.lang.replace('_', '-').split('-').slice(1).find(x => ACCENTS[x.toUpperCase()]) || '').toUpperCase();
-const score = v => (ODD.test(v.name) ? -10 : 0) + (GOOD.test(v.name + ' ' + v.voiceURI) ? 5 : 0) + ({ US: 1, GB: 1 }[region(v)] || 0) + (v.default ? 0.5 : 0);
+// The default for now: a British man. Browsers do not say who is speaking, so go by name: Google's, then Apple's, Microsoft's and Android's.
+const MALE = /\bmale\b|\b(daniel|arthur|oliver|jamie|ryan|thomas|george|alfie|elliot|ethan|noah)\b|en-gb-x-(rjs|gbb|gbd)/i;
+const ukMale = v => region(v) === 'GB' && !ODD.test(v.name) && MALE.test(v.name + ' ' + v.voiceURI);
+const score = v => (ODD.test(v.name) ? -10 : 0) + (ukMale(v) ? 20 : 0) + (GOOD.test(v.name + ' ' + v.voiceURI) ? 5 : 0) + ({ US: 1, GB: 1 }[region(v)] || 0) + (v.default ? 0.5 : 0);
 const label = v => v.name.replace(/^(Microsoft|Google)\s+/, '').replace(/\s+Online/, '').replace(/\s*-\s*English.*$/, '').replace(/\s*\(English[^)]*\)+/, '').trim() || v.name;
 
 /** English voices of this device, best first. */
