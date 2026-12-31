@@ -1,6 +1,7 @@
 // Interactive boards used inside chapters: a step-through line viewer and a "find the move" board.
 import { Chess } from '../vendor/chess.js';
 import { h, sleep, uciToMove } from './util.js';
+import * as fx from './fx.js';
 import { Board } from './board.js';
 
 /* ---------------------------------------------------------------- line viewer */
@@ -74,7 +75,7 @@ export function lineViewer(container, block) {
 
 /* ------------------------------------------------------------------ solve board */
 // block: { fen, moves:[uci…], lead (true: moves[0] is the opponent's move that is played first),
-//          prompt, explain, alts:{ply:[uci…]} , blind }
+//          prompt, explain, alts:{ply:[uci…]} , blind, once (timed runs: one try, no buttons) }
 // Calls onResult({ok, firstTry}) once.
 export function solveBoard(container, block, { onResult, onNext } = {}) {
   const root = h('div', { class: 'board-side' });
@@ -93,7 +94,8 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
   const btnPeek = h('button', { class: 'btn sec sm', onclick: () => { peeked = true; board.setPosition(chess.fen()); }, title: 'Peek at the real position' }, h('span', { class: 'wide' }, '👁 Peek at the real position'), h('span', { class: 'slim' }, '👁 Peek'));
   const controls = h('div', { class: 'controls' }, btnShow, btnRetry);
   if (block.blind) controls.append(btnPeek);
-  if (onNext) root.classList.add('solve');   // on phones: buttons in one row straight under the board
+  if (block.once) controls.hidden = true;
+  if (onNext || block.once) root.classList.add('solve');   // on phones: buttons in one row straight under the board
   // before the puzzle is over the button skips it; afterwards it is the main button. It never moves.
   const btnNext = onNext ? h('button', { class: 'btn sm next', onclick: () => onNext() }) : null;
   const over = v => { if (btnNext) { btnNext.textContent = v ? 'Next puzzle' : 'Skip'; btnNext.classList.toggle('sec', !v); } root.classList.toggle('over', v); };
@@ -115,7 +117,7 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     extra.textContent = block.hint || '';
     if (lead) {
       say('Watch the opponent\'s move…');
-      await sleep(550);
+      await sleep(block.once ? 300 : 550);
       if (dead) return;
       const mv = chess.move(uciToMove(block.moves[0]));
       ply = 1;
@@ -147,7 +149,7 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
       if (r) { ok = true; note = r; }
     }
     if (ok && note) {
-      board.mark(move.to, 'good');
+      fx.right(board, move.to);
       done = true; over(true);
       board.disableMoves();
       say(note, 'ok');
@@ -157,8 +159,10 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     }
     if (!ok) {
       failed = true;
+      if (block.once) { done = true; board.disableMoves(); }
       report(false);
-      if (!block.blind) board.mark(move.to, 'bad');
+      if (block.blind) fx.play('wrong'); else fx.wrong(board, move.to);
+      if (block.once) { say(`<b>${move.san}</b> is not it.`, 'no'); return; }
       say(`<b>${move.san}</b> is not it. Look at every check, capture and threat — then try again.`, 'no');
       await sleep(650);
       if (dead) return;
@@ -166,12 +170,12 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
       if (!block.blind) { board.clearMarks(); board.setPosition(chess.fen()); }
       return;
     }
-    if (!block.blind) board.mark(move.to, 'good');
     ply++;
     if (ply >= block.moves.length || chess.isCheckmate()) return finish();
+    if (block.blind) fx.play('right'); else fx.right(board, move.to);
     say(`<b>${move.san}</b> — correct. Keep going.`, 'ok');
     board.setMoveColor('none');
-    await sleep(450);
+    await sleep(block.once ? 250 : 450);
     if (dead) return;
     const reply = chess.move(uciToMove(block.moves[ply]));
     ply++;
@@ -185,11 +189,20 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
     done = true; over(true);
     board.disableMoves();
     board.setPosition(chess.fen());
-    const last = chess.history().at(-1);
+    const lastMove = chess.history({ verbose: true }).at(-1), last = lastMove?.san;
+    if (lastMove) fx.hold(party(lastMove.to));
     say(`<b class="big">Solved</b>${last ? `<span>${last.replace(/[+#]$/, '')} ${chess.isCheckmate() ? 'is mate' : 'was the move'}.${failed ? ' You missed it at first, so run it again.' : peeked ? ' You took a peek.' : ''}</span>` : ''}`, 'ok');
     extra.textContent = '';
     if (block.explain) extra.innerHTML = block.explain;
     report(true);
+  }
+
+  /** The board lights up. A mated king falls first; a timed run has no time for more than a tick. */
+  async function party(sq) {
+    if (block.once) { fx.right(board, sq, { note: block.note || 0 }); return; }
+    board.mark(sq, 'good'); fx.stamp(board, sq, true);
+    await sleep(chess.isCheckmate() && !fx.calm() ? 720 : 220);
+    if (!dead && done) await fx.solved(board, sq, { first: !failed && !peeked });
   }
 
   async function reveal() {

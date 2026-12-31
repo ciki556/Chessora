@@ -38,13 +38,3 @@ export function weekRow() {
     return h('div', { class: 'wd' + (isToday ? ' today' : '') + (d > t ? ' later' : ''), role: 'img', 'aria-label': `${d.toLocaleDateString('en-GB', { weekday: 'long' })}: ${on ? 'trained' : d > t ? 'to come' : 'not trained'}` }, flame(on), h('small', { 'aria-hidden': 'true' }, l));
   }));
 }
-
-/** Shown once a day, when the first exercise lights the flame. */
-export function celebrate() {
-  const { now } = streakInfo();
-  document.querySelector('.streak-pop')?.remove();
-  const el = h('div', { class: 'streak-pop', role: 'status' }, flame(true), h('div', null, h('b', null, `${now} day streak`),
-    h('span', null, MILESTONES.includes(now) ? `${now} days in a row. Well done.` : 'Today is done.')));
-  document.body.append(el);
-  setTimeout(() => el.remove(), 3200);
-}

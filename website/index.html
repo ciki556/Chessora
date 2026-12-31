@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f1e8">
 <meta name="color-scheme" content="light">
-<title>Project 1300</title>
+<title>Chessora</title>
 <meta name="claude:search" content="Landing page for a chess trainer web app. A 3D phone showing the app stands on a chessboard among pieces with real shadows; below it are a playable mate in two, how blunders become puzzles, the daily session and the features. Warm cream, wood and burnt orange.">
 <meta name="description" content="A chess trainer that turns your own mistakes into puzzles and gives you one short session a day, from your first moves to 1300 rapid.">
-<meta property="og:title" content="Project 1300">
+<meta property="og:title" content="Chessora">
 <meta property="og:description" content="Turns your own chess mistakes into puzzles and gives you one short session a day.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/screens/home.webp" as="image">
 <link rel="stylesheet" href="css/site.css">
@@ -22,14 +23,16 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#main"><img src="assets/logo.png" alt="" width="38" height="38"><span>Project<b>1300</b></span></a>
+  <a class="brand" href="#main"><img src="assets/logo.png" alt="" width="38" height="38"><span>Chess<b>ora</b></span></a>
   <nav aria-label="Page">
+    <a href="#lost">Your last loss</a>
     <a href="#try">Try a puzzle</a>
     <a href="#mistakes">Your games</a>
     <a href="#daily">Daily session</a>
     <a href="#inside">What’s inside</a>
   </nav>
-  <a class="btn small" href="../" data-app>Open the app</a>
+  <a class="login" href="../#/login" data-app>Log in</a>
+  <a class="btn small" href="#get">Get the app</a>
 </header>
 
 <main id="main">
@@ -37,9 +40,9 @@
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="copy">
       <h1>Stop hanging pieces. Reach 1300.</h1>
-      <p>Project 1300 turns the mistakes from your own chess games into puzzles, and gives you one short session a day.</p>
-      <a class="btn" href="../" data-app>Open the app</a>
-      <small>Runs in your browser. No account needed.</small>
+      <p>Chessora turns the mistakes from your own chess games into puzzles, and gives you one short session a day.</p>
+      <div class="row"><a class="btn" href="#lost">Find my mistake</a><a class="btn quiet" href="#get">Get the app</a></div>
+      <small>Try it on your last loss, no sign-up. The app needs an account.</small>
     </div>
     <div class="slot" id="slot">
       <div class="phone" id="flat"><div class="glass"><img src="assets/screens/home.webp" alt="" width="900" height="1948"></div></div>
@@ -48,6 +51,16 @@
       <div id="reel" role="group" aria-label="Screens of the app"></div>
       <button id="pause" type="button" aria-pressed="false">Pause</button>
       <p class="sr" id="shows"></p>
+    </div>
+  </section>
+
+  <section class="lost" id="lost">
+    <div class="in">
+      <div>
+        <h2>Find the move that lost you the game.</h2>
+        <p>Type your username. We take your last loss, find the moment it slipped away, and you play that move again.</p>
+      </div>
+      <div class="lost-card" id="lostForm"></div>
     </div>
   </section>
 
@@ -62,7 +75,7 @@
           <button class="btn" id="nextPuzzle" type="button">Next puzzle</button>
           <button class="btn quiet" id="hint" type="button">Show me</button>
         </div>
-        <p class="more">More than 4,300 puzzles in 29 themes are waiting inside, picked around your level.</p>
+        <p class="more">More than 5,700 puzzles in 29 themes are waiting inside, picked around your level.</p>
       </div>
     </div>
   </section>
@@ -71,7 +84,7 @@
     <div class="in">
       <div class="mis-copy">
         <h2>Your worst moves make the best puzzles.</h2>
-        <p>Link your chess.com name. Stockfish reads up to 10 of your games a day, right on your device, and finds the moves that threw the game away. Each one comes back as a puzzle.</p>
+        <p>Link your chess.com or Lichess name. Stockfish reads up to 10 of your games a day, right on your device, and finds the moves that threw the game away. Each one comes back as a puzzle.</p>
         <p>You see what you played, what it cost and which chapter deals with it. Then the position keeps returning until you no longer fall for it.</p>
       </div>
       <div class="duo">
@@ -103,13 +116,19 @@
     </div>
   </section>
 
-  <section class="end">
+  <section class="end" id="get">
     <div class="in">
       <img class="king" src="assets/knight.webp" alt="" loading="lazy" width="1000" height="1000">
       <div>
-        <h2>Your move.</h2>
-        <p>Answer a few questions and the book opens at the right chapter for you.</p>
-        <a class="btn" href="../" data-app>Open the app</a>
+        <h2>Get the app.</h2>
+        <p>Install it, then create an account. Your progress stays with it on your phone and your computer.</p>
+        <div class="row"><button class="btn" id="install" type="button" hidden>Install Chessora</button><a class="btn" id="signup" href="../#/signup">Create an account</a></div>
+        <dl class="how" id="how">
+          <div><dt>iPhone and iPad</dt><dd>Open this page in Safari, tap Share, then “Add to Home Screen”.</dd></div>
+          <div><dt>Android</dt><dd>In Chrome, open the ⋮ menu and tap “Install app” or “Add to Home screen”.</dd></div>
+          <div><dt>Computer</dt><dd>In Chrome or Edge, use the install icon in the address bar. In Safari on a Mac, choose File, then “Add to Dock”.</dd></div>
+        </dl>
+        <p class="has">Already have an account? <a href="../#/login" data-app>Log in</a></p>
       </div>
     </div>
   </section>
@@ -117,8 +136,8 @@
 
 <footer>
   <div class="in">
-    <p>The app on this page is shown with a made-up player. Project 1300 is not affiliated with chess.com or Lichess.</p>
-    <p>Puzzles from the <a href="https://database.lichess.org/">Lichess database</a> (CC0). “Staunty” pieces by sadsnake1, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Engine: Stockfish, GPL-3.0. <a href="https://github.com/ciki556/project1300">Source code and all licences</a></p>
+    <p>The app on this page is shown with a made-up player. Chessora is not affiliated with chess.com or Lichess.</p>
+    <p>Puzzles from the <a href="https://database.lichess.org/">Lichess database</a> (CC0). “Staunty” pieces by sadsnake1, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Engine: Stockfish, GPL-3.0. <a href="https://github.com/ciki556/chessora">Source code and all licences</a></p>
   </div>
 </footer>
 </body>

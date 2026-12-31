@@ -1,9 +1,18 @@
-import { APP_URL, REEL, RETURNS, TASKS, TRIO, REST } from './content.js';
+import { REEL, RETURNS, TASKS, TRIO, REST } from './content.js';
 import { startPuzzles } from './puzzle.js';
+import { lostForm } from './lostform.js';
+import { store } from '../../js/store.js';
 
 const $ = id => document.getElementById(id);
 const shot = n => `assets/screens/${n}.webp`, piece = p => `assets/pieces/${p}.svg`;
-document.querySelectorAll('[data-app]').forEach(a => { a.href = APP_URL; });
+$('lostForm').append(lostForm((site, user) => { location.href = `demo.html#${site}/${user}`; }));
+
+/* ---- getting the app: browsers that can install it tell us with an event, the others get the steps ---- */
+if (store.get('acct.user', null)) for (const a of [...document.querySelectorAll('[data-app]'), $('signup')]) { a.href = '../'; a.textContent = 'Open the app'; }
+let offer = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; $('install').hidden = false; $('signup').classList.add('quiet'); });
+$('install').addEventListener('click', async () => { offer.prompt(); await offer.userChoice; offer = null; $('install').hidden = true; $('signup').classList.remove('quiet'); });
+
 
 $('returns').innerHTML = RETURNS.map(d => `<li><b>${d}</b>day${d > 1 ? 's' : ''}</li>`).join('');
 $('tasks').innerHTML = TASKS.map(([p, t, d, m]) => `<li><img src="${piece(p)}" alt=""><b>${t}</b><span>${d}</span><strong>${m}</strong></li>`).join('');

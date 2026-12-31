@@ -1,13 +1,16 @@
 // The Book: table of contents and chapter reader. Chapter content is generated into data/book.json
 // by tools/build_book.py from the texts in sources/ — every fact is footnoted to a source.
-import { h, loadJSON, toast } from '../util.js';
-import { store, touchToday, dayKey } from '../store.js';
+import { h, loadJSON } from '../util.js';
+import { store, touchToday } from '../store.js';
 import { Board } from '../board.js';
 import { lineViewer, solveBoard } from '../widgets.js';
 import { PlaySession } from '../play.js';
 import { loadOpenings, lineBlock } from '../openings.js';
 import { meBlock } from '../meblocks.js';
+import { mascot } from '../mascot.js';
 import { placement, tickKnown } from './place.js';
+import { markRead } from '../trail.js';
+import { trailView } from './trail.js';
 
 export async function loadBook() { return loadJSON('data/book.json'); }
 
@@ -163,13 +166,11 @@ function toc(main, book) {
   const total = book.parts.reduce((n, p) => n + p.chapters.length, 0);
   const done = Object.keys(read).filter(id => book.parts.some(p => p.chapters.some(c => c.id === id))).length;
   wrap.append(h('div', { class: 'hero' },
-    h('h1', null, 'The Book'),
+    h('h1', null, 'All chapters'),
     h('p', { class: 'muted', style: { marginBottom: '12px' } }, 'Short chapters with diagrams, from the first moves to the endgame. Read them in order or jump to what you need.'),
     h('div', { class: 'bar' }, h('i', { style: { width: (100 * done / Math.max(1, total)) + '%' } })),
     h('div', { class: 'small muted', style: { marginTop: '6px' } }, `${done} of ${total} chapters read`)));
-  const place = store.get('book.place', null), start = book.parts.flatMap(p => p.chapters).find(c => c.id === place?.start);
-  if (start && !read[start.id]) wrap.append(h('a', { class: 'card place-start', href: '#/book/' + start.id }, h('span', { class: 'label' }, 'Your starting point'), h('b', null, start.title), h('span', { class: 'muted' }, start.summary)));
-  wrap.append(h('button', { class: 'btn ghost sm', onclick: () => { main.textContent = ''; placement(main, book, () => { main.textContent = ''; toc(main, book); }); } }, place?.start ? 'Answer the starting questions again' : 'Find out where to start'));
+  wrap.append(h('a', { class: 'btn sec sm', href: '#/book' }, 'Back to the trail'));
   let n = 0;
   for (const part of book.parts) {
     wrap.append(h('div', { class: 'toc-part' }, h('h2', null, part.title), h('span', { class: 'muted small' }, part.blurb || '')));
@@ -191,9 +192,10 @@ function chapterView(main, book, id, term) {
   const ch = flat[i];
   const cleanups = [];
   const wrap = h('div', { class: 'narrow chapter' });
-  wrap.append(h('div', { class: 'crumbs' }, h('a', { href: '#/book' }, 'The Book'), ' › ' + ch.part.title));
+  wrap.append(h('div', { class: 'crumbs' }, h('a', { href: '#/book' }, 'Lessons'), ' › ' + ch.part.title));
   wrap.append(h('h1', null, ch.title));
   if (ch.summary) wrap.append(h('p', { class: 'lead' }, ch.summary));
+  wrap.append(h('a', { class: 'live-link', href: '#/learn/' + ch.id }, mascot({ size: 46, face: 'happy' }).el, h('div', null, h('b', null, 'Do it live instead'), h('span', null, 'The knight shows it on the board and you play along.')), h('span', { class: 'btn sm' }, 'Start')));
   let target = null;
   for (const b of ch.blocks) {
     const el = renderBlock(b, book, ch, cleanups);
@@ -239,19 +241,12 @@ function chapterView(main, book, id, term) {
     }
     wrap.append(box);
   }
-  const isRead = !!store.get('book.read.' + ch.id);
-  const btn = h('button', { class: 'btn' + (isRead ? ' sec' : '') }, isRead ? '✓ Read — mark unread' : 'Mark chapter as read');
-  btn.addEventListener('click', () => {
-    const read = store.get('book.read', {});
-    if (read[ch.id]) delete read[ch.id]; else { read[ch.id] = dayKey(); touchToday('book'); toast('Chapter marked as read'); }
-    store.set('book.read', read);
-    location.hash = flat[i + 1] && read[ch.id] ? '#/book/' + flat[i + 1].id : '#/book/' + ch.id;
-    if (!read[ch.id]) { btn.textContent = 'Mark chapter as read'; btn.classList.remove('sec'); }
-  });
+  // going on from the end of a chapter counts it as read, and the pawn on the trail moves on
+  const read = () => markRead(ch.id);
   wrap.append(h('div', { class: 'chapter-foot' },
     flat[i - 1] ? h('a', { class: 'btn sec', href: '#/book/' + flat[i - 1].id }, '◀ Previous') : null,
-    btn,
-    flat[i + 1] ? h('a', { class: 'btn sec', href: '#/book/' + flat[i + 1].id }, 'Next: ' + flat[i + 1].title + ' ▶') : null));
+    h('a', { class: 'btn', href: '#/book', onclick: read }, 'Continue on the trail'),
+    flat[i + 1] ? h('a', { class: 'btn sec', href: '#/book/' + flat[i + 1].id, onclick: read }, 'Next: ' + flat[i + 1].title + ' ▶') : null));
   main.append(wrap);
   if (back?.returning && back.hash === '#/book/' + ch.id) { const y = back.y; back = null; requestAnimationFrame(() => requestAnimationFrame(() => { scroller().scrollTop = y; })); }
   else if (term && target) {
@@ -264,9 +259,12 @@ function chapterView(main, book, id, term) {
 export async function render(main, args) {
   const book = await loadBook();
   tickKnown(book);   // for a result from before chapters were ticked off
+  if (args[0] === 'all') { toc(main, book); return null; }
   if (args[0]) return chapterView(main, book, args[0], args[1]);
   // the first visit starts with a few questions, unless the reader has already begun
-  if (!store.get('book.place', null) && !Object.keys(store.get('book.read', {})).length) placement(main, book, () => { main.textContent = ''; toc(main, book); });
-  else toc(main, book);
-  return null;
+  const ask = () => { main.textContent = ''; placement(main, book, () => { location.hash = '#/book'; main.textContent = ''; off = trailView(main, book, { ask }); }); };
+  let off = null;
+  if (!store.get('book.place', null) && !Object.keys(store.get('book.read', {})).length) ask();
+  else off = trailView(main, book, { ask });
+  return () => off?.();
 }

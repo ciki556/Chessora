@@ -24,7 +24,10 @@ for (const i of [14, 15, 16, 18, 19, 20, 21, 22, 25, 26]) days[ago(i)] = { puzzl
 const coach = JSON.parse(readFileSync(join(root, 'data/coach.json')));
 const puzzles = coach.puzzles.slice(-60).map((p, i) => ({ ...p, t: i, game: { ...p.game, opp: 'opponent', url: '#' } }));
 const USER = 'sample_player';
+const acct = { id: '00000000-0000-4000-8000-000000000000', email: 'sample@example.com' };   // made up: the app only opens with an account
+const session = { access_token: 'x', refresh_token: 'x', token_type: 'bearer', expires_in: 1e6, expires_at: Math.floor(Date.now() / 1000) + 1e6, user: acct };
 const state = {
+  acct: { user: acct },
   days, linked: { chesscom: USER }, rating: { rapid: 1084 }, pz: { rating: 1142, n: 186 },
   'book': { read: Object.fromEntries(chapters.slice(0, 15).map(c => [c, 1])), place: { start: chapters[0], ticked: true } },
   eg: Object.fromEntries(eg.slice(0, 9).map(i => [i, 2])),
@@ -61,7 +64,7 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, reducedMotion: 'reduce' });
   await ctx.route('**/*', r => (new URL(r.request().url()).hostname === 'localhost' ? r.continue() : r.abort()));
   await ctx.route('**/__frame', r => r.fulfill({ contentType: 'text/html', body: frame }));
-  await ctx.addInitScript(s => { localStorage.setItem('p1300.theme', 'light'); localStorage.setItem('p1300.accent', 'orange'); localStorage.setItem('project1300.v1', s); }, JSON.stringify(state));
+  await ctx.addInitScript(([s, a]) => { localStorage.setItem('p1300.auth', a); localStorage.setItem('p1300.theme', 'light'); localStorage.setItem('p1300.accent', 'orange'); localStorage.setItem('project1300.v1', s); }, [JSON.stringify(state), JSON.stringify(session)]);
   for (const [name, s] of Object.entries(SCREENS)) {
     if (only.length && !only.includes(name)) continue;
     const page = await ctx.newPage();

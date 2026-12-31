@@ -1,5 +1,5 @@
 @echo off
-rem Project 1300 - starts the local site and opens it in your browser.
+rem Chessora - starts the local site and opens it in your browser.
 cd /d "%~dp0"
 where py >nul 2>nul && (py -3 serve.py & goto :eof)
 where python >nul 2>nul && (python serve.py & goto :eof)

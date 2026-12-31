@@ -6,32 +6,46 @@
 <meta name="theme-color" content="#f5f1e8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Project 1300</title>
+<title>Chessora</title>
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=3">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
-<script>/* theme and accent before first paint: saved choice, else light and orange */
-try { var t = localStorage.getItem('p1300.theme'); document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.accent = localStorage.getItem('p1300.accent') || 'orange'; } catch (e) { document.documentElement.dataset.theme = 'light'; }</script>
+<script>/* mode, dark colorway and accent before first paint (js/look.js): saved choice, else light and orange */
+(function (d) {
+  d.theme = 'light'; d.dark = 'graphite'; d.accent = 'orange';
+  try {
+    var get = function (k) { return localStorage.getItem('p1300.' + k); };
+    d.dark = get('dark') || 'graphite';
+    if (get('theme') === 'dark') { d.theme = 'dark'; d.accent = get('accentDark') || 'own'; } else d.accent = get('accent') || 'orange';
+  } catch (e) { /* storage blocked */ }
+})(document.documentElement.dataset);
+/* no menu flashing up before the log-in page (js/gate.js decides) */
+try { if (!JSON.parse(localStorage.getItem('project1300.v1')).acct.user) throw 0; } catch (e) { document.documentElement.classList.add('locked'); }</script>
 <link rel="preload" href="css/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612301550">
+<link rel="stylesheet" href="css/style.css?v=202612310220">
+<link rel="stylesheet" href="css/fx.css?v=202612310220">
 </head>
 <body>
 <div id="app">
-  <aside id="sidebar">
+  <header id="deskbar">
     <a class="brand" href="#/">
       <img src="img/logo.png?v=3" alt="">
-      <span>Project<b>1300</b></span>
+      <span>Chess<b>ora</b></span>
     </a>
+    <nav id="sections" aria-label="Sections"></nav>
+    <a class="streak-chip" href="#/streak"></a>
+  </header>
+  <aside id="sidebar">
     <nav id="nav"></nav>
     <button id="themeBtn" class="theme-btn" type="button"></button>
     <div class="side-foot" id="sideFoot"></div>
   </aside>
   <header id="topbar">
-    <a class="brand" href="#/"><img src="img/logo.png?v=3" alt=""><span>Project<b>1300</b></span></a>
+    <a class="brand" href="#/"><img src="img/logo.png?v=3" alt=""><span>Chess<b>ora</b></span></a>
     <span id="topTitle"></span>
-    <a id="topStreak" href="#/streak"></a>
+    <a id="topStreak" class="streak-chip" href="#/streak"></a>
   </header>
   <main id="main"><div class="loading">Loading…</div></main>
   <div id="menu" aria-hidden="true">
@@ -43,6 +57,6 @@ try { var t = localStorage.getItem('p1300.theme'); document.documentElement.data
   </button>
 </div>
 <noscript>This site needs JavaScript. Start it with start.bat / start.sh and open http://localhost:1300</noscript>
-<script type="module" src="js/app.js?v=202612301550"></script>
+<script type="module" src="js/app.js?v=202612310220"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 import { Chess } from '../../vendor/chess.js';
 import { h, loadJSON, pick, uciToMove, pieceName } from '../util.js';
 import { store, touchToday } from '../store.js';
+import * as fx from '../fx.js';
 import { Board } from '../board.js';
 import { live } from '../me.js';
 import { getEngine, lineScore } from '../engine.js';
@@ -13,7 +14,9 @@ const TABS = [
   { id: 'routine', name: 'Think it through', blurb: 'The five-question routine from the chapter, on real game positions: what did his move do, what are the forcing moves, then choose your move and check it is safe.' },
 ];
 
-function score(id, ok) {
+/** quiet: the board has made its sound already. */
+function score(id, ok, quiet = false) {
+  if (!quiet) fx.play(ok ? 'right' : 'wrong', { delay: 80 });
   store.update('safety.' + id, s => ({ n: (s?.n || 0) + 1, ok: (s?.ok || 0) + (ok ? 1 : 0) }), null);
   touchToday('safety');
 }
@@ -55,7 +58,7 @@ function safeOrBlunder(stage, data, redraw) {
     if (!right) {
       score('safe', false);
       prove(`It is a blunder. <b>${san}</b> was played in a real game and punished.`, 'no');
-    } else prove(`Right, it is a blunder. Now prove it:`, 'ok', true);
+    } else fx.play('right'), prove(`Right, it is a blunder. Now prove it:`, 'ok', true);
   }
   function prove(msg, cls, scored) {
     // the user now plays the opponent's punishing reply
@@ -71,12 +74,12 @@ function safeOrBlunder(stage, data, redraw) {
       onMove: mv => {
         const uci = mv.from + mv.to + (mv.promotion || '');
         if (uci === want || chess.isCheckmate()) {
-          if (scored) score('safe', tries === 0);
-          board.disableMoves(); board.mark(mv.to, 'good');
+          if (scored) score('safe', tries === 0, true);
+          board.disableMoves(); fx.right(board, mv.to);
           say(`<b>${mv.san}</b> — that is the punishment. Before every move, ask what the opponent's forcing replies are.`, 'ok');
           btns.textContent = ''; btns.append(nextBtn());
         } else {
-          tries++;
+          tries++; fx.play('wrong', { delay: 60 });
           chess.undo(); board.sync([blunder.slice(0, 2), blunder.slice(2, 4)]);
           if (tries >= 2) {
             const s = new Chess(chess.fen()).move(uciToMove(want));
@@ -90,7 +93,7 @@ function safeOrBlunder(stage, data, redraw) {
     btns.append(h('button', { class: 'btn sec sm', onclick: redraw }, 'Skip'));
   }
   btns.append(h('button', { class: 'btn', onclick: () => answer(false) }, '✓ Safe'),
-    h('button', { class: 'btn', style: { background: '#c9402f' }, onclick: () => answer(true) }, '✗ Blunder'));
+    h('button', { class: 'btn', style: { background: '#c9402f', color: '#fff' }, onclick: () => answer(true) }, '✗ Blunder'));
   panel.append(h('div', { class: 'small dim' }, `Puzzle rating ${rating}`));
 }
 

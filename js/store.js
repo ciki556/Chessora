@@ -1,4 +1,5 @@
-// Progress and settings live in the browser's localStorage, on this computer only.
+// Progress and settings live in the browser's localStorage; js/sync.js copies them to the account while logged in.
+// The storage keys keep the site's first name (project1300 / p1300): renaming them would lose everyone's saved progress.
 const KEY = 'project1300.v1';
 
 function read() {
@@ -11,6 +12,9 @@ function write() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or blocked: keep going in memory */ }
   listeners.forEach(fn => fn(state));
 }
+
+// changed in another tab: take that over, or the next write here would undo it
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { state = read(); listeners.forEach(fn => fn(state)); } });
 
 export const store = {
   get(path, dflt) {
@@ -40,7 +44,7 @@ export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMont
 export function touchToday(kind) {
   const day = dayKey(), first = !store.get('days', {})[day];
   store.update(`days.${day}.${kind}`, n => (n || 0) + 1, 0);
-  if (first) window.dispatchEvent(new Event('p1300-streak'));
+  if (first) window.dispatchEvent(new Event('chessora-streak'));
 }
 export function streak() {
   const days = store.get('days', {});
