@@ -1,4 +1,5 @@
 // Sparring: play a game against a Stockfish-based bot that steers into a chosen opening.
+import { stander } from '../mascot.js';
 import { openReview } from '../review/saved.js';
 import { Chess } from '../../vendor/chess.js';
 import { h, esc, loadJSON, sleep, uciToMove, fmtClock, toast } from '../util.js';
@@ -102,7 +103,12 @@ function game(main, data, book, o) {
   const movesEl = h('div', { class: 'moves' });
   const tips = h('div', { class: 'card', style: { background: 'var(--card-2)', marginTop: '12px' } });
   const panel = h('div', { class: 'panel' });
-  const say = (t, c = 'info') => { fb.className = 'feedback ' + c; fb.innerHTML = t; };
+  const say = (t, c = 'info') => {
+    fb.className = 'feedback ' + c; fb.innerHTML = t;
+    if (!t.startsWith('<b>Blunder alarm')) return;
+    const words = h('div'); words.append(...fb.childNodes);
+    fb.append(h('div', { class: 'kn-row' }, words, stander({ size: 76, face: 'worried' }).el));
+  };
   panel.append(h('div', { class: 'row' }, h('a', { class: 'btn ghost sm', href: '#/spar' }, weak ? '← Sparring' : '← Openings'), h('h2', { style: { margin: 0 } }, o.name)), fb, movesEl,
     h('div', { class: 'controls' },
       weak ? null : h('button', { class: 'btn sec sm', onclick: () => takeBack() }, '↶ Take back'),

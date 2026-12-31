@@ -1,5 +1,6 @@
 // Opening trainer: you play one side of a line move by move. Learn mode tells you each move and why; Practice mode
 // asks you to play it from memory. A wrong move gets an arrow to the right square and an explanation.
+import { stander } from '../mascot.js';
 import { Chess } from '../../vendor/chess.js';
 import { h, sleep, uciToMove, modal, setPieceSet, pieceImg } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
@@ -117,9 +118,12 @@ export async function render(main, args) {
   };
   const clearBadges = () => { badges.textContent = ''; };
 
+  const coach = stander({ size: 44, flip: true, hop: false });
   const say = (html, { who = 'coach' } = {}) => {
+    const face = html.includes('tr-wrong') ? 'worried' : html.includes('✓') || html.includes('no mistakes') ? 'wow' : 'happy';
+    coach.face(face); coach.talk(Math.min(2600, 300 + html.length * 8)); if (face !== 'happy') coach.hop();
     chat.textContent = '';
-    chat.append(h('div', { class: 'tr-msg ' + who }, h('div', { class: 'tr-avatar' }, h('img', { src: 'img/pieces/wK.svg', alt: '' })),
+    chat.append(h('div', { class: 'tr-msg ' + who }, h('div', { class: 'tr-avatar' }, coach.el),
       h('div', { class: 'tr-bubble', html })));
   };
 

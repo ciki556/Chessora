@@ -1,5 +1,6 @@
 // Log in, sign up, forgotten password and choosing a new password. Routes:
 //   #/login   #/signup   #/login/forgot   #/login/reset (opened from the password-reset email)
+import { sayer } from '../mascot.js';
 import { h } from '../util.js';
 import { configured, client, currentUser, logIn, signUp, resendConfirm, sendReset, setPassword, linkError } from '../auth.js';
 import { working } from '../fx.js';
@@ -63,11 +64,15 @@ export async function render(main, args, opts = {}) {
   const ok = h('div', { class: 'auth-ok', role: 'status' });
   const form = h('form', { class: 'auth-form', novalidate: true });
   const submit = h('button', { class: 'btn auth-go', type: 'submit' });
+  // the knight stands on the card
+  const hello = { signup: 'Hi! I’ll be your coach.', login: 'Good to see you again.' }[mode];
+  const kn = hello ? sayer(hello, { size: 86 }) : null;
+  if (kn) { card.classList.add('with-kn'); card.append(kn.el); }
   const busy = async (fn) => {
     err.textContent = ''; ok.textContent = '';
     if (submit.getAttribute('aria-busy')) return;
     const w = working(submit);
-    try { await fn(); w.done('Done'); } catch (e) { err.textContent = e.message; w.fail(); }
+    try { await fn(); w.done('Done'); } catch (e) { err.textContent = e.message; w.fail(); kn?.say('Hm, not quite.', 'worried'); }
   };
 
   if (mode === 'signup') {

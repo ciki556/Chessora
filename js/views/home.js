@@ -8,6 +8,7 @@ import { live, myRating } from '../me.js';
 import { playerKey } from '../accounts.js';
 import { dueToday } from '../due.js';
 import { growBar } from '../fx.js';
+import { stander } from '../mascot.js';
 import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
 // the wide part of each picture shown on the "next" card
@@ -65,8 +66,8 @@ export async function render(main) {
     dueBox,
     h('div', { class: 'home-main' },
       next ? h('a', { class: 'home-next', href: next.href }, picture({ ...PICTURES[next.pic], ...WIDE[next.pic] }, ''),
-        h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc} ${next.time}`), h('span', { class: 'btn' }, 'Start')))
-        : h('div', { class: 'home-next all' }, flame(true, 'xl'), h('h2', null, 'Done for today'), h('p', { class: 'muted' }, 'Short and regular beats long and rare. See you tomorrow.')),
+        h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc} ${next.time}`), h('span', { class: 'btn' }, 'Start'), stander({ size: 82 }).el))
+        : h('div', { class: 'home-next all' }, stander({ size: 116, face: 'sleep' }).el, h('h2', null, 'Done for today'), h('p', { class: 'muted' }, 'Short and regular beats long and rare. See you tomorrow.')),
       h('div', { class: 'home-later' },
         left.length > 1 ? h('h3', null, 'Later today') : null, left.slice(1).map(row),
         done.length ? h('h3', null, 'Done today') : null, done.map(row))));
