@@ -25,9 +25,9 @@ The plan below is one arrangement of the site's material, with the proportions t
 
 @list
 - **Every day you play** (about 40 minutes besides the games): the six steps on the Home page — vision sprint, Blunder Check, puzzles (some of them blind), one or two endgame positions, a chapter, and a review of one game.
-- **Monday to Friday:** two 10-minute games at most, each followed by the review checklist. A third game only after the first two are logged.
+- **Monday to Friday:** two 10-minute games at most, each followed by the review checklist. A third game only after the first two are reviewed.
 - **Once a week:** one longer game (15+10 or slower), or a sparring game here with the blunder alarm on and the clock at 15 minutes; then a full review.
-- **Every two weeks:** open My Games and look at the ranking of your mistakes. Re-read the chapter for the top one and do its drills daily until it drops.
+- **Every two weeks:** open My Mistakes and look at which type of mistake you make most. Read the chapter for it and train its positions daily.
 
 Work through the book in this order: Stop blundering, then Calculation, then Endgames (the basic mates and king-and-pawn endings first), then Pieces, then Attack and defence, and Openings last.
 

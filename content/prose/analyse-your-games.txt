@@ -19,7 +19,7 @@ Only then, third, switch on the engine and compare, much as you would check your
 
 Fourth, for each big mistake find the reason, not just the better move. Noël Studer calls this the step almost everyone skips: without it your decision-making does not change, and the same mistake comes back.[^studer]
 
-Fifth, put it on a list. Axel Smith's method is to keep a list of your mistakes and to sort them into categories.[^smith-pump] On this site the My Games page is that list.
+Fifth, put it on a list. Axel Smith's method is to keep a list of your mistakes and to sort them into categories.[^smith-pump] On this site the My Mistakes page is such a list: it collects the serious mistakes from your games and sorts them by type.
 
 # Reading the engine's report
 
@@ -39,6 +39,6 @@ The checklist below puts the steps in the order you will do them. Its wording is
 
 @use review
 
-When the list is done, log the mistakes where you will see them again.
+When the list is done, train on the mistakes themselves, so that you see those positions again.
 
 @use b12

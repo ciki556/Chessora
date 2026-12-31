@@ -20,7 +20,7 @@ points([
     ('<b>2. Go through the game once without the engine.</b> Where did you feel unsure? Where did the position turn? What would you play now? Reported as the central point of chess.com\'s own guide, of GM Roeland Pruijssers\' guide, and of Botvinnik\'s approach as chess.com describes it.', ['pruijssers', 'chesscom-analyze']),
     ('<b>3. Only then switch on the engine</b> and compare, much as you would check an answer key (Pruijssers\' advice, as summarised). Your tool\'s report goes here.', ['pruijssers']),
     ('<b>4. For each big mistake, find the reason, not just the better move.</b> GM Noël Studer is reported as calling this the step almost everyone skips: without it your decision-making does not change and the mistake comes back.', ['studer']),
-    ('<b>5. Put it on a list.</b> GM Axel Smith\'s method, as reported from <i>Pump Up Your Rating</i>: keep a list of your mistakes and sort them into categories. The My Games page on this site is that list.', ['smith-pump']),
+    ('<b>5. Put it on a list.</b> GM Axel Smith\'s method, as reported from <i>Pump Up Your Rating</i>: keep a list of your mistakes and sort them into categories. The My Mistakes page on this site is such a list: it collects the serious mistakes from your games and sorts them by type.', ['smith-pump']),
 ])
 h2('Reading the engine\'s report')
 table(['Mark', 'Meaning (Wikipedia, Chess annotation symbols)'], [
@@ -41,11 +41,11 @@ checklist('review', [
     'Engine report: listed the blunders (??) only.',
     'For each blunder: what was I thinking, and which of the four safety-check questions would have stopped it?',
     'Checked the clock: time left at the end; any move that took too long or too little.',
-    'Logged the two or three decisive mistakes under My Games.',
+    'Saved my serious mistakes as puzzles from the Game Review.',
     'One sentence: what I will do differently in the next game.',
 ], resettable=True)
 note('The checklist wording is mine; each item is one of the sourced steps above. Tick it off game by game — the ticks reset with the button.')
-drill('#/games', 'Open My Games', 'Recent games from chess.com, the mistake log, and what it says you should train.', 'wR')
+drill('#/mistakes', 'Open My Mistakes', 'The serious mistakes from your own games, as puzzles sorted by type.', 'wR')
 
 # =============================================================================================
 chapter('training-plan', 'A training plan', 'What to do with the hours you have, and what counts as training.', 12)
@@ -63,14 +63,14 @@ points([
 h2('A week built from this site')
 note('This plan is my arrangement of the material; the proportions follow the points above (your games first, tactics and the safety habit daily, endgames by practice, openings last). Adjust it to your time.<br><br>'
      '<b>Every day you play (about 40 minutes besides the games):</b> the six steps on the Home page — vision sprint, Blunder Check, puzzles (some of them blind), one or two endgame positions, a chapter, and a review of one game.<br>'
-     '<b>Monday to Friday:</b> two 10-minute games at most, each followed by the review checklist. A third game only after the first two are logged.<br>'
+     '<b>Monday to Friday:</b> two 10-minute games at most, each followed by the review checklist. A third game only after the first two are reviewed.<br>'
      '<b>Once a week:</b> one longer game (15+10 or slower), or a sparring game here with the blunder alarm on and the clock at 15 minutes; then a full review.<br>'
-     '<b>Every two weeks:</b> open My Games and look at the ranking of your mistakes. Re-read the chapter for the top one and do its drills daily until it drops.<br>'
+     '<b>Every two weeks:</b> open My Mistakes and look at which type of mistake you make most. Read the chapter for it and train its positions daily.<br>'
      '<b>Order of the book:</b> Stop blundering → Calculation → Endgames (basic mates and king-and-pawn first) → Pieces → Attack and defence → Openings.')
 table(['Milestone', 'What should be true'], [
     ['About 900', 'The safety check runs on most moves: the Blunder Alarm in sparring games fires less than once a game. Queen and rook mates are clean in the trainer.'],
-    ['About 1050', 'King-and-pawn positions in the trainer are mastered. You use more than half your clock in a typical game. "Hung a piece" is no longer the top line of your mistake log.'],
+    ['About 1050', 'King-and-pawn positions in the trainer are mastered. You use more than half your clock in a typical game. Hanging a piece is no longer your most common type of mistake.'],
     ['About 1200', 'Lucena and Philidor are mastered. Three-move puzzles go at 70% or better, blind mates in two at 80%. You have a set reply to each opening in the map.'],
-    ['About 1300', 'Won positions get won: the "failed to convert" line in the log is rare. Most of your losses are now to better play rather than to one-move oversights.'],
+    ['About 1300', 'Won positions get won: you rarely let one slip. Most of your losses are now to better play rather than to one-move oversights.'],
 ], cap='These checkpoints are mine, tied to the tools on this site rather than to any source; ratings are approximate.')
 drill('#/', 'Back to Home: today\'s session', '', 'wP')
