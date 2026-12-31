@@ -10,8 +10,8 @@ const FACES = {
   wow: '<circle class="ey" cx="41.5" cy="43" r="6.4"/><circle class="gl" cx="39.6" cy="40.8" r="2.1"/><path class="ln thin" d="M36.5 32Q42 27 49 29.5"/>',
   worried: '<circle class="ey" cx="41.5" cy="44" r="5.2"/><circle class="gl" cx="40" cy="42.2" r="1.7"/><path class="ln thin" d="M34.5 38.5Q40 36.5 45.5 31.5"/>',
   sleep: '<path class="ln" d="M35 43Q41 49.5 48.5 42"/><text class="zz" x="-3" y="34">z</text><text class="zz big" x="-15" y="14">Z</text>',
-  // confused: the eye is a turning spiral
-  dizzy: '<circle class="gl" cx="41.5" cy="43" r="12"/><circle class="ln thin" cx="41.5" cy="43" r="12"/><path class="ln thin spin" d="M42.1 43.0L42.3 43.4L42.1 44.0L41.5 44.5L40.6 44.5L39.7 44.0L39.1 43.0L39.2 41.7L40.0 40.4L41.5 39.7L43.3 39.9L44.8 41.1L45.6 43.0L45.3 45.2L43.9 47.1L41.5 48.0L38.8 47.6L36.6 45.8L35.6 43.0L36.1 39.9L38.3 37.4L41.5 36.2L45.0 36.9L47.9 39.3L49.2 43.0L48.4 47.0L45.6 50.2L41.5 51.6L37.1 50.7L33.6 47.6L32.1 43.0L33.1 38.1"/><path class="ln thin" d="M31 27Q40 21 51 27"/>',
+  // confused: the eye is a turning spiral, the mouth a wavy line
+  dizzy: '<path class="ln thin spin" d="M42.1 43.0L42.3 43.4L42.3 44.0L41.9 44.6L41.1 44.9L40.1 44.8L39.1 44.2L38.5 43.0L38.5 41.6L39.2 40.1L40.6 39.1L42.5 38.7L44.4 39.3L46.0 40.8L46.9 43.0L46.7 45.5L45.3 47.8L42.9 49.3L40.0 49.6L37.1 48.6L34.8 46.2L33.7 43.0L34.2 39.5L36.2 36.4L39.5 34.4L43.5 34.1L47.4 35.6L50.4 38.7L51.7 43.0L51.0 47.6L48.3 51.5L44.0 53.9L38.9 54.3L34.1 52.3L30.5 48.3"/><path class="ln thin" d="M10 72q2.600 -4.200 5.200 0t5.200 0t5.200 0t5.200 0"/>',
   think: '<path class="ey" d="M34.8 43.5Q41 38.5 48.5 40Q47.5 48 41 48.4Q36.5 48.2 34.8 43.5Z"/><circle class="gl" cx="39.4" cy="42.8" r="1.6"/><path class="ln thin" d="M35.5 36Q42 32 48.5 35.5"/>',
 };
 const DROP = '<path class="drop" d="M60 30C63.5 35 65 37.6 65 40A5 5 0 0 1 55 40C55 37.6 56.5 35 60 30Z"/>';

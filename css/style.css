@@ -1140,6 +1140,7 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .scene .big { font-size: 3.1rem; letter-spacing: -.05em; }
 @media (min-width: 901px) { .scene-t { left: 30px; top: 24px; } .scene h1 { font-size: 2.5rem; } .scene .big { font-size: 4rem; } }
 .scene-art.front { pointer-events: none; } .sp-foe { --coat: #4a4654; --rim: #121018; --face: #f3ecdf; } .sp-foe .rim path { stroke: #cfc8dc; fill: #cfc8dc; stroke-width: 7; }
+.mascot[data-face="dizzy"] .lip { opacity: 0; }
 .pu-next { transform: translate(-34px, -26px); } .bl-jaw { transform: rotate(-24deg); }
 .st-burn { transform-origin: 984px 212px; } .st-smoke { opacity: 0; } .out .st-burn { transform: scale(.05); opacity: 0; } .out .st-smoke { opacity: .4; }
 .eg-weed { transform: translate(-60px, 192px); }
