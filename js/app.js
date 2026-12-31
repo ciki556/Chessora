@@ -3,6 +3,7 @@ import { h, esc } from './util.js';
 import { store, streak } from './store.js';
 import { theme, setTheme } from './look.js';
 import { flame, doneOn, celebrate } from './streak.js';
+import * as auth from './auth.js';
 
 const NAV = [
   { sec: 'Learn' },
@@ -72,8 +73,19 @@ function drawNav(active) {
 
 function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
+// ---- the site is for people with an account: everyone else only gets the log-in and sign-up pages.
+// Without a Supabase project in js/config.js there are no accounts, and the site is open.
+const OPEN = ['login', 'signup'];
+const lockedOut = () => auth.configured() && !auth.loggedIn();
+
 async function route() {
   const my = ++token;
+  const locked = lockedOut();
+  if (locked && !OPEN.includes(location.hash.replace(/^#\/?/, '').split('/')[0])) {
+    auth.askFor(location.hash);
+    history.replaceState(null, '', location.pathname + location.search + '#/login');
+  }
+  document.documentElement.classList.toggle('locked', locked);   // no menus around the log-in pages
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const name = routes[parts[0]] ? parts[0] : '';
   drawNav(name === 'train' ? 'openings' : name);
@@ -185,16 +197,27 @@ window.addEventListener('chessora-look', drawTheme);
 window.addEventListener('chessora-streak', celebrate);
 drawTheme();
 const fromEmail = /[#&](access_token|error)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
-if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(fromEmail)).catch(() => {}).then(route); else route();
+if (fromEmail) Promise.resolve(auth.configured() && auth.openEmailLink(fromEmail)).catch(() => {}).then(route); else route();
 
 // ---- accounts: restore the session on load, follow log-in / log-out, keep progress saved (js/sync.js)
-import('./auth.js').then(async auth => {
+/** Logged out (here, in another tab, or by the server): leave the page that is open. */
+function checkAccount() {
+  if (lockedOut() && !OPEN.includes(location.hash.replace(/^#\/?/, '').split('/')[0])) route();
+  else drawNav(currentNav());
+}
+(async () => {
   if (!auth.configured()) return;
-  if (localStorage.getItem('p1300.auth')) await auth.client();
-  window.addEventListener('chessora-account', () => drawNav(currentNav()));
-  drawNav(currentNav());
+  window.addEventListener('chessora-account', checkAccount);
+  window.addEventListener('storage', e => {
+    if (e.key !== null && e.key !== 'p1300.auth') return;
+    // logged in in another tab: this one can go on too
+    if (auth.loggedIn() && document.documentElement.classList.contains('locked')) location.replace(auth.afterLogIn());
+    else checkAccount();
+  });
+  if (auth.loggedIn()) await auth.currentUser().catch(() => null);   // waits until the kept session is checked
+  checkAccount();
   (await import('./sync.js')).startSync();
-});
+})();
 // progress arrived from another device: show it on the overview pages (never in the middle of an exercise)
 window.addEventListener('chessora-news', () => {
   const [page, ...rest] = location.hash.replace(/^#\/?/, '').split('/');

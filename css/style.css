@@ -619,6 +619,9 @@ body.focus #topbar, body.focus #fab, body.focus #menu { display: none !important
 
 /* ------------------------------------------------------------------ accounts */
 .auth { min-height: calc(100vh - 120px); display: flex; align-items: center; justify-content: center; padding: 20px 0; }
+.locked #sidebar, .locked #topbar, .locked #fab, .locked #menu, .locked #app::after { display: none !important; }
+.locked #main { padding: calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom)); }
+.locked .auth { min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 .auth-card { width: 100%; max-width: 420px; background: var(--card); border-radius: calc(var(--radius) + 4px); padding: 30px 30px 24px; box-shadow: 0 10px 40px rgba(0,0,0,.18); }
 .auth-card h1 { font-size: 1.6rem; margin: 18px 0 4px; }
 .auth-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 800; font-size: 1.15rem; }
@@ -626,8 +629,8 @@ body.focus #topbar, body.focus #fab, body.focus #menu { display: none !important
 .auth-brand:hover { text-decoration: none; }
 .auth-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
 .auth-l { display: flex; flex-direction: column; gap: 5px; font-size: .84rem; font-weight: 700; color: var(--muted); }
-.auth-in { font: inherit; font-size: 1rem; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; outline: none; min-width: 0; }
-.auth-in:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.auth-in, .auth-form input.auth-in[type] { font: inherit; font-size: 1rem; font-weight: 500; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; outline: none; min-width: 0; }
+.auth-in:focus, .auth-form input.auth-in[type]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 form.row .auth-in { flex: 1 1 200px; }
 .auth-go { width: 100%; padding: 12px; font-size: 1rem; margin-top: 4px; }
 .auth-err { color: var(--red); font-size: .88rem; font-weight: 600; } .auth-err:empty, .auth-ok:empty { display: none; }

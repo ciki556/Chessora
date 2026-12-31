@@ -17,8 +17,10 @@ Every push to main is deployed to chessora.net by Cloudflare.
 You need Python 3 *or* Node.js installed — nothing else; there is no install step. Do not open
 `index.html` directly: browsers block the chess engine on `file://` pages.
 
-Everything runs on your computer. Progress is stored in your browser (*My Games → Export progress* makes a
-backup). Two things use the internet when it is there: the Endgame Trainer asks the Lichess tablebase for
+You need an account: until you log in, the site shows only the log-in and sign-up pages (accounts live in
+Supabase, see `supabase/README.md`; with the two values in `js/config.js` left empty the site is open).
+After that everything runs on your computer. Progress is stored in your browser and saved to your account
+(*My Games → Export progress* makes a backup). Two more things use the internet when it is there: the Endgame Trainer asks the Lichess tablebase for
 perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* reads your recent
 games from chess.com's public API.
 
@@ -33,7 +35,7 @@ games from chess.com's public API.
 | **Puzzles** | 4,481 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. **Blind** mode freezes the board after the first move. |
 | **Blunder Check** | *Safe or blunder?* · *Find the loose pieces* · *Count the checks and captures* · *Think it through* (the five-question routine on real positions). |
 | **Calculation Gym** | Five modules (blind calculation, tactical calculation, opponent response, calculation efficiency, speed), a Calculation Rating per skill, a 25-minute daily session and a progress dashboard. Positions from Lichess and your games, every move pre-scored by Stockfish (`tools/build_calc.py` builds `data/calc.json`). |
-| **Profile** | Log in, link a chess.com account and see what that account's games say. Setup: `supabase/README.md`. |
+| **Profile** | Link a chess.com account and see what that account's games say. Setup: `supabase/README.md`. |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
 | **My Mistakes** | Link a chess.com account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
