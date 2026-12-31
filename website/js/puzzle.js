@@ -3,6 +3,7 @@ import { PUZZLES } from './puzzles.js';
 const NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 const SQ = [...Array(64)].map((_, i) => 'abcdefgh'[i % 8] + (8 - (i >> 3)));
 const parse = fen => { const o = {}; let i = 0; for (const c of fen) if (c === '/') continue; else if (c > '0' && c < '9') i += +c; else o[SQ[i++]] = c; return o; };
+const tell = what => dispatchEvent(new CustomEvent('chessora-puzzle', { detail: what }));   // the knight watches (guide.js)
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 export function startPuzzles() {
@@ -56,7 +57,7 @@ export function startPuzzles() {
     const mine = turn, ans = S().right[u];
     busy = true; sel = null;
     if (!ans) {
-      slipped = true;
+      slipped = true; tell('wrong');
       marks({ [u.slice(0, 2)]: 'bad', [u.slice(2)]: 'bad' });
       say(step ? 'That lets the king out. There is a mate here.' : 'Not that one. Which check leaves no good answer?', 'no');
       await wait(750); if (mine !== turn) return;
@@ -64,12 +65,12 @@ export function startPuzzles() {
     }
     await move(u, ans[0]); if (mine !== turn) return;
     marks({ [u.slice(2)]: 'good' });
-    if (step === 1) { hint.hidden = true; say(slipped ? `${ans[1]} Checkmate.` : `${ans[1]} Checkmate, first try.`, 'ok'); return; }
+    if (step === 1) { tell('mate'); hint.hidden = true; say(slipped ? `${ans[1]} Checkmate.` : `${ans[1]} Checkmate, first try.`, 'ok'); return; }
     const [fen, san, r] = S().reply;
     say(`${ans[1]} Yes. Now finish it.`, 'ok');
     await wait(520); if (mine !== turn) return;
     await move(r, fen); if (mine !== turn) return;
-    step = 1; marks(); busy = false;
+    step = 1; marks(); busy = false; tell('half');
     say(`${ans[1]} ${san} Now finish it.`, 'ok');
   }
   function tap(s) {

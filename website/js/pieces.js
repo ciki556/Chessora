@@ -1,5 +1,5 @@
 // Chess pieces for the page, made in code: turned on a lathe like real ones, with wood grain that runs through the
-// whole piece. The knight is the mascot: the horse of the app's logo, carved in relief and left plain.
+// whole piece. There is no knight among them: the only knight on the page is the one who shows visitors around (guide.js).
 import * as THREE from 'three';
 
 /* ---- turning ---- */
@@ -53,94 +53,6 @@ function cross(mat) {
   return new THREE.Mesh(geo, mat);
 }
 
-/* ---- the knight: the logo's horse (assets/logo.png), traced in its pixels ---- */
-const HORSE = '108,50 111,64 101,72 68,110 66,115 66,119 66,124 68,127 75,132 78,133 83,133 88,131 96,123 104,120 108,118 126,119 132,117 139,112 144,108 147,102 149,94 150,95 151,98 151,108 148,115 142,121 117,134 106,142 98,150 88,164 82,178 172,178 172,166 182,144 185,128 185,116 184,107 178,90 172,79 162,68 150,60 141,56 136,50 130,45 124,43 124,60 115,52';
-const EYE = '115,81 113,87 110,90 100,95 98,95 100,90 102,86 114,81';
-const K = 0.4;                            // millimetres per logo pixel
-const SLIT = [8.4, 27.6, 9, 33.6];        // the narrow gap behind the jaw becomes a groove, from x, y to x, y (mm)
-function outline(text) {                  // rounds the traced points, keeps the real corners
-  const p = text.split(' ').map(t => { const [x, y] = t.split(',').map(Number); return new THREE.Vector2((x - 127) * K, (178 - y) * K); });
-  const n = p.length, sharp = i => { const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n]; return b.clone().sub(a).normalize().dot(c.clone().sub(b).normalize()) < 0.55; };
-  const out = [], from = p.findIndex((_, i) => sharp(i));
-  let run = [p[from]];
-  for (let j = 1; j <= n; j++) {
-    const i = (from + j) % n; run.push(p[i]);
-    if (sharp(i) || j === n) { out.push(...(run.length > 2 ? new THREE.SplineCurve(run).getPoints(run.length * 4) : run).slice(0, -1)); run = [p[i]]; }
-  }
-  return out;
-}
-/** Signed distance to a closed outline: positive inside. */
-function distance(pts, x, y) {
-  let d = 1e9, inside = false;
-  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const a = pts[j], b = pts[i], ex = b.x - a.x, ey = b.y - a.y, wx = x - a.x, wy = y - a.y;
-    const t = Math.min(1, Math.max(0, (wx * ex + wy * ey) / (ex * ex + ey * ey || 1)));
-    d = Math.min(d, (wx - ex * t) ** 2 + (wy - ey * t) ** 2);
-    if ((a.y > y) !== (b.y > y) && x < (ex * (y - a.y)) / ey + a.x) inside = !inside;
-  }
-  return Math.sqrt(d) * (inside ? 1 : -1);
-}
-/** Swells the flat outline into a carved head: thin at the edge, full in the middle, slimmer towards the ears. */
-let horse = null;
-function horseGeometry() {
-  if (horse) return horse;
-  const pts = outline(HORSE), eye = outline(EYE), STEP = 0.5, X0 = -26, Y0 = -1, W = 105, H = 114, ROUND = 9;
-  const raw = new Float32Array(W * H), at = (f, i, j) => f[Math.min(H - 1, Math.max(0, j)) * W + Math.min(W - 1, Math.max(0, i))];
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const x = X0 + i * STEP, y = Y0 + j * STEP, t = Math.min(1, Math.max(0, (y - SLIT[1]) / (SLIT[3] - SLIT[1]))), dx = x - SLIT[0] - (SLIT[2] - SLIT[0]) * t, dy = y - SLIT[1] - (SLIT[3] - SLIT[1]) * t;
-    raw[j * W + i] = Math.max(distance(pts, x, y), 1.5 - Math.hypot(dx, dy));
-  }
-  let soft = raw;                         // blurred inside, so the middle has no crease; exact at the edge
-  for (let k = 0; k < 7; k++) {
-    const next = soft.slice();
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const r = at(raw, i, j), w = Math.min(1, Math.max(0, (r - 0.6) / 2.2));
-      if (w) next[j * W + i] = at(soft, i, j) * (1 - w) + w * (at(soft, i, j) * 2 + at(soft, i - 1, j) + at(soft, i + 1, j) + at(soft, i, j - 1) + at(soft, i, j + 1)) / 6;
-    }
-    soft = next;
-  }
-  const height = (d, y) => { const t = Math.min(1, Math.max(0, d / ROUND)); return (10.6 - 4.4 * Math.min(1, Math.max(0, y / 50))) * Math.sqrt(1 - (1 - t) ** 2); };
-  const pos = [], nor = [], eyes = [], idx = [], seen = new Map();
-  const slope = (i, j) => [(at(soft, i + 1, j) - at(soft, i - 1, j)) / (2 * STEP), (at(soft, i, j + 1) - at(soft, i, j - 1)) / (2 * STEP)];
-  function vertex(key, i, j) {            // i, j may lie between grid points (on the outline)
-    if (seen.has(key)) return seen.get(key);
-    const i0 = Math.floor(i), j0 = Math.floor(j), u = i - i0, v = j - j0, mix = f => (f(i0, j0) * (1 - u) + f(i0 + 1, j0) * u) * (1 - v) + (f(i0, j0 + 1) * (1 - u) + f(i0 + 1, j0 + 1) * u) * v;
-    const x = X0 + i * STEP, y = Y0 + j * STEP, d = Math.max(0, mix((a, b) => at(soft, a, b)));
-    const gx = mix((a, b) => slope(a, b)[0]), gy = mix((a, b) => slope(a, b)[1]);
-    const e = distance(eye, x, y), sink = 0.7 * Math.min(1, Math.max(0, (e + 0.5) / 1)), z = height(d, y) - sink;
-    const full = 10.6 - 4.4 * Math.min(1, Math.max(0, y / 50)), t = Math.min(1, d / ROUND), steep = (full / ROUND) * (1 - t) / Math.sqrt(Math.max(0.0004, 1 - (1 - t) ** 2));
-    const n = new THREE.Vector3(-gx * steep, -gy * steep, 1).normalize(), k = pos.length / 3;
-    pos.push(x, y, Math.max(0, z), x, y, -Math.max(0, z)); nor.push(n.x, n.y, n.z, n.x, n.y, -n.z); eyes.push(e, e);
-    seen.set(key, k); return k;
-  }
-  for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) {
-    const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], poly = [];
-    c.forEach(([a, b], q) => {
-      const [a2, b2] = c[(q + 1) % 4], d = at(raw, a, b), d2 = at(raw, a2, b2);
-      if (d > 0) poly.push(vertex(`${a},${b}`, a, b));
-      if (d > 0 !== d2 > 0) { const t = d / (d - d2), key = [`${a},${b}`, `${a2},${b2}`].sort().join('|'); poly.push(vertex(key, a + (a2 - a) * t, b + (b2 - b) * t)); }
-    });
-    for (let q = 1; q < poly.length - 1; q++) idx.push(poly[0], poly[q], poly[q + 1], poly[0] + 1, poly[q + 1] + 1, poly[q] + 1);
-  }
-  horse = new THREE.BufferGeometry();
-  horse.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  horse.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  horse.setAttribute('eye', new THREE.Float32BufferAttribute(eyes, 1));
-  horse.setIndex(idx);
-  return horse;
-}
-function knight(color) {
-  const g = new THREE.Group(), plain = new THREE.MeshPhysicalMaterial({ color, roughness: 0.4, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.55 });
-  const carved = plain.clone();
-  carved.onBeforeCompile = s => {         // the eye is cut in and darker
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float eye; varying float vEye;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvEye = eye;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vEye;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.02, 0.01), smoothstep(-0.12, 0.12, vEye));');
-  };
-  const head = new THREE.Mesh(horseGeometry(), carved); head.position.y = 13;
-  g.add(turned([...FOOT, [13.4, 14.4], [14, 15.6], [13, 17, 1], [0, 17]], plain), head);
-  return g;
-}
-
 /* ---- wood: rings around the heart of the tree, fibres along the piece, pores ---- */
 const WOOD = {
   light: { early: 0xcfa272, late: 0x935f34, pore: 0x623c1c, rough: 0.42 },
@@ -175,16 +87,12 @@ function wood(kind, slit) {
   return m;
 }
 
-/** kind: pawn, bishop, rook or king with wood 'light' or 'dark'; knight with a plain colour. Stands on y = 0. */
+/** kind: pawn, bishop, rook or king with wood 'light' or 'dark'. Stands on y = 0. */
 export function buildPiece(kind, look) {
-  let g;
-  if (kind === 'knight') g = knight(look);
-  else {
-    const mat = wood(look, kind === 'bishop');
-    g = new THREE.Group(); g.add(turned(PROFILE[kind], mat));
-    if (kind === 'king') g.add(cross(mat));
-    if (kind === 'rook') g.add(battlements(mat));
-  }
+  const mat = wood(look, kind === 'bishop'), g = new THREE.Group();
+  g.add(turned(PROFILE[kind], mat));
+  if (kind === 'king') g.add(cross(mat));
+  if (kind === 'rook') g.add(battlements(mat));
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;
 }

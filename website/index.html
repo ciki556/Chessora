@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f5f1e8">
 <meta name="color-scheme" content="light">
 <title>Chessora</title>
-<meta name="claude:search" content="Landing page for a chess trainer web app. A 3D phone showing the app stands on a chessboard among pieces with real shadows; below it are a playable mate in two, how blunders become puzzles, the daily session and the features. Warm cream, wood and burnt orange.">
+<meta name="claude:search" content="Landing page for a chess trainer web app. A 3D phone showing the app stands on a chessboard among pieces with real shadows and a cartoon knight follows the visitor down the page; below it are a playable mate in two, how blunders become puzzles, the daily session and the features. Warm cream, wood and burnt orange.">
 <meta name="description" content="A chess trainer that turns your own mistakes into puzzles and gives you one short session a day, from your first moves to 1300 rapid.">
 <meta property="og:title" content="Chessora">
 <meta property="og:description" content="Turns your own chess mistakes into puzzles and gives you one short session a day.">
@@ -16,6 +16,7 @@
 <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/screens/home.webp" as="image">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/guide.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <script type="module" src="js/main.js"></script>
 </head>
@@ -118,7 +119,7 @@
 
   <section class="end" id="get">
     <div class="in">
-      <img class="king" src="assets/knight.webp" alt="" loading="lazy" width="1000" height="1000">
+      <div id="perch"></div>
       <div>
         <h2>Get the app.</h2>
         <p>Install it, then create an account. Your progress stays with it on your phone and your computer.</p>
@@ -138,6 +139,7 @@
   <div class="in">
     <p>The app on this page is shown with a made-up player. Chessora is not affiliated with chess.com or Lichess.</p>
     <p>Puzzles from the <a href="https://database.lichess.org/">Lichess database</a> (CC0). “Staunty” pieces by sadsnake1, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Engine: Stockfish, GPL-3.0. <a href="https://github.com/ciki556/chessora">Source code and all licences</a></p>
+    <button id="callKnight" type="button" hidden>Call the knight back</button>
   </div>
 </footer>
 </body>

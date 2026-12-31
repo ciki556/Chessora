@@ -9,7 +9,11 @@ The public page for the app. No build step: plain HTML, CSS and modules, three.j
   Checks: `node website/tools/test_lost.mjs`
 - `js/content.js`: the screens and the texts that repeat
 - `js/scene.js`, `js/phone.js`, `js/pieces.js`: the 3D phone, pieces and shadows. Without WebGL a flat phone is shown.
-- The wood is a shader in `js/pieces.js`; its colours are in `WOOD`. The knight is the mascot and stays plain.
+- The wood is a shader in `js/pieces.js`; its colours are in `WOOD`.
+- `js/guide.js`, `js/guidefx.js`, `css/guide.css`: the knight who shows visitors around. It is the app's mascot and moves with the
+  app's tour code (`../js/tour/`). Scrolling: he hops to whatever part is on screen, in any order, and says one line; the page is
+  left alone. Clicking "Show me around": he leads, with the dark board, the lit-up part and a small zoom, until the visitor
+  scrolls. His stops and lines are in `STOPS`. Checks: `node website/tools/test_guide.mjs`
 - `js/puzzle.js`: the playable mate in two
 
 After the app changes, run these again (they need Playwright):
@@ -23,4 +27,3 @@ node website/tools/puzzles.mjs
 ```
 
 `capture.mjs` photographs the real app in light mode with a made-up player. `puzzles.mjs` takes Lichess puzzle ids.
-`assets/knight.webp` is the hero's knight, rendered with `node website/tools/knight.mjs`.
