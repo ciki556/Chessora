@@ -5,6 +5,7 @@ import { loadBook } from './book.js';
 import { puzzleRating } from './puzzles.js';
 import { PICTURES, picture } from '../pictures.js';
 import { live, myRating } from '../me.js';
+import { goal } from '../goal.js';
 import { playerKey } from '../accounts.js';
 import { dueToday } from '../due.js';
 import { PARTS, TOTAL, warmState, inWarmup } from '../warmup.js';
@@ -18,13 +19,13 @@ const WIDE = {
   pawnend: { at: 'a5', n: 8, rows: 4 }, day_book: { at: 'a3', n: 8, rows: 5 }, day_review: { at: 'a3', n: 8, rows: 4 },
 };
 
-/** The rating and how far the next hundred is; drawn again when the games of a linked account have been read. */
+/** The rating and how far it is, on a line that starts at 0, to the goal from Settings (without one: to the next hundred); drawn again when the games of a linked account have been read. */
 function ratingBox() {
   const r = myRating();
   if (!r) return h('p', { style: { margin: 0 } }, h('a', { href: '#/profile' }, playerKey() ? 'Open your profile' : 'Link chess.com or Lichess'), ' to follow your rating here.');
-  const goal = 100 * (Math.floor(r.value / 100) + 1);
-  return [h('div', { class: 'home-rate' }, h('b', null, r.value), h('span', null, `${r.label}, ${goal - r.value} to ${goal}`)),
-    h('div', { class: 'bar' }, h('i', { style: { width: r.value - goal + 100 + '%' } }))];
+  const mine = goal(), to = mine || 100 * (Math.floor(r.value / 100) + 1), left = to - r.value;
+  return [h('div', { class: 'home-rate' }, h('b', null, r.value), h('span', null, left > 0 ? `${r.label}, ${left} to ${mine ? 'your goal of ' : ''}${to}` : `${r.label}, your goal of ${to} is reached`)),
+    h('div', { class: 'bar' }, h('i', { style: { width: Math.min(100, 100 * r.value / to) + '%' } }))];
 }
 
 /** What the warm-up is made of, in place of a picture: one tile per part, ticked once it is done. */
