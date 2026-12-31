@@ -1,13 +1,44 @@
 // Log in, sign up, forgotten password and choosing a new password. Routes:
 //   #/login   #/signup   #/login/forgot   #/login/reset (opened from the password-reset email)
 import { h } from '../util.js';
-import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError } from '../auth.js';
+import { configured, client, currentUser, logIn, signUp, resendConfirm, sendReset, setPassword, linkError } from '../auth.js';
 import { working } from '../fx.js';
 import { next, hasProgress } from '../gate.js';
 
 function field(label, attrs) {
   const input = h('input', { class: 'auth-in', ...attrs });
   return [h('label', { class: 'auth-l' }, h('span', null, label), input), input];
+}
+
+const RESEND_WAIT = 60;   // seconds: the server sends one email a minute to the same address
+
+/** After signing up: where the link went, and a button to send it again. */
+function confirmBox(email) {
+  const err = h('div', { class: 'auth-err', role: 'alert' }), ok = h('div', { class: 'auth-ok', role: 'status' });
+  const btn = h('button', { class: 'btn sec auth-go', type: 'button' });
+  const countdown = () => {
+    const until = Date.now() + RESEND_WAIT * 1000;
+    const tick = () => {
+      const left = Math.ceil((until - Date.now()) / 1000);
+      btn.disabled = left > 0;
+      btn.textContent = left > 0 ? `Send again in ${left} s` : 'Send again';
+      if (left <= 0) clearInterval(timer);
+    };
+    const timer = setInterval(tick, 1000);
+    tick();
+  };
+  btn.addEventListener('click', async () => {
+    if (btn.getAttribute('aria-busy')) return;
+    err.textContent = ''; ok.textContent = '';
+    const w = working(btn);
+    try { await resendConfirm(email); } catch (e) { err.textContent = e.message; w.fail(); return; }
+    ok.textContent = 'We sent it again. Use the link in the newest email.';
+    await w.done('Sent');
+    countdown();
+  });
+  countdown();
+  return [h('div', { class: 'auth-ok' }, `Almost done: we sent a link to ${email}. Open it to confirm your email, and you will be logged in.`),
+    h('p', { class: 'small muted', style: { margin: 0 } }, 'Nothing there? Look in your spam folder, or send it again.'), err, ok, btn];
 }
 
 export async function render(main, args, opts = {}) {
@@ -55,7 +86,7 @@ export async function render(main, args, opts = {}) {
         if (pw.value !== pw2.value) throw new Error('The two passwords are not the same.');
         const r = await signUp(email.value.trim(), pw.value, name.value.trim());
         if (r.needsConfirm) {
-          form.replaceChildren(h('div', { class: 'auth-ok' }, `Almost done: we sent a link to ${email.value.trim()}. Open it to confirm your email, and you will be logged in.`));
+          form.replaceChildren(...confirmBox(email.value.trim()));
         } else location.hash = next();
       });
     });
