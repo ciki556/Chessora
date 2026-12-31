@@ -11,3 +11,6 @@ check your email → the knight's tour takes over. Also log-in and forgotten pas
 
 Still to do when it goes into the app: the real sign-up (`js/auth.js`), saving the answers to the account, a Home that follows
 the plan, and starting `js/tour/` where `#ready` is now. Nothing typed here is sent.
+
+`knight.webp` is rendered with `tools/knight.py` from the knight of "A Beautiful Game" (ASWF, Khronos glTF Sample Assets),
+under CC BY 4.0: it may be used commercially, but the app has to credit it (in its credits or sources page).

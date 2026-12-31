@@ -53,7 +53,7 @@ const SCREENS = {
     const belt = [['puzzles', 'Puzzles', 'Always at your level'], ['gamereview', 'Your games', 'See where it went wrong'], ['openings', 'Openings', 'And why each move'], ['endgames', 'Endgames', 'Win what is won'], ['spar', 'Sparring', 'A bot that plays your lines'], ['streak', 'Streak', 'A little every day']];
     const card = ([i, t, x], hide) => h('li', { 'aria-hidden': hide || null }, icon(i), h('b', null, t), h('span', null, x));
     return [
-      h('div', { class: 'w-scene', 'aria-hidden': 'true' }, h('div', { class: 'w-light' }), h('div', { class: 'w-floor' }, h('i')), h('img', { class: 'w-knight', src: 'website/assets/knight.webp', alt: '' })),
+      h('div', { class: 'w-scene', 'aria-hidden': 'true' }, h('div', { class: 'w-light' }), h('div', { class: 'w-floor' }, h('i')), h('div', { class: 'w-knight' }, h('img', { src: 'phone/knight.webp', alt: '' }))),
       h('div', { class: 'w-brand' }, h('img', { src: 'img/logo.png', alt: '' }), 'Chessora'),
       h('div', { class: 'w-body' }, title('Stop giving your pieces away.'),
         h('p', null, 'Answer seven quick questions and get a training week made for you. ', h('strong', { class: 'p-free' }, 'It’s free.'))),
