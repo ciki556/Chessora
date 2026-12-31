@@ -1,9 +1,10 @@
 /* The tour after signing up (js/tour/). Loaded only when it is shown. */
-.tour { position: fixed; inset: 0; z-index: 100; overflow: hidden; animation: tour-in .35s; }
+.tour { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
 .tour.out { opacity: 0; transition: opacity .35s; pointer-events: none; }
-.tour-light { position: absolute; left: 50%; top: 50%; border-radius: 22px; box-shadow: 0 0 0 3px var(--accent), 0 0 0 200vmax rgb(12 10 8 / .74); transition: left .5s, top .5s, width .5s, height .5s, box-shadow .3s; }
-.tour-light.off { box-shadow: 0 0 0 0 var(--accent), 0 0 0 200vmax rgb(12 10 8 / .74); width: 0 !important; height: 0 !important; }
+.tour-fx { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .tk { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.tk-poke { position: absolute; inset: 0; border: 0; padding: 0; background: none; pointer-events: auto; cursor: pointer; }
+.tk .eyes { transition: transform .12s; }
 .tk-squash { transform-origin: 50% 97%; } .tk-spin { transform-origin: 50% 55%; }
 .tour-bubble { position: absolute; width: min(340px, calc(100vw - 122px)); padding: 16px 18px; border-radius: 20px; background: var(--card); color: var(--text); opacity: 0; transform: scale(.7); pointer-events: none; }
 .tour-bubble[data-side="left"] { transform-origin: 0 80%; } .tour-bubble[data-side="right"] { transform-origin: 100% 80%; }
