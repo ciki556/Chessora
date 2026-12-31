@@ -14,7 +14,7 @@ The public page for the app. No build step: plain HTML, CSS and modules, three.j
   app's tour code (`../js/tour/`). Scrolling: he hops to whatever part is on screen, in any order, and says one line; the page is
   left alone. Clicking "Show me around": he leads, with the dark board, the lit-up part and a small zoom, until the visitor
   scrolls. His stops and lines are in `STOPS`. Checks: `node website/tools/test_guide.mjs`
-- `js/puzzle.js`: the playable mate in two
+- `js/puzzle.js`: the playable mate in two. `js/mate.js` ends it with the app's Spotlight scene (`../js/mate.js`)
 
 After the app changes, run these again (they need Playwright):
 

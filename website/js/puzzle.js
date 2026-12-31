@@ -20,7 +20,7 @@ export function startPuzzles() {
     cells[SQ[i]].tabIndex = -1; cells[SQ[j]].tabIndex = 0; cells[SQ[j]].focus();
   });
 
-  let n = 0, step = 0, sel = null, busy = false, pos = {}, imgs = {}, last = [], turn = 0, slipped = false;
+  let n = 0, step = 0, sel = null, busy = false, pos = {}, imgs = {}, last = [], turn = 0, slipped = false, scene = null, app = null;
   const P = () => PUZZLES[n], S = () => P().steps[step];
   const say = (t, c = '') => { status.textContent = t; status.className = 'status ' + c; };
   const put = (img, s) => { const i = SQ.indexOf(s); img.style.transform = `translate(${(i % 8) * 100}%, ${(i >> 3) * 100}%)`; };
@@ -48,7 +48,7 @@ export function startPuzzles() {
     set(fen);
   }
   function load(k) {
-    turn++; n = k % PUZZLES.length; step = 0; sel = null; busy = false; slipped = false;
+    turn++; scene?.clear(); scene = null; n = k % PUZZLES.length; step = 0; sel = null; busy = false; slipped = false;
     last = [P().last.slice(0, 2), P().last.slice(2)];
     set(S().fen); marks(); hint.hidden = false;
     say(`${P().side === 'w' ? 'White' : 'Black'} to move. Tap a piece, then its square.`);
@@ -63,6 +63,13 @@ export function startPuzzles() {
       await wait(750); if (mine !== turn) return;
       marks(); busy = false; return;
     }
+    if (step === 1) {                 // the last move is the app's own Spotlight scene; without it the piece simply slides
+      hint.hidden = true;
+      const show = await app?.then(a => a.spotlight(board, S().fen, P().side, u)).catch(e => { console.warn('no mate scene:', e.message); });
+      if (mine !== turn) return show?.clear();
+      scene = show; marks();
+      await show?.done; if (mine !== turn) return;
+    }
     await move(u, ans[0]); if (mine !== turn) return;
     marks({ [u.slice(2)]: 'good' });
     if (step === 1) { tell('mate'); hint.hidden = true; say(slipped ? `${ans[1]} Checkmate.` : `${ans[1]} Checkmate, first try.`, 'ok'); return; }
@@ -74,12 +81,13 @@ export function startPuzzles() {
     say(`${ans[1]} ${san} Now finish it.`, 'ok');
   }
   function tap(s) {
+    app ??= import('./mate.js');
     if (busy) return;
     if (sel && S().legal[sel]?.includes(s)) return play(sel + s);
     sel = s !== sel && S().legal[s] ? s : null;
     marks();
   }
   next.onclick = () => load(n + 1);
-  hint.onclick = () => { if (!busy) { slipped = true; play(Object.keys(S().right)[0]); } };
+  hint.onclick = () => { if (!busy) { slipped = true; app ??= import('./mate.js'); play(Object.keys(S().right)[0]); } };
   load(0);
 }
