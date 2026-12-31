@@ -1,6 +1,7 @@
 // chess.com public API (api.chess.com, open to browsers) and "what your games say" for any player.
 import { Chess } from '../vendor/chess.js';
 import { OPENINGS, MEET, inOpening, meets } from './patterns.js';
+import * as lichess from './lichess.js';
 
 const API = 'https://api.chess.com/pub/player/';
 const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -55,7 +56,7 @@ export async function recentGames(username, { max = 20, want = () => true, stop 
 }
 
 /** One game, from the point of view of `user`, as one row of facts. */
-function readGame(g, user) {
+export function readGame(g, user) {
   const white = g.white.username.toLowerCase() === user;
   const my = white ? g.white : g.black, opp = white ? g.black : g.white;
   const c = new Chess();
@@ -74,9 +75,10 @@ function readGame(g, user) {
     if (pieces <= 4) endgame = true;
   });
   const res = my.result === 'win' ? 'win' : opp.result === 'win' ? 'loss' : 'draw';
+  const how = res !== 'win' ? my.result : opp.result;
   const tc = String(g.time_control);
   return {
-    tc: g.time_class, base: tc.includes('/') ? null : parseInt(tc, 10), white, res, how: res !== 'win' ? my.result : opp.result,
+    tc: g.time_class === 'classical' ? 'rapid' : g.time_class, base: tc.includes('/') ? null : parseInt(tc, 10), white, res, how: how === 'draw' && c.isInsufficientMaterial() ? 'insufficient' : how,
     lead, endgame, plies: hist.length, clk: myclk, final: mat[me] - mat[foe], end: g.end_time, rating: my.rating, sans: hist.slice(0, 12).map(m => m.san),
   };
 }
@@ -122,24 +124,55 @@ function habitFacts(rows) {
   return H;
 }
 
-export const STATS_V = 2;   // raise when gameStats returns something new, so saved copies are recomputed
+export const STATS_V = 3;   // raise when gameStats returns something new, so saved copies are recomputed
+
+/** The last rating of every day; with many days, the last one of every few days. l: [[day, rating], …] in time order. */
+function thin(l, max = 100) {
+  if (!l.length) return l;
+  const step = Math.max(1, Math.ceil((l.at(-1)[0] - l[0][0] + 1) / max)), by = new Map();
+  for (const p of l) by.set(Math.floor((p[0] - l[0][0]) / step), p);
+  return [...by.values()];
+}
+const CLASSES = { rapid: 'Rapid', blitz: 'Blitz', bullet: 'Bullet' };
+const LICHESS_MAX = 300;   // Lichess sends about 25 games a second: this takes 12 seconds
 
 /**
- * Fetch the last `months` monthly archives (chess.com lists only months with games) and compute the facts. onProgress(done, total) while loading.
+ * Read a year of games of the linked accounts ([{ site, user, key, name }]) and compute the facts over all of them.
+ * chess.com: the last `months` monthly archives (it lists only months with games); Lichess: the newest LICHESS_MAX rapid, classical and blitz games.
+ * onProgress(share from 0 to 1, text) while loading; onGame(account, game) for every game read.
  */
-export async function gameStats(username, { months = 12, onProgress } = {}) {
-  const user = username.trim().toLowerCase();
-  const { archives = [] } = await get(API + encodeURIComponent(user) + '/games/archives');
-  const urls = archives.slice(-months);
-  const games = [];
-  for (let i = 0; i < urls.length; i++) {
-    onProgress?.(i, urls.length);
-    games.push(...((await get(urls[i])).games || []));
+export async function gameStats(accounts, { months = 12, onProgress, onGame } = {}) {
+  const ratings = {}, sources = [], games = [];
+  let from = null;
+  const part = (k, x, text) => onProgress?.((k + x) / accounts.length, text);
+  for (const [k, a] of accounts.entries()) {
+    const list = [];
+    if (a.site === 'lichess') {
+      const since = Date.now() - months * 30.5 * 864e5;
+      part(k, 0, 'Reading your games from Lichess…');
+      list.push(...await lichess.recentGames(a.user, { max: LICHESS_MAX, limit: LICHESS_MAX, since: Math.round(since), speeds: 'blitz,rapid,classical', onGame: n => part(k, n / LICHESS_MAX, `Reading your games from Lichess… ${n}`) }));
+      ratings[a.name] = await lichess.ratingHistory(a.user).catch(() => ({}));
+    } else {
+      const { archives = [] } = await get(API + encodeURIComponent(a.user) + '/games/archives'), urls = archives.slice(-months), r = {};
+      for (let i = 0; i < urls.length; i++) {
+        part(k, i / urls.length, `Reading your games from chess.com… month ${i + 1} of ${urls.length}`);
+        list.push(...((await get(urls[i])).games || []));
+      }
+      for (const g of list.slice().sort((x, y) => x.end_time - y.end_time)) {
+        if (g.rules !== 'chess' || !CLASSES[g.time_class] || g.rated === false) continue;
+        (r[CLASSES[g.time_class]] ||= []).push([Math.floor(g.end_time / 86400), (g.white.username.toLowerCase() === a.user ? g.white : g.black).rating]);
+      }
+      ratings[a.name] = r;
+    }
+    for (const [t, l] of Object.entries(ratings[a.name])) ratings[a.name][t] = thin(l);
+    for (const g of list) { onGame?.(a, g); from = Math.min(from ?? Infinity, g.end_time); }
+    games.push(...list.map(g => [g, a.user]));
+    sources.push(a.name);
   }
-  onProgress?.(urls.length, urls.length);
+  onProgress?.(1, 'Counting…');
   const rows = [];
-  for (const g of games) {
-    if (g.rules !== 'chess' || !g.pgn || !['rapid', 'blitz'].includes(g.time_class)) continue;
+  for (const [g, user] of games) {
+    if (g.rules !== 'chess' || !g.pgn || !['rapid', 'blitz', 'classical'].includes(g.time_class)) continue;
     const r = readGame(g, user);
     if (r) rows.push(r);
     if (rows.length % 50 === 0) await new Promise(res => setTimeout(res));   // keep the page responsive
@@ -148,9 +181,8 @@ export async function gameStats(username, { months = 12, onProgress } = {}) {
   const L = rapid.filter(r => r.res === 'loss'), D = rapid.filter(r => r.res === 'draw');
   const quick = L.filter(r => ['checkmated', 'resigned'].includes(r.how) && r.clk != null && r.base);
   const share = quick.map(r => r.clk / r.base).sort((a, b) => a - b);
-  const from = urls.length ? urls[0].split('/').slice(-2).join('-') : null;
   return {
-    v: STATS_V, user, opening: openingFacts(rows), habits: habitFacts(rows), asOf: new Date().toISOString().slice(0, 10), months: urls.length, from,
+    v: STATS_V, user: accounts.map(a => a.key).join('+'), sources, ratings, opening: openingFacts(rows), habits: habitFacts(rows), asOf: new Date().toISOString().slice(0, 10), from: from && new Date(from * 1000).toISOString().slice(0, 7),
     counts: { all: rows.length, blitz: rows.length - rapid.length, rapid: rapid.length, w: rapid.filter(r => r.res === 'win').length, l: L.length, d: D.length },
     facts: {
       clockMedianLeft: share.length ? Math.round(100 * share[Math.floor(share.length / 2)]) : null,
@@ -163,6 +195,5 @@ export async function gameStats(username, { months = 12, onProgress } = {}) {
       flagged: L.filter(r => r.how === 'timeout').length,
       endgames: rapid.filter(r => r.endgame).length,
     },
-    trend: rapid.slice().sort((a, b) => a.end - b.end).map(r => [r.end, r.rating]),
   };
 }

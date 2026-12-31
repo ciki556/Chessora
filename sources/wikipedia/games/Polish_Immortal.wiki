@@ -1,0 +1,87 @@
+<!-- Polish Immortal | revision 1356337249 | 2026-05-27T04:17:04Z -->
+{{Short description|Early 20th century chess game}}
+'''Polish Immortal''' is the name given to a [[chess]] game between Glucksberg and [[Miguel Najdorf]] played in [[Warsaw]]. The game is celebrated because of Black's sacrifice of all four of his {{chessgloss|minor pieces}}.
+
+Some sources give the date of this game as 1930 or 1935,<ref>[http://www.chesshistory.com/winter/winter06.html Chess Notes by Edward Winter – note 3615]</ref> and give the name of the player of the white pieces as "Glucksberg". [[Garry Kasparov]] gives the date of the game as 1928, and the name of Najdorf's opponent as "Glinksberg", attributing these facts to Najdorf and his daughter.<ref>Garry Kasparov, ''My Great Predecessors, Part IV'', Gloucester Publishers, 2004, p. 115.</ref> 
+{{AN chess|pos=toc}}
+
+==The game==
+White: Glucksberg {{pad|2}} Black: Miguel Najdorf {{pad|2}} [[Chess opening|Opening]]: [[Dutch Defence]] (''[[Encyclopaedia of Chess Openings|ECO]]'' A85)
+
+[Notes based on [[Garry Kasparov|Kasparov]]'s ''[[My Great Predecessors]], Part IV'', unless otherwise indicated]
+
+'''1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. Nf3 d5 5. e3'''
+:[[Savielly Tartakower]] suggests 5.Bf4.<ref>[[I.A. Horowitz]] and Jack Straley Battell (editors), ''The Best in Chess'', E.P. Dutton, 1965, p. 93.</ref>
+
+'''5... c6 6. Bd3 Bd6 7. 0-0 0-0 8. Ne2'''
+:Tartakower recommends 8.Ne5 followed by 9.f4, "countering the Stonewall with another Stonewall".<ref name="Tarta_HB93">Tartakower, in Horowitz and Battell, p. 93.</ref>
+
+'''8... Nbd7 9. Ng5{{chesspunc|?}}'''
+:This move looks like an elementary blunder, losing a pawn, but in fact the position is more complicated than that.
+
+'''9... Bxh2+{{chesspunc|!}} 10. Kh1{{chesspunc|!?}}'''
+:After 10.Kxh2 Ng4+ 11.Kh1 Qxg5 Black is up a pawn for nothing. After 10.Kh1, White threatens both Nxe6, winning {{chessgloss|material}}, or to trap Black's bishop with g3 or f4.
+
+'''10... Ng4! 11. f4''' 
+:Defending White's knight on g5 and cutting off the escape route of Black's bishop; not 11.Nxe6? Qh4!
+
+{{Chess diagram
+ |floatright
+ | 
+ |rd|  |bd|  |  |rd|kd|  
+ |pd|pd|  |nd|  |  |pd|pd
+ |  |  |pd|  |pd|  |  |  
+ |  |  |  |pd|  |pd|nl|qd
+ |  |  |pl|pl|  |pl|nd|  
+ |  |  |  |bl|pl|  |pl|  
+ |pl|pl|  |  |nl|  |kl|bd
+ |rl|  |bl|ql|  |rl|  |  
+ |Position after 13.Kg2; Black begins a series of sacrifices to {{chessgloss|king hunt|hunt White's king}}.
+}}
+'''11... Qe8 12. g3 Qh5 13. Kg2''' (see diagram)
+:White has surrounded Black's bishop and threatens to win it with Rh1, Nf3, and Nxh2.
+
+'''13... Bg1{{chesspunc|!!}}'''
+:Sacrificing the bishop in order to continue the attack on White's king.
+
+'''14. Nxg1'''
+:Not 14.Kxg1? Qh2{{chessAN|#}}, or 14.Rxg1? Qh2+ and 15...Qf2#.
+
+'''14... Qh2+ 15. Kf3 e5! 16. dxe5 Ndxe5+ 17. fxe5 Nxe5+ 18. Kf4 Ng6+ 19. Kf3 f4!!'''
+:Threatening both 20...Ne5# and 20...Bg4+.<ref name="Tarta_HB93"/>
+
+'''20. exf4'''
+:If 20.Bxg6 then 20...Bg4+ 21.Kxg4 Qxg3+ 22.Kh5 hxg6+ 23.Kxg6 Rf6+ 24.Kh5 Rh6#.
+
+'''20... Bg4+!! 21. Kxg4 Ne5+! 22. fxe5 h5# {{chessAN|0–1}}'''
+{{Chess diagram
+ |floatleft
+ | 
+ |rd|  |  |  |  |rd|kd|  
+ |pd|pd|  |  |  |  |pd|  
+ |  |  |pd|  |  |  |  |  
+ |  |  |  |pd|pl|  |nl|pd
+ |  |  |pl|  |  |  |kl|  
+ |  |  |  |bl|  |  |pl|  
+ |pl|pl|  |  |  |  |  |qd
+ |rl|  |bl|ql|  |rl|nl|  
+ |Final position after 22...h5#
+}}
+{{clear left}}
+
+==See also==
+* [[Peruvian Immortal]]
+* [[Uruguayan Immortal]]
+
+==References==
+{{reflist|30em}}
+
+== External links ==
+*[http://www.chessgames.com/perl/chessgame?gid=1100774 The game at chessgames.com]
+*[[Edward Winter (chess historian)|Edward Winter]], [http://www.chesshistory.com/winter/extra/najdorf.html The Polish Immortal]
+*[http://www.queensac.com/chessstamps/positions/arg93.jpg First day cover showing the moves in "La Inmortal Polaca"]
+
+[[Category:Chess games]]
+[[Category:Chess in Poland]]
+[[Category:1928 in chess]]
+[[Category:Nicknamed sporting events]]

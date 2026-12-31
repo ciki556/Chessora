@@ -9,6 +9,7 @@ const NAV = [
   { path: '', label: 'Home', icon: 'wP' },
   { path: 'book', label: 'Lessons', icon: 'wB' },
   { path: 'openings', label: 'Openings', icon: 'wQ' },
+  { path: 'masters', label: 'Guess the Move', icon: 'wK' },
   { sec: 'Practise' },
   { path: 'endgames', label: 'Endgame Trainer', icon: 'wK' },
   { path: 'puzzles', label: 'Puzzles', icon: 'wN' },
@@ -18,6 +19,7 @@ const NAV = [
   { path: 'spar', label: 'Sparring', icon: 'bN' },
   { sec: 'Review' },
   { path: 'profile', label: 'Profile', icon: 'wK' },
+  { path: 'progress', label: 'Progress', icon: 'wP' },
   { path: 'streak', label: 'Streak', flame: true },
   { path: 'mistakes', label: 'My Mistakes', icon: 'bQ' },
   { path: 'review', label: 'Game Review', logo: true },
@@ -41,6 +43,8 @@ const routes = {
   mistakes: () => import('./views/mistakes.js'),
   profile: () => import('./views/profile.js'),
   streak: () => import('./views/streak.js'),
+  progress: () => import('./views/progress.js'),
+  masters: () => import('./views/masters.js'),
   login: () => import('./views/login.js'),
   signup: () => import('./views/signup.js'),
   review: () => import('./views/review.js'),
@@ -122,19 +126,19 @@ const ICONS = {
 const icon = name => h('span', { class: 'mi', 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>` });
 const MENU = [
   { label: 'Settings', icon: 'sliders', pages: [['settings', 'Settings']] },
-  { label: 'Profile', icon: 'person', pages: [['profile', 'Profile'], ['streak', 'Streak']] },
+  { label: 'Profile', icon: 'person', pages: [['profile', 'Profile'], ['progress', 'Progress'], ['streak', 'Streak']] },
   { label: 'My games', icon: 'history', pages: [['games', 'My games'], ['review', 'Review'], ['mistakes', 'Mistakes']] },
   { label: 'Training', icon: 'target', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['spar', 'Sparring']] },
   { label: 'Puzzles', icon: 'puzzle', pages: [['puzzles', 'Puzzles']] },
   { label: 'Openings', icon: 'rook', pages: [['openings', 'Openings']] },
-  { label: 'Lessons', icon: 'book', pages: [['book', 'Lessons'], ['sources', 'Sources']] },
+  { label: 'Lessons', icon: 'book', pages: [['book', 'Lessons'], ['masters', 'Guess the move'], ['sources', 'Sources']] },
   { label: 'Home', icon: 'home', pages: [['', 'Home']] },
 ];
 const groupOf = p => MENU.find(g => g.pages.some(x => x[0] === p));
 /** Tabs between the pages of one menu entry; none while solving, playing or reading a chapter. */
 function sectionTabs(name, args) {
   const g = groupOf(name);
-  if (!g || g.pages.length < 2 || (args.length && args[0] !== 'all' && ['calc', 'spar', 'book', 'review'].includes(name)) || args[0] === 'train') return null;
+  if (!g || g.pages.length < 2 || (args.length && args[0] !== 'all' && ['calc', 'spar', 'book', 'review', 'masters'].includes(name)) || args[0] === 'train') return null;
   return h('nav', { class: 'sec-tabs', 'aria-label': g.label }, g.pages.map(([p, label]) =>
     h('a', { href: '#/' + p, class: p === name ? 'on' : '', ...(p === name ? { 'aria-current': 'page' } : {}) }, label)));
 }
@@ -199,5 +203,7 @@ import('./auth.js').then(async auth => {
 // progress arrived from another device: show it on the overview pages (never in the middle of an exercise)
 window.addEventListener('chessora-news', () => {
   const [page, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
-  if (['', 'mistakes', 'games', 'streak', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
+  if (['', 'mistakes', 'games', 'streak', 'progress', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
 });
+// a new account gets a tour of the site from the knight after its first log-in
+import('./tour/index.js').then(t => t.watchNewAccounts());

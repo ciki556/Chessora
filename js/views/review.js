@@ -6,11 +6,12 @@ import { Board } from '../board.js';
 import { getEngine } from '../engine.js';
 import { store, touchToday } from '../store.js';
 import { talkingKnight } from '../talker.js';
-import { linkedUser } from '../me.js';
-import { recentGames } from '../chesscom.js';
-import { play } from '../analyze.js';
+import { accounts, linkedGames, gamesOf, gid, sideOf } from '../accounts.js';
+import { gameById } from '../lichess.js';
+import { play, sans } from '../analyze.js';
+import { openingOf } from '../patterns.js';
 import { DEEP, DEEPTIME, DEEPMAX, unsure, deepen, DEPTH, MOVETIME, KINDS, KEY, BAD, VAL, readPgn, evaluate, derive, classify, terminal, packLines, evalText, whiteWin, openingBook } from '../review/core.js';
-import { comment, retryComment, summary, turningPoints, lesson } from '../review/coach.js';
+import { comment, retryComment, summary, turningPoints, lesson, kindOf } from '../review/coach.js';
 import { saved, savedGame, saveGame, openReview } from '../review/saved.js';
 import { MOTIFS } from './mistakes.js';
 import { canSpeak, voiceOn, openVoice } from '../voice.js';
@@ -26,14 +27,14 @@ const talker = o => talkingKnight({ badge, ...o });
 function start(main) {
   const wrap = h('div', { class: 'wrap rv-start' });
   main.append(wrap);
-  const user = linkedUser() || (store.get('user', '') || '').toLowerCase();
+  const linked = accounts(), myNames = [...linked.map(a => a.user), (store.get('user', '') || '').toLowerCase()].filter(Boolean);
   const knight = talker({ size: 120 });
   wrap.append(h('h1', null, 'Game Review'), h('div', { class: 'rv-hello' }, knight.el));
   knight.say({ text: 'Pick a game and I will go through it with you: every move gets a label, a reason, and a better idea when there was one.', face: 'happy' });
 
   const names = rec => { try { const c = new Chess(); c.loadPgn(rec.pgn); const x = c.getHeaders(); return `${x.White || 'White'} – ${x.Black || 'Black'}`; } catch { return 'Game'; } };
   const done = saved().filter(r => r.acc);
-  const list = h('div', { class: 'list' }, h('div', { class: 'it rv-wait' }, 'Reading your games from chess.com…'));
+  const list = h('div', { class: 'list' }, h('div', { class: 'it rv-wait' }, 'Reading your games…'));
   const text = h('textarea', { rows: 5, placeholder: 'Paste a PGN or a FEN', 'aria-label': 'PGN or FEN', spellcheck: 'false' });
   const side = h('select', { 'aria-label': 'Which side did you play?' }, [['', 'Find my name'], ['w', 'I was White'], ['b', 'I was Black'], ['-', 'Someone else’s game']].map(([v, l]) => h('option', { value: v }, l)));
   const err = h('div', { class: 'auth-err', role: 'alert' });
@@ -50,26 +51,26 @@ function start(main) {
     let g;
     try { g = readPgn(t); } catch { err.textContent = 'I could not read that game. Copy the whole PGN, starting from the first line.'; return; }
     if (!g.moves.length) { err.textContent = 'There are no moves in that PGN.'; return; }
-    const is = c => user && (g.headers[c] || '').toLowerCase() === user;
+    const is = c => myNames.includes((g.headers[c] || '').toLowerCase());
     openReview({ pgn: t, me: side.value === '-' ? null : side.value || (is('White') ? 'w' : is('Black') ? 'b' : null) });
   };
   wrap.append(h('div', { class: 'rv-cols' },
-    h('section', null, h('h2', null, user ? `Latest games of ${user}` : 'Your games'), list),
+    h('section', null, h('h2', null, linked.length ? 'Your latest games' : 'Your games'), list),
     h('section', null, h('h2', null, 'Any other game'), h('div', { class: 'card' }, text, h('div', { class: 'row', style: { marginTop: '10px' } }, side, h('button', { class: 'btn sm', onclick: open }, 'Review')), err),
       h('a', { class: 'card rv-blank', href: '#/review/board' }, h('b', null, 'Analysis board'), h('span', { class: 'small muted' }, 'Play any moves and I will comment on them.')),
       done.length ? [h('h2', null, 'Reviewed'), h('div', { class: 'list' }, done.map(r => h('a', { class: 'it', href: '#/review/' + r.id }, h('span', { class: 'rv-n' }, names(r)), h('span', { class: 'small muted' }, `${Math.round(r.acc.w)}% – ${Math.round(r.acc.b)}%`))))] : null)));
 
-  if (!user) { list.replaceChildren(h('div', { class: 'it rv-wait' }, h('span', null, h('a', { href: '#/profile' }, 'Link your chess.com account'), ' to see your games here, or paste one.'))); return () => knight.hush(); }
-  recentGames(user, { max: 15 }).then(games => {
+  if (!linked.length) { list.replaceChildren(h('div', { class: 'it rv-wait' }, h('span', null, h('a', { href: '#/profile' }, 'Link your chess.com or Lichess account'), ' to see your games here, or paste one.'))); return () => knight.hush(); }
+  linkedGames({ max: 15, limit: 60 }).then(games => {
     if (!games.length) { list.replaceChildren(h('div', { class: 'it rv-wait' }, 'No games found.')); return; }
     list.replaceChildren(...games.map(g => {
-      const white = g.white.username.toLowerCase() === user, my = white ? g.white : g.black, opp = white ? g.black : g.white;
+      const white = sideOf(g, g.acct.user) === 'w', my = white ? g.white : g.black, opp = white ? g.black : g.white;
       const res = my.result === 'win' ? ['g', 'Won'] : opp.result === 'win' ? ['r', 'Lost'] : ['o', 'Draw'], old = savedGame(g.url.split('/').pop());
       return h('button', { class: 'it', type: 'button', onclick: () => openReview({ pgn: g.pgn, url: g.url, me: white ? 'w' : 'b' }) },
         h('img', { src: `img/pieces/${white ? 'w' : 'b'}K.svg`, alt: white ? 'White' : 'Black', width: 22 }), h('span', { class: `pill ${res[0]}` }, res[1]),
-        h('span', { class: 'rv-n' }, `${opp.username} (${opp.rating})`), h('span', { class: 'small muted' }, old?.acc ? `${Math.round(old.acc[white ? 'w' : 'b'])}%` : `${g.time_class}, ${new Date(g.end_time * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`));
+        h('span', { class: 'rv-n' }, `${opp.username} (${opp.rating ?? '?'})`), h('span', { class: 'small muted' }, old?.acc ? `${Math.round(old.acc[white ? 'w' : 'b'])}%` : `${g.time_class}, ${new Date(g.end_time * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`));
     }));
-  }).catch(e => list.replaceChildren(h('div', { class: 'it rv-wait' }, /chess\.com/.test(e.message) ? e.message : 'Could not reach chess.com. You can still paste a game.')));
+  }).catch(e => list.replaceChildren(h('div', { class: 'it rv-wait' }, /chess\.com|Lichess/.test(e.message) ? e.message : 'Could not reach the chess sites. You can still paste a game.')));
   return () => knight.hush();
 }
 
@@ -94,11 +95,12 @@ const moveNo = m => m.before.split(' ')[5] + (m.color === 'w' ? '.' : '…');
 
 /* ------------------------------------------------------------------ the review itself */
 async function findGame(id) {
-  const user = linkedUser();
-  if (!user || !/^\d+$/.test(id)) return null;
-  let seen = 0;
-  const [g] = await recentGames(user, { max: 1, want: x => x.url.endsWith('/' + id), stop: () => ++seen > 300 });
-  return g ? { id, pgn: g.pgn, url: g.url, me: g.white.username.toLowerCase() === user ? 'w' : 'b', result: null, evs: null, acc: null, at: Date.now() } : null;
+  const list = accounts(), cc = list.find(a => a.site === 'chesscom');
+  let g = null, seen = 0;
+  if (/^\d+$/.test(id)) { if (cc) [g] = await gamesOf(cc, { max: 1, want: x => gid(x) === id, stop: () => ++seen > 300 }); }
+  else if (/^[A-Za-z0-9]{8}$/.test(id)) g = await gameById(id);
+  const mine = g && list.find(a => [g.white, g.black].some(p => p.username.toLowerCase() === a.user));
+  return g ? { id, pgn: g.pgn, url: g.url, me: mine ? sideOf(g, mine.user) : null, result: null, evs: null, acc: null, at: Date.now() } : null;
 }
 
 async function game(main, id, fen) {
@@ -311,6 +313,32 @@ async function game(main, id, fen) {
     knight.actions.replaceChildren(h('button', { type: 'button', class: 'btn', onclick: () => { touchToday('review'); if (rec.url) store.update('reviewed', x => ({ ...(x || {}), [rec.url]: 1 }), {}); go(0); } }, 'Start review'),
       motif ? h('a', { class: 'btn sec', href: '#/book/' + motif[2], title: `Most of what you lost here: ${motif[0].toLowerCase()}` }, `Read: ${motif[3]}`) : '');
   }
+  /** The reader's serious mistakes in this game as puzzles, in the shape the finder makes (js/analyze.js). */
+  function myPuzzles() {
+    const my = me === 'w' ? 'White' : 'Black', opp = me === 'w' ? 'Black' : 'White', day = (H.UTCDate || H.Date || '').replace(/\./g, '-');
+    return r.plies.filter(p => p.m.color === me && BAD.includes(p.kind) && p.b.pv[0] && p.b.pv[0] !== p.uci).map(p => ({
+      id: `${rec.id}:${G.moves.slice(0, p.i).filter(m => m.color === me).length}`, fen: p.m.before, moveNo: Number(p.m.before.split(' ')[5]),
+      best: sans(p.m.before, p.b.pv, 1), bestUci: p.b.pv[0], played: p.m.san, playedUci: p.uci, line: sans(p.m.before, p.b.pv, 6), punish: sans(p.m.after, p.a.pv, 4),
+      winBefore: +p.wb.toFixed(1), winAfter: +p.wa.toFixed(1), spent: p.time ? +p.time.spent.toFixed(1) : null, motif: kindOf(p) || 'positional', opening: openingOf(G.moves.slice(0, 10).map(m => m.san)),
+      t: Math.floor(Date.now() / 1000),
+      game: { url: rec.url, opp: H[opp] || 'your opponent', oppRating: Number(H[opp + 'Elo']) || null, color: me, date: /^\d{4}-\d\d-\d\d$/.test(day) ? day : new Date(rec.at).toLocaleDateString('sv'), tc: null,
+        res: result === '1/2-1/2' ? 'D' : result === '*' ? null : (result === '1-0') === (my === 'White') ? 'W' : 'L' },
+    }));
+  }
+  function trainThese() {
+    const list = myPuzzles(), box = h('div', { class: 'row', style: { marginTop: '10px' } });
+    if (!list.length) return h('a', { href: '#/mistakes' }, 'Train on your own mistakes');
+    const go = '#/mistakes/train/game/' + rec.id;
+    const has = () => { const ids = new Set(store.get('my.saved', []).map(p => p.id)); return list.every(p => ids.has(p.id)); };
+    const draw = () => box.replaceChildren(...(has() ? [h('a', { class: 'btn sm', href: go }, 'Train them now'), h('span', { class: 'small muted' }, 'Saved in My Mistakes.')]
+      : [h('button', { type: 'button', class: 'btn sm', onclick: () => {
+        const ids = new Set(list.map(p => p.id));
+        store.update('my.saved', a => [...(a || []).filter(p => !ids.has(p.id)), ...list].slice(-300), []);
+        touchToday('review'); draw(); box.querySelector('a').focus();
+      } }, list.length === 1 ? 'Save this mistake as a puzzle' : `Save these ${list.length} mistakes as puzzles`)]));
+    draw();
+    return box;
+  }
   function drawBody() {
     body.replaceChildren(); cells = []; gr = null;
     nav.hidden = mode === 'load';
@@ -326,7 +354,7 @@ async function game(main, id, fen) {
       if (L && MOTIFS[L.motif]) body.append(h('section', { class: 'rv-card' }, h('h3', null, 'Work on this'),
         h('p', null, h('b', null, MOTIFS[L.motif][0]), `${L.of === 1 ? ', in your one serious mistake' : `, in ${L.n} of your ${L.of} serious mistakes`}. ${MOTIFS[L.motif][1]}`),
         L.fast ? h('p', null, `${L.of === 1 ? 'You played it' : `You played ${L.fast} of the ${L.of}`} in ${L.fastSecs} seconds or less with plenty of time left. Slow down when something can be taken.`) : null,
-        h('a', { href: '#/mistakes' }, 'Train on your own mistakes')));
+        trainThese()));
       body.append(h('table', { class: 'rv-table' }, h('thead', null, h('tr', null, h('td'), cols.map(c => h('th', { scope: 'col' }, h('span', { class: 'rv-n' }, nm(c)))))),
         h('tbody', null, row('Accuracy', c => h('span', { class: 'rv-acc' }, pct(r[c].acc)), 'big'),
           Object.keys(KINDS).filter(k => k !== 'forced').map(k => row([badge(k), KINDS[k].name], c => r[c].count[k] || 0, (r.w.count[k] || r.b.count[k]) ? '' : 'none')),

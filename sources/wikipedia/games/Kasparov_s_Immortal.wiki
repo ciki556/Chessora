@@ -1,0 +1,152 @@
+<!-- Kasparov's Immortal | revision 1380728072 | 2026-10-17T13:52:25Z -->
+{{Short description|Chess game played by Garry Kasparov}}
+[[File:Kasparov's Immortal.gif|thumb|Game animation]]
+
+'''Kasparov's immortal''' is a [[chess]] game played by [[Garry Kasparov]] as White against [[Veselin Topalov]] as Black at the [[Hoogovens Wijk aan Zee Chess Tournament 1999]] chess tournament.<ref>{{cite web|url=https://en.chessbase.com/post/svitlana-s-smart-moves-episode-19|title=Svitlana's Smart Moves - Kasparov's immortal|last1=Kaehler|first1=Arne|date=10 November 2021 |publisher=[[ChessBase]]|access-date=27 August 2022|quote=... one of the greatest chess games ever played is the one between Garry Kasparov and Veselin Topalov from 1999 in Wijk aan Zee.}}</ref>  This is one of Kasparov's most famous games; it is considered a masterpiece and [[Chess.com]] has listed it as the No. 1 chess game ever played.<ref>{{cite web|url=https://en.chessbase.com/post/throwback-thursday-kasparov-wijjk-1999|title=Throwback Thursday: Kasparov's immortal|last1=Alberto Colodro|first1=Carlos|date=11 March 2021 |publisher=[[ChessBase]]|quote=Garry Kasparov defeated Veselin Topalov in what is now known as his 'immortal game'}}</ref><ref>{{cite web|url=https://www.chess.com/article/view/the-best-chess-games-of-all-time|publisher=[[Chess.com]]|title=The Best Chess Games Of All Time|date=18 August 2018 |access-date=27 August 2022|quote=Kasparov has a long list of brilliancies to his credit, but this game is his virtually undisputed masterpiece.}}</ref>
+
+==The game==
+{{algebraic notation|pos=secleft}}
+[[White and Black in chess|White]]: Kasparov {{pad|2}} Black: Topalov {{pad|2}} [[Chess opening|Opening]]: [[Pirc Defense]] (''[[Encyclopaedia of Chess Openings|ECO]]'' B07)
+
+;1. e4 d6
+
+:An unusual response by Topalov to Kasparov's 1. e4, resulting in a position Kasparov had never seen before in classical play.<ref name=Kasparov2014>{{cite book|last1=Kasparov|first1=Garry|author-link=Garry Kasparov|title=Garry Kasparov on Garry Kasparov: Part III|publisher=[[Everyman Chess]] (Gloucester Publishers Limited)|year=2014}}</ref>
+
+;2. d4 Nf6 3. Nc3 g6
+
+:This setup has similarities to the [[King's Indian Defence]], but White's c-pawn remains on the second rank.<ref name=Mammoth2021>{{cite book|title=The Mammoth Book of the World's Greatest Chess Games, 2021 edition|last1=So|first1=Wesley|author-link1=Wesley So|last2=Adams|first2=Michael|author-link2=Michael Adams (chess player)|last3=Burgess|first3=Graham|author-link3=Graham Burgess|last4=Nunn|first4=John|author-link4=John Nunn|last5=Emms|first5=John|author-link5=John Emms (chess player)|publisher=[[Robinson Publishing]]}}</ref>
+
+;4. Be3 Bg7 5. Qd2 c6!?
+
+:Topalov plays flexibly, waiting to see how Kasparov will continue.<ref name=Copeland2020>{{cite web|url=https://www.chess.com/blog/SamCopeland/the-greatest-chess-game-of-all-time-explained-kasparov-vs-topalov-1999|publisher=Sam Copeland|title=The Greatest Chess Game Of All Time Explained - Kasparov vs. Topalov, 1999|date=19 February 2020 |access-date=15 June 2023}}</ref>
+
+{{Chess diagram small|align=floatright|fen=r1bqk2r/p2npp1p/2pp1npQ/1p6/3PP3/2N2P2/PPP1N1PP/R3KB1R|footer=Position after 9. Qxh6}}
+
+;6. f3 b5 7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6
+
+:This queen capture hinders Black's castling.<ref name=Kasparov2014 />
+
+;9...Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1!
+
+:White's king moves to the safer b1 square and allows the white knight to access the c1 square.<ref name=Copeland2020 />
+
+;12...a6 13. Nc1 O-O-O 14. Nb3 exd4!<ref name=Mammoth2021 />
+
+:This opens Black's position.<ref name=Mammoth2021 />
+
+;15. Rxd4 c5 16. Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3?!
+
+:The bishop has no targets on h3 and this move allows black to break at the center. It would have been better to recentralize with Qf4.<ref name=Copeland2020 />
+
+;19...d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5!<ref name=Kasparov2014 />
+
+:If Black plays 22…Nfxd5?, White responds with 23. exd5 Qd6 24. Qxf7+ which leads to White being up a piece, e.g. 24…Kb8 25. Re6 Qc7 26. Re7 Nd7 27. Nc6 Bxc6 28. dxc6 Qxc6 29. Bxd7.<ref name=NYT1999>{{cite news|url=https://www.nytimes.com/1999/02/28/nyregion/chess-kasparov-shows-his-critics-he-can-still-work-miracles.html|archive-url=https://archive.today/20220309073340/https://www.nytimes.com/1999/02/28/nyregion/chess-kasparov-shows-his-critics-he-can-still-work-miracles.html|archive-date=2022-03-09|url-status=live|title=CHESS; Kasparov Shows His Critics He Can Still Work Miracles|last=Byrne|first=Robert|author-link=Robert Byrne (chess player)|work=[[The New York Times]]|date=28 February 1999 }}</ref><!-- As per [[WP:CHESSENGINE]] I can not provide the computer analysis in the article text, but with Stockfish 14 NNUE, 22 ply per move: 24…Nd7 25. Nc6+ Nxc6 26. dxc6 Qxc6 27. Re7 Rhf8 28. Qg7 Rg8 29. Rgf8 Rg8 30. Rxd7+ Kb6 31. Qe7 and Black is still down a piece, so Byrne’s 1999 commentary that Nfxd5 loses a piece for Black is correct. -->
+
+{{Chess diagram small|align=floatright|fen=b2r3r/k4p1p/p2q1np1/NppP4/3R1Q2/P4PPB/1PP4P/1K2R3 b - - 0 24|footer=The position after 24.Rxd4}}
+
+;22...Nbxd5 23. exd5 Qd6 24. Rxd4!!<ref name=Seirawan2003>{{cite magazine|last=Seirawan|first=Yasser|author-link=Yasser Seirawan|title=Yasser Annotates: Kasparov-Topalov Wijk aan Zee 1999 Hoogovens Tournament Round 4|magazine=Inside Chess|publication-date=September 2003|url=http://www.chesscafe.com/yaz/yaz.htm|url-status=dead|archive-url=https://web.archive.org/web/20040330000110/http://www.chesscafe.com/text/yaz25.pdf|archive-date=2004-03-30}}</ref>
+
+:Now the fireworks start.<ref name=Mammoth2021 />
+
+;24...cxd4
+
+:While Black would have been better off declining the rook sacrifice with Kb6!, the game would have been largely forgotten.<ref name=Kasparov2014 /><ref name=Seirawan2003 /><ref name=Mammoth2021 />
+
+:Topalov has said that he took the rook because he found the sacrifice "very interesting",<ref name=Kasparov2014 /> but years later felt accepting the sacrifice was "suicide".<ref name=Rookies>{{cite book|first1=Erwin|last1=l'Ami|first2=Peter|last2=Doggers|title=Kings, Queens and Rookies: The Tata Steel Chess Tournament - A Celebration of 85 Years|page=47|publisher=New in Chess}}</ref>
+
+:Black can not reply with Nxd5 because White could have then played Qxf7+.<ref name=Soltis>{{cite book|title=The 100 Best Chess Games of the 20th Century, Ranked|last=Soltis|first=Andrew|author-link=Andrew Soltis|publisher=McFarland & Company}}</ref>
+
+;25. Re7+!! Kb6
+
+{{Chess diagram small|align=floatright|fen=b2r3r/k3qp1p/p4np1/Np1P4/3p1Q2/P4PPB/1PP4P/1K6 w - - 0 26|footer=Analysis of 25…Qxe7? White to move and deliver mate}}
+
+:If Black played 25…Qxe7?, White plays 26. Qxd4+ to start one of the three forced mating sequences:
+:* 26…Kb8 27. Qb6+ Bb7 28. Nc6+ Ka8 29. Qa7#<ref name=Seirawan2003 />
+:* 26…Kb8 27. Qb6+ Qb7 28. Nc6#
+:* 26…Qc5 27. Qxc5+ Kb8 28. Qb6+ Bb7 29. Qxb7#
+
+;26. Qxd4+!
+
+:This sacrifices a knight to continue the attack.
+
+{{Chess diagram small|align=floatright|fen=b2r3r/4Rp1p/p2q1np1/1p1P4/kP1Q4/P4PPB/2P4P/1K6 w - - 1 28|footer=Position after 27… Ka4}}
+
+;26...Kxa5 27. b4+ Ka4 28. Qc3?!<ref name=Kavalek />
+
+:[[Lubomir Kavalek]], writing for [[The Washington Post]], was the first one to observe that Ra7!! is a better attack for White in this position.<ref name=Kavalek>{{cite news|url=https://www.washingtonpost.com/archive/lifestyle/1999/02/01/chess/9a4ea293-9ba2-4b2c-9646-a8765543fde6/|title=Chess by Lubomir Kavalek|date=1999-02-01|newspaper=[[The Washington Post]]}}</ref><ref name=Kasparov2014 />
+
+;28...Qxd5
+
+:28...Bxd5?? is refuted with 29. Kb2 followed by Qb3+ and cxb3#.<ref name=Kasparov2014 /><ref name=Mammoth2021 />
+
+;29. Ra7 Bb7 30. Rxb7 Qc4!<ref name=Kasparov2014 />
+
+:This move forces the white queen to move away temporarily.
+
+:After the game, Topalov analyzed the position with his second [[Silvio Danailov]] for hours and told the press at the tournament that Black had drawing chances after 30…Rhe8 31. Rb6 Ra8 32. Be6.<ref name=Pearl>{{cite web|url=http://users.skynet.be/fidelity/nieuw.html|archive-url=https://web.archive.org/web/20050205132215/http://users.skynet.be/fidelity/nieuw.html|archive-date=2005-02-05|url-status=dead|title=The Pearl of Wijk aan Zee}}</ref> However, Black is in trouble if White instead plays 32. Bf1!!.<ref name=Kasparov2014 />
+
+:If Black played 30…Qxb7??, 31. Qb3# follows.
+
+;31. Qxf6 Kxa3?!<ref name=Mammoth2021 />
+
+:Black takes the pawn to prevent checkmate from 32. Qxa6#.
+
+:However, Black had much better drawing chances with 31…Rd1+! During the game, Kasparov visualizing this line saw White having a stronger endgame after 32. Kb2 Ra8 33. Qb6 Qd4+ 34. Qxd4 Rxd4 35. Rxf7 a5 36. Be6 axb4 37. Bb3+ Ka5 38. axb4+ Kb6 39. Rxh7 but realized, after the game was over, that Black could have fought for a draw with 39…Rf8.<ref name=Kasparov2014 />  Computer analysis shows no clear win for White after 39…Rf8, but also shows White had better fighting chances after 35. Bd7 Rd6 36. g4 in a line very hard for humans to visualize.<ref name=Mammoth2021 />
+
+{{Chess diagram small|align=floatright|fen=3r3r/1R3p1p/6p1/1p6/2q5/5PPB/1Q5P/1K1k4 w - - 4 36|footer=Position after 35…Kd1 White to move and win}}
+
+;32. Qxa6+ Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1
+
+:White gives checks to invite Black's king into White's back rank.
+
+;36. Bf1!! Rd2<ref name=Seirawan2003 />
+
+:If Black plays 36… Qxf1??, White can force mate: 37. Qc2+ Ke1 38. Re7+ Qe2 39. Qxe2#.<ref name=Seirawan2003 />
+
+:If 36…Qd5??, 37. Qc1# follows.<ref name=Seirawan2003 /><!-- If 36… Qc6 or Qc6, 37. Qe2# But I can’t find a reliable source describing how to refute this attempt to save Black’s queen -->
+
+;37. Rd7!!
+
+:Pinning Black's rook so that White can capture Black's queen without losing his own, and threatening Qxd2#.
+
+:If White plays 37. Qxh8??, 37…Qa2# follows.
+
+:If White plays 37. Bxc4?, then Black plays 37…Rxb2+! 38. Kxb2 bxc4 39. Kc3, and the rook endgame is a draw.<ref name=Copeland2020 />
+
+;37...Rxd7 38. Bxc4 bxc4
+
+:If Black attempted to save his h8 rook, White would have won with 39. Qc1#.<ref name=Seirawan2003 />
+
+{{Chess diagram small|align=floatright|fen=7Q/3r1p1p/6p1/8/2p5/5PP1/7P/1K1k4 b - - 0 39|footer=Position after 39. Qxh8}}
+
+;39. Qxh8
+
+:White now has a queen for a rook and pawn, and should be easily winning.
+{{clear right}}
+
+{{Chess diagram small|align=floatright|fen=8/Q6p/6p1/5p2/5P2/2p3P1/3r3P/2K1k3 b - - 3 44|footer=The final position}}
+
+;39...Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7 1-0
+
+:Topalov resigned.
+
+:As the game ended, Kasparov remembers the audience in the hall applauding.<ref name=Kasparov2014 />
+{{clear right}}
+
+==References==
+{{reflist}}
+
+==External links==
+* [https://lichess.org/9gFZXLl5 Lichess analysis board of game]
+* [https://www.chessgames.com/perl/chessgame?gid=1011478 Chessgames.com discussion of game]
+* [https://gameknot.com/annotation.pl/tournament-in-wijk-aan-zee-annotated-by-g-kasparov?gm=216 This game, allegedly annotated by Kasparov]
+* [http://www.ajschess.com/lifemasteraj/kasp-topa1.html NM A.J. Goldsby's analysis of this game]
+* [https://www.youtube.com/watch?v=I8ZO65Cpcbs NM Sam Copeland's video analysis and praise of this game]
+* [https://youtube.com/watch?v=xuJvmKsDbMM IM Levy Rozman's video analysis and praise of this game]
+* [https://www.youtube.com/watch?v=kwXTGzVp34k GM Hikaru Nakamura's video analysis and praise of this game]
+
+{{Chess|state=collapsed}}
+
+[[Category:Chess games]]
+[[Category:1999 in chess]]
+[[Category:Garry Kasparov]]
