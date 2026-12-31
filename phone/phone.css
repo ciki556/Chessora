@@ -79,6 +79,8 @@ body { background: #0f0905; overflow: hidden; }
 
 /* the knight on the button */
 .a-seat { position: relative; } .a-knight { position: absolute; z-index: 1; left: 50%; bottom: calc(100% - 7px); margin-left: -39px; pointer-events: none; } .a-knight > div { transform-origin: 50% 100%; } .a-knight .mascot { --rim: #a8440f; }
+.talks .a-knight { left: 68%; }
+#phone .a-says { position: absolute; z-index: 1; right: calc(32% + 48px); bottom: calc(100% + 30px); padding: 9px 15px; border-radius: 16px 16px 4px 16px; background: var(--cream); color: #2b1607; font-size: 1.12rem; line-height: 1.25; font-weight: 750; white-space: nowrap; transform-origin: 100% 100%; }
 :is(.s-signup, .s-login) .p-body { padding-bottom: 84px; }
 
 /* where it starts */

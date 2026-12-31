@@ -136,8 +136,8 @@ const SCREENS = {
   },
 
   signup() {
-    return account({ head: a.name ? `Make it yours, ${a.name}.` : 'Make it yours.', lead: ['Your training, your mistakes and your streak, on every device. ', h('strong', { class: 'p-free' }, 'Free, no card needed.')], fields: ['email', 'new'], go: 'Create my free account',
-      done: () => go('mail'), alt: ['I already have an account', () => go('login')], knight: true });
+    return account({ head: a.name ? `Make it yours, ${a.name}.` : 'Make it yours.', lead: ['Your training, your mistakes and your streak, on every device. ', h('strong', { class: 'p-free' }, 'No card needed.')], fields: ['email', 'new'], go: 'Create my free account',
+      done: () => go('mail'), alt: ['I already have an account', () => go('login')], knight: { says: 'It’s 100% free!' } });
   },
   login() {
     return account({ head: 'Welcome back.', lead: 'Your streak has been waiting for you.', fields: ['email', 'password'], go: 'Log in', done: () => go('ready'), extra: ['Forgot your password?', () => go('forgot')], alt: ['I am new here', () => go('welcome')], knight: true });
@@ -159,12 +159,12 @@ const SCREENS = {
   },
 };
 
-/** The knight jumps in from the side and lands on the button, which gives way under him. */
-function jumpOnto(button) {
-  const k = mascot({ size: 78, face: 'wow' }), hop = h('div', null, k.el), el = h('div', { class: 'a-knight', 'aria-hidden': 'true' }, hop), box = h('div', { class: 'a-seat' }, el, button), my = run;
+/** The knight jumps in from the side and lands on the button, which gives way under him. says: what he says once he is there. */
+function jumpOnto(button, says) {
+  const k = mascot({ size: 78, face: 'wow' }), hop = h('div', null, k.el), el = h('div', { class: 'a-knight', 'aria-hidden': 'true' }, hop), bubble = says ? h('p', { class: 'a-says' }, says) : null, box = h('div', { class: 'a-seat' + (says ? ' talks' : '') }, bubble, el, button), my = run;
   (async () => {
     if (calm) { k.face('happy'); return; }
-    el.style.visibility = 'hidden'; await new Promise(ok => setTimeout(ok, 420)); if (my !== run) return;
+    el.style.visibility = 'hidden'; if (bubble) bubble.style.opacity = 0; await new Promise(ok => setTimeout(ok, 420)); if (my !== run) return;
     el.style.visibility = ''; fx.play('hop');
     fx.anim(el, [{ transform: 'translateX(260px)' }, { transform: 'none' }], { duration: 640, easing: 'linear' });
     await fx.anim(hop, [{ transform: 'translateY(-60px) rotate(22deg)', easing: 'cubic-bezier(.2, .6, .5, 1)' }, { transform: 'translateY(-215px) rotate(6deg)', offset: .46, easing: 'cubic-bezier(.5, 0, .9, .5)' }, { transform: 'rotate(-5deg)' }], { duration: 640 });
@@ -172,13 +172,16 @@ function jumpOnto(button) {
     fx.play('arrive'); fx.buzz(20); burst(el, 26, 160); k.face('happy');
     fx.anim(box, [{ transform: 'none' }, { transform: 'translateY(7px)', offset: .25 }, { transform: 'translateY(-3px)', offset: .6 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
     fx.anim(hop, [{ transform: 'scale(1.22, .72)' }, { transform: 'translateY(-26px) scale(.95, 1.06)', offset: .4 }, { transform: 'scale(1.08, .9)', offset: .75 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+    if (!bubble) return;
+    await wait(420, my); bubble.style.opacity = ''; k.talk(1100); fx.play('step');
+    fx.anim(bubble, [{ transform: 'scale(0)' }, { transform: 'none' }], { duration: 340, easing: fx.SPRING });
   })();
   return { box, knight: k };
 }
 
 /** Email and password screens. The fields are checked, never sent. */
 function account({ head, lead, fields, go: goText, done, extra, alt, knight }) {
-  const submit = h('button', { type: 'submit', form: 'f', class: 'p-btn' }, goText), on = knight ? jumpOnto(submit) : null;
+  const submit = h('button', { type: 'submit', form: 'f', class: 'p-btn' }, goText), on = knight ? jumpOnto(submit, knight.says) : null;
   const err = h('p', { class: 'p-err', role: 'alert' }), inputs = {};
   const row = {
     email: () => h('label', { for: 'email' }, 'Email', inputs.email = h('input', { id: 'email', type: 'email', autocomplete: 'email', inputmode: 'email', autocapitalize: 'none', enterkeyhint: 'next', value: a.email || '' })),
