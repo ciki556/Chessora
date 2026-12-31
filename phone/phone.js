@@ -56,9 +56,9 @@ const SCREENS = {
       h('div', { class: 'w-scene', 'aria-hidden': 'true' }, h('div', { class: 'w-light' }), h('div', { class: 'w-floor' }, h('i')), h('img', { class: 'w-knight', src: 'website/assets/knight.webp', alt: '' })),
       h('div', { class: 'w-brand' }, h('img', { src: 'img/logo.png', alt: '' }), 'Chessora'),
       h('div', { class: 'w-body' }, title('Stop giving your pieces away.'),
-        h('p', null, 'Answer seven quick questions and get a training week made for your level, your games and your time.')),
+        h('p', null, 'Answer seven quick questions and get a training week made for you. ', h('strong', { class: 'p-free' }, 'It’s free.'))),
       h('div', { class: 'w-belt' }, h('ul', null, belt.map(c => card(c)), calm ? null : belt.map(c => card(c, 'true')))),
-      thumb(btn('Make my plan', next), link('I already have an account', () => go('login')))];
+      thumb(btn('Let’s get started', next), link('I already have an account', () => go('login')))];
   },
 
   building() {
@@ -72,7 +72,7 @@ const SCREENS = {
     const rows = steps.map(([t, x]) => h('li', null, h('i'), h('div', null, h('b', null, t), h('span', null, x))));
     const k = mascot({ size: 44, face: 'think' });
     const list = h('ol', { class: 'b-steps' }, rows, h('div', { class: 'b-knight' }, k.el));
-    const head = title(forName('Making your plan', '.'));
+    const head = title(forName('Getting your week ready', '.'));
     (async () => {
       const my = run; await wait(500);
       for (const [i, r] of rows.entries()) {
@@ -99,7 +99,7 @@ const SCREENS = {
     pick(first);
     const n = p.week.filter(Boolean).length;
     return [top(), h('div', { class: 'p-body' }, title(a.name ? `${a.name}, this is your week.` : 'This is your week.'),
-      h('p', { class: 'p-lead' }, `${n === 7 ? 'A short session every day' : n + ' short sessions'}. ${WHY[a.goal || 'blunders']}`),
+      h('p', { class: 'p-lead' }, `${n === 7 ? 'A short session every day' : n + ' short sessions'}. ${WHY[a.goal || 'blunders']} `, h('strong', { class: 'p-free' }, 'All of it is free.')),
       h('div', { class: 'k-week', role: 'tablist', 'aria-label': 'Days' }, tabs), shown),
     thumb(btn('Looks good', next))];
   },
@@ -118,14 +118,14 @@ const SCREENS = {
       if (s.badge) { const [x, y] = b.xy(s.badge); b.root.append(h('span', { class: 'i-badge', style: { left: (x + 1) * 12.5 + '%', top: y * 12.5 + '%' } }, '??')); }
       return h('section', null, box, h('h2', null, s.t), h('p', null, s.x));
     });
-    const mark = i => { at = i; dots.forEach((d, k) => d.classList.toggle('on', k === i)); main.textContent = i === slides.length - 1 ? 'Save my plan' : 'Next'; };
+    const mark = i => { at = i; dots.forEach((d, k) => d.classList.toggle('on', k === i)); main.textContent = i === slides.length - 1 ? 'Save my week' : 'Next'; };
     const rail = h('div', { class: 'i-rail', tabindex: '0', 'aria-label': 'What the app does', onscroll: () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (i !== at) mark(i); } }, cards);
     mark(0);
     return [top(), h('div', { class: 'p-body i-body' }, h('h1', { class: 'p-sr', tabindex: '-1' }, 'What is inside'), rail, h('div', { class: 'i-dots', 'aria-hidden': 'true' }, dots)), thumb(main)];
   },
 
   signup() {
-    return account({ head: a.name ? `Save your plan, ${a.name}.` : 'Save your plan.', lead: 'Your week, your mistakes and your streak, on every device.', fields: ['email', 'new'], go: 'Create my account',
+    return account({ head: a.name ? `Save your week, ${a.name}.` : 'Save your week.', lead: ['Your week, your mistakes and your streak, on every device. ', h('strong', { class: 'p-free' }, 'Free, no card needed.')], fields: ['email', 'new'], go: 'Create my free account',
       done: () => go('mail'), alt: ['I already have an account', () => go('login')] });
   },
   login() {

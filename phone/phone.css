@@ -47,6 +47,8 @@ body { background: #0f0905; overflow: hidden; }
 
 #phone .s-mail .p-says { margin-top: 26px; }
 
+.p-free { color: #ff9a63; font-weight: 750; white-space: nowrap; }
+
 /* welcome */
 .s-welcome { justify-content: flex-end; }
 .w-scene { position: absolute; inset: 0 0 auto; height: 58%; overflow: hidden; -webkit-mask: linear-gradient(#000 58%, transparent 96%); mask: linear-gradient(#000 58%, transparent 96%); }
