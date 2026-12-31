@@ -15,6 +15,11 @@ const glow = (id, c, a = 1) => `<radialGradient id="${id}"><stop offset="0" stop
 const img = (p, x, y, s, more = '') => `<image href="${pieceImg(p[0], p[1])}" x="${x}" y="${y}" width="${s}" height="${s}" ${more}/>`;
 const starry = (n, seed, y1, box = [0, W]) => { const r = dice(seed); let s = ''; for (let i = 0; i < n; i++) s += `<circle cx="${f1(box[0] + r() * (box[1] - box[0]))}" cy="${f1(6 + r() * y1)}" r="${f1(.5 + r() * .8)}" fill="#fff" opacity="${f1(.25 + r() * .45)}"/>`; return s; };
 
+/** Clouds that drift to the right for ever: [x, y, size] each, drawn twice, one canvas apart. secs: time for one round. */
+const clouds = (list, fill, opacity, secs) => {
+  const one = list.map(([x, y, k]) => `<path transform="translate(${x} ${y}) scale(${k})" d="M-46 12C-56 12 -58 -1 -46 -2C-46 -14 -28 -18 -21 -9C-15 -25 11 -25 15 -9C23 -16 38 -11 37 0C50 -1 52 12 41 12Z"/>`).join('');
+  return `<g class="sc-drift" style="--t:${secs}s" fill="${fill}" opacity="${opacity}">${one}<g transform="translate(${-W} 0)">${one}</g></g>`;
+};
 /** The panel: picture, title, one line below it, and anything that stands in the picture. */
 function scene(cls, art, title, sub, ...on) {
   return h('header', { class: 'scene ' + cls },
@@ -26,7 +31,7 @@ function knightAt(x, y, opts) {
   const m = stander(opts);
   m.el.classList.add('scene-kn');
   Object.assign(m.el.style, { right: `${W - x - opts.size / 2}px`, bottom: `${H - y}px` });
-  return m.el;
+  return m;
 }
 
 // ---------------------------------------------------------------- endgames: the last pieces on the board at sunset
@@ -38,15 +43,21 @@ export function endgameScene(sub) {
     const [a, b] = [rows[r], rows[r + 1]], X = (i, y) => f1(vx + i * 96 * k(y));
     floor += `<path d="M${X(c, a)} ${a}H${X(c + 1, a)}L${X(c + 1, b)} ${b}H${X(c, b)}Z"/>`;
   }
+  // a piece in the middle of tile c (0 is right of the centre line) of row r, with its shadow; .895 and .57: where its foot is in the image
+  const put = (p, size, c, r) => {
+    const y = rows[r] + .72 * (rows[r + 1] - rows[r]), x = vx + (c + .5) * 96 * k(y);
+    return shade(x, y - size * .03, size * .22, size * .3) + img(p, f1(x - size / 2), f1(y - size * .895), size);
+  };
+  const twigs = [0, 36, 72, 108, 144].map(a => `<ellipse rx="13" ry="${5 + a / 24}" transform="rotate(${a})"/>`).join('') + '<path d="M-9 -8Q2 -3 8 9M-11 5Q0 -9 11 -4M-3 12Q-5 0 5 -12"/>';
+  const weed = `<g class="eg-weed"><g class="eg-hop"><g class="eg-roll" fill="none" stroke="#e2ac68" stroke-width="1.600"><circle r="13" fill="#5a2d16" fill-opacity=".75" stroke="none"/>${twigs}</g></g><ellipse cy="15" rx="12" ry="2.500" fill="#1b0d18" opacity=".4"/></g>`;
   const shade = (x, y, w, l) => `<path d="M${x - w} ${y}L${x + w} ${y}L${x + w + (x - vx) * .5 + 5} ${y + l}L${x - w + (x - vx) * .5 - 5} ${y + l}Z" fill="#1b0d18" opacity=".45"/>`;
-  return scene('sc-eg', `<defs>${grad('eg-sky', [[0, '#251735'], [.45, '#6d2c48'], [.8, '#d8643a'], [1, '#f7b25a']])}${glow('eg-glow', '#ffd98a', .9)}${grad('eg-fl', [[0, '#e08a4c'], [1, '#6b3029']])}${grad('eg-dk', [[0, '#8a3c36'], [1, '#2c1524']])}</defs>
+  return scene('sc-eg', `<defs>${grad('eg-sky', [[0, '#251735'], [.45, '#6d2c48'], [.8, '#d8643a'], [1, '#f7b25a']])}${glow('eg-glow', '#ffd98a', .9)}${grad('eg-fl', [[0, '#e89a58'], [1, '#a85a3c']])}${grad('eg-dk', [[0, '#7a3233'], [1, '#2c1524']])}</defs>
     <rect width="${W}" height="${hz}" fill="url(#eg-sky)"/>${starry(46, 11, 60)}
     <circle cx="${vx}" cy="${hz}" r="150" fill="url(#eg-glow)"/><circle cx="${vx}" cy="${hz - 6}" r="43" fill="#ffe2a0"/>
-    <g fill="#f4a869" opacity=".5"><rect x="905" y="104" width="86" height="5" rx="2.5"/><rect x="940" y="114" width="60" height="4" rx="2"/><rect x="1090" y="96" width="96" height="5" rx="2.500"/><rect x="560" y="92" width="150" height="5" rx="2.500"/><rect x="220" y="110" width="110" height="5" rx="2.500"/></g>
+    ${clouds([[930, 104, .8], [1140, 88, 1], [640, 96, 1.2], [380, 80, .9], [130, 100, 1.1]], '#f7ae72', .5, 110)}
     <path d="M0 ${hz}V128Q90 112 190 126T390 120T600 130T790 122T930 134T${vx - 40} ${hz}ZM${vx + 40} ${hz}Q1110 128 1160 130T${W} 124V${hz}Z" fill="#5a2540"/>
     <rect y="${hz}" width="${W}" height="${H - hz}" fill="url(#eg-fl)"/><g fill="url(#eg-dk)" opacity=".85">${floor}</g>
-    ${shade(908, 176, 7, 26)}${shade(1012, 194, 13, 30)}${shade(1122, 213, 22, 17)}
-    ${img('bK', 886, 134, 44)}${img('wP', 980, 136, 62)}${img('wK', 1066, 106, 112)}`, 'Endgame Trainer', sub);
+    ${put('bK', 46, -5, 3)}${put('wP', 62, -2, 4)}${weed}${put('wK', 112, 0, 5)}`, 'Endgame Trainer', sub);
 }
 
 // ---------------------------------------------------------------- vision: an eye with a chessboard for an iris
@@ -75,9 +86,9 @@ export function profileScene(title, sub, face) {
   const row = [...'RNBQKBNR'].map((p, i) => img('w' + p, 846 + i * 44 - 5, 128, 56)).join('') + [...'PRBQKNRPBNQPRB'].map((p, i) => img('w' + p, 796 - i * 58, 132, 50, 'opacity=".5"')).join('');
   return scene('sc-pr', `<defs>${grad('pr-bg', [[0, '#0f2b24'], [1, '#1d5a48']])}${grad('pr-l', [[0, '#ffe7a8', .5], [1, '#ffe7a8', 0]])}${grad('pr-t', [[0, '#7a4a28'], [1, '#43240f']])}${glow('pr-g', '#ffe7a8', .5)}<pattern id="pr-p" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M22 4L40 22L22 40L4 22Z" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1.500"/></pattern></defs>
     <rect width="${W}" height="${H}" fill="url(#pr-bg)"/><rect width="${W}" height="${H}" fill="url(#pr-p)"/>
-    <path d="M1092 0H1132L1212 196H1012Z" fill="url(#pr-l)"/>
-    <rect y="184" width="${W}" height="46" fill="url(#pr-t)"/><rect y="184" width="${W}" height="3" fill="#a87444"/><ellipse cx="1112" cy="208" rx="92" ry="17" fill="url(#pr-g)"/>
-    <g style="filter:brightness(.5) sepia(.5) hue-rotate(70deg)">${row}</g><ellipse cx="1112" cy="214" rx="46" ry="6" fill="#1a0d05" opacity=".5"/>`, title, sub, knightAt(1112, 216, { size: 92, face }));
+    <path class="pr-lamp" d="M1092 0H1132L1212 196H1012Z" fill="url(#pr-l)"/>
+    <rect y="184" width="${W}" height="46" fill="url(#pr-t)"/><rect y="184" width="${W}" height="3" fill="#a87444"/><ellipse class="pr-lamp" cx="1112" cy="208" rx="92" ry="17" fill="url(#pr-g)"/>
+    <g style="filter:brightness(.5) sepia(.5) hue-rotate(70deg)">${row}</g><ellipse cx="1112" cy="214" rx="46" ry="6" fill="#1a0d05" opacity=".5"/>`, title, sub, knightAt(1112, 216, { size: 92, face }).el);
 }
 
 // ---------------------------------------------------------------- progress: the climb to the next hundred
@@ -92,6 +103,7 @@ export function progressScene(rating) {
   const line = pts => pts.map((p, k) => `${k ? 'L' : 'M'}${f1(p[0])} ${f1(p[1])}`).join('');
   return scene('sc-pg', `<defs>${grad('pg-sky', [[0, '#1c2b56'], [.55, '#6b5b95'], [1, '#f2a98a']])}${grad('pg-m', [[0, '#5a5f93'], [1, '#2a3560']])}${grad('pg-m2', [[0, '#343c70'], [1, '#141b3a']])}${glow('pg-s', '#ffd9b0', .9)}</defs>
     <rect width="${W}" height="${H}" fill="url(#pg-sky)"/>${starry(50, 5, 70)}<circle cx="900" cy="190" r="150" fill="url(#pg-s)"/>
+    ${clouds([[880, 112, .8], [1160, 84, 1], [610, 70, 1.3], [330, 52, 1], [90, 88, 1.2]], '#ffe3dc', .34, 95)}
     <path d="M0 230V150L70 110L130 146L220 84L310 150L380 118L470 164L560 96L660 160L730 120L820 172L900 128L960 170L1040 110L1200 150V230Z" fill="#8a7fb4" opacity=".55"/>
     <path d="M0 230V190L110 150L200 188L330 128L450 192L540 160L650 196L770 142L880 200L980 168L1200 190V230Z" fill="url(#pg-m)"/>
     <path d="M800 230L856 214L900 176L930 170L972 134L1000 128L1040 84L1088 58L1120 92L1142 98L1176 140L1200 152V230Z" fill="url(#pg-m2)"/>
@@ -101,10 +113,11 @@ export function progressScene(rating) {
     <path d="M1088 60V18" stroke="#f6efe5" stroke-width="3" stroke-linecap="round"/><path class="pg-flag" d="M1089 18H1150L1140 30L1150 42H1089Z" fill="#e2622a"/>
     <text x="1114" y="35.500" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="var(--font)">${rating == null ? '♞' : base + 100}</text>
     <path d="M0 230V216Q200 200 420 214T860 218T1200 208V230Z" fill="#0d1330"/>`,
-  'Progress', rating == null ? 'Link an account to climb' : `${base + 100 - rating} points to ${base + 100}`, knightAt(at[0], at[1] + 3, { size: 40, face: 'happy', flip: true, hop: false }));
+  'Progress', rating == null ? 'Link an account to climb' : `${base + 100 - rating} points to ${base + 100}`, knightAt(at[0], at[1] + 3, { size: 40, face: 'happy', flip: true, hop: false }).el);
 }
 
 // ---------------------------------------------------------------- streak: a camp fire that grows; one star for every day trained
+const BURN = 5 * 60e3;   // the fire goes out when the page has been open this long; opening the page again lights it
 export function streakScene(s, title, sub) {
   const n = Math.min(s.total, 120), r = dice(77), spots = [];
   // stars keep their distance from each other; the first ones stand where a phone shows them
@@ -117,15 +130,22 @@ export function streakScene(s, title, sub) {
   const pine = (x, y, k) => `<path d="M${x} ${y - 58 * k}L${x + 15 * k} ${y - 34 * k}H${x + 9 * k}L${x + 21 * k} ${y - 14 * k}H${x + 4 * k}V${y}H${x - 4 * k}V${y - 14 * k}H${x - 21 * k}L${x - 9 * k} ${y - 34 * k}H${x - 15 * k}Z"/>`;
   const size = s.now ? Math.min(1.45, .72 + Math.log2(1 + s.now) * .11) : 0, fx = 984, fy = 206;
   const F = 'M1 -78C5 -56 -8 -46 -19 -33C-29 -21 -33 -12 -33 -1C-33 14 -19 22 0 22S33 14 33 -2C33 -18 25 -30 20 -40C17 -32 14 -28 9 -26C12 -44 9 -64 1 -78Z';
-  const fire = size ? `<g transform="translate(${fx} ${fy - 16}) scale(${f1(size * 10) / 10})"><g class="st-fire"><path d="${F}" fill="#ef5a1c"/><path d="${F}" transform="translate(0 6) scale(.68)" fill="#ff9a2e"/><path d="${F}" transform="translate(0 12) scale(.38)" fill="#ffe08a"/></g></g>` : `<path d="M${fx - 2} 178q-9 -14 0 -26t2 -26" fill="none" stroke="#cfd5e6" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>`;
-  return scene('sc-st', `<defs>${grad('st-sky', [[0, '#0a1027'], [.7, '#1f2a55'], [1, '#3d3a6b']])}${glow('st-gl', '#ff9a3c', .75)}</defs>
+  const fire = size ? `<g transform="translate(${fx} ${fy - 16}) scale(${f1(size * 10) / 10})"><g class="st-fire"><path d="${F}" fill="#ef5a1c"/><path d="${F}" transform="translate(0 6) scale(.68)" fill="#ff9a2e"/><path d="${F}" transform="translate(0 12) scale(.38)" fill="#ffe08a"/></g></g>` : '';
+  const sparks = size ? [[-12, 0], [9, .9], [-3, 1.7], [15, 2.4], [-18, 3.1]].map(([x, d]) => `<circle class="st-spark" style="--d:${-d}s;--x:${x * 1.3}px" cx="${fx + x}" cy="${fy - 34}" r="1.900" fill="#ffc46a"/>`).join('') : '';
+  const smoke = `<g class="st-smoke" fill="none" stroke="#cfd5e6" stroke-width="4" stroke-linecap="round"><path d="M${fx - 6} 190q-9 -13 0 -25t2 -25"/><path style="--d:-2.200s" d="M${fx + 7} 192q8 -12 0 -23t-1 -22"/></g>`;
+  const kn = knightAt(1096, 214, { size: 78, face: s.today ? 'happy' : s.now ? 'worried' : 'sleep' });
+  const el = scene('sc-st', `<defs>${grad('st-sky', [[0, '#0a1027'], [.7, '#1f2a55'], [1, '#3d3a6b']])}${glow('st-gl', '#ff9a3c', .75)}</defs>
     <rect width="${W}" height="${H}" fill="url(#st-sky)"/>${starry(90, 3, 150)}<g fill="#ffe3a0">${spots.map(star).join('')}</g>
+    ${clouds([[900, 120, .9], [1150, 100, 1.1], [560, 60, 1.3], [250, 96, 1]], '#5a6aa8', .3, 130)}
     <path d="M0 230V176Q150 140 330 168T700 158T960 172T1200 150V230Z" fill="#182147"/>
     <g fill="#0f1733">${[[30, 196, 1.3], [84, 200, 1], [170, 198, 1.5], [260, 200, 1.1], [350, 198, 1.4], [450, 200, 1], [530, 198, 1.5], [620, 200, 1.2], [700, 198, 1.5], [776, 200, 1.1], [842, 198, 1.4], [884, 200, .95], [1168, 200, 1.5], [1196, 200, 1.1]].map(p => pine(...p)).join('')}</g>
     <path d="M0 230V200Q300 184 620 198T1200 194V230Z" fill="#0b1026"/>
-    ${size ? `<circle class="st-glow" cx="${fx}" cy="${fy - 26}" r="${Math.round(105 * size)}" fill="url(#st-gl)"/>` : ''}${fire}
+    ${smoke}<g class="st-burn">${size ? `<circle class="st-glow" cx="${fx}" cy="${fy - 26}" r="${Math.round(105 * size)}" fill="url(#st-gl)"/>` : ''}${fire}${sparks}</g>
     <g stroke-linecap="round" stroke-width="11"><path d="M${fx - 33} ${fy + 8}L${fx + 31} ${fy - 6}" stroke="#5d3317"/><path d="M${fx + 33} ${fy + 8}L${fx - 31} ${fy - 6}" stroke="#7d4a24"/></g><g fill="#e2b57d"><circle cx="${fx + 34}" cy="${fy + 8}" r="4"/><circle cx="${fx - 34}" cy="${fy + 8}" r="4"/></g>`,
-  title, sub, knightAt(1096, 214, { size: 78, face: s.today ? 'happy' : s.now ? 'worried' : 'sleep' }));
+  title, sub, kn.el);
+  if (!size) el.classList.add('out');
+  else setTimeout(() => { if (el.isConnected) { el.classList.add('out'); kn.face('sleep'); } }, BURN);
+  return el;
 }
 
 // ---------------------------------------------------------------- small pictures
