@@ -4,6 +4,7 @@ import { h } from '../js/util.js';
 import { Chess } from '../vendor/chess.js';
 import { Board } from '../js/board.js';
 import { mascot } from '../js/mascot.js';
+import { belt } from './belt.js';
 import { QUESTIONS, testFor, makePlan, DAYS } from './plan.js';
 
 const screen = document.getElementById('screen');
@@ -18,7 +19,7 @@ try { a = JSON.parse(sessionStorage.getItem(KEEP)) || {}; } catch { /* storage b
 const set = (k, v) => { a[k] = v; try { sessionStorage.setItem(KEEP, JSON.stringify(a)); } catch { /* storage blocked */ } };
 
 // ---------------------------------------------------------------- small parts
-let run = 0, now = null;
+let run = 0, now = null, leave = null;   // leave: what the open screen has to stop
 const wait = (ms, my = run) => new Promise(ok => setTimeout(() => my === run && ok(), calm ? Math.min(ms, 60) : ms));
 const btn = (text, onclick, cls = '') => h('button', { type: 'button', class: 'p-btn ' + cls, onclick }, text);
 const link = (text, onclick) => h('button', { type: 'button', class: 'p-link', onclick }, text);
@@ -50,14 +51,13 @@ const WHY = { blunders: 'First we stop the pieces from falling off.', winning: '
 // ---------------------------------------------------------------- the screens
 const SCREENS = {
   welcome() {
-    const belt = [['puzzles', 'Puzzles', 'Always at your level'], ['gamereview', 'Your games', 'See where it went wrong'], ['openings', 'Openings', 'And why each move'], ['endgames', 'Endgames', 'Win what is won'], ['spar', 'Sparring', 'A bot that plays your lines'], ['streak', 'Streak', 'A little every day']];
-    const card = ([i, t, x], hide) => h('li', { 'aria-hidden': hide || null }, icon(i), h('b', null, t), h('span', null, x));
+    const k = mascot({ size: 250, face: 'happy' }), b = belt(calm);
+    leave = b.stop;
     return [
-      h('div', { class: 'w-scene', 'aria-hidden': 'true' }, h('div', { class: 'w-light' }), h('div', { class: 'w-floor' }, h('i')), h('div', { class: 'w-knight' }, h('img', { src: 'phone/knight.webp', alt: '' }))),
+      h('div', { class: 'w-scene', 'aria-hidden': 'true' }, h('div', { class: 'w-light' }), h('div', { class: 'w-floor' }, h('i')), b.el, h('div', { class: 'w-knight' }, k.el)),
       h('div', { class: 'w-brand' }, h('img', { src: 'img/logo.png', alt: '' }), 'Chessora'),
       h('div', { class: 'w-body' }, title('Stop giving your pieces away.'),
         h('p', null, 'Answer seven quick questions and get a training week made for you. ', h('strong', { class: 'p-free' }, 'It’s free.'))),
-      h('div', { class: 'w-belt' }, h('ul', null, belt.map(c => card(c)), calm ? null : belt.map(c => card(c, 'true')))),
       thumb(btn('Let’s get started', next), link('I already have an account', () => go('login')))];
   },
 
@@ -220,7 +220,7 @@ function board(q, body, t, parts) {
 function show() {
   const id = ALL.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'welcome';
   const back = now && FLOW.indexOf(id) < FLOW.indexOf(now);
-  run++; now = id;
+  run++; now = id; leave?.(); leave = null;
   const n = QUESTIONS.findIndex(q => q.id === id);
   const parts = n >= 0 ? question(QUESTIONS[n], n) : SCREENS[id]();
   screen.className = `s-${id} ${back ? 'from-left' : 'from-right'}`;
