@@ -1,10 +1,11 @@
 # Chessora
 
-[chessora.net](https://chessora.net): a chess study site for getting from ~800 to 1300 rapid on chess.com: a sourced book, an endgame
+[chessora.net](https://chessora.net): a chess study app for getting from ~800 to 1300 rapid on chess.com: a sourced book, an endgame
 trainer against perfect defence, puzzles, blunder-check drills, board-vision sprints, a sparring bot that
 plays the openings you actually face, and a mistake log for your own games.
 
-Every push to main is deployed to chessora.net by Cloudflare.
+Every push to main is deployed to chessora.net by Cloudflare. Visitors land on the website (`website/`), which has a demo
+open to everyone and links to the app; the app itself needs an account (`js/gate.js`).
 
 ## Run it
 
@@ -40,7 +41,6 @@ http://localhost:1300/website/.
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
 | **My Mistakes** | Link a chess.com account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
-| **Find the move that lost you the game** | On the home page until a chess.com account is linked, and at `#/lost`. Type a chess.com or Lichess username, no account needed: Stockfish finds the move that decided your last loss and you play that position again. |
 | **Game Review** | Pick a chess.com game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. |
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
 | **Settings** | Accent color, light or dark mode, board colors and piece set. |

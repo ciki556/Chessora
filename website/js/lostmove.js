@@ -1,7 +1,7 @@
 // "Find the move that lost you the game": a player's latest losses on chess.com or Lichess, and the move that decided one.
-// Works for anyone with a username: nothing is saved and no account is needed. The page is js/views/lost.js.
-import * as chesscom from './chesscom.js';
-import * as lichess from './lichess.js';
+// Works for anyone with a username: no account is needed. The page is website/demo.html.
+import * as chesscom from '../../js/chesscom.js';
+import * as lichess from '../../js/lichess.js';
 
 export const SITES = {
   chesscom: { name: 'chess.com', ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i },

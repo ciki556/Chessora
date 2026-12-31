@@ -1,9 +1,13 @@
-# Project 1300 website
+# Chessora website
 
 The public page for the app. No build step: plain HTML, CSS and modules, three.js is in `vendor/`.
 
 - Open it: start the local site (`./start.sh` or `start.bat`) and go to http://localhost:1300/website/
-- `js/content.js`: the screens, the texts that repeat, and `APP_URL`, where "Open the app" goes (`../`, the app next to it)
+- It uses files of the app next to it (`../js`, `../css`, `../vendor`), so both are published together. Visitors without an
+  account who open the app's address are sent here (`../js/gate.js`).
+- `demo.html`, `js/demo.js`, `js/lostform.js`, `js/lostmove.js`: *Find the move that lost you the game*, open to everyone.
+  Checks: `node website/tools/test_lost.mjs`
+- `js/content.js`: the screens and the texts that repeat
 - `js/scene.js`, `js/phone.js`, `js/pieces.js`: the 3D phone, pieces and shadows. Without WebGL a flat phone is shown.
 - `js/puzzle.js`: the playable mate in two
 

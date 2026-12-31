@@ -1,6 +1,4 @@
 // The words and pictures of the page that repeat. Screens come from tools/capture.mjs.
-export const APP_URL = '../';   // where "Open the app" goes
-
 export const REEL = [
   { screen: 'home', name: 'Today', line: 'Your rating, your streak and the one thing to do next.', alt: 'Home: rating 1084, a 12 day streak and the next exercise' },
   { screen: 'puzzle', name: 'Puzzles', line: '29 themes at your level. Blind mode freezes the board so you calculate in your head.', alt: 'A mate in two on the board' },

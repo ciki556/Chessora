@@ -1,32 +1,40 @@
 // "Find the move that lost you the game": type a username, Stockfish finds the move that decided your last loss,
-// and you play that position again. Routes: #/lost   #/lost/<chesscom|lichess>/<username>
-import { h } from '../util.js';
+// and you play that position again. The page is demo.html: demo.html#<chesscom|lichess>/<username>
+// It uses the app's own board, engine and review (../../js). demo.html has <base href="../">, so the app's file
+// paths work here and a link such as #/book/... opens the app, which asks for an account.
+import { h } from '../../js/util.js';
 import { Chess } from '../../vendor/chess.js';
-import { store } from '../store.js';
-import { Board } from '../board.js';
-import { Engine } from '../engine.js';
-import { analyzeGame } from '../analyze.js';
-import { solveBoard } from '../widgets.js';
-import { openReview } from '../review/saved.js';
-import { explainHtml, acceptMove } from './mistakes.js';
-import { linkedUser } from '../me.js';
-import { lostForm } from '../lostform.js';
-import { SITES, cleanName, losses, decisive, sideOf } from '../lostmove.js';
+import { store } from '../../js/store.js';
+import { Board } from '../../js/board.js';
+import { Engine } from '../../js/engine.js';
+import { analyzeGame } from '../../js/analyze.js';
+import { solveBoard } from '../../js/widgets.js';
+import { keepReview } from '../../js/review/saved.js';
+import { explainHtml, acceptMove } from '../../js/views/mistakes.js';
+import { linkedUser } from '../../js/me.js';
+import { lostForm } from './lostform.js';
+import { SITES, cleanName, losses, decisive, sideOf } from './lostmove.js';
 
+const main = document.getElementById('demo');
 const TRIES = 3;               // games looked through before giving up on finding one clear mistake
 const kept = new Map();        // site/user -> { games, found: [{ game, p }], next }: coming back from a review does not start over
 
-function start(main) {
+const go = (site, user) => {
+  const to = `#${site}/${user}`;
+  if (location.hash === to) route(); else location.hash = to;
+};
+
+function start() {
   main.append(h('div', { class: 'narrow' }, h('div', { class: 'hero' }, h('h1', null, 'Find the move that lost you the game'),
     h('p', { class: 'muted', style: { margin: 0 } }, 'Type your username. We take your last loss, find the moment it slipped away, and you play that move again.')),
-  h('div', { class: 'card' }, lostForm())));
+  h('div', { class: 'card' }, lostForm(go))));
 }
 
 const when = g => new Date(g.end_time * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-export async function render(main, args) {
-  const site = args[0], user = SITES[site] && args[1] ? cleanName(site, args[1]) : null;
-  if (!user) return start(main);
+function render(site, name) {
+  const user = SITES[site] && name ? cleanName(site, name) : null;
+  if (!user) { start(); return null; }
   const key = `${site}/${user.toLowerCase()}`;
   const wrap = h('div', { class: 'wrap lost' });
   main.append(wrap);
@@ -34,7 +42,7 @@ export async function render(main, args) {
   const quit = () => { engine?.quit(); engine = null; };
 
   function trouble(title, text) {
-    wrap.replaceChildren(h('div', { class: 'narrow' }, h('h1', null, title), h('p', { class: 'muted' }, text), h('div', { class: 'card' }, lostForm({ site, user }))));
+    wrap.replaceChildren(h('div', { class: 'narrow' }, h('h1', null, title), h('p', { class: 'muted' }, text), h('div', { class: 'card' }, lostForm(go, { site, user }))));
   }
 
   /** Look through a loss while its moves run past on a board. Resolves to the deciding mistake or null. */
@@ -76,7 +84,7 @@ export async function render(main, args) {
         k.next++;
         if (p) { k.found = { game, me, p }; quit(); show(k); return; }
       }
-      trouble('No single move lost these games', 'There was no one big mistake in the losses I looked at: they slipped away little by little or were decided by the clock. Game Review can still go through them move by move.');
+      trouble('No single move lost these games', 'There was no one big mistake in the losses I looked at: they slipped away little by little or were decided by the clock. Game Review in the app goes through them move by move.');
     } catch (e) {
       if (!dead) { console.error(e); trouble('That did not work', e.message); }
     } finally { quit(); }
@@ -93,23 +101,35 @@ export async function render(main, args) {
     { onResult: r => { after.hidden = false; if (r.ok) after.querySelector('h2').textContent = r.firstTry ? 'You found it this time' : 'Now you know this one'; } });
 
     const more = k.next < k.games.length ? h('button', { class: 'btn sec', onclick: () => { widget?.destroy(); find(); window.scrollTo(0, 0); } }, 'Try the loss before it') : null;
+    const inn = !!store.get('acct.user', null);
     after.append(h('div', { class: 'card' }, h('h2', null, 'What next?'),
       h('p', { class: 'muted' }, site === 'chesscom'
-        ? 'Chessora can do this with up to 10 of your games a day, and brings back the positions you missed until you get them right.'
-        : 'Go through the whole game with a comment on every move, or see what else there is to train.'),
-      h('div', { class: 'row' }, site === 'chesscom' && linkedUser() !== user.toLowerCase() ? h('button', { class: 'btn', onclick: link }, 'Do this with all my games') : null,
-        h('button', { class: 'btn' + (site === 'chesscom' ? ' sec' : ''), onclick: () => openReview({ pgn: game.pgn, url: game.url, me }) }, 'Review the whole game'), more)));
+        ? 'The app does this with up to 10 of your games a day, and brings back the positions you missed until you get them right.'
+        : 'The app goes through the whole game with a comment on every move, and has puzzles, openings and endgames to train.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { remember(); location.href = inn ? './' : './#/signup'; } }, inn ? 'Open the app' : 'Create an account'),
+        h('button', { class: 'btn sec', onclick: () => { remember(); location.href = './#/review/' + keepReview({ pgn: game.pgn, url: game.url, me }); } }, 'Review this game in the app'), more),
+      inn ? null : h('p', { class: 'small muted' }, `Your account starts with ${user} already filled in as your ${SITES[site].name} name.`)));
   }
 
-  /** Visitors are linked on the spot, in this browser. With an account, or another player linked, the Profile page decides. */
-  function link() {
-    if (store.get('acct.user', null) || linkedUser()) { location.hash = '#/profile'; return; }
-    store.set('localProf', { ...store.get('localProf', {}), chesscom_username: user, stats: null, stats_at: null });
-    store.set('linked', { ...store.get('linked', {}), chesscom: user });
-    location.hash = '#/mistakes';
+  /** The Profile page moves this name to the account after signing up. Never touches a player who is already linked. */
+  function remember() {
+    const old = store.get('localProf', null);
+    if (store.get('acct.user', null) || linkedUser() || (site === 'lichess' && old?.lichess_username)) return;
+    store.set('localProf', site === 'chesscom' ? { ...old, chesscom_username: user, stats: null, stats_at: null } : { ...old, lichess_username: user });
   }
 
   const k = kept.get(key);
   if (k?.found) show(k); else { if (k) kept.delete(key); find(); }
   return () => { dead = true; quit(); widget?.destroy(); };
 }
+
+let cleanup = null;
+function route() {
+  cleanup?.();
+  main.textContent = '';
+  window.scrollTo(0, 0);
+  const [site, name] = decodeURIComponent(location.hash.slice(1)).split('/');
+  cleanup = render(site, name);
+}
+window.addEventListener('hashchange', route);
+route();

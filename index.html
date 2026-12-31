@@ -13,9 +13,11 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <script>/* theme and accent before first paint: saved choice, else light and orange */
-try { var t = localStorage.getItem('p1300.theme'); document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.accent = localStorage.getItem('p1300.accent') || 'orange'; } catch (e) { document.documentElement.dataset.theme = 'light'; }</script>
+try { var t = localStorage.getItem('p1300.theme'); document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.accent = localStorage.getItem('p1300.accent') || 'orange'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
+/* no menu flashing up before the log-in page (js/gate.js decides) */
+try { if (!JSON.parse(localStorage.getItem('project1300.v1')).acct.user) throw 0; } catch (e) { document.documentElement.classList.add('locked'); }</script>
 <link rel="preload" href="css/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612310028">
+<link rel="stylesheet" href="css/style.css?v=202612310049">
 </head>
 <body>
 <div id="app">
@@ -43,6 +45,6 @@ try { var t = localStorage.getItem('p1300.theme'); document.documentElement.data
   </button>
 </div>
 <noscript>This site needs JavaScript. Start it with start.bat / start.sh and open http://localhost:1300</noscript>
-<script type="module" src="js/app.js?v=202612310028"></script>
+<script type="module" src="js/app.js?v=202612310049"></script>
 </body>
 </html>

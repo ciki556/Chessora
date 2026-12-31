@@ -963,11 +963,6 @@ html[data-theme="dark"] :is(.seg, .tabs) button.on, html[data-theme="dark"] .sec
 .rv-turn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-size: .94rem; text-align: left; cursor: pointer; } h3 + .rv-turn { border-top: 0; } .rv-turn .rv-n { flex: 1; } .rv-swing { font-weight: 650; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .rv-say-a .wide { display: none; } .rv-say-a .slim { display: inline; } .rv-nav .rv-b { padding: 0 4px; } }
 
-/* ------------------------------------------------------------------ the move that lost you the game */
-.lost-form { display: grid; gap: 10px; } .lost-form p { margin: 0; } .lost-form .seg { width: 100%; margin: 0; }
-.lost-in { display: flex; gap: 8px; } .lost-in .auth-in { flex: 1; } .lost-in .btn { white-space: nowrap; }
-.lost-hero { margin-bottom: 32px; padding: 22px 24px; } .lost-hero h2 { margin: 0 0 6px; font-size: 1.6rem; line-height: 1.15; } .lost-hero p { margin: 0; } .lost-hero > div { margin-bottom: 16px; }
-.lost-wait { max-width: 440px; margin: 0 auto; } .lost-wait h1 { margin-bottom: 2px; } .lost-scan { margin-top: 16px; }
-.lost-after { margin-top: 14px; } .lost-after[hidden] { display: none; } .lost-after h2 { margin: 0 0 4px; }
-@media (min-width: 901px) { .lost-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; } .lost-hero > div { margin: 0; } }
-@media (max-width: 480px) { .lost-in { flex-direction: column; } }
+/* ------------------------------------------------------------------ not logged in: only the log-in and sign-up pages */
+.locked :is(#sidebar, #topbar, #fab, #menu) { display: none !important; }
+.locked #main { padding-top: 28px; }

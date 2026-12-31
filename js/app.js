@@ -3,6 +3,7 @@ import { h, esc } from './util.js';
 import { store, streak } from './store.js';
 import { theme, setTheme } from './look.js';
 import { flame, doneOn, celebrate } from './streak.js';
+import { locked, front, pass } from './gate.js';
 
 const NAV = [
   { sec: 'Learn' },
@@ -44,7 +45,6 @@ const routes = {
   signup: () => import('./views/signup.js'),
   review: () => import('./views/review.js'),
   games: () => import('./views/games.js'),
-  lost: () => import('./views/lost.js'),
   sources: () => import('./views/sources.js'),
   settings: () => import('./views/settings.js'),
 };
@@ -71,9 +71,12 @@ function drawNav(active) {
     (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
 }
 
-function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'lost' ? 'mistakes' : n === 'signup' || n === 'login' ? 'profile' : n; }
+function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
 async function route() {
+  const to = front(location.hash);
+  document.documentElement.classList.toggle('locked', locked());
+  if (to) { location.replace(to); return; }
   const my = ++token;
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const name = routes[parts[0]] ? parts[0] : '';
@@ -191,8 +194,12 @@ if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(f
 // ---- accounts: restore the session on load, follow log-in / log-out, keep progress saved (js/sync.js)
 import('./auth.js').then(async auth => {
   if (!auth.configured()) return;
+  window.addEventListener('chessora-account', () => {
+    drawNav(currentNav());
+    // logged out, here or because the session ended: back to the log-in page
+    if (locked() ? !pass(location.hash) : document.documentElement.classList.contains('locked') && !pass(location.hash)) route();
+  });
   if (localStorage.getItem('p1300.auth')) await auth.client();
-  window.addEventListener('chessora-account', () => drawNav(currentNav()));
   drawNav(currentNav());
   (await import('./sync.js')).startSync();
 });

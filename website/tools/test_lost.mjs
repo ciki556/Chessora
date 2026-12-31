@@ -1,7 +1,7 @@
-// Quick checks of "Find the move that lost you the game", no engine or network needed: node tools/test_lost.mjs
+// Quick checks of "Find the move that lost you the game", no engine or network needed: node website/tools/test_lost.mjs
 import assert from 'node:assert/strict';
 import { cleanName, isLoss, decisive, sideOf, losses } from '../js/lostmove.js';
-import { asGame } from '../js/lichess.js';
+import { asGame } from '../../js/lichess.js';
 
 assert.equal(cleanName('chesscom', ' https://www.chess.com/member/Some_One?x=1 '), 'Some_One');
 assert.equal(cleanName('lichess', 'lichess.org/@/abc/all'), 'abc');
