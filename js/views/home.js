@@ -41,7 +41,7 @@ export async function render(main) {
     { done: today.safety, title: 'Blunder check', desc: 'Ten rounds of "Safe or blunder?" and loose pieces.', href: '#/safety', time: '5 min', pic: 'day_safety' },
     { done: today.puzzle, title: 'Calculate', desc: 'Solve the full line before you move.', href: '#/puzzles', time: '10 min', pic: 'mate2' },
     { done: today.endgame, title: 'Endgame', desc: `One or two positions against perfect defence. ${egDone} of ${egAll.length} mastered.`, href: '#/endgames', time: '10 min', pic: 'pawnend' },
-    { done: today.book, title: 'Read', desc: nextCh ? nextCh.title : 'Read a chapter again.', href: nextCh ? '#/book/' + nextCh.id : '#/book', time: '10 min', pic: 'day_book' },
+    { done: today.book, title: 'Lesson', desc: `${nextCh.title}, live with the knight.`, href: '#/learn/' + nextCh.id, time: '10 min', pic: 'day_book' },
     { done: today.review, title: 'Play and review', desc: 'Play a game of 10 minutes or more, then log the mistakes that decided it.', href: '#/games', time: '1 game', pic: 'day_review' },
   ];
   const left = tasks.filter(t => !t.done), done = tasks.filter(t => t.done), next = left[0];
@@ -79,7 +79,7 @@ export async function render(main) {
   const prog = (label, a, b, href) => h('a', { href }, h('b', null, a, b != null ? h('small', null, ' / ' + b) : null), h('span', null, label),
     b != null ? h('div', { class: 'bar' }, h('i', { style: { width: (100 * a / Math.max(1, b)) + '%' } })) : null);
   wrap.append(h('div', { class: 'row home-ph' }, h('h2', null, 'Progress'), h('a', { href: '#/progress' }, 'Graphs and calendar')), h('div', { class: 'home-prog' },
-    prog('Chapters read', chapters.filter(c => read[c.id]).length, chapters.length, '#/book'),
+    prog('Lessons done', chapters.filter(c => read[c.id]).length, chapters.length, '#/book'),
     prog('Endgames mastered', egDone, egAll.length, '#/endgames'),
     prog('Puzzle rating', puzzleRating(), null, '#/puzzles'),
     prog('Mistakes logged', store.get('log', []).length, null, '#/games')));

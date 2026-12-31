@@ -6,41 +6,23 @@ import { Board } from '../board.js';
 import { getEngine } from '../engine.js';
 import { store, touchToday } from '../store.js';
 import { playMate, clearMate } from '../mate.js';
-import { mascot } from '../mascot.js';
+import { talkingKnight } from '../talker.js';
 import { accounts, linkedGames, gamesOf, gid, sideOf } from '../accounts.js';
 import { gameById } from '../lichess.js';
 import { play, sans } from '../analyze.js';
 import { openingOf } from '../patterns.js';
 import { DEEP, DEEPTIME, DEEPMAX, unsure, deepen, DEPTH, MOVETIME, KINDS, KEY, BAD, VAL, readPgn, evaluate, derive, classify, terminal, packLines, evalText, whiteWin, openingBook } from '../review/core.js';
-import { comment, retryComment, summary, turningPoints, lesson, sayable, kindOf } from '../review/coach.js';
+import { comment, retryComment, summary, turningPoints, lesson, kindOf } from '../review/coach.js';
 import { saved, savedGame, saveGame, openReview } from '../review/saved.js';
 import { MOTIFS } from './mistakes.js';
-import { canSpeak, voiceOn, speak, hush, openVoice } from '../voice.js';
+import { canSpeak, voiceOn, openVoice } from '../voice.js';
 
 const flipTurn = c => (c === 'w' ? 'b' : 'w');
 const turnOf = fen => fen.split(' ')[1];
 const badge = (kind, cls = '') => h('span', { class: `rv-k k-${kind} ${cls}`, 'aria-hidden': 'true' }, KINDS[kind].mark);
 const pct = x => (x == null ? '–' : x.toFixed(1));
 
-/** The knight with its speech bubble: { el, say({ title, text, face, kind, ev }), actions }. */
-function talker({ size = 84 } = {}) {
-  const k = mascot({ size }), head = h('div', { class: 'rv-say-h' }), body = h('div', { class: 'rv-say-t', 'aria-live': 'polite' }), actions = h('div', { class: 'rv-say-a' });
-  const el = h('div', { class: 'rv-talk' }, h('div', { class: 'rv-bubble' }, head, body, actions), k.el);
-  return {
-    el, actions, k,
-    hush() { hush(); k.talk(0); },
-    say({ title = '', text = '', face = 'calm', kind = null, ev = '' }) {
-      head.replaceChildren(...[kind && badge(kind), title && h('b', null, title), ev && h('span', { class: 'rv-ev' }, ev)].filter(Boolean));
-      head.hidden = !title && !ev;
-      body.innerHTML = text; body.scrollTop = 0;
-      k.face(face);
-      hush();
-      const words = sayable(`${title}. ${text}`);
-      if (!voiceOn()) { k.talk(Math.min(2600, 300 + words.length * 22)); return; }
-      speak(words, { onStart: () => k.talk(Infinity), onEnd: () => k.talk(0) });
-    },
-  };
-}
+const talker = o => talkingKnight({ badge, ...o });
 
 /* ------------------------------------------------------------------ start page */
 function start(main) {

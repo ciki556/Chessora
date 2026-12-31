@@ -47,10 +47,10 @@ export function placement(main, book, done) {
 
   function first() {
     wrap.replaceChildren(h('h1', null, 'Where should you start?'),
-      h('p', { class: 'muted' }, 'A few short questions, about two minutes. You get a chapter to start from. Every chapter stays open, so you can read the earlier ones whenever you like.'),
+      h('p', { class: 'muted' }, 'A few short questions, about two minutes. You get a lesson to start from. Every lesson stays open, so you can do the earlier ones whenever you like.'),
       h('h2', null, 'How well do you know chess?'),
       h('div', { class: 'place-a' }, LEVELS.map(([id, text]) => h('button', { onclick: () => begin(id) }, text))),
-      h('button', { class: 'btn ghost', onclick: skip }, 'Skip and show me all chapters'));
+      h('button', { class: 'btn ghost', onclick: skip }, 'Skip and show me all lessons'));
   }
   function begin(level) {
     if (level === 'new') { missed.push('board-and-pieces'); return result(); }
@@ -77,10 +77,10 @@ export function placement(main, book, done) {
     tickKnown(book);
     const c = chapter(start), more = gaps.slice(1);
     wrap.replaceChildren(h('h1', null, 'Start here'),
-      h('a', { class: 'card place-start', href: '#/book/' + start }, h('b', null, c.title), h('span', { class: 'muted' }, c.summary), h('span', { class: 'btn' }, 'Read this chapter')),
+      h('a', { class: 'card place-start', href: '#/learn/' + start }, h('b', null, c.title), h('span', { class: 'muted' }, c.summary), h('span', { class: 'btn' }, 'Start the lesson')),
       more.length ? h('div', null, h('h2', null, 'Look at these too'), h('ul', null, more.map(id => h('li', null, h('a', { href: '#/book/' + id }, chapter(id).title))))) : null,
       h('p', { class: 'muted' }, at(start) ? 'The chapters before it are ticked off for you. They stay open, so you can still read them. When a term comes up that an earlier chapter explains, you can tap it to go back there.' : 'You start at the very beginning. When a term comes up again later, you can tap it to go back to its explanation.'),
-      h('button', { class: 'btn sec', onclick: done }, 'Show all chapters'));
+      h('button', { class: 'btn sec', onclick: done }, 'Show all lessons'));
     wrap.parentElement.scrollIntoView();
   }
   first();

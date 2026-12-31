@@ -23,6 +23,8 @@ export async function client() {
       auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'p1300.auth' },
     });
     c.auth.onAuthStateChange((event, session) => {
+      // offline with an expired session: still the same person, not a log-out
+      if (!session && event !== 'SIGNED_OUT' && localStorage.getItem('p1300.auth')) return;
       const was = store.get('acct.user', null);
       store.set('acct.user', session?.user ? { id: session.user.id, email: session.user.email } : null);
       if (event === 'PASSWORD_RECOVERY') location.hash = '#/login/reset';

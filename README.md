@@ -1,10 +1,11 @@
 # Chessora
 
-[chessora.net](https://chessora.net): a chess study site for everyone from beginner to strong club player: a sourced book, an endgame
+[chessora.net](https://chessora.net): a chess study app for everyone from beginner to strong club player: a sourced book, an endgame
 trainer against perfect defence, puzzles, blunder-check drills, board-vision sprints, a sparring bot that
 plays the openings you actually face, and training made from your own chess.com and Lichess games.
 
-Every push to main is deployed to chessora.net by Cloudflare.
+Every push to main is deployed to chessora.net by Cloudflare. Visitors land on the website (`website/`), which has a demo
+open to everyone and links to the app; the app itself needs an account (`js/gate.js`).
 
 ## Run it
 
@@ -22,11 +23,15 @@ backup). Two things use the internet when it is there: the Endgame Trainer asks 
 perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* and the other
 pages about your own play read your games from the public APIs of chess.com and Lichess.
 
+The public website that presents the app is in `website/` (see `website/README.md`); with the local site running it is at
+http://localhost:1300/website/.
+
 ## What is in it
 
 | Page | What it does |
 | --- | --- |
 | **Home** | Your rating and the next hundred, everything due for repetition today (own mistakes, opening lines, missed puzzles), what your own games say (clock use, short losses, thrown wins, stalemates), and a 40-minute daily session. |
+| **Lessons** | A trail through the whole book. Each stop is a short live lesson: the knight talks (out loud if you like), shows moves on the board and asks you to answer, with puzzles, endgames and games in between. Every lesson can also be read as a chapter. |
 | **The Book** | 40 chapters in 8 parts: Stop blundering · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
 | **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
 | **Endgame Trainer** | 26 theoretical positions (basic mates, king and pawn, pawn endings, Lucena, Philidor, queen v pawn…). Every move you make is checked; a slip is shown with the move that kept the result. |
@@ -67,7 +72,8 @@ Nothing in the book is original writing.
 The build enforces this: `tools/build_book.py` cuts each quotation out of the stored text by its first and
 last words, refuses any board comment or quoted phrase that is not found word for word in its source, and
 replays every move. Blue "Editor's note" boxes, the statistics from your games and the training plan are the
-only parts written for this site, and they are labelled.
+only parts written for this site, and they are labelled. The knight's talk in the live lessons
+(`content/lessons.mjs`) is also written for this site; it follows the chapter of the same name.
 
 ## Rebuilding (optional)
 
@@ -75,6 +81,10 @@ Only needed if you want to change the content. Requires Python 3 with `pip insta
 
 ```bash
 python tools/build_book.py                      # content/*.py + sources/  ->  data/book.json, endgames.json, openings.json
+```
+
+```bash
+node tools/build_lessons.mjs                    # content/lessons.mjs + data/book.json  ->  data/lessons.json (checks every move)
 ```
 
 ```bash
