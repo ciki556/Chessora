@@ -148,6 +148,99 @@ export function streakScene(s, title, sub) {
   return el;
 }
 
+/** A second layer of the picture, in front of the knights. */
+const front = art => h('div', { class: 'scene-art front', 'aria-hidden': 'true', html: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMax slice">${art}</svg>` });
+
+// ---------------------------------------------------------------- blunder check: a hanging queen, and somebody hungry below
+export function blunderScene(sub) {
+  const qx = 1096, tooth = (x, y, d) => `<path d="M${x} ${y}l4 ${d * 8}l4 ${-d * 8}Z"/>`;
+  const reeds = [[868, 1], [876, 1.3], [1168, 1.2], [1180, .9], [1190, 1.4], [700, 1.2], [712, .9], [420, 1.3], [434, 1], [180, 1.1]].map(([x, k]) => `<path d="M${x} 214q${-3 * k} ${-26 * k} ${2 * k} ${-50 * k}" fill="none" stroke="#2c2a24" stroke-width="2.500"/><rect x="${x - 1.5}" y="${214 - 62 * k}" width="6" height="${17 * k}" rx="3" fill="#6b3a22"/>`).join('');
+  const tree = (x, k) => `<path transform="translate(${x} 178) scale(${k})" d="M-7 0L-4 -60L-30 -92L-26 -95L-3 -76L-2 -120L3 -120L4 -82L28 -104L32 -100L6 -66L9 0Z"/>`;
+  const croc = `<path d="M-96 16Q-84 -4 -62 -6L-56 -13L-49 -7L-42 -15L-35 -8L-27 -15L-20 -8L-8 -14L6 16Z" fill="#4c7a3c"/>
+    <path d="M-12 -2L66 -3Q75 2 66 9L-12 18Z" fill="#5f9148"/><g fill="#fffbe9">${[22, 32, 42, 52].map(x => tooth(x, -2, -1)).join('')}</g>
+    <g class="bl-jaw"><path d="M-14 4Q-18 -20 0 -21Q12 -22 16 -13L58 -12Q74 -14 73 -4L70 0L-6 5Z" fill="#5f9148"/><path d="M4 1L70 -1L66 4L0 7Z" fill="#a83a3f"/><g fill="#fffbe9">${[24, 34, 44, 54, 62].map(x => tooth(x, 1, 1)).join('')}</g><circle cx="3" cy="-15" r="6.500" fill="#ffe06a"/><ellipse cx="4.500" cy="-15" rx="1.800" ry="5" fill="#1a1a12"/><circle cx="66" cy="-10" r="1.800" fill="#2e4a24"/></g>`;
+  return scene('sc-bl', `<defs>${grad('bl-sky', [[0, '#2a0f1f'], [.55, '#7b2233'], [1, '#d9644a']])}${grad('bl-w', [[0, '#7a3a44'], [.25, '#2b4a48'], [1, '#12282b']])}${glow('bl-m', '#ffd9a8', .6)}<clipPath id="bl-c"><rect x="900" y="50" width="300" height="180"/></clipPath></defs>
+    <rect width="${W}" height="182" fill="url(#bl-sky)"/><circle cx="986" cy="128" r="110" fill="url(#bl-m)"/><circle cx="986" cy="128" r="27" fill="#ffe3b8"/>
+    ${clouds([[900, 96, .8], [1130, 120, .9], [600, 80, 1.2], [260, 98, 1]], '#f0a08c', .28, 120)}
+    <g fill="#3f1626" opacity=".85">${tree(1000, .7)}${tree(1160, .8)}${tree(760, 1)}${tree(620, .8)}${tree(520, 1.1)}${tree(330, .9)}${tree(120, 1.1)}<path d="M0 184V170Q300 158 620 172T1200 166V184Z"/></g>
+    <rect y="180" width="${W}" height="50" fill="url(#bl-w)"/><path d="M944 196H1028M1120 190H1176M1010 222H1090M640 200H760M330 212H470M120 196H200" stroke="#ffc9a0" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+    <g clip-path="url(#bl-c)"><g class="bl-yank"><g class="bl-swing" style="transform-origin:${qx}px 48px"><path d="M${qx} 20V98" stroke="#e0b077" stroke-width="3.500"/><path d="M${qx} 20V98" stroke="#8a5a2c" stroke-width="3.500" stroke-dasharray="2 4"/><path d="M${qx - 9} 98q9 -9 18 0t-18 0" fill="none" stroke="#e0b077" stroke-width="3.500"/>${img('wQ', qx - 34, 87, 68)}</g></g></g>
+    <path d="M1200 26Q1140 40 ${qx + 20} 43T1066 50L1068 57Q1100 56 1130 55T1200 58Z" fill="#241016"/><path d="M1136 50L1112 24L1118 22L1150 46Z" fill="#241016"/><g fill="#5d7a35"><ellipse cx="1110" cy="24" rx="13" ry="6" transform="rotate(-24 1110 24)"/><ellipse cx="1124" cy="18" rx="12" ry="6" transform="rotate(20 1124 18)"/><ellipse cx="1066" cy="52" rx="11" ry="5" transform="rotate(-14 1066 52)"/></g>
+    <g transform="translate(1046 194)"><g class="bl-croc">${croc}</g></g>
+    <path d="M0 230V206Q60 200 120 206T240 206T360 206T480 206T600 206T720 206T840 206T960 206T1080 206T1200 206V230Z" fill="#17353a"/><path class="bl-wave" d="M940 210q14 -5 28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#7fb3a6" stroke-opacity=".45" stroke-width="2"/>
+    ${reeds}<path d="M760 230Q800 192 880 192Q936 193 958 230Z" fill="#2f3a22"/><path d="M776 214Q820 190 882 191Q930 192 948 212" fill="none" stroke="#6f8a3c" stroke-width="5" stroke-linecap="round"/>`,
+  'Blunder Check', sub, knightAt(906, 198, { size: 58, face: 'worried', flip: true, hop: false }).el);
+}
+
+// ---------------------------------------------------------------- calculation gym: more plates on the bar as the rating grows
+export function gymScene(rating, sub) {
+  const x = 1050, y = 111, n = rating == null ? 1 : Math.max(1, Math.min(5, Math.floor((rating - 400) / 300)));
+  const COL = ['#e2483d', '#2f7de1', '#f2b632', '#3aa862', '#f1ede4'];
+  let plates = '';
+  for (let i = 0; i < n; i++) for (const s of [-1, 1]) { const r = 31 - i * 3, px = x + s * (62 + i * 11) - 5; plates += `<rect x="${px}" y="${y - r}" width="10" height="${2 * r}" rx="4" fill="${COL[i]}" stroke="#14161f" stroke-width="1.500"/><rect x="${px + 2}" y="${y - r + 5}" width="2" height="${2 * r - 10}" rx="1" fill="#fff" opacity=".35"/>`; }
+  const end = 62 + n * 11 + 8;
+  const bell = (bx, by, k, c) => `<g transform="translate(${bx} ${by}) scale(${k})"><rect x="-12" y="-3" width="24" height="6" fill="#aab2c4"/><rect x="-22" y="-11" width="11" height="22" rx="3" fill="${c}"/><rect x="11" y="-11" width="11" height="22" rx="3" fill="${c}"/></g>`;
+  const rack = rx => `<g transform="translate(${rx} 0)"><path d="M6 206V134M98 206V134" stroke="#171b28" stroke-width="7"/><path d="M0 160H104M0 192H104" stroke="#2c3347" stroke-width="7"/>${bell(28, 146, .9, '#e2483d')}${bell(76, 146, .9, '#2f7de1')}${bell(28, 178, 1, '#f2b632')}${bell(76, 178, 1, '#3aa862')}</g>`;
+  const lamp = lx => `<path d="M${lx} 0V14" stroke="#171b28" stroke-width="3"/><path d="M${lx - 20} 25Q${lx - 16} 12 ${lx} 12T${lx + 20} 25Z" fill="#171b28"/><path d="M${lx - 19} 26H${lx + 19}L${lx + 92} 206H${lx - 92}Z" fill="url(#gy-l)"/>`;
+  return scene('sc-gy', `<defs>${grad('gy-w', [[0, '#26344d'], [1, '#4a6280']])}${grad('gy-f', [[0, '#3b3f4d'], [1, '#1d202b']])}${grad('gy-l', [[0, '#fff0b8', .34], [1, '#fff0b8', 0]])}<pattern id="gy-b" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 .500H48M0 12.500H48M12 0V12M36 12V24" stroke="#0e1524" stroke-opacity=".28" fill="none"/></pattern><pattern id="gy-h" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="28" height="10" fill="#f2b632"/><path d="M0 10L10 0H24L14 10Z" fill="#1c1e28"/></pattern></defs>
+    <rect width="${W}" height="206" fill="url(#gy-w)"/><rect width="${W}" height="206" fill="url(#gy-b)"/><rect y="118" width="${W}" height="10" fill="url(#gy-h)"/>
+    ${lamp(x)}${lamp(640)}${lamp(240)}
+    <rect y="204" width="${W}" height="26" fill="url(#gy-f)"/><rect y="204" width="${W}" height="2" fill="#8c94a8" opacity=".5"/>
+    ${rack(850)}${rack(520)}${rack(390)}${rack(60)}
+    <g><circle cx="1168" cy="44" r="19" fill="#f6efe5" stroke="#171b28" stroke-width="4"/><path d="M1168 44V34" stroke="#171b28" stroke-width="3" stroke-linecap="round"/><path class="gy-hand" style="transform-origin:1168px 44px" d="M1168 48V29" stroke="#e2483d" stroke-width="1.800" stroke-linecap="round"/></g>
+    <g class="gy-bag" style="transform-origin:1166px 66px"><path d="M1166 66V92" stroke="#171b28" stroke-width="3" stroke-dasharray="4 2"/><rect x="1150" y="90" width="32" height="74" rx="13" fill="#b5352e"/><rect x="1150" y="106" width="32" height="6" fill="#7f211d"/>${img('wP', 1153, 113, 26)}</g>
+    <rect x="${x - 62}" y="208" width="124" height="9" rx="3" fill="#14161f"/>
+    <g class="gy-bar"><rect x="${x - end}" y="${y - 3}" width="${2 * end}" height="6" rx="3" fill="#d3d9e6"/><rect x="${x - end}" y="${y + 1}" width="${2 * end}" height="2" fill="#7d8597"/>${plates}</g>`,
+  'Calculation Gym', sub, Object.assign(knightAt(x, 210, { size: 84, face: 'happy', hop: false }).el, { className: 'mascot kn scene-kn gy-squat' }),
+  front(`<g fill="#9fdcff"><path class="gy-drop" d="M1004 126q5 8 0 11q-5 -3 0 -11Z"/><path class="gy-drop" style="--d:-1.300s" d="M1098 122q5 8 0 11q-5 -3 0 -11Z"/></g>`));
+}
+
+// ---------------------------------------------------------------- puzzles: twelve solved puzzles finish a jigsaw, then the next piece begins
+export function puzzleScene(solved, sub) {
+  const S = 42, X0 = 1014, Y0 = 84, C = 4, R = 3, all = C * R, placed = solved && solved % all === 0 ? all : solved % all;
+  const round = Math.floor(Math.max(0, solved - 1) / all) % 6, r = dice(41 + round), side = {};
+  const s = k => (side[k] ||= r() > .5 ? 1 : -1);
+  const edge = (a, b, k) => { const p = (t, d) => `${f1(a[0] + (b[0] - a[0]) * t + (b[1] - a[1]) * d * k)} ${f1(a[1] + (b[1] - a[1]) * t - (b[0] - a[0]) * d * k)}`; return k ? `L${p(.4, 0)}C${p(.4, .05)} ${p(.3, .08)} ${p(.3, .15)}C${p(.3, .29)} ${p(.7, .29)} ${p(.7, .15)}C${p(.7, .08)} ${p(.6, .05)} ${p(.6, 0)}L${p(1, 0)}` : `L${p(1, 0)}`; };
+  const shape = (c, w) => { const a = [X0 + c * S, Y0 + w * S], b = [a[0] + S, a[1]], d = [a[0] + S, a[1] + S], e = [a[0], a[1] + S]; return `M${a[0]} ${a[1]}${edge(a, b, w ? s(`h${c}${w}`) : 0)}${edge(b, d, c < C - 1 ? s(`v${c + 1}${w}`) : 0)}${edge(d, e, w < R - 1 ? -s(`h${c}${w + 1}`) : 0)}${edge(e, a, c ? -s(`v${c}${w}`) : 0)}Z`; };
+  // the order in which the pieces are laid: mixed, but the same every time
+  const order = Array.from({ length: all }, (_, i) => i); for (let i = all - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  let defs = '', laid = '', next = '';
+  order.forEach((i, k) => {
+    const c = i % C, w = Math.floor(i / C), d = shape(c, w);
+    defs += `<clipPath id="pu-${i}"><path d="${d}"/></clipPath>`;
+    if (k > placed) return;
+    const piece = `<g clip-path="url(#pu-${i})"><rect x="${X0 - 15 + c * S}" y="${Y0 - 15 + w * S}" width="${S + 30}" height="${S + 30}" fill="${(c + w) % 2 ? '#b86f4a' : '#f3dcb0'}"/>${img(['wN', 'wB', 'wR', 'wQ', 'wK', 'wP'][round], X0 + 13, Y0 - 8, 142)}</g><path d="${d}" fill="none" stroke="#3a1746" stroke-width="1.800"/>`;
+    if (k < placed) laid += piece; else next = `<g class="pu-next">${piece}<path d="${d}" fill="none" stroke="#ffd35c" stroke-width="2.500"/></g>`;
+  });
+  const loose = [[868, 104, .5, 20, '#ff9ecb'], [1192, 40, .44, -28, '#8fd7ff'], [958, 92, .36, 48, '#ffd35c'], [720, 70, .8, 12, '#8fd7ff'], [560, 160, .7, -30, '#ff9ecb'], [400, 80, .9, 40, '#ffd35c'], [230, 170, .7, 8, '#8fd7ff'], [90, 110, .8, -18, '#ff9ecb'], [780, 180, .55, 64, '#ffd35c']]
+    .map(([x, y, k, a, c], i) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path class="pu-float" style="--d:${-i * 1.1}s" d="M-22 -22H-6C-10 -36 10 -36 6 -22H22V-6C36 -10 36 10 22 6V22H-22V6C-8 10 -8 -10 -22 -6Z" fill="${c}" opacity=".6"/></g>`).join('');
+  return scene('sc-pu', `<defs>${grad('pu-bg', [[0, '#2d1457'], [.6, '#7a2c86'], [1, '#d4568a']])}${glow('pu-g', '#ffc6e6', .5)}${defs}</defs>
+    <rect width="${W}" height="${H}" fill="url(#pu-bg)"/><circle cx="1094" cy="140" r="170" fill="url(#pu-g)"/>${loose}
+    <rect x="${X0 - 8}" y="${Y0 - 8}" width="${C * S + 16}" height="${R * S + 16}" rx="10" fill="#2a0f3f" opacity=".6"/><g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.500" stroke-dasharray="4 4">${order.map(i => `<path d="${shape(i % C, Math.floor(i / C))}"/>`).join('')}</g>
+    ${laid}${next}<path d="M0 230V216H${W}V230Z" fill="#26103a" opacity=".55"/>`,
+  'Puzzles', sub, knightAt(926, 218, { size: 72, face: placed === all ? 'wow' : 'think', flip: true, hop: false }).el);
+}
+
+// ---------------------------------------------------------------- sparring: your knight against the dark one
+export function sparScene(sub) {
+  const r = dice(19); let crowd = '', flashes = '';
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 48; i++) { const x = i * 26 + (row % 2) * 13 + r() * 5, y = 106 + row * 19 + r() * 5; crowd += `<path d="M${f1(x - 11)} ${f1(y + 34)}Q${f1(x - 10)} ${f1(y + 11)} ${f1(x)} ${f1(y + 10)}T${f1(x + 11)} ${f1(y + 34)}Z" fill="${['#1f2140', '#191a34', '#131428'][row]}"/><circle cx="${f1(x)}" cy="${f1(y + 4)}" r="7" fill="${['#1f2140', '#191a34', '#131428'][row]}"/>`; }
+  for (const [x, y, d] of [[884, 116, 0], [1010, 108, 1.3], [1150, 122, 2.4], [1074, 126, 3.5], [700, 112, .8], [480, 124, 2], [250, 114, 3]]) flashes += `<path class="sp-flash" style="--d:${-d}s" d="M${x} ${y - 11}l2.500 8.500l8.500 2.500l-8.500 2.500l-2.500 8.500l-2.500 -8.500l-8.500 -2.500l8.500 -2.500Z" fill="#fff"/>`;
+  const beam = (x, a, c, d) => `<path class="sp-beam" style="transform-origin:${x}px -10px;--a:${a}deg;--d:${d}s" d="M${x - 5} -10H${x + 5}L${x + 62} 240H${x - 62}Z" fill="${c}"/>`;
+  const rope = (y, c) => `<path d="M${W} ${y}H0" stroke="${c}" stroke-width="4.500"/><path d="M${W} ${y - 1.2}H0" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>`;
+  const post = (x, c) => `<rect x="${x - 6}" y="112" width="12" height="90" rx="4" fill="${c}"/><rect x="${x - 6}" y="112" width="4" height="90" rx="2" fill="#fff" opacity=".25"/>`;
+  const glove = (c, dk) => `<path d="M-15 -9Q-13 -18 1 -18Q18 -18 18 -2Q18 14 2 14H-13Z" fill="${c}" stroke="#1a0c14" stroke-width="2"/><path d="M-9 -7Q0 -13 6 -5Q7 3 -4 3" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/><rect x="-24" y="-10" width="11" height="24" rx="3" fill="#f6efe5" stroke="#1a0c14" stroke-width="2"/>`;
+  const me = knightAt(970, 212, { size: 80, face: 'calm', flip: true, hop: false }).el, foe = knightAt(1114, 212, { size: 80, face: 'calm', hop: false }).el;
+  me.classList.add('sp-me'); foe.classList.add('sp-foe');
+  return scene('sc-sp', `<defs>${grad('sp-bg', [[0, '#0b0d22'], [1, '#34276a']])}${grad('sp-fl', [[0, '#dfe6f2'], [1, '#9fb0cc']])}</defs>
+    <rect width="${W}" height="${H}" fill="url(#sp-bg)"/>${crowd}<g opacity=".2">${beam(900, 14, '#ff6b7d', 0)}${beam(1170, -14, '#6db4ff', 2)}${beam(1040, 7, '#fff3c4', 3.2)}${beam(600, 12, '#ff6b7d', 1)}${beam(260, -10, '#6db4ff', 2.500)}</g>${flashes}
+    ${rope(134, '#e2394a')}${rope(154, '#f4f1ea')}${rope(174, '#2f7de1')}${post(862, '#e2394a')}${post(1188, '#2f7de1')}${post(500, '#f4f1ea')}${post(140, '#e2394a')}
+    <path d="M0 194H${W}V230H0Z" fill="url(#sp-fl)"/><path d="M0 222H${W}V230H0Z" fill="#c22b3c"/><path d="M0 194H${W}" stroke="#fff" stroke-width="2"/><g fill="#1b2346" opacity=".25"><ellipse cx="970" cy="211" rx="46" ry="5"/><ellipse cx="1114" cy="211" rx="46" ry="5"/></g>`,
+  'Sparring', sub, me, foe,
+  front(`<g transform="translate(1004 186)"><g class="sp-jab1">${glove('#e2394a', '#8e1726')}</g></g><g transform="translate(1080 186) scale(-1 1)"><g class="sp-jab2">${glove('#2f7de1', '#174a94')}</g></g>
+    <g transform="translate(1056 132)"><g class="sp-pow"><path d="M0 -25L7 -11L21 -17L16 -3L29 4L14 9L17 23L4 15L-6 26L-9 12L-25 14L-16 2L-27 -9L-11 -9Z" fill="#ffd23f" stroke="#e2394a" stroke-width="3" stroke-linejoin="round"/></g></g>`));
+}
+
 // ---------------------------------------------------------------- small pictures
 /** A square picture of a position: only the part of the board where the pieces stand, at least 5 squares wide. */
 export function thumb(fen, label = '', flip = false) {

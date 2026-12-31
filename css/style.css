@@ -1139,6 +1139,8 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .scene-p { margin: 0 0 18px; line-height: 1.45; }
 .scene .big { font-size: 3.1rem; letter-spacing: -.05em; }
 @media (min-width: 901px) { .scene-t { left: 30px; top: 24px; } .scene h1 { font-size: 2.5rem; } .scene .big { font-size: 4rem; } }
+.scene-art.front { pointer-events: none; } .sp-foe { --coat: #4a4654; --rim: #121018; --face: #f3ecdf; } .sp-foe .rim path { stroke: #cfc8dc; fill: #cfc8dc; stroke-width: 7; }
+.pu-next { transform: translate(-34px, -26px); } .bl-jaw { transform: rotate(-24deg); }
 .st-burn { transform-origin: 984px 212px; } .st-smoke { opacity: 0; } .out .st-burn { transform: scale(.05); opacity: 0; } .out .st-smoke { opacity: .4; }
 .eg-weed { transform: translate(-60px, 192px); }
 @media (prefers-reduced-motion: no-preference) {
@@ -1157,6 +1159,24 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
   .st-star { animation: st-star 3.4s ease-in-out var(--d) infinite alternate; } @keyframes st-star { from { opacity: .45; } }
   .vi-eye { transform-origin: 1046px 148px; animation: vi-blink 7s infinite; } @keyframes vi-blink { 0%, 46%, 49%, 91%, 94%, 97%, 100% { transform: none; } 47.5%, 92.5%, 95.5% { transform: scaleY(.05); } }
   .vi-look { animation: vi-look 8s ease-in-out infinite; } @keyframes vi-look { 0%, 12%, 92%, 100% { transform: none; } 22%, 42% { transform: translateX(-38px); } 56%, 78% { transform: translateX(38px); } }
+  /* the queen swings; the crocodile comes up, snaps, and she is pulled away just in time */
+  .bl-swing { animation: bl-swing 2.6s ease-in-out infinite alternate; } @keyframes bl-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  .bl-yank { animation: bl-yank 9s ease-out infinite; } @keyframes bl-yank { 0%, 55%, 76%, 100% { transform: none; } 58%, 66% { transform: translateY(-20px); } }
+  .bl-croc { animation: bl-croc 9s ease-in-out infinite; } @keyframes bl-croc { 0%, 25%, 82%, 100% { transform: translateY(24px); } 42%, 52% { transform: none; } 56% { transform: translateY(-13px); } 66% { transform: none; } }
+  .bl-jaw { animation: bl-jaw 9s ease-in-out infinite; } @keyframes bl-jaw { 0%, 30% { transform: none; } 46%, 54% { transform: rotate(-30deg); } 57%, 59% { transform: none; } 61% { transform: rotate(-9deg); } 63%, 100% { transform: none; } }
+  .bl-wave { animation: bl-wave 3s ease-in-out infinite alternate; } @keyframes bl-wave { to { transform: translateX(16px); } }
+  .gy-squat { animation: gy-squat 2.8s ease-in-out infinite; transform-origin: 50% 100%; } @keyframes gy-squat { 0%, 12%, 88%, 100% { transform: none; } 42%, 56% { transform: scale(1.05, .8); } }
+  .gy-bar { animation: gy-bar 2.8s ease-in-out infinite; } @keyframes gy-bar { 0%, 12%, 88%, 100% { transform: none; } 42%, 56% { transform: translateY(20px); } }
+  .gy-hand { animation: eg-roll 12s linear infinite; } .gy-bag { animation: bl-swing 3.4s ease-in-out infinite alternate; }
+  .gy-drop { animation: gy-drop 2.8s ease-in var(--d, 0s) infinite; } @keyframes gy-drop { 0%, 40% { transform: none; opacity: 0; } 50% { opacity: 1; } 85%, 100% { transform: translateY(46px); opacity: 0; } }
+  .pu-next { animation: pu-next 7s ease-in-out infinite; } @keyframes pu-next { 0%, 10%, 90%, 100% { transform: translate(-34px, -26px); } 45%, 55% { transform: none; } 30% { transform: translate(-8px, -14px); } }
+  .pu-float { animation: pu-float 6s ease-in-out var(--d) infinite alternate; } @keyframes pu-float { from { transform: translateY(-9px) rotate(-10deg); } to { transform: translateY(9px) rotate(12deg); } }
+  .sp-beam { animation: sp-beam 5s ease-in-out var(--d) infinite alternate; } @keyframes sp-beam { from { transform: rotate(calc(-1 * var(--a))); } to { transform: rotate(var(--a)); } }
+  .sp-flash { opacity: 0; animation: sp-flash 5s linear var(--d) infinite; } @keyframes sp-flash { 0%, 92%, 100% { opacity: 0; } 95% { opacity: .9; } }
+  .sp-me { animation: sp-me 4.4s ease-in-out infinite; } @keyframes sp-me { 0%, 24%, 44%, 58%, 82%, 100% { transform: none; } 12%, 50%, 92% { transform: translateY(-4px); } 31% { transform: translateX(13px) rotate(3deg); } 66% { transform: translateX(-9px) rotate(-6deg); } }
+  .sp-foe { animation: sp-foe 4.4s ease-in-out infinite; } @keyframes sp-foe { 0%, 24%, 44%, 58%, 82%, 100% { transform: none; } 8%, 48%, 90% { transform: translateY(-4px); } 31% { transform: translateX(9px) rotate(6deg); } 66% { transform: translateX(-13px) rotate(-3deg); } }
+  .sp-jab1 { animation: sp-jab 4.4s ease-in-out infinite; } .sp-jab2 { animation: sp-jab 4.4s ease-in-out -2.860s infinite; } @keyframes sp-jab { 0%, 22%, 44%, 100% { transform: none; } 26% { transform: translateX(-8px); } 31% { transform: translate(44px, -34px); } }
+  .sp-pow { animation: sp-pow 4.4s ease-out infinite; } @keyframes sp-pow { 0%, 29%, 41%, 64%, 76%, 100% { transform: scale(0); } 32%, 37%, 67%, 72% { transform: none; } }
   .pg-flag { transform-origin: 1089px 30px; animation: pg-flag 2.2s ease-in-out infinite alternate; } @keyframes pg-flag { to { transform: skewY(3deg) scaleX(.96); } }
 }
 
