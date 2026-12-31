@@ -60,7 +60,30 @@ async function calm() {
   ok('no sideways scrolling', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.close();
 }
-await Promise.all([scrolling(), clicking(), leaving(), calm()]);
+/** On a phone: swiping in the middle of a movement must not make him jump about, and nothing of him is cut off. */
+async function phone() {
+  const { page, says, go } = await open({ viewport: { width: 390, height: 760 }, hasTouch: true, isMobile: true });
+  await says('I am your knight'); await page.waitForTimeout(400);
+  await page.evaluate(() => {   // every frame: where he is and how far he is turned
+    window.seen = []; const tk = document.querySelector('.tk'), spin = tk.querySelector('.tk-spin');
+    (function f() { const m = new DOMMatrix(tk.style.transform); seen.push({ x: m.e, y: m.f, r: Math.abs(parseFloat(spin.style.transform.split('rotate(')[1])) % 360, top: scrollY }); requestAnimationFrame(f); })();
+  });
+  await page.evaluate(() => { dispatchEvent(new Event('chessora-screen')); setTimeout(() => scrollTo({ top: scrollY + document.querySelector('#lostForm').getBoundingClientRect().top - 330, behavior: 'instant' }), 40); });
+  ok('phone: follows after an interrupted hop', await says('still hurts'));
+  const seen = await page.evaluate(() => seen.splice(0)); const end = seen.at(-1);
+  ok('phone:   and is not there before he lands', !seen.some(s => Math.hypot(s.x - end.x, s.y - end.y) < 2 && Math.min(s.r, 360 - s.r) > 40));
+  await go('try'); await page.waitForTimeout(520); await go('mistakes');
+  await says('blunder coming back');
+  const inside = () => page.evaluate(() => { const r = document.querySelector('.tk .mascot').getBoundingClientRect(), e = 2; return r.left > -e && r.right < innerWidth + e; });
+  ok('phone: all of him on the screen', await inside());
+  await go('returns'); await says('Right first time'); ok('phone:   at the last day too', await inside());
+  const apart = () => page.evaluate(() => { const c = document.querySelector('.guide-fx').getBoundingClientRect().top, k = document.querySelector('.tk').getBoundingClientRect().top; return c - k; });
+  await page.waitForTimeout(1200); const a = await apart(), b = await page.evaluate(() => { scrollBy({ top: 60, behavior: 'instant' }); const c = document.querySelector('.guide-fx').getBoundingClientRect().top, k = document.querySelector('.tk').getBoundingClientRect().top; return c - k; });
+  ok('phone: his shadow scrolls with him', Math.abs(a - b) < 1);
+  ok('phone: no sideways scrolling', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.close();
+}
+await Promise.all([scrolling(), clicking(), leaving(), calm(), phone()]);
 await browser.close();
 console.log(bad ? `${bad} failed` : 'all passed');
 process.exit(bad ? 1 : 0);
