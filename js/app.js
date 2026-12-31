@@ -1,5 +1,5 @@
 // App shell: section bar, sidebar navigation + hash router. Each page lives in js/views/*.js.
-import { h, esc, sleep } from './util.js';
+import { h, sleep } from './util.js';
 import { store, streak } from './store.js';
 import { theme, setTheme } from './look.js';
 import { flame, doneOn, streakInfo } from './streak.js';
@@ -69,10 +69,6 @@ function drawNav(active) {
     chip.replaceChildren(flame(doneOn(new Date())), String(s));
     chip.setAttribute('aria-label', `${s} day streak`);
   }
-  const acct = store.get('acct.user', null);
-  document.getElementById('sideFoot').innerHTML =
-    `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> lessons done<br>` +
-    (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
 }
 
 function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'learn' ? 'book' : n === 'signup' || n === 'login' ? 'profile' : n; }
@@ -161,15 +157,15 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preven
 
 document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green');
 store.onChange(() => document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green'));
-// light / dark mode buttons (sidebar and phone menu); accent colour and the rest are on the Settings page
-const themeBtns = ['themeBtn', 'menuTheme'].map(id => document.getElementById(id));
+// light / dark mode button in the phone menu; accent colour and the rest are on the Settings page
+const themeBtn = document.getElementById('menuTheme');
 function drawTheme() {
   const light = theme() === 'light';
-  for (const b of themeBtns) { b.textContent = light ? '☾  Dark mode' : '☀  Light mode'; b.title = `Switch to ${light ? 'dark' : 'light'} mode`; }
+  themeBtn.textContent = light ? '☾  Dark mode' : '☀  Light mode'; themeBtn.title = `Switch to ${light ? 'dark' : 'light'} mode`;
   // the strip behind the phone's clock matches the page
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 }
-for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
+themeBtn.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
 window.addEventListener('chessora-look', drawTheme);
 fx.initButtons('push'); fx.initSegs();
 // the first exercise of the day lights the flame, after whatever is being celebrated on the board
