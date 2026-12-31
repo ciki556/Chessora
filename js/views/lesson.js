@@ -3,6 +3,7 @@
 import { Chess } from '../../vendor/chess.js';
 import { h, loadJSON, sleep, uciToMove, moveToUci, shuffle, pick } from '../util.js';
 import { store } from '../store.js';
+import * as fx from '../fx.js';
 import { Board } from '../board.js';
 import { talkingKnight } from '../talker.js';
 import { canSpeak, voiceOn, openVoice } from '../voice.js';
@@ -88,8 +89,9 @@ export async function render(main, args) {
     // questions: count it as right only at the first try; what was missed comes back at the end
     let missed = false, over = false;
     const miss = () => { if (missed) return; missed = true; if (s.puzzle && !q.again) record(s.puzzle, node.stop.cat, false); if (!q.again) { queue.push({ s, again: true }); sum = queue.length; } };
-    const good = () => {
+    const good = landed => {
       over = true; mood('good');
+      if (!landed) fx.play('right');
       if (!missed && !q.again) { right++; if (s.puzzle) record(s.puzzle, node.stop.cat, true); }
       knight.say({ title: pick(RIGHT), text: s.ok, face: 'happy' });
       actions(button('Continue', next));
@@ -104,7 +106,7 @@ export async function render(main, args) {
         const b = e.currentTarget;
         b.classList.add(ok ? 'ok' : 'no');
         if (ok) { ask.querySelectorAll('button').forEach(x => { x.disabled = true; }); good(); }
-        else { b.disabled = true; miss(); mood('bad'); knight.say({ title: pick(WRONG), text: s.t, face: 'worried' }); }
+        else { b.disabled = true; miss(); mood('bad'); fx.play('wrong'); fx.shake(b); knight.say({ title: pick(WRONG), text: s.t, face: 'worried' }); }
       } }, t)));
       return;
     }
@@ -116,15 +118,15 @@ export async function render(main, args) {
       board.root.classList.add('can-tap');
       board.onSquareClick = q => {
         if (over || found.has(q)) return;
-        if (s.sq.includes(q)) { found.add(q); board.mark(q, 'good'); count(); if (found.size === s.sq.length) good(); return; }
-        miss(); mood('bad'); board.mark(q, 'bad');
-        setTimeout(() => { if (alive(r) && !over) board.mark(q, s.marks?.[q] || null); }, 700);
+        if (s.sq.includes(q)) { found.add(q); fx.right(board, q, { note: many ? found.size : null }); count(); if (found.size === s.sq.length) good(!many); return; }
+        miss(); mood('bad'); fx.wrong(board, q);
+        setTimeout(() => { if (alive(r) && !over) { board.mark(q, s.marks?.[q] || null); fx.stamp(board, null); } }, 700);
         knight.say({ title: pick(WRONG), text: s.hint, face: 'worried' });
       };
       actions(left, button('Show me', showAll, 'sec'));
       return;
     }
-    yourMoves(s, r, { miss, good });
+    yourMoves(s, r, { miss, good, missed: () => missed });
   }
 
   async function demo(s, r) {
@@ -147,7 +149,7 @@ export async function render(main, args) {
   }
 
   // the pupil plays; the replies come by themselves
-  async function yourMoves(s, r, { miss, good }) {
+  async function yourMoves(s, r, { miss, good, missed }) {
     const chess = new Chess(); chess.load(s.fen, { skipValidation: true });
     let j = 0, tries = 0;
     const helpBtn = button('Hint', () => help(), 'sec');
@@ -167,7 +169,7 @@ export async function render(main, args) {
       const u = moveToUci(m), want = s.mv[j].u;
       const alt = j === 0 && s.alt?.includes(u);
       if (u !== want && !alt && !(chess.isCheckmate() && !s.line)) {
-        miss(); mood('bad'); board.mark(m.to, 'bad'); board.setMoveColor('none');
+        miss(); mood('bad'); fx.wrong(board, m.to); board.setMoveColor('none');
         tries = Math.max(tries, 1); helpBtn.textContent = 'Show me';
         knight.say({ title: s.line ? 'That is not our line.' : pick(WRONG), text: s.hint, face: 'worried' });
         if (s.line) board.setArrows([{ from: want.slice(0, 2), to: want.slice(2, 4), color: 'green' }]);
@@ -175,9 +177,12 @@ export async function render(main, args) {
         chess.undo(); board.clearMarks(); board.setPosition(chess.fen(), { lastMove: null }); board.setMoveColor(me);
         return;
       }
-      mood(); board.setArrows([]); board.clearMarks(); board.mark(m.to, 'good');
+      mood(); board.setArrows([]); board.clearMarks();
       j++;
-      if (j >= s.mv.length || alt || chess.isCheckmate()) { board.disableMoves(); good(); return; }
+      const all = j >= s.mv.length || alt || chess.isCheckmate();
+      if (all && s.puzzle) { board.mark(m.to, 'good'); fx.stamp(board, m.to, true); fx.hold(sleep(chess.isCheckmate() ? 720 : 220).then(() => (alive(r) ? fx.solved(board, m.to, { first: !missed() }) : null))); }
+      else fx.right(board, m.to);
+      if (all) { board.disableMoves(); good(true); return; }
       board.setMoveColor('none');
       await sleep(500); if (!alive(r)) return;
       const re = s.mv[j++];
@@ -191,6 +196,7 @@ export async function render(main, args) {
   /* ---------------------------------------------------------------- the end */
   function end() {
     progress(1); mood();
+    fx.play('session', { delay: 200 }); fx.hold(sleep(1300));     // the streak waits for its turn
     finish(node, right, asked);
     const after = nodes[i + 1], s = streakInfo(), all = asked && right === asked;
     const face = !asked || right * 2 >= asked ? 'happy' : 'calm';

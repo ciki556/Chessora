@@ -2,6 +2,7 @@
 // games on them. With Supabase (js/config.js, supabase/README.md) the links belong to your site account; until accounts
 // are switched on they are kept in this browser.
 import { h } from '../util.js';
+import { working } from '../fx.js';
 import { store } from '../store.js';
 import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
@@ -121,12 +122,14 @@ export async function render(main) {
       err.textContent = '';
       const u = input.value.trim().replace(site.url, '').replace(/^@/, '').replace(/[/?#].*$/, '');
       if (!site.ok.test(u)) { err.textContent = `That does not look like a ${site.name} username.`; return; }
-      btn.disabled = true; btn.textContent = 'Checking…';
+      if (btn.getAttribute('aria-busy')) return;
+      const w = working(btn);
       try {
         const p = await site.player(u);
         prof = await updateProfile({ [site.field]: p.username });
+        await w.done('Linked', 900);
         draw();
-      } catch (e2) { err.textContent = e2.message; } finally { btn.disabled = false; btn.textContent = 'Link'; }
+      } catch (e2) { err.textContent = e2.message; w.fail(); }
     });
     el.append(h('div', { class: 'card' }, h('h2', null, `Link ${site.name}`),
       h('p', { class: 'small muted' }, `${site.what} No ${site.name} password is needed.`), form, err));

@@ -4,8 +4,8 @@ import { Chess } from '../vendor/chess.js';
 import { h, FILES, pieceImg } from './util.js';
 import { Board } from './board.js';
 import { store } from './store.js';
-import { play } from './sound.js';
-import { anim, emit, chips, rays, mid, buzz, css, calm, wave, ringAt, onPiece, pieceEl, sqMid, SPRING } from './fx.js';
+import { cine, hush } from './cine.js';
+import { anim, emit, chips, rays, mid, buzz, css, calm, wave, ringAt, onPiece, pieceEl, sqMid, moved, SPRING } from './fx.js';
 
 export const MATES = [['spot', 'Spotlight'], ['manga', 'Manga'], ['net', 'No way out']];
 const PURPLE = '#8440d6', INK = '#111';
@@ -51,7 +51,7 @@ export function clearMate(board) { const stop = scenes.get(board); scenes.delete
 let turn = Math.floor(Math.random() * MATES.length);
 /** The app's way in: the scene chosen in Settings, or each of them in turn. m is the mating chess.js move; won: true, false or undefined (nobody's game). */
 export function playMate(board, m, { won, style = store.get('mateFx', 'mix') } = {}) {
-  if (style === 'off') { clearMate(board); return Promise.resolve(); }
+  if (style === 'off') { clearMate(board); moved(board, { ...m, mate: true }); return Promise.resolve(); }   // only the king falls
   return mateScene(board, m, { won, style: SCENES[style] ? style : MATES[turn++ % MATES.length][0] });
 }
 const STOP = Symbol('stop');
@@ -59,8 +59,8 @@ export async function mateScene(board, m, { style = 'spot', won } = {}) {
   clearMate(board);
   const end = new Chess(m.after), loser = end.turn(), ks = [...board.pieces].find(([, p]) => p.type === 'k' && p.color === loser)?.[0];
   if (!ks) return;
-  const chord = won === false ? 'mateLost' : 'mateWon', fallen = style === 'net';
-  if (calm()) { play('capture'); play(chord, { delay: 160 }); defeat(board, ks, { fallen }); return; }
+  const chord = won === false ? 'lost' : 'won', fallen = style === 'net';
+  if (calm()) { cine(style, 'slam'); cine(style, chord, { delay: 350 }); defeat(board, ks, { fallen }); return; }
   board.setPosition(m.after, { animate: false, lastMove: [m.from, m.to] });
   const ov = h('div', { class: 'mt mt-' + style, 'aria-hidden': 'true' });
   board.root.append(ov);
@@ -73,12 +73,14 @@ export async function mateScene(board, m, { style = 'spot', won } = {}) {
     m, ks, loser, end, ov, board, chord, W: ov.clientWidth,
     /** Every step of a scene is awaited through this, so a skipped scene goes no further. */
     async go(p) { await (typeof p === 'number' ? new Promise(r => setTimeout(r, p)) : p); if (!live || !ov.isConnected) throw STOP; },
-    play: (n, o) => { if (live) play(n, o); },
+    play: (n, o) => { if (live) cine(style, n, o); },
+    ring: (i, delay) => { if (live) cine(style, 'ring', { i, delay }); },
   };
   let done = false;
   await Promise.race([stopped, new Promise(r => setTimeout(r, 12000)), SCENES[style](x).then(() => { done = true; }, e => { if (e !== STOP) console.error(e); })]);
   const gone = scenes.get(board) !== stop || !board.root.isConnected;      // another position is on its way, or the page was left
-  live = false; document.removeEventListener('keydown', skip, true);
+  live = false; if (!done) hush();
+  document.removeEventListener('keydown', skip, true);
   if (scenes.get(board) === stop) scenes.delete(board);
   if (!gone && pieceEl(board, ks)) defeat(board, ks, { fallen, pop: false });
   if (done) await anim(ov, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
@@ -175,7 +177,7 @@ const SCENES = {
     await x.go(440);
     anim(dark, [{ opacity: 1 }, { opacity: 0 }], { duration: 360, fill: 'forwards' });
     await x.go(c.to(null, 1, 380));
-    await x.go(wave(b, m.to, { step: 55 }));
+    await x.go(wave(b, m.to, { step: 55, ring: x.ring }));
     x.play('hash', { delay: 640 }); x.play('tear', { delay: 420 }); x.play(x.chord, { delay: 700 });
     c.to(ks, 1.9, 420);
     await x.go(260);
@@ -294,9 +296,9 @@ const SCENES = {
     }
     x.play('beat'); trembleKing(b, ks, 380);
     await x.go(400);
-    x.play('strike');
+    x.play('beam');
     await x.go(Promise.all(checkers.map(s => beam(s, ks, { color: '#ffd76a', w: .2, ms: 170 }))));
-    x.play('slam'); buzz([30, 30, 70]); flash(x.ov, .7); shakeIt(x.board.root, W * .026);
+    x.play('verdict'); buzz([30, 30, 70]); flash(x.ov, .7); shakeIt(x.board.root, W * .026);
     const [kx, ky, kw] = sqMid(b, ks);
     emit(x.ov, [...rays(kx, ky, 22, { color: '#c9a6ff', r: kw * .4, speed: kw * 10, size: 4 }), ...chips(kx, ky, 40, { speed: kw * 6, up: kw * 2.5, size: [kw * .07, kw * .2], colors: [PURPLE, '#b58cff', '#ffd76a'], life: [.7, 1.3] })]);
     ringAt(b, ks, 'bad');
@@ -304,7 +306,7 @@ const SCENES = {
     x.play('topple', { delay: 60 }); x.play('hash', { delay: 640 }); x.play(x.chord, { delay: 700 }); x.play('tear', { delay: 900 });
     await x.go(500);
     for (const e of [lines, night, ...b.root.querySelectorAll('.mt-tile')]) anim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 520, fill: 'forwards' });
-    wave(b, ks, { color: '#a874ff', step: 45 });
+    wave(b, ks, { color: '#a874ff', step: 45, ring: x.ring });
     await x.go(1300);
     await x.go(c.to(null, 1, 380));
   },

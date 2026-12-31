@@ -1,6 +1,7 @@
 // Board Vision: short sprints that make the board itself familiar, so calculation has something to stand on.
 import { h, rand, pick, FILES, sqColor } from '../util.js';
 import { store, touchToday } from '../store.js';
+import * as fx from '../fx.js';
 import { Board } from '../board.js';
 
 const randSq = () => FILES[rand(8)] + (1 + rand(8));
@@ -41,7 +42,7 @@ const DRILLS = [
 
 function runSprint(stage, drill, opts, onEnd) {
   stage.textContent = '';
-  let score = 0, wrong = 0, over = false, current = null, lock = false;
+  let score = 0, wrong = 0, run = 0, sec = 0, over = false, current = null, lock = false;
   const t0 = Date.now();
   const bar = h('i', { style: { width: '100%' } });
   const q = h('div', { class: 'big-q' });
@@ -55,7 +56,7 @@ function runSprint(stage, drill, opts, onEnd) {
     board = new Board(boardHolder, { coords: drill.id !== 'find', orientation: opts.side || 'white', fen: '8/8/8/8/8/8/8/8' });
     boardHolder.firstChild.style.maxWidth = '440px';
   }
-  const flash = ok => { tally.textContent = `${score} correct${wrong ? ` · ${wrong} wrong` : ''}`; q.style.color = ok ? 'var(--good-hi)' : 'var(--red)'; setTimeout(() => { q.style.color = ''; }, 180); };
+  const flash = ok => { run = ok ? run + 1 : 0; fx.flash(q, ok, run); tally.textContent = `${score} correct${wrong ? ` · ${wrong} wrong` : ''}`; q.style.color = ok ? 'var(--good-hi)' : 'var(--red)'; setTimeout(() => { q.style.color = ''; }, 180); };
   const answer = val => {
     if (over || lock || !current) return;
     const ok = current.check(val);
@@ -63,7 +64,7 @@ function runSprint(stage, drill, opts, onEnd) {
     flash(ok);
     if (!ok && current.reveal) { lock = true; current.reveal(); setTimeout(() => { lock = false; ask(); }, 900); } else ask();
   };
-  const btn = (label, val) => h('button', { class: 'btn sec', onclick: () => answer(val) }, label);
+  const btn = (label, val) => h('button', { class: 'btn sec', 'data-sound': 'none', onclick: () => answer(val) }, label);
 
   function ask() {
     answers.textContent = ''; sub.textContent = '';
@@ -111,6 +112,8 @@ function runSprint(stage, drill, opts, onEnd) {
   const timer = setInterval(() => {
     const left = drill.secs * 1000 - (Date.now() - t0);
     bar.style.width = Math.max(0, (100 * left) / (drill.secs * 1000)) + '%';
+    const s = Math.ceil(left / 1000);
+    if (s !== sec) { sec = s; if (s >= 0 && s <= 5) fx.lastSeconds(tally, s); }
     if (left <= 0) stop();
   }, 100);
   function stop() {

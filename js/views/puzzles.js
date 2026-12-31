@@ -1,6 +1,7 @@
 // Puzzles from the Lichess puzzle database (CC0), grouped by what they train.
 import { h, loadJSON, pick, plural } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
+import * as fx from '../fx.js';
 import { solveBoard } from '../widgets.js';
 import { PICTURES, picture } from '../pictures.js';
 import { flame } from '../streak.js';
@@ -74,14 +75,20 @@ function session(main, data, catId, blind) {
   wrap.append(head, stage);
   main.append(wrap);
   let widget = null, streakN = 0, solved = 0, tried = 0;
+  const row = h('span', { class: 'in-row' }), num = h('b'), rate = h('span', { class: 'pill wide' }, 'rating ', num);
 
-  function drawHead(delta) {
+  /** d: how much the rating just changed; it counts there once the board has finished celebrating. */
+  function drawHead(d) {
     head.textContent = '';
+    row.replaceChildren(...(streakN ? [flame(true), `${streakN} in a row`] : tried ? [`${solved} of ${tried}`] : []));
+    num.textContent = puzzleRating() - (d || 0);
     head.append(h('a', { class: 'btn ghost sm', href: '#/puzzles', 'aria-label': 'All themes' }, h('span', { 'aria-hidden': 'true' }, '←'), h('span', { class: 'wide' }, 'All themes')),
       h('h2', { style: { margin: 0 } }, cat.name + (blind ? ', blind' : '')),
       h('div', { class: 'spacer' }),
-      h('span', { class: 'in-row' }, streakN ? flame(true) : null, streakN ? `${streakN} in a row` : tried ? `${solved} of ${tried}` : ''),
-      h('span', { class: 'pill wide' }, `rating ${puzzleRating()}${delta != null ? ` (${delta >= 0 ? '+' : ''}${delta})` : ''}`));
+      row, rate);
+    if (!d) { if (streakN) fx.settled().then(() => fx.combo(row, streakN)); return; }
+    const to = puzzleRating(), n = streakN;
+    fx.settled().then(() => { if (!rate.isConnected || puzzleRating() !== to) { num.textContent = puzzleRating(); return; } fx.floatBy(rate, d); fx.countUp(num, to - d, to); if (n) fx.combo(row, n); });
   }
   function next() {
     widget?.destroy();

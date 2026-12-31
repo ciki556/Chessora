@@ -4,6 +4,7 @@ import { Chess } from '../../vendor/chess.js';
 import { h, sleep, uciToMove, modal, setPieceSet, pieceImg } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
 import { flame } from '../streak.js';
+import * as fx from '../fx.js';
 import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
 import { loadOpenings, drillSides, progress, isDue, sideName, recordRun } from '../openings.js';
@@ -246,6 +247,7 @@ export async function render(main, args) {
       board.setArrows([]);
       clearBadges();
       badge(mv.to, mv.san.includes('#') ? 'mate' : 'ok');
+      fx.play('ring', { i: Math.min(i >> 1, 13), delay: 120 }); fx.ringAt(board, mv.to, 'good');
       i++;
       updateBoardInfo();
       const dl = delta(i > 1 ? line.main[i - 2].eval : { cp: 20 }, want.eval);
@@ -262,6 +264,7 @@ export async function render(main, args) {
     const fenBefore = game.fen();
     clearBadges();
     badge(mv.to, 'no');
+    fx.wrong(board, mv.to); fx.stamp(board, null); board.clearMarks();
     const right = new Chess(fenBefore).move(uciToMove(want.uci));
     board.setArrows([{ from: want.uci.slice(0, 2), to: want.uci.slice(2, 4), color: 'green' }]);
     say(`<p class="tr-wrong">✕ <b>${mv.san}</b> is not the move here.</p><p class="tr-why">Checking…</p><p class="tr-play">Play ${words(right)}.</p>`);

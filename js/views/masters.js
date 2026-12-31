@@ -2,6 +2,7 @@
 import { h, loadJSON, moveToUci } from '../util.js';
 import { store, touchToday } from '../store.js';
 import { Chess } from '../../vendor/chess.js';
+import * as fx from '../fx.js';
 import { Board } from '../board.js';
 import { openReview } from '../review/saved.js';
 
@@ -61,6 +62,8 @@ function play(main, g) {
     chess.undo();
     const uci = moveToUci(mv), san = g.moves[i][0], alt = g.alt[i]?.[uci] || 0, same = mv.san === san, pts = same ? 2 : alt;
     log.push({ i, san: mv.san, pts, same });
+    if (pts) fx.right(board, mv.to); else fx.wrong(board, mv.to);
+    const seen = [mv.to, pts];
     notes.replaceChildren();
     if (same) say('ok', h('b', null, san), ` is what was played. ${pts} points.`);
     else if (alt === 2) say('ok', h('b', null, mv.san), ' is even stronger than the move played, according to Stockfish. 2 points. The game went ', h('b', null, san), '.');
@@ -73,6 +76,7 @@ function play(main, g) {
   function finish() {
     const p = Math.round((100 * total()) / Math.max(1, 2 * log.length)), old = best(g.id);
     if (!old || p > old.p) store.set('masters.' + g.id, { p, t: Date.now() });
+    fx.play('session', { delay: 200 }); fx.hold(new Promise(r => setTimeout(r, 1300)));
     touchToday('masters');
     const same = log.filter(x => x.same).length;
     score.replaceChildren(h('b', null, `${total()} of ${2 * log.length}`), h('span', null, ` points, ${p}%`));

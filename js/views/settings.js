@@ -6,7 +6,7 @@ import { picture, PICTURES } from '../pictures.js';
 import { voicePanel } from '../voice.js';
 import { playTour } from '../tour/index.js';
 import { MATES } from '../mate.js';
-import { sound, play } from '../sound.js';
+import { sound, play, PACKS } from '../sound.js';
 
 export function render(main) {
   const list = h('div', { class: 'set-list' }), prev = h('div', { class: 'card set-prev' });
@@ -32,7 +32,8 @@ export function render(main) {
       h('section', { class: 'card' }, h('h2', null, 'Pieces'), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })),
       h('section', { class: 'card' }, h('h2', null, 'Checkmate'), h('p', { class: 'small muted' }, 'What you see when a game against a bot ends in mate, and in Game Review.'),
         h('div', { class: 'set-mate' }, choice([['mix', 'Take turns'], ...MATES, ['off', 'Off']], store.get('mateFx', 'mix'), v => { store.set('mateFx', v); draw(); }))),
-      h('section', { class: 'card' }, h('h2', null, 'Sounds'), choice([[true, 'On'], [false, 'Off']], !sound.muted, v => { sound.muted = !v; if (v) play('right'); draw(); })),
+      h('section', { class: 'card' }, h('h2', null, 'Sounds'), choice([[true, 'On'], [false, 'Off']], !sound.muted, v => { sound.muted = !v; if (v) play('right'); draw(); }),
+        sound.muted ? null : [h('p', { class: 'small muted', style: { margin: '14px 0 8px' } }, 'Sound set. Checkmates against bots keep their own sounds.'), choice(PACKS, sound.pack, v => { sound.pack = v; play('solved', { delay: 120 }); draw(); })]),
       h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review.'), voice.el),
       h('section', { class: 'card' }, h('h2', null, 'Tour'), h('p', { class: 'small muted' }, 'The knight shows you around the site once more.'), h('button', { type: 'button', class: 'btn sec sm', onclick: () => playTour() }, 'Take the tour')));
     if (focused) list.querySelector(`.dk[data-dark="${focused}"]`)?.focus();   // the buttons were redrawn

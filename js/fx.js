@@ -1,10 +1,13 @@
 // Animations with their sounds (js/sound.js): buttons, board, puzzle solved, streak, progress. Styles are in css/fx.css.
 // "host" is where a full-screen moment is shown: the whole page, unless a page gives a smaller box.
 // With "reduce motion" on, everything jumps to its end state and only the sounds stay.
+import { Chess } from '../vendor/chess.js';
 import { h, sleep } from './util.js';
+import { Board } from './board.js';
 import { flame, MILESTONES } from './streak.js';
 import { mascot } from './mascot.js';
 import { play } from './sound.js';
+export { play };
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -79,18 +82,20 @@ export const rays = (x, y, n, { speed = 420, color, r = 0, size = 3 }) => Array.
   const a = (i / n) * Math.PI * 2;
   return { kind: 'line', x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, drag: 5, size, life: .5, color };
 });
-const embers = (x, y, n, { spread = 30, up = 150, late = .5 } = {}) => Array.from({ length: n }, () => ({
+export const embers = (x, y, n, { spread = 30, up = 150, late = .5 } = {}) => Array.from({ length: n }, () => ({
   kind: 'ember', x: x + rnd(-spread, spread), y: y + rnd(-10, 14), vx: rnd(-25, 25), vy: -rnd(.4, 1) * up, g: -40, drag: .8, size: rnd(1.8, 4.6), rot: rnd(0, 6), life: rnd(.7, 1.5), age: -rnd(0, late), color: Math.random() < .4 ? css('--fire-in') : css('--fire') }));
 const smoke = (x, y, n) => Array.from({ length: n }, (_, i) => ({ kind: 'smoke', x: x + rnd(-5, 5), y, vx: rnd(-12, 12), vy: -rnd(40, 80), drag: .5, size: rnd(5, 9), life: rnd(.9, 1.4), age: -i * .07, color: css('--dim') }));
 const boardColors = () => [css('--sq-light'), css('--sq-dark'), css('--gold'), css('--accent')];
 
 /* ------------------------------------------------------------------ buttons */
 export const PRESSES = [['push', 'Push'], ['spring', 'Spring'], ['ink', 'Ink']];
-const PRESSABLE = '.btn, .choice button, .seg button, .swatch, .tr-btn, .tr-card, .fx-switch';
+// .btn and the choices, then links and cards that work like buttons
+const PRESSABLE = '.btn, .choice button, .seg button, .tabs button, .swatch, .dk, .tr-btn, .tr-card, .fx-switch, .home-next, .home-row, .pz-mode, .toc-item, .tl-hit, .tl-read, .live-link, .drill-link, #sections a, #nav a, #fab, #menu a';
+const LOUD = '.btn:not(.sec):not(.ghost), .tr-card, .home-next, .live-link';
 /** Give every button in the app its press and its sound. data-sound="none" (or a sound's name) on a button overrides the sound. */
 export function initButtons(style = 'push') {
   setPress(style);
-  const snd = b => b.dataset.sound || (b.matches('.sec, .ghost, .choice button, .seg button, .swatch, .tr-btn') ? 'tapSoft' : 'tap');
+  const snd = b => b.dataset.sound || (b.matches(LOUD) ? 'tap' : 'tapSoft');
   let early = null;   // sounded on the way down already
   document.addEventListener('pointerdown', e => {
     const b = e.target.closest?.(PRESSABLE);
@@ -104,6 +109,15 @@ export function initButtons(style = 'push') {
     const b = e.target.closest?.(PRESSABLE);
     if (b && b !== early && snd(b) !== 'none') play(snd(b));
     early = null;
+  }, true);
+}
+/** In every .seg and .tabs the chosen part slides to the new choice. */
+export function initSegs() {
+  document.addEventListener('click', e => {
+    const seg = e.target.closest?.('button')?.closest('.seg, .tabs');
+    if (!seg || calm()) return;
+    slideSeg(seg);                                              // where it was
+    setTimeout(() => { if (seg.isConnected) slideSeg(seg); });  // where it goes
   }, true);
 }
 export const setPress = s => { root.dataset.press = s; };
@@ -137,7 +151,8 @@ export function slideSeg(seg) {
   const on = seg.querySelector('.on');
   if (!on) return;
   let t = seg.querySelector('.fx-thumb');
-  if (!t) { t = h('i', { class: 'fx-thumb', 'aria-hidden': 'true' }); seg.prepend(t); seg.classList.add('fx-slide'); }
+  if (!t) { t = h('i', { class: 'fx-thumb', 'aria-hidden': 'true' }); seg.classList.add('fx-slide'); }
+  if (!t.isConnected) seg.prepend(t);
   Object.assign(t.style, { left: on.offsetLeft + 'px', top: on.offsetTop + 'px', width: on.offsetWidth + 'px', height: on.offsetHeight + 'px' });
 }
 
@@ -146,35 +161,37 @@ export const pieceEl = (board, sq) => board.pieces.get(sq)?.el;
 export const onPiece = (el, frames, opts) => { const at = el.style.transform; return anim(el, frames.map(({ t, ...f }) => ({ ...f, transform: `${at} ${t}` })), opts); };
 export const sqMid = (board, sq) => mid(board.sqEls.get(sq));
 
-/** Pieces rise when picked up. Call once per board. */
-export function liveBoard(board) {
-  board.root.addEventListener('pointerdown', () => {
-    const el = board.selected && pieceEl(board, board.selected);
-    if (!el) return;
-    play('pick');
-    onPiece(el, [{ t: 'scale(1)' }, { t: 'translateY(-7%) scale(1.13)' }, { t: 'translateY(-3%) scale(1.06)' }], { duration: 200, easing: 'ease-out' });
-  });
-}
-/** Sound and landing for a move that is on the board already (a chess.js move). */
-export function playMove(board, m, { host = document.body } = {}) {
-  const mate = m.san.endsWith('#'), check = !mate && m.san.endsWith('+'), el = pieceEl(board, m.to), castle = /^O-O/.test(m.san);
-  play(m.promotion ? 'promote' : m.captured ? 'capture' : castle ? 'castle' : check ? 'check' : 'move', { delay: 90 });
+/** Every board in the app: a piece rises when it is picked up, and each move has its sound and its landing. */
+Board.picked = (board, sq) => {
+  const el = pieceEl(board, sq);
+  play('pick');
+  onPiece(el, [{ t: 'scale(1)' }, { t: 'translateY(-7%) scale(1.13)' }, { t: 'translateY(-3%) scale(1.06)' }], { duration: 200, easing: 'ease-out' });
+};
+const lastAt = new WeakMap();
+/** m: { from, to, color, captured, castle, promotion, fen } from the board. A board with .scene = true has its own checkmate (js/mate.js). */
+export function moved(board, m) {
+  let { mate = false, check = false } = m;
+  if (!mate) try { const c = new Chess(m.fen); mate = c.isCheckmate(); check = !mate && c.inCheck(); } catch { /* only part of a position */ }
+  if (mate && board.scene && m.fen) return;
+  const now = performance.now(), quick = now - (lastAt.get(board) || 0) < 320, el = pieceEl(board, m.to);   // stepping fast: sounds only
+  lastAt.set(board, now);
+  play(m.promotion ? 'promote' : m.captured ? 'capture' : m.castle ? 'castle' : check ? 'check' : 'move', { delay: quick ? 0 : 90 });
   if (check && (m.captured || m.promotion)) play('check', { delay: 200 });
-  if (el) onPiece(el, [{ t: 'scale(1.12)' }, { t: 'scale(.95)', offset: .6 }, { t: 'scale(1)' }], { duration: 260, delay: 130, easing: 'ease-out' });
-  if (m.captured) setTimeout(() => {
-    const [x, y, w] = sqMid(board, m.to);
-    emit(host, chips(x, y, 16, { speed: w * 5, size: [w * .07, w * .17], colors: m.color === 'w' ? ['#3b3834', '#6a645b', '#57514a'] : ['#fffaf0', '#e8ddc9', '#cfc0a6'], up: 60 }));
-  }, calm() ? 0 : 110);
+  if (quick && !mate) return;
   if (m.promotion && el) {
     const [x, y, w] = sqMid(board, m.to);
-    emit(host, [...rays(x, y, 14, { color: css('--gold'), r: w * .3, speed: w * 7 }), ...embers(x, y, 12, { spread: w * .4 })]);
+    emit(document.body, [...rays(x, y, 14, { color: css('--gold'), r: w * .3, speed: w * 7 }), ...embers(x, y, 12, { spread: w * .4 })]);
     onPiece(el, [{ t: 'scale(.2)' }, { t: 'scale(1.3)', offset: .55 }, { t: 'scale(1)' }], { duration: 520, easing: 'ease-out' });
-  }
+  } else if (el) onPiece(el, [{ t: 'scale(1.12)' }, { t: 'scale(.95)', offset: .6 }, { t: 'scale(1)' }], { duration: 260, delay: 130, easing: 'ease-out' });
   if (check || mate) {
-    const foe = m.color === 'w' ? 'b' : 'w', k = [...board.pieces].find(([, p]) => p.type === 'k' && p.color === foe);
-    if (k) setTimeout(() => (mate ? topple(board, k[0], k[1].el) : (ringAt(board, k[0], 'bad'), onPiece(k[1].el, [0, -6, 5, -3, 0].map(d => ({ t: `rotate(${d}deg)` })), { duration: 340 }))), calm() ? 0 : 190);
+    const foe = m.color === 'w' ? 'b' : 'w', [ks, k] = [...board.pieces].find(([, p]) => p.type === 'k' && p.color === foe) || [];
+    if (k) setTimeout(() => {
+      if (board.pieces.get(ks) !== k) return;     // the board has moved on
+      if (mate) topple(board, ks, k.el); else { ringAt(board, ks, 'bad'); onPiece(k.el, [0, -6, 5, -3, 0].map(d => ({ t: `rotate(${d}deg)` })), { duration: 340 }); }
+    }, calm() ? 0 : 190);
   }
 }
+Board.moved = moved;
 /** The mated king tips over and stays down until the position changes. */
 function topple(board, sq, el) {
   const side = board.xy(sq)[0] > 3 ? -1 : 1, d = [0, 14, 84, 74, 82];
@@ -199,7 +216,8 @@ export function stamp(board, sq, ok) {
   board.root.append(el);
   anim(el, [{ transform: 'scale(0) rotate(-30deg)' }, { transform: 'none' }], { duration: 340, easing: SPRING });
 }
-export function right(board, sq) { play('right', { delay: 140 }); board.mark(sq, 'good'); ringAt(board, sq, 'good'); stamp(board, sq, true); }
+/** ok: the sound of a right answer; note: the n-th right answer in a row, a note higher each time. */
+export function right(board, sq, { note } = {}) { if (note != null) play('ring', { i: Math.min(note, 13), delay: 120 }); else play('right', { delay: 140 }); board.mark(sq, 'good'); ringAt(board, sq, 'good'); stamp(board, sq, true); }
 export function wrong(board, sq) {
   play('wrong', { delay: 60 }); buzz([18, 40, 18]);
   board.mark(sq, 'bad'); stamp(board, sq, false);
@@ -207,9 +225,15 @@ export function wrong(board, sq) {
   if (el) onPiece(el, [0, -9, 8, -5, 3, 0].map(x => ({ t: `translateX(${x}%)` })), { duration: 360, delay: 120 });
 }
 
+/* ------------------------------------------------------------------ one moment at a time */
+let busy = Promise.resolve();
+/** Something is being celebrated until p is done; what comes after it (the streak, the rating) waits with settled(). */
+export const hold = p => { busy = Promise.allSettled([busy, p]); return p; };
+export async function settled() { let b; do { b = busy; await b; } while (b !== busy); }
+
 /* ------------------------------------------------------------------ puzzle solved */
 /** The squares light up in rings from one square, each ring a note higher. Resolves when the last ring starts. */
-export async function wave(board, sq, { color = '', step = 62 } = {}) {
+export async function wave(board, sq, { color = '', step = 62, ring = (i, delay) => play('ring', { i: i + 2, delay }) } = {}) {
   const [cx, cy] = board.xy(sq), grid = h('div', { class: 'fx-grid', 'aria-hidden': 'true', style: { '--glow': color } });
   let far = 0;
   for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) {
@@ -218,7 +242,7 @@ export async function wave(board, sq, { color = '', step = 62 } = {}) {
     anim(c, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: .95, transform: 'scale(1)', offset: .3 }, { opacity: 0, transform: 'scale(1)' }], { duration: 560, delay: d * step, easing: 'ease-out', fill: 'both' });
   }
   board.root.append(grid);
-  for (let d = 0; d <= far; d++) play('ring', { i: d + 2, delay: d * step });
+  for (let d = 0; d <= far; d++) ring(d, d * step);
   for (const [s, p] of board.pieces) {
     const [i, j] = board.xy(s), d = Math.max(Math.abs(i - cx), Math.abs(j - cy));
     if (p.type !== 'k') onPiece(p.el, [{ t: 'translateY(0)' }, { t: 'translateY(-16%)' }, { t: 'translateY(0)' }], { duration: 300, delay: d * step + 30, easing: 'ease-out' });
@@ -235,6 +259,7 @@ export async function solved(board, sq, { style = 'wave', first = true, host = d
   const [x, y, w] = sqMid(board, sq);
   if (style === 'wave') {
     await wave(board, sq);
+    if (!board.root.isConnected) return;     // on to the next puzzle already
     play('solved');
     await wait(520);
   } else if (style === 'knight') {
@@ -315,11 +340,11 @@ export async function streakLight({ to, done = [], today = (new Date().getDay() 
   const num = roll(to - 1), text = 'Today is done. Come back tomorrow.', week = weekLine(done, today), label = `${to} ${days(to)}. ${text}`;
   if (style === 'note') {
     host.querySelector(':scope > .fx-note')?.remove();
-    const f = hearth(44), el = h('div', { class: 'fx-note' + (host === document.body ? ' page' : ''), role: 'status', 'aria-label': label }, f.el, h('div', null, h('b', null, num.el, ` ${days(to)}`), h('span', null, 'Today is done.')));
+    const goal = MILESTONES.includes(to), f = hearth(44), el = h('div', { class: 'fx-note' + (host === document.body ? ' page' : ''), role: 'status', 'aria-label': label }, f.el, h('div', null, h('b', null, num.el, ` ${days(to)}`), h('span', null, goal ? `${to} days in a row. Well done.` : 'Today is done.')));
     host.append(el);
     await anim(el, [{ transform: 'translate(-50%, -140%)' }, { transform: 'translate(-50%, 0)' }], { duration: 420, easing: SPRING });
-    play('ignite'); f.light(420); num.to(to);
-    const [x, y] = mid(f.el); emit(host, embers(x, y, 18, { spread: 14, up: 110 }));
+    play(goal ? 'milestone' : 'ignite'); f.light(420); num.to(to);
+    const [x, y] = mid(f.el); emit(host, embers(x, y, goal ? 44 : 18, { spread: 14, up: 110 }));
     await sleep(2600);
     await anim(el, [{ opacity: 1, transform: 'translate(-50%, 0)' }, { opacity: 0, transform: 'translate(-50%, -140%)' }], { duration: 240, easing: 'ease-in', fill: 'forwards' });
     el.remove();
@@ -451,12 +476,16 @@ export async function fillBar(bar, pct) {
   play(pct >= 100 ? 'session' : 'step');
   if (pct >= 100) { await wait(420); const s = h('b', { class: 'fx-shine' }); i.append(s); await anim(s, [{ transform: 'translateX(-100%)' }, { transform: 'translateX(420%)' }], { duration: 700, easing: 'ease-in-out' }); s.remove(); }
 }
-/** A tick draws itself in a chapter's number circle. */
-export function tickOff(circle) {
-  play('page');
-  circle.classList.add('fx-ticked');
-  circle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 12.6l4 4L18 8.2"/></svg>';
-  anim(circle, [{ transform: 'scale(.6)' }, { transform: 'none' }], { duration: 380, easing: SPRING });
+/** A .bar that grew since the last visit fills up from where it was. key: which bar it is. True when it grew. */
+export function growBar(bar, key) {
+  const i = bar.firstElementChild, to = parseFloat(i.style.width) || 0, k = 'p1300.bars';
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem(k)) || {}; } catch { /* nothing kept */ }
+  const from = seen[key];
+  try { localStorage.setItem(k, JSON.stringify({ ...seen, [key]: to })); } catch { /* private mode */ }
+  if (from === undefined || from >= to || calm()) return false;
+  i.style.width = from + '%'; bar.classList.add('fx-bar');
+  setTimeout(() => { i.style.width = to + '%'; play('step'); }, 350);
+  return true;
 }
 /** Quick right / wrong on a card, for the timed drills. n = right answers in a row. */
 export function flash(el, ok, n = 0) {

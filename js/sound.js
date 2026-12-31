@@ -38,24 +38,14 @@ const SCORES = {
     [[67, 0, .14], [72, .13, .14], [76, .26, .14], [79, .39, .5], [76, .62, .14], [79, .75, 1.3]].forEach(([m, t, d]) => v.n(m, t, d, .3));
     [60, 67, 72, 84].forEach(m => v.n(m, .75, 1.4, .17)); },
   out: v => { v.w(1100, 140, 0, .5, .3); v.n(64, .06, .3, .2); v.n(60, .22, .5, .2); },
-  // checkmate
-  focus: v => { v.w(1800, 220, 0, .6, .22); v.n(36, .05, .9, .3); },
-  charge: v => { v.w(200, 1500, 0, .34, .2); [60, 63, 66].forEach((m, i) => v.n(m, i * .09, .1, .1)); },
-  strike: v => { v.w(700, 5200, 0, .24, .55); v.s(4200, .05, .13, .14); },
-  slam: v => { v.k(70, 0, 1); v.k(120, .004, .8); v.s(900, 0, .16, .3); v.n(33, 0, .7, .4); v.w(900, 90, .02, .4, .35); },
-  beat: v => { v.k(64, 0, .8); v.k(56, .15, .6); },
-  panel: v => { v.w(500, 3200, 0, .16, .4); v.k(330, .15, .4); },
-  lock: (v, { i = 0 }) => { v.k(320, 0, .5); v.n(76 - [0, 2, 3, 5, 7, 8, 11, 12][Math.min(i, 7)], 0, .16, .2); },
-  tear: v => { v.n(91, 0, .1, .16); v.n(86, .09, .22, .18); },
-  hash: v => { v.k(170, 0, .8); v.k(560, .004, .3); },
-  mateWon: v => { [60, 64, 67, 72].forEach((m, i) => v.n(m, i * .06, .3, .24)); [67, 76, 79, 84].forEach(m => v.n(m, .3, 1.3, .2)); },
-  mateLost: v => { [67, 63, 60].forEach((m, i) => v.n(m, i * .17, .4, .24)); [48, 55, 60, 63].forEach(m => v.n(m, .55, 1.4, .17)); },
   // progress
   count: v => v.k(1300, 0, .07),
   tick: v => v.k(900, 0, .3),
   timeUp: v => { v.n(72, 0, .16, .3); v.n(67, .15, .16, .3); v.n(60, .3, .5, .32); },
   step: v => { v.n(74, 0, .2, .24); v.n(79, .07, .28, .22); },
   session: v => { [67, 71, 74, 79].forEach((m, i) => v.n(m, i * .09, .3, .26)); [67, 74, 79, 83].forEach(m => v.n(m, .42, 1.2, .2)); },
+  hopDown: (v, { i = 0 }) => { v.k(300 + i * 26, 0, .5); v.n(SCALE[Math.min(i + 3, SCALE.length - 1)], 0, .16, .15); },
+  arrive: v => { v.k(170, 0, .8); v.k(420, .004, .3); [67, 72, 76, 79].forEach((m, i) => v.n(m, .05 + i * .06, .6, .2)); },
   page: v => { v.s(1500, 0, .13, .16); v.n(79, .11, .4, .24); },
 };
 export const SOUNDS = Object.keys(SCORES);
@@ -115,7 +105,7 @@ function voices(ctx, dry, wet, pack, t0) {
 }
 
 /** Loudness, a safety limiter and a small room behind the notes. */
-function desk(ctx, volume) {
+export function desk(ctx, volume) {
   const master = ctx.createGain(), lim = ctx.createDynamicsCompressor(), wet = ctx.createGain(), room = ctx.createConvolver();
   master.gain.value = volume;
   lim.threshold.value = -10; lim.ratio.value = 8; lim.attack.value = .002; lim.release.value = .12;
@@ -146,6 +136,8 @@ export function play(name, { delay = 0, ...opt } = {}) {
   if (muted || !SCORES[name] || (navigator.userActivation && !navigator.userActivation.hasBeenActive) || !wake()) return;
   SCORES[name](voices(ctx, out.master, out.wet, pack, ctx.currentTime + .005 + delay / 1000), opt);
 }
+/** For js/cine.js: where to plug in, or null when nothing may sound. */
+export const output = () => (muted || (navigator.userActivation && !navigator.userActivation.hasBeenActive) || !wake() ? null : { ctx, to: out.master });
 export const sound = {
   get pack() { return pack; },
   set pack(p) { pack = p; save('p1300.soundPack', p); },

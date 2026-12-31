@@ -22,6 +22,9 @@ export function parsePlacement(fen) {
 }
 
 export class Board {
+  /** Set by js/fx.js. moved(board, what happened) after one move was played on the picture; picked(board, sq) when the user takes a piece. */
+  static moved = null;
+  static picked = null;
   constructor(parent, opts = {}) {
     this.orientation = opts.orientation || 'white';
     this.coords = opts.coords !== false;
@@ -83,6 +86,7 @@ export class Board {
   setOrientation(o) {
     if (o === this.orientation) return;
     this.orientation = o;
+    this.root.querySelectorAll('.fx-stamp').forEach(e => e.remove());
     this.buildSquares();
     for (const [sq, p] of this.pieces) this.place(p.el, sq);
     this.drawArrows();
@@ -104,7 +108,8 @@ export class Board {
 
   /** Show a position (FEN or just the placement field). Pieces slide to their new squares. */
   setPosition(fen, { animate = true, lastMove } = {}) {
-    const next = parsePlacement(fen);
+    const next = parsePlacement(fen), was = animate && lastMove && Board.moved ? new Map(this.pieces) : null;
+    this.root.querySelectorAll('.fx-stamp').forEach(e => e.remove());
     const removed = [];
     for (const [sq, p] of this.pieces) {
       const n = next.get(sq);
@@ -139,6 +144,18 @@ export class Board {
     if (lastMove !== undefined) this.lastMove = lastMove;
     this.select(null);
     this.paintMarks();
+    const what = was && this.whatMoved(was, lastMove);
+    if (what) Board.moved(this, { ...what, fen });
+  }
+  /** The move that turned `was` into the position shown, or null when it was more, or something else, than that one move. */
+  whatMoved(was, [from, to]) {
+    const a = was.get(from), b = this.pieces.get(to), old = was.get(to);
+    if (!a || !b || a.color !== b.color || old?.color === a.color || this.pieces.has(from)) return null;
+    let changed = 0;
+    for (const sq of this.sqEls.keys()) { const x = was.get(sq), y = this.pieces.get(sq); if (x?.type !== y?.type || x?.color !== y?.color) changed++; }
+    const castle = a.type === 'k' && Math.abs(FILES.indexOf(from[0]) - FILES.indexOf(to[0])) === 2, ep = a.type === 'p' && !old && from[0] !== to[0];
+    if (changed !== (castle ? 4 : ep ? 3 : 2)) return null;
+    return { from, to, color: a.color, castle, captured: !!old || ep, promotion: a.type === 'p' && b.type !== 'p' };
   }
 
   // ---------- marks & arrows ----------
@@ -228,12 +245,14 @@ export class Board {
     this.select(sq);
     const piece = this.moveOpts.blind ? null : this.pieces.get(sq);
     if (!piece) return;
+    Board.picked?.(this, sq);
     // drag
     const rect = this.root.getBoundingClientRect();
     const size = rect.width / 8;
     let moved = false;
     const move = ev => {
       if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return;
+      if (!moved) piece.el.getAnimations().forEach(a => a.cancel());   // the finger leads now
       moved = true;
       piece.el.classList.add('drag');
       piece.el.style.transform = `translate(${ev.clientX - rect.left - size / 2}px, ${ev.clientY - rect.top - size / 2}px)`;

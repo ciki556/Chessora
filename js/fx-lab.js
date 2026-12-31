@@ -6,6 +6,7 @@ import { flame } from './streak.js';
 import { picture, PICTURES } from './pictures.js';
 import { play, sound, SOUNDS, PACKS } from './sound.js';
 import * as fx from './fx.js';
+import { cine, CINE_SOUNDS } from './cine.js';
 import { MATES, mateScene, clearMate } from './mate.js';
 
 const $ = id => document.getElementById(id);
@@ -13,7 +14,7 @@ const btn = (label, onclick, cls = 'sec', more = {}) => h('button', { type: 'but
 const SILENT = { 'data-sound': 'none' };
 const pick = (() => { try { return JSON.parse(localStorage.getItem('chessora.lab')) || {}; } catch { return {}; } })();
 const valid = (list, v) => (list.some(x => x[0] === v) ? v : list[0][0]);
-Object.assign(pick, { press: valid(fx.PRESSES, pick.press), finale: valid(fx.FINALES, pick.finale), streak: valid(fx.STREAKS, pick.streak) });
+Object.assign(pick, { press: valid(fx.PRESSES, pick.press), finale: valid(fx.FINALES, pick.finale), streak: valid(fx.STREAKS, pick.streak || 'note') });
 fx.initButtons(pick.press);
 
 /* ------------------------------------------------------------------ the phone */
@@ -48,7 +49,6 @@ async function goPuzzle() {
   const spot = h('div');
   solve.replaceChildren(h('div', { class: 'pz-h' }, btn('←', goHome, 'ghost', { 'aria-label': 'Home' }), h('h3', null, theme), ui.row), spot, ui.msg, ui.my, h('div', { class: 'acts' }, btn('Solution', () => show(), 'sec'), ui.next));
   board = new Board(spot, { fen, orientation: solver === 'w' ? 'white' : 'black' });
-  fx.liveBoard(board);
   say('Watch the move', '');
   await sleep(700);
   if (run !== S.run) return;
@@ -61,7 +61,6 @@ const listen = () => board.enableMoves(chess, { color: solver, onMove: tried });
 function reply() {
   const m = chess.move(uciToMove(moves[ply++]));
   board.clearMarks(); fx.stamp(board, null); board.setPosition(chess.fen(), { lastMove: [m.from, m.to] });
-  fx.playMove(board, m, { host: phone });
 }
 async function tried(m) {
   const run = S.run, ok = m.from + m.to === moves[ply] || chess.isCheckmate();
@@ -75,7 +74,6 @@ async function tried(m) {
     return;
   }
   ply++;
-  fx.playMove(board, m, { host: phone });
   if (ply >= moves.length || chess.isCheckmate()) return finish(m.to, run);
   fx.right(board, m.to); say('Right', 'Keep going.');
   await sleep(750);
@@ -194,8 +192,7 @@ const row = (...kids) => h('div', { class: 'row' }, kids);
     ['Wrong answer', '4k3/ppp3pp/2n5/8/8/8/PPP2PPP/4KB2 w - - 0 1', 'f1a6', 'wrong'],
   ];
   const b = new Board($('dBoard'), { fen: L[0][1] });
-  fx.liveBoard(b);
-  const free = (c) => b.enableMoves(c, { onMove: m => { fx.stamp(b, null); fx.playMove(b, m); } });
+  const free = (c) => b.enableMoves(c, { onMove() {} });
   free(new Chess(L[0][1]));
   let run = 0;
   $('dMoves').append(...L.map(([name, fen, u, kind]) => btn(name, async () => {
@@ -205,7 +202,7 @@ const row = (...kids) => h('div', { class: 'row' }, kids);
     if (my !== run) return;
     const m = c.move(uciToMove(u));
     b.setPosition(c.fen(), { lastMove: [m.from, m.to] });
-    if (kind === 'right') { play('move', { delay: 60 }); fx.right(b, m.to); } else if (kind === 'wrong') fx.wrong(b, m.to); else fx.playMove(b, m);
+    if (kind === 'right') fx.right(b, m.to); else if (kind === 'wrong') fx.wrong(b, m.to);
     free(c);
   }, 'sec', SILENT)), ...fx.FINALES.map(([id, name]) => btn(`Solved: ${name.toLowerCase()}`, async () => {
     const my = ++run, c = new Chess('3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1');
@@ -242,7 +239,6 @@ const row = (...kids) => h('div', { class: 'row' }, kids);
   const rate = d => btn(d > 0 ? 'Win +8' : 'Lose −6', () => { const was = rating; rating += d; fx.countUp(num, was, rating); fx.floatBy(box, d); }, 'sec sm', SILENT);
   const runs = h('span', { class: 'runs' }, flame(true), h('span', null, '1 in a row'));
   const bar = h('div', { class: 'bar' }, h('i', { style: { width: 0 } }));
-  const circle = h('span', { class: 'n' }, '4');
   const SQ = [['e4', 0], ['d4', 1], ['h1', 0], ['a1', 1], ['f3', 0], ['c6', 0], ['g7', 1]], quiz = h('div', { class: 'quiz' }, 'e4');
   const answer = dark => { const ok = SQ[q][1] === dark; good = ok ? good + 1 : 0; fx.flash(quiz, ok, good); if (ok) { q = (q + 1) % SQ.length; quiz.textContent = SQ[q][0]; } };
   const clock = h('span', { class: 'num', style: { display: 'inline-block' } }, '0:05');
@@ -251,13 +247,14 @@ const row = (...kids) => h('div', { class: 'row' }, kids);
     demo('Rating changes', row(box), row(rate(8), rate(-6))),
     demo('Solved in a row', row(runs), row(btn('Solve one more', () => { n++; runs.lastChild.textContent = `${n + 1} in a row`; fx.combo(runs, n + 1); }, 'sec sm', SILENT), btn('Reset', () => { n = 0; runs.lastChild.textContent = '1 in a row'; }, 'ghost'))),
     demo('Daily session', row(h('div', { style: { flex: '1' } }, bar)), row(btn('Finish a part', () => { step = step >= 4 ? 1 : step + 1; fx.fillBar(bar, step * 25); }, 'sec sm', SILENT))),
-    demo('Chapter read', h('div', { class: 'chap' }, circle, 'Counting captures'), btn('Mark as read', () => { circle.classList.remove('fx-ticked'); fx.tickOff(circle); }, 'sec sm', SILENT)),
     demo('Board Vision, against the clock', quiz, row(btn('Light', () => answer(0), 'sec sm', SILENT), btn('Dark', () => answer(1), 'sec sm', SILENT))),
     demo('Last five seconds', row(clock), row(btn('Run the clock', () => { clearInterval(timer); left = 6; const t = () => { left--; clock.textContent = `0:0${left}`; clock.style.color = 'var(--red)'; fx.lastSeconds(clock, left); if (left <= 0) { clearInterval(timer); clock.style.color = ''; } }; t(); timer = setInterval(t, 1000); }, 'sec sm', SILENT))),
     demo('A streak goes out', row(fl), row(btn('Miss a day', () => { fl.classList.replace('off', 'on'); fx.streakOut(fl); }, 'sec sm', SILENT))));
 }
 $('dMile').append(...[3, 7, 30, 100].map(n => btn(`${n} days`, () => fx.milestone(n), '', SILENT)), ...fx.STREAKS.map(([id, name]) => btn(`Day 12: ${name.toLowerCase()}`, () => fx.streakLight({ to: 12, done: week, today, style: id }), 'sec', SILENT)));
-const LABEL = { tap: 'Button', tapSoft: 'Second button', on: 'Switch on', off: 'Switch off', open: 'Open', close: 'Close', done: 'Saved', pick: 'Pick up', move: 'Move', capture: 'Capture', castle: 'Castle', check: 'Check', promote: 'Promote', topple: 'King falls', right: 'Right', wrong: 'Wrong', solved: 'Solved', solvedLate: 'Solved, not first try', ring: 'Rising note', hop: 'Knight jumps', match: 'Match', ignite: 'Flame lights', milestone: 'Streak goal', out: 'Flame goes out', focus: 'Spotlight', charge: 'Piece draws back', strike: 'Piece flies', slam: 'Blow', beat: 'Heartbeat', panel: 'Manga panel', lock: 'Way out shut', tear: 'Tear', hash: 'The # lands', mateWon: 'Mate, you won', mateLost: 'Mate, you lost', count: 'Counting', tick: 'Clock', timeUp: 'Time is up', step: 'Part done', session: 'Session done', page: 'Chapter read' };
+const LABEL = { tap: 'Button', tapSoft: 'Second button', on: 'Switch on', off: 'Switch off', open: 'Open', close: 'Close', done: 'Saved', pick: 'Pick up', move: 'Move', capture: 'Capture', castle: 'Castle', check: 'Check', promote: 'Promote', topple: 'King falls', right: 'Right', wrong: 'Wrong', solved: 'Solved', solvedLate: 'Solved, not first try', ring: 'Rising note', hop: 'Knight jumps', match: 'Match', ignite: 'Flame lights', milestone: 'Streak goal', out: 'Flame goes out', count: 'Counting', tick: 'Clock', timeUp: 'Time is up', step: 'Part done', session: 'Session done', page: 'Lesson ticked off', hopDown: 'Pawn hops', arrive: 'Pawn arrives' };
 let up = 0;
 $('dSounds').append(...SOUNDS.map(s => btn(LABEL[s], () => play(s, { i: s === 'ring' ? up++ % 14 : 0 }), 'sec sm', SILENT)));
+const MLABEL = { focus: 'Start', charge: 'Draws back', strike: 'Flies', slam: 'Blow', beat: 'Heartbeat', ring: 'Squares light up', tear: 'Tear', hash: 'The #', won: 'You won', lost: 'You lost', panel: 'Panel', lock: 'Way out shut', beam: 'Check beam', verdict: 'The bell', topple: 'King falls' };
+for (const [id, name] of MATES) $('dMate').append(h('h3', null, name), h('div', { class: 'keys' }, CINE_SOUNDS.filter(x => x[0] === id).map(([, n]) => btn(MLABEL[n], () => cine(id, n, { i: up++ % 8 }), 'sec sm', SILENT))));
 goHome(); summary();

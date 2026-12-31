@@ -2,6 +2,7 @@
 import { Chess } from '../vendor/chess.js';
 import { h, loadJSON, sleep, uciToMove, toast } from './util.js';
 import { store, touchToday, dayKey } from './store.js';
+import * as fx from './fx.js';
 import { Board } from './board.js';
 
 export const loadOpenings = () => loadJSON('data/opening_lines.json');
@@ -252,7 +253,7 @@ export class LineDrill {
     if (uci !== want.uci) {
       this.mistakes++; this.tries++;
       this.chess.undo();
-      this.board.mark(mv.to, 'bad');
+      fx.wrong(this.board, mv.to);
       setTimeout(() => { if (!this.dead) { this.board.clearMarks(); this.board.setPosition(this.chess.fen()); } }, 350);
       if (this.tries >= 2) {
         this.board.setArrows([{ from: want.uci.slice(0, 2), to: want.uci.slice(2, 4), color: 'blue' }]);
@@ -261,7 +262,7 @@ export class LineDrill {
       return;
     }
     this.board.setArrows([]);
-    this.board.mark(mv.to, 'good');
+    fx.right(this.board, mv.to, { note: this.i / 2 | 0 });
     setTimeout(() => this.board.clearMarks(), 300);
     this.say(`✓ <b>${label(want)}</b> — ${want.facts.slice(0, 2).join(' ')}`, 'ok');
     this.i++;
@@ -276,6 +277,7 @@ export class LineDrill {
   finish() {
     this.board.disableMoves();
     record(this.line.id, this.side, this.mistakes);
+    fx.play(this.mistakes ? 'solvedLate' : 'session', { delay: 350 });
     const p = progress(this.line.id, this.side);
     this.say(this.mistakes === 0 ? `Line complete with no mistakes. Next review in ${p.interval} day${p.interval === 1 ? '' : 's'}.`
       : `Line complete — ${this.mistakes} mistake${this.mistakes === 1 ? '' : 's'}. It will come up again tomorrow; run it now until it is clean.`, this.mistakes ? 'warn' : 'ok');

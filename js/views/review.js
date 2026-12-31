@@ -128,6 +128,7 @@ async function game(main, id, fen) {
   const evalBar = h('div', { class: 'tr-eval' }, h('i'), h('span'));
   const holder = h('div', { class: 'rv-board' });
   const board = new Board(holder, { orientation: me === 'b' ? 'black' : 'white', fen: G.fens[0], wrap: false });
+  board.scene = true;     // checkmate has its own animation
   const stamp = h('div', { class: 'rv-stamp' });
   board.root.append(stamp);
   const body = h('div', { class: 'rv-body' }), linesBox = h('div', { class: 'rv-lines', hidden: true });

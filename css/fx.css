@@ -15,9 +15,9 @@ html[data-press="ink"] .btn:active { transform: scale(.985); }
 .fx-spin { width: 1.25em; height: 1.25em; margin: .125em 0; border-radius: 50%; border: 3px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: fx-spin .7s linear infinite; }
 @keyframes fx-spin { to { transform: rotate(1turn); } }
 .fx-tick { display: inline-grid; } .fx-tick svg { width: 1.3em; height: 1.3em; }
-.fx-tick path, .fx-stamp path, .fx-ticked path { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.fx-tick path, .fx-stamp path { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
 .fx-tick path { stroke-dasharray: none; }
-.fx-stamp path, .fx-ticked path { animation: fx-draw .3s .1s ease-out backwards; }
+.fx-stamp path { animation: fx-draw .3s .1s ease-out backwards; }
 @keyframes fx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .fx-slide { position: relative; } .fx-slide button { position: relative; transition: color .2s; }
 html .fx-slide.fx-slide button.on { background: none; }
@@ -67,11 +67,10 @@ html[data-theme="dark"] .fx-thumb { background: var(--btn2); }
 .fx-float { position: absolute; left: calc(100% + 6px); top: 50%; margin-top: -.75em; line-height: 1.5; font-size: 1.05rem; font-weight: 720; letter-spacing: 0; white-space: nowrap; pointer-events: none; } .fx-float.up { color: var(--good-hi); } .fx-float.down { color: var(--red); }
 .fx-bar > i { position: relative; overflow: hidden; transition: width .5s cubic-bezier(.2, .8, .3, 1); }
 .fx-shine { position: absolute; inset: 0 auto 0 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent); }
-.fx-ticked { background: var(--good) !important; color: #fff !important; } .fx-ticked svg { width: 72%; height: 72%; }
 .fx-yes { animation: fx-yes .45s ease-out; } .fx-nope { animation: fx-nope .5s ease-out; }
 @keyframes fx-yes { from { background-color: color-mix(in srgb, var(--good) 55%, var(--card)); } } @keyframes fx-nope { from { background-color: color-mix(in srgb, var(--red) 50%, var(--card)); } }
 
-html[data-motion="calm"] :is(.burn .o, .burn .i, .fx-stamp path, .fx-ticked path) { animation: none; }
+html[data-motion="calm"] :is(.burn .o, .burn .i, .fx-stamp path) { animation: none; }
 html[data-motion="calm"] :is(.fx-thumb, .fx-switch::after, .fx-bar > i) { transition: none; }
 
 /* ------------------------------------------------------------------ checkmate (js/mate.js): a scene laid over the board */
@@ -102,3 +101,20 @@ html[data-motion="calm"] :is(.fx-thumb, .fx-switch::after, .fx-bar > i) { transi
 .mt-swish { position: absolute; left: 9%; top: 7%; font: 900 italic 19cqw/1 var(--font); letter-spacing: -.05em; color: #111; -webkit-text-stroke: 1.8cqw #fff; paint-order: stroke fill; }
 .mt-hashbig { position: absolute; left: 17%; top: 71%; width: 23%; height: 23%; display: grid; place-items: center; border-radius: 50%; background: #8440d6; border: 1cqw solid #111; }
 .set-mate .choice { flex-wrap: wrap; } .set-mate .choice button { flex: 1 0 28%; }
+
+/* the trail (js/views/trail.js): the pawn hops down to the next lesson */
+.tl-walker { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; transform-origin: 50% 100%; } .tl-walker .tl-pawn { position: static; display: block; width: 100%; animation: none; } .tl-walker .sh { display: none; }
+.tl-shade { position: absolute; left: 0; top: 0; z-index: 2; aspect-ratio: 3.4; border-radius: 50%; background: rgba(0, 0, 0, .32); pointer-events: none; }
+.tl-sq path { transition: fill .35s, stroke .35s; }
+.walking .tl-back, .ahead .tl-pawn { visibility: hidden; } .ahead .tl-acts { opacity: 0; pointer-events: none; }
+.tl .tl-node.ahead .tl-sq { filter: none; } .tl .tl-node.ahead .tl-sq .t { stroke: transparent; } .tl .tl-node.ahead .tl-sq .g { opacity: 1; }
+html .tl .tl-node.ahead.ahead { --t: color-mix(in srgb, var(--text) 13%, var(--card-top)); --l: color-mix(in srgb, #000 12%, var(--card-top)); --r: color-mix(in srgb, #000 34%, var(--card-top)); --g: color-mix(in srgb, var(--text) 62%, var(--card-top)); }
+html[data-theme="light"] .tl .tl-node.ahead.ahead { --t: #cfc6b6; --l: #b3a996; --r: #a0967f; --g: #857b69; }
+html .tl .tl-node.leaving.leaving { --t: color-mix(in srgb, var(--accent) 34%, var(--card)); --l: color-mix(in srgb, #000 24%, var(--t)); --r: color-mix(in srgb, #000 42%, var(--t)); } .tl .leaving .tl-sq .g { opacity: 0; }
+
+/* answers in a lesson have the same ledge as the buttons */
+html[data-press="push"] .ls-a { box-shadow: 0 3px 0 var(--line); transition: transform .07s, box-shadow .07s; } html[data-press="push"] .ls-a:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+/* beside the rating in the corner of a puzzle there is no room to the right: the change floats below it */
+.pill .fx-float { left: auto; right: 0; top: 100%; margin-top: 2px; }
+/* on phones these are plain text links */
+@media (max-width: 900px) { html[data-press="push"] .solve > .panel .controls .btn:not(.next) { box-shadow: none; margin-bottom: 0; } }

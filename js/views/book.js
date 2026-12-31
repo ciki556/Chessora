@@ -1,7 +1,7 @@
 // The Book: table of contents and chapter reader. Chapter content is generated into data/book.json
 // by tools/build_book.py from the texts in sources/ — every fact is footnoted to a source.
-import { h, loadJSON, toast } from '../util.js';
-import { store, touchToday, dayKey } from '../store.js';
+import { h, loadJSON } from '../util.js';
+import { store, touchToday } from '../store.js';
 import { Board } from '../board.js';
 import { lineViewer, solveBoard } from '../widgets.js';
 import { PlaySession } from '../play.js';
@@ -9,6 +9,7 @@ import { loadOpenings, lineBlock } from '../openings.js';
 import { meBlock } from '../meblocks.js';
 import { mascot } from '../mascot.js';
 import { placement, tickKnown } from './place.js';
+import { markRead } from '../trail.js';
 import { trailView } from './trail.js';
 
 export async function loadBook() { return loadJSON('data/book.json'); }
@@ -240,19 +241,12 @@ function chapterView(main, book, id, term) {
     }
     wrap.append(box);
   }
-  const isRead = !!store.get('book.read.' + ch.id);
-  const btn = h('button', { class: 'btn' + (isRead ? ' sec' : '') }, isRead ? '✓ Read — mark unread' : 'Mark chapter as read');
-  btn.addEventListener('click', () => {
-    const read = store.get('book.read', {});
-    if (read[ch.id]) delete read[ch.id]; else { read[ch.id] = dayKey(); touchToday('book'); toast('Chapter marked as read'); }
-    store.set('book.read', read);
-    location.hash = flat[i + 1] && read[ch.id] ? '#/book/' + flat[i + 1].id : '#/book/' + ch.id;
-    if (!read[ch.id]) { btn.textContent = 'Mark chapter as read'; btn.classList.remove('sec'); }
-  });
+  // going on from the end of a chapter counts it as read, and the pawn on the trail moves on
+  const read = () => markRead(ch.id);
   wrap.append(h('div', { class: 'chapter-foot' },
     flat[i - 1] ? h('a', { class: 'btn sec', href: '#/book/' + flat[i - 1].id }, '◀ Previous') : null,
-    btn,
-    flat[i + 1] ? h('a', { class: 'btn sec', href: '#/book/' + flat[i + 1].id }, 'Next: ' + flat[i + 1].title + ' ▶') : null));
+    h('a', { class: 'btn', href: '#/book', onclick: read }, 'Continue on the trail'),
+    flat[i + 1] ? h('a', { class: 'btn sec', href: '#/book/' + flat[i + 1].id, onclick: read }, 'Next: ' + flat[i + 1].title + ' ▶') : null));
   main.append(wrap);
   if (back?.returning && back.hash === '#/book/' + ch.id) { const y = back.y; back = null; requestAnimationFrame(() => requestAnimationFrame(() => { scroller().scrollTop = y; })); }
   else if (term && target) {

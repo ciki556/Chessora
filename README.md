@@ -52,9 +52,12 @@ http://localhost:1300/website/.
 
 ## Animations and sounds
 
-`js/fx.js`, `css/fx.css` and `js/sound.js` hold the animations and the sounds (made with Web Audio, no files); `js/mate.js` has the
-three checkmate scenes, used in Sparring and Game Review and chosen in Settings. The other animations are not used by the pages yet:
-open http://localhost:1300/fx-lab.html to try everything.
+- `js/fx.js` with `css/fx.css`: buttons, moves on every board (`Board.moved`), right and wrong answers, the wave over a solved puzzle, the streak note, ratings.
+- `js/sound.js`: the everyday sounds, made with Web Audio (no files), on the sound set chosen in Settings (wood by default).
+- `js/mate.js`: the three checkmate scenes of Sparring and Game Review, chosen in Settings. `js/cine.js` is their own sound, apart from the sound sets.
+- `js/views/trail.js`: the pawn hops down to the next lesson. Going on from the end of a chapter counts it as read.
+
+With "reduce motion" on, only the sounds and the end states stay. To try everything, open http://localhost:1300/fx-lab.html.
 
 ## Where the teaching comes from
 
