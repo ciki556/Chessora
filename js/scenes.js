@@ -206,7 +206,7 @@ export function puzzleScene(solved, sub) {
     defs += `<clipPath id="pu-${i}"><path d="${d}"/></clipPath>`;
     if (k > placed) return;
     const piece = `<g clip-path="url(#pu-${i})"><rect x="${X0 - 15 + c * S}" y="${Y0 - 15 + w * S}" width="${S + 30}" height="${S + 30}" fill="${(c + w) % 2 ? '#b86f4a' : '#f3dcb0'}"/>${img(['wN', 'wB', 'wR', 'wQ', 'wK', 'wP'][round], X0 + 13, Y0 - 8, 142)}</g><path d="${d}" fill="none" stroke="#3a1746" stroke-width="1.800"/>`;
-    if (k < placed) laid += piece; else next = `<g class="pu-next">${piece}<path d="${d}" fill="none" stroke="#ffd35c" stroke-width="2.500"/></g>`;
+    if (k < placed) laid += piece; else next = `<g class="pu-next" style="--x:${c ? -1 : 1};--y:${w ? -1 : 1}">${piece}<path d="${d}" fill="none" stroke="#ffd35c" stroke-width="2.500"/></g>`;
   });
   const loose = [[1192, 40, .44, -28, '#8fd7ff'], [720, 70, .8, 12, '#8fd7ff'], [560, 160, .7, -30, '#ff9ecb'], [400, 80, .9, 40, '#ffd35c'], [230, 170, .7, 8, '#8fd7ff'], [90, 110, .8, -18, '#ff9ecb'], [780, 180, .55, 64, '#ffd35c']]
     .map(([x, y, k, a, c], i) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path class="pu-float" style="--d:${-i * 1.1}s" d="M-22 -22H-6C-10 -36 10 -36 6 -22H22V-6C36 -10 36 10 22 6V22H-22V6C-8 10 -8 -10 -22 -6Z" fill="${c}" opacity=".6"/></g>`).join('');
@@ -257,7 +257,21 @@ const DRILL = {
   find: () => `${board4()}<g fill="none" stroke="#d8402f"><circle cx="62.500" cy="37.500" r="21" stroke-width="5"/><path d="M62.500 7V24M62.500 51V68M32 37.500H49M76 37.500H93" stroke-width="5" stroke-linecap="round"/></g><circle cx="62.500" cy="37.500" r="4.500" fill="#d8402f"/>`,
   knight: () => `${board4()}<rect x="50" y="0" width="25" height="25" fill="#4f9d4a" opacity=".55"/><path d="M37.500 50V14H57" fill="none" stroke="#4f9d4a" stroke-width="6" stroke-linejoin="round"/><path d="M55 4L70 14L55 24Z" fill="#4f9d4a"/>${img('wN', 19, 48, 38)}`,
   lines: () => `${board4()}<g stroke="#ef9a1a" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M37 62L92 7M37 62V6M37 62H94M37 62L6 31M37 62L68 94"/></g>${img('wQ', 17, 42, 42)}`,
+  // blunder check
+  safe: () => `<rect class="l" width="100" height="100"/><path class="d" d="M100 0V100H0Z"/>${img('wB', 23, 4, 54)}<g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="74" r="17" fill="#3b8f4b" stroke="none"/><path d="M19 75l6 6l11 -13"/><circle cx="73" cy="74" r="17" fill="#d8402f" stroke="none"/><path d="M66 67l14 14M80 67l-14 14"/></g>`,
+  loose: () => `${board4()}<rect x="50" y="25" width="25" height="25" fill="#d8402f" opacity=".6"/>${img('bN', 41, 16, 43)}<circle cx="62.500" cy="37.500" r="27" fill="none" stroke="#d8402f" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round"/>${img('bP', 2, 52, 22)}${img('bP', 77, 77, 22)}`,
+  count: () => `${board4()}<g stroke="#ef9a1a" stroke-width="6" stroke-linecap="round"><path d="M38 62V16M38 62H84M38 62L74 26"/></g><g fill="#ef9a1a"><path d="M28 18L38 3L48 18Z"/><path d="M82 52L97 62L82 72Z"/><path d="M66 20L83 17L80 34Z"/></g>${img('wQ', 16, 42, 42)}<circle cx="81" cy="83" r="14" fill="#2a2620"/><text x="81" y="90" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">3</text>`,
+  routine: () => `${board4()}<rect width="100" height="100" fill="#2a2620" opacity=".55"/><path d="M50 13C31 13 21 27 24 42C26 53 36 56 37 68H63C64 56 74 53 76 42C79 27 69 13 50 13Z" fill="#ffd35c"/><path d="M39 75H61M42 84H58" stroke="#f6efe5" stroke-width="6" stroke-linecap="round"/>${img('wN', 32, 20, 36)}`,
 };
+/** The coloured band on top of a card on the puzzles page. */
+const watch = (n, part) => { const a = part * 2 * Math.PI; return `<rect x="75" y="3" width="10" height="8" rx="2" fill="#fff"/><path d="M104 16l6 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="37" r="26" fill="#fff"/><circle cx="80" cy="37" r="21" fill="#2a1a3c" opacity=".12"/><path d="M80 37V16A21 21 0 ${part > .5 ? 1 : 0} 1 ${f1(80 + 21 * Math.sin(a))} ${f1(37 - 21 * Math.cos(a))}Z" fill="#ff9d3c"/><text x="80" y="46" text-anchor="middle" font-size="25" font-weight="900" fill="#2a1a3c">${n}</text>`; };
+const MODE = {
+  redo: ['#2f8f86', '#1c5a62', () => `<path d="M57 45A26 26 0 1 1 72 60" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M46 39L58 54L68 38Z" fill="#fff"/>${img('wP', 61, 15, 40)}`],
+  timed3: ['#4a78d8', '#2a4796', () => watch(3, .6)],
+  timed5: ['#8a56cf', '#51308f', () => watch(5, 1)],
+  streak: ['#e2622a', '#96301c', () => [[44, .8, .55], [116, .8, .55], [80, 1.25, 1]].map(([x, k, o]) => `<g transform="translate(${x} ${58 - 22 * k}) scale(${.56 * k})" opacity="${o}"><path d="M1 -78C5 -56 -8 -46 -19 -33C-29 -21 -33 -12 -33 -1C-33 14 -19 22 0 22S33 14 33 -2C33 -18 25 -30 20 -40C17 -32 14 -28 9 -26C12 -44 9 -64 1 -78Z" transform="translate(0 28) scale(.9)" fill="#ffd35c"/></g>`).join('')],
+};
+export const modePic = id => h('span', { class: 'mode-pic', style: { '--a': MODE[id][0], '--b': MODE[id][1] }, 'aria-hidden': 'true', html: `<svg viewBox="0 0 160 70">${MODE[id][2]()}</svg>` });
 export const drillPic = id => h('span', { class: 'drill-pic', 'aria-hidden': 'true', html: `<svg viewBox="0 0 100 100" class="pic">${DRILL[id]()}</svg>` });
 
 const MEDAL = { 3: 'P', 7: 'N', 14: 'B', 30: 'R', 50: 'Q', 100: 'K' }, METAL = { 3: ['#e09a66', '#8d4a22'], 7: ['#e6eaf0', '#8791a1'], 14: ['#ffdf86', '#b9811d'], 30: ['#8fe0c6', '#24786a'], 50: ['#a9c8ff', '#3d5fae'], 100: ['#f3a7b9', '#9b2f4d'], 200: ['#d5b4ff', '#6a3fb0'], 365: ['#ffb46b', '#d2401a'] };
@@ -278,5 +292,13 @@ const RATE = {
   puzzle: ['#b58af0', '<path d="M4 8H8.500C7.500 5.500 9 3.500 11 3.500S14.500 5.500 13.500 8H18V12.500C20.500 11.500 22 13 22 15S20.500 18.500 18 17.500V21H4Z"/>'],
 };
 RATE.classical = RATE.daily;
-/** The coloured sign of a time control. */
+// the five skills of the calculation gym
+Object.assign(RATE, {
+  acc: ['#ef6a5a', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'],
+  vis: ['#4fc3c0', '<path d="M2.500 12Q7 5.500 12 5.500T21.500 12Q17 18.500 12 18.500T2.500 12Z"/><circle cx="12" cy="12" r="3" fill="currentColor"/>'],
+  opp: ['#6aa7e8', '<path d="M12 3L19.500 5.500V11.500C19.500 16.500 16.500 19.500 12 21.500C7.500 19.500 4.500 16.500 4.500 11.500V5.500Z"/>'],
+  eff: ['#58b368', '<path d="M4 17A8.500 8.500 0 1 1 20 17M12 15L16 9"/><circle cx="12" cy="15" r="1.500" fill="currentColor"/>'],
+  speed: RATE.blitz,
+});
+/** The coloured sign of a time control or a skill. */
 export const rateIcon = k => h('span', { class: 'rate-ic', style: { '--c': RATE[k][0] }, 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24">${RATE[k][1]}</svg>` });

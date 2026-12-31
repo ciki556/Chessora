@@ -8,6 +8,7 @@ import * as fx from '../fx.js';
 import { playMate } from '../mate.js';
 import { Board } from '../board.js';
 import { picCard } from '../pictures.js';
+import { sparScene } from '../scenes.js';
 import { botMove, BOT_LEVELS, getEngine, lineScore, fmtScore } from '../engine.js';
 import { loadBook, citeChip } from './book.js';
 import { myPuzzles } from '../finder.js';
@@ -45,8 +46,8 @@ function weakCard(list) {
 
 function lobby(main, data, book, mine) {
   const wrap = h('div', { class: 'wrap' });
-  wrap.append(h('div', { class: 'hero' }, h('h1', null, 'Sparring'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'Pick what the opponent plays and practise meeting it. The bot follows the opening, then plays on with Stockfish at the level you choose. Turn on the blunder alarm to be stopped whenever a move drops material — the same check you should be running yourself.')));
+  wrap.append(sparScene('Pick an opponent. Touch gloves.'),
+    h('p', { class: 'muted scene-p' }, 'The bot plays the opening you choose, then fights on at your level.'));
   const level = h('select', null, BOT_LEVELS.map(l => h('option', { value: l.id }, l.name)));
   level.value = store.get('spar.level', 2);
   level.addEventListener('change', () => store.set('spar.level', Number(level.value)));
@@ -56,10 +57,10 @@ function lobby(main, data, book, mine) {
   const alarm = h('input', { type: 'checkbox' });
   alarm.checked = store.get('spar.alarm', true);
   alarm.addEventListener('change', () => store.set('spar.alarm', alarm.checked));
-  wrap.append(h('div', { class: 'card row', style: { marginBottom: '18px' } },
+  wrap.append(h('div', { class: 'card row spar-set' },
     h('div', null, h('div', { class: 'label' }, 'Opponent'), level),
     h('div', null, h('div', { class: 'label' }, 'Clock'), clock),
-    h('label', { class: 'chk' }, alarm, 'Blunder alarm (asks "are you sure?" when a move loses material)')));
+    h('label', { class: 'chk' }, alarm, h('span', null, h('b', null, 'Blunder alarm'), h('small', null, 'Asks "are you sure?" when a move loses material')))));
   wrap.append(weakCard(mine));
   for (const g of data.groups) {
     wrap.append(h('h2', null, g.title), g.blurb ? h('p', { class: 'muted', style: { marginTop: '-6px' } }, g.blurb) : '');

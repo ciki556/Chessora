@@ -4,6 +4,7 @@
 import { h } from '../util.js';
 import { store, streak, dayKey } from '../store.js';
 import { PICTURES, picCard } from '../pictures.js';
+import { gymScene, rateIcon } from '../scenes.js';
 import { CATS, rating, played, overall, history, ratingOn, daysAgo, START } from '../calc/rating.js';
 
 const MODULES = {
@@ -45,22 +46,18 @@ async function hub(main) {
   const cr = overall();
   const n = Object.keys(CATS).reduce((s, k) => s + played(k), 0);
   const today = store.get(`calc.sessions.${daysAgo(0)}`);
-  wrap.append(h('div', { class: 'hero calc-hero' },
-    h('div', null,
-      h('div', { class: 'label' }, 'Calculation Trainer'),
-      h('h1', null, 'The calculation gym'),
-      h('p', null, 'Calculate faster, see further and stop when you have seen enough. Any equally good move counts as correct.'),
-      h('div', { class: 'calc-row' },
-        h('a', { class: 'btn', href: '#/calc/session' }, today ? 'Daily session ✓ — again?' : 'Start today\'s session (25 min)'),
-        h('a', { class: 'btn sec', href: '#/calc/stats' }, 'Progress'))),
-    h('div', { class: 'calc-cr' }, h('small', null, 'Calculation Rating'), h('b', null, n ? cr : '—'), h('small', null, n ? `${n} exercises` : 'not rated yet'))));
+  wrap.append(gymScene(n ? `Rating ${cr} · ${n} exercise${n === 1 ? '' : 's'}` : 'Not rated yet'),
+    h('p', { class: 'muted scene-p' }, 'See further, and stop when you have seen enough. Any equally good move counts as correct.'),
+    h('div', { class: 'calc-row gym-go' },
+      h('a', { class: 'btn', href: '#/calc/session' }, today ? 'Daily session ✓ — again?' : 'Start today\'s session (25 min)'),
+      h('a', { class: 'btn sec', href: '#/calc/stats' }, 'Progress')));
 
   const catRow = h('div', { class: 'calc-cats' });
   for (const [k, c] of Object.entries(CATS)) {
     const r = rating(k), p = played(k);
-    catRow.append(h('div', { class: 'calc-cat' }, h('small', null, c.short), h('b', null, p ? r : '—'),
+    catRow.append(h('div', { class: 'calc-cat' }, h('small', null, rateIcon(k), c.short), h('b', null, p ? r : '—'),
       h('div', { class: 'calc-meter' }, h('i', { style: { width: p ? Math.max(4, Math.min(100, (r - 400) / 16)) + '%' : '0' } })),
-      h('small', { class: 'muted' }, `${Math.round(c.w * 100)}% of CR`)));
+      h('small', { class: 'muted' }, `${Math.round(c.w * 100)}% of the rating`)));
   }
   wrap.append(catRow);
 

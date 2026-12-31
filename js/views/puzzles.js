@@ -6,6 +6,7 @@ import * as fx from '../fx.js';
 import { solveBoard } from '../widgets.js';
 import { PICTURES, picture } from '../pictures.js';
 import { flame } from '../streak.js';
+import { puzzleScene, modePic } from '../scenes.js';
 import { myRating } from '../me.js';
 import * as redo from '../redo.js';
 import { run, MODES, bestOf } from './puzzlerun.js';
@@ -58,11 +59,12 @@ function menu(main, data) {
   }
   draw();
   const back = redo.due().length, wait = redo.waiting();
-  const mode = (href, title, text, sub) => h('a', { class: 'card pz-mode', href }, h('b', null, title), h('span', null, text), sub ? h('small', null, sub) : null);
+  const mode = (id, title, text, sub) => h('a', { class: 'card pz-mode', href: '#/puzzles/' + id }, modePic(id), h('b', null, title), h('span', null, text), sub ? h('small', null, sub) : null);
   const modes = h('div', { class: 'pz-modes' },
-    mode('#/puzzles/redo', 'To redo', back ? `${plural(back, 'puzzle')} you missed ${back === 1 ? 'is' : 'are'} due` : wait ? 'Nothing due today' : 'Puzzles you miss come back here', wait ? `${wait} waiting in all` : 'After 1, 3 and 7 days'),
-    Object.entries(MODES).map(([id, m]) => mode('#/puzzles/' + id, m.title, m.text, bestOf(id) ? `Best ${bestOf(id)}` : 'Not played yet')));
-  wrap.append(h('div', { class: 'pz-top' }, h('h1', null, 'Puzzles'), h('span', null, n ? `Rating ${puzzleRating()}, ${n} solved` : `Rating ${puzzleRating()}`)), modes, h('h2', null, 'By theme'), seg, box,
+    mode('redo', 'To redo', back ? `${plural(back, 'puzzle')} you missed ${back === 1 ? 'is' : 'are'} due` : wait ? 'Nothing due today' : 'Puzzles you miss come back here', wait ? `${wait} waiting in all` : 'After 1, 3 and 7 days'),
+    Object.entries(MODES).map(([id, m]) => mode(id, m.title, m.text, bestOf(id) ? `Best ${bestOf(id)}` : 'Not played yet')));
+  wrap.append(puzzleScene(n, n ? `Rating ${puzzleRating()} · ${n} solved` : `Rating ${puzzleRating()}`),
+    h('p', { class: 'small muted scene-p' }, n && n % 12 === 0 ? 'The picture is complete! Your next puzzle starts a new one.' : `Every puzzle adds a piece: ${plural(12 - n % 12, 'more puzzle')} to finish the picture.`), modes, h('h2', null, 'By theme'), seg, box,
     h('p', { class: 'small dim', style: { marginTop: '24px' } }, 'Puzzle ratings are not on the same scale as chess.com ratings.'));
   main.append(wrap);
 }

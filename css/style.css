@@ -501,11 +501,6 @@ sup.fn.more::before { content: ','; margin-right: 1px; }
 .calc-dots span.on { border-color: var(--accent); } .calc-dots span.ok { background: var(--good); border-color: var(--good); } .calc-dots span.no { background: var(--red); border-color: var(--red); }
 .calc-speed-msg { font-weight: 700; font-size: 1.05rem; min-height: 1.6em; }
 .calc-speed-msg.ok { color: var(--good-hi); } .calc-speed-msg.no { color: var(--red); }
-.calc-hero { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.calc-hero > div:first-child { flex: 1 1 400px; }
-.calc-cr { text-align: center; background: var(--card); border-radius: var(--radius); padding: 14px 26px; display: flex; flex-direction: column; }
-.calc-cr b { font-size: 2.8rem; font-weight: 800; line-height: 1.1; }
-.calc-cr small { color: var(--muted); font-weight: 700; }
 .calc-cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
 .calc-cat { background: var(--card); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 .calc-cat b { font-size: 1.5rem; }
@@ -790,7 +785,6 @@ form.row .auth-in { flex: 1 1 200px; }
 @media (max-width: 900px) { .home-prog { grid-template-columns: 1fr 1fr; } }
 
 /* ------------------------------------------------------------------ puzzles menu */
-.pz-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px 0 12px; } .pz-top h1 { margin: 0; } .pz-top span { color: var(--muted); }
 .wrap > .seg { width: 100%; max-width: 420px; }
 .pz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 14px; }
 .pz-tile { color: var(--text); } .pz-tile:hover { text-decoration: none; } .pz-tile:hover b { color: var(--accent-hi); }
@@ -1141,7 +1135,7 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 @media (min-width: 901px) { .scene-t { left: 30px; top: 24px; } .scene h1 { font-size: 2.5rem; } .scene .big { font-size: 4rem; } }
 .scene-art.front { pointer-events: none; } .sp-foe { --coat: #4a4654; --rim: #121018; --face: #f3ecdf; } .sp-foe .rim path { stroke: #cfc8dc; fill: #cfc8dc; stroke-width: 7; }
 .mascot[data-face="dizzy"] .lip { opacity: 0; }
-.pu-next { transform: translate(-34px, -26px); } .bl-jaw { transform: rotate(-24deg); }
+.pu-next { transform: translate(calc(34px * var(--x)), calc(26px * var(--y))); } .bl-jaw { transform: rotate(-24deg); }
 .st-burn { transform-origin: 984px 212px; } .st-smoke { opacity: 0; } .out .st-burn { transform: scale(.05); opacity: 0; } .out .st-smoke { opacity: .4; }
 .eg-weed { transform: translate(-60px, 192px); }
 @media (prefers-reduced-motion: no-preference) {
@@ -1169,7 +1163,7 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
   .gy-squat { animation: gy-squat 2.8s ease-in-out infinite; transform-origin: 50% 100%; } @keyframes gy-squat { 0%, 12%, 88%, 100% { transform: none; } 42%, 56% { transform: scale(1.05, .8); } }
   .gy-hand { animation: eg-roll 12s linear infinite; } .gy-bag { animation: bl-swing 3.4s ease-in-out infinite alternate; }
   .gy-drop { animation: gy-drop 2.8s ease-in var(--d, 0s) infinite; } @keyframes gy-drop { 0%, 40% { transform: none; opacity: 0; } 50% { opacity: 1; } 85%, 100% { transform: translateY(46px); opacity: 0; } }
-  .pu-next { animation: pu-next 7s ease-in-out infinite; } @keyframes pu-next { 0%, 10%, 90%, 100% { transform: translate(-34px, -26px); } 45%, 55% { transform: none; } 30% { transform: translate(-8px, -14px); } }
+  .pu-next { animation: pu-next 7s ease-in-out infinite; } @keyframes pu-next { 0%, 10%, 90%, 100% { transform: translate(calc(34px * var(--x)), calc(26px * var(--y))); } 45%, 55% { transform: none; } 30% { transform: translate(calc(8px * var(--x)), calc(14px * var(--y))); } }
   .mascot .spin { transform-box: view-box; transform-origin: 41.5px 43px; animation: eg-roll 1.5s linear infinite; } .mascot[data-face="dizzy"] .lid { animation: none; }
   .pu-sway { transform-origin: 50% 100%; animation: pu-sway 2.4s ease-in-out infinite alternate; } @keyframes pu-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
   .pu-q { animation: pu-q 3.3s ease-out var(--d) infinite; } @keyframes pu-q { 0% { transform: translateY(16px) scale(0); opacity: 0; } 14% { transform: scale(1.25); opacity: 1; } 22% { transform: none; } 65% { opacity: 1; } 100% { transform: translateY(-17px); opacity: 0; } }
@@ -1221,3 +1215,11 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .prof-rs { gap: 10px; } .prof-r { background: var(--card-2); border-radius: 16px; padding: 12px 14px; } .prof-r > small:first-child { display: flex; align-items: center; gap: 7px; } .prof-r b { font-size: 1.55rem; } .prof-r .bar { height: 5px; margin-top: 8px; }
 .rate-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); } .rate-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .prof-links .prof-rs { grid-template-columns: 1fr 1fr; } .prof-r:first-child { grid-column: 1 / -1; } .prof-r:first-child b { font-size: 2.2rem; line-height: 1.15; }
+
+/* calculation gym, puzzles and sparring below their pictures */
+.gym-go { margin-bottom: 20px; } .gym-go .btn:first-child { flex: 1 1 auto; } @media (min-width: 901px) { .gym-go .btn:first-child { flex: none; } }
+.calc-cat > small:first-child { display: flex; align-items: center; gap: 8px; } @media (max-width: 900px) { .calc-cat:first-child { grid-column: 1 / -1; } }
+.pz-mode.card { padding: 0 0 14px; overflow: hidden; } .pz-mode > :not(.mode-pic) { padding-inline: 15px; }
+.pz-mode .mode-pic { display: block; margin-bottom: 9px; background: linear-gradient(160deg, var(--a), var(--b)); } .mode-pic svg { display: block; height: 78px; margin: 0 auto; padding: 5px 0; } .mode-pic text { font-family: var(--font); }
+.spar-set { margin-bottom: 18px; } .spar-set .chk b, .spar-set .chk small { display: block; } .spar-set .chk small { color: var(--muted); font-weight: 500; }
+@media (max-width: 700px) { .spar-set > div, .spar-set select { width: 100%; } }
