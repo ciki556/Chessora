@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chessora motion and sound</title>
+<meta name="claude:search" content="Playable mocks of the animations and sounds planned for the Chessora chess training site. Try button presses, a puzzle with three solved finales, three ways to light the day streak, milestones, board moves and rating changes, switch between three sound sets, then copy your picks. Shows a phone mock with a working chessboard in warm wood and orange colours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* the viewer may set dark or light; otherwise follow the device */
+{ const r = document.documentElement, d = matchMedia('(prefers-color-scheme: dark)'), fit = () => { if (!r.dataset.theme) r.dataset.theme = d.matches ? 'dark' : 'light'; }; r.dataset.accent = 'orange'; fit(); new MutationObserver(fit).observe(r, { attributes: true, attributeFilter: ['data-theme'] }); }</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fx.css">
+<style>
+html, body { height: auto; } html { overflow-x: clip; }
+.in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.top { background: var(--hero); }
+.top .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 390px); gap: 28px 64px; align-items: center; padding-block: 36px; }
+.top h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.04; margin: 0 0 14px; }
+.top p { max-width: 46ch; margin: 0 0 20px; }
+.picks { display: grid; gap: 14px; margin-top: 26px; }
+.picks h2 { margin: 0 0 6px; font-size: 1rem; }
+.picks .seg { margin: 0; width: 100%; max-width: 400px; } .picks .seg button { min-height: 44px; }
+.snd { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; } .snd input { flex: 1; min-width: 120px; max-width: 230px; height: 44px; accent-color: var(--accent); }
+.phone { position: relative; width: 100%; max-width: 390px; height: 730px; margin: 0 auto; border-radius: 40px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 9px #17130f, 0 24px 50px rgba(0, 0, 0, .35); display: flex; flex-direction: column; }
+.ph-top { display: flex; align-items: center; gap: 8px; padding: 18px 20px 8px; } .ph-top img { width: 34px; } .ph-top b { font-size: 1.1rem; }
+.ph-top .st { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-weight: 680; font-size: 1.05rem; }
+.scr { flex: 1; padding: 8px 20px 20px; display: flex; flex-direction: column; } .scr[hidden] { display: none; }
+.rate { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; } .rate b { font-size: 3.3rem; line-height: 1; letter-spacing: -.04em; } .rate span { color: var(--muted); }
+.scr .week { margin: 26px 0; }
+.next { margin-top: auto; background: var(--card); border-radius: 22px; overflow: hidden; } .next .pic { display: block; width: 100%; height: 236px; object-fit: cover; } .next > div:last-child { padding: 14px 18px 18px; } .next h3 { margin: 0; font-size: 1.35rem; } .next p { margin: 0 0 12px; color: var(--muted); } .next .btn { width: 100%; }
+.pz-h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; } .pz-h h3 { margin: 0; flex: 1; font-size: 1.15rem; } .pz-h .btn { padding: 8px 12px 8px 0; min-height: 44px; }
+.scr .board-wrap { width: calc(100% + 24px); max-width: none; margin: 0 -12px; } .scr .board { border-radius: 14px; }
+.msg { margin: 14px 0 6px; min-height: 78px; } .msg b { display: block; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; } .msg span { color: var(--muted); }
+.my { align-self: flex-start; font-weight: 650; } .my b { font-variant-numeric: tabular-nums; }
+.scr .acts { display: flex; gap: 10px; margin-top: auto; } .acts .btn { flex: 1; white-space: nowrap; padding-inline: 10px; }
+.band { padding: 44px 0; } .band.alt { background: var(--card-2); } .band h2 { margin: 0 0 20px; font-size: 1.8rem; letter-spacing: -.025em; }
+.demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 30px 36px; }
+.demo h3 { margin: 0 0 12px; font-size: 1.02rem; } .demo .row { min-height: 54px; } .demo .bar { height: 12px; }
+.two { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 36px; align-items: start; }
+.keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; } .keys .btn { min-height: 48px; padding-inline: 10px; }
+.num { font-size: 2.4rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.runs { display: inline-flex; align-items: center; gap: 8px; font-weight: 680; font-size: 1.15rem; } .runs .flame svg { width: 32px; height: 32px; }
+.chap { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; font-weight: 650; } .chap .n { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--card-hi); display: grid; place-items: center; color: var(--muted); }
+.quiz { display: grid; place-items: center; height: 76px; border-radius: 16px; background: var(--card); font-size: 2rem; font-weight: 720; margin-bottom: 12px; }
+.end { background: var(--accent); color: #fff; } .end .in { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between; } .end h2 { margin: 0 0 6px; } .end p { margin: 0; font-size: 1.1rem; } .end .btn { min-width: 170px; min-height: 48px; }
+.calm { display: none; background: var(--gold-bg); padding: 10px 0; } html[data-motion="calm"] .calm { display: block; } .calm .in { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 760px) { .top .in, .two { grid-template-columns: minmax(0, 1fr); } .top .in { padding-block: 24px 32px; } .band { padding: 34px 0; } }
+@media (max-width: 420px) { .phone { height: 690px; border-radius: 32px; } }
+</style>
+</head>
+<body>
+<div class="calm"><div class="in"><span>Your device asks for less motion, so you see the still versions.</span><button class="btn sm" id="force" type="button">Show the full motion</button></div></div>
+<header class="top"><div class="in">
+  <div>
+    <h1>Chessora motion and sound</h1>
+    <p>Play the puzzle on the phone, or let it play itself. Turn your sound on. The numbers are examples.</p>
+    <div class="row"><button class="btn big" id="auto" type="button">Play it for me</button><button class="btn sec big" id="again" type="button">Start over</button></div>
+    <div class="picks">
+      <section><h2 id="l1">Button press</h2><div class="seg" id="pPress" role="group" aria-labelledby="l1"></div></section>
+      <section><h2 id="l2">Puzzle solved</h2><div class="seg" id="pFinale" role="group" aria-labelledby="l2"></div></section>
+      <section><h2 id="l3">Streak lights up</h2><div class="seg" id="pStreak" role="group" aria-labelledby="l3"></div></section>
+      <section><h2 id="l4">Sound set</h2><div class="seg" id="pPack" role="group" aria-labelledby="l4"></div></section>
+      <div class="snd"><button class="fx-switch" id="mute" type="button" role="switch" aria-label="Sound" data-sound="none"></button><label for="vol">Volume</label><input id="vol" type="range" min="0" max="1" step=".05"></div>
+    </div>
+  </div>
+  <div class="phone" id="phone"></div>
+</div></header>
+<main>
+  <section class="band"><div class="in"><h2>Buttons</h2><div class="demo" id="dButtons"></div></div></section>
+  <section class="band alt"><div class="in"><h2>On the board</h2><div class="two"><div id="dBoard"></div><div><div class="keys" id="dMoves"></div></div></div></div></section>
+  <section class="band"><div class="in"><h2>Progress</h2><div class="demo" id="dProg"></div></div></section>
+  <section class="band alt"><div class="in"><h2>Streak, full screen</h2><div class="keys" id="dMile"></div></div></section>
+  <section class="band"><div class="in"><h2>Every sound</h2><div class="keys" id="dSounds"></div></div></section>
+</main>
+<footer class="band end"><div class="in"><div><h2>Your picks</h2><p id="sum"></p></div><button class="btn sec" id="copy" type="button">Copy my picks</button></div></footer>
+<script type="module" src="js/fx-lab.js"></script>
+</body>
+</html>

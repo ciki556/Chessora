@@ -42,6 +42,11 @@ games from chess.com's public API.
 | **Settings** | Accent color, light or dark mode, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
 
+## Animations and sounds
+
+`js/fx.js`, `css/fx.css` and `js/sound.js` hold the animations and the sounds (made with Web Audio, no files). They are not
+used by the pages yet: open http://localhost:1300/fx-lab.html to try them and pick the versions.
+
 ## Where the teaching comes from
 
 Nothing in the book is original writing.
