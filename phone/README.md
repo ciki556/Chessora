@@ -10,5 +10,5 @@ check your email → the knight's tour takes over. Also log-in and forgotten pas
 - `belt.js`: the conveyor belt on the welcome screen, with boards that play by themselves.
 - `phone.js`, `phone.css`: the screens. They use the app's board, knight, icons and font, and its animations and sounds (`js/fx.js`).
 
-Still to do when it goes into the app: the real sign-up (`js/auth.js`), saving the answers to the account, a Home that follows
+Still to do when it goes into the app: the real sign-up (`js/auth.js`), saving the answers to the account (the rating with `setGoal` in `js/goal.js`, which Settings uses too), a Home that follows
 them, and starting `js/tour/` where `#ready` is now. Nothing typed here is sent.

@@ -1,4 +1,4 @@
-// Settings: light / dark mode, dark colorway, accent colour, board colours and piece set.
+// Settings: the rating goal, light / dark mode, dark colorway, accent colour, board colours and piece set.
 import { h, setPieceSet } from '../util.js';
 import { store } from '../store.js';
 import { ACCENTS, DARKS, accent, dark, setAccent, setDark, theme, setTheme } from '../look.js';
@@ -7,12 +7,35 @@ import { voicePanel } from '../voice.js';
 import { playTour } from '../tour/index.js';
 import { MATES } from '../mate.js';
 import { sound, play, PACKS } from '../sound.js';
+import { goal, lockedUntil, setGoal, goalSlider } from '../goal.js';
+import { myRating } from '../me.js';
+import { anim } from '../fx.js';
+
+/** The rating the user wants. It can be changed once in seven days, so there is a button to save it: dragging alone changes nothing. */
+function goalCard() {
+  const el = h('section', { class: 'card' });
+  const day = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  function draw(saved = false) {
+    const now = goal(), until = lockedUntil(), mine = myRating()?.value;
+    const start = now || Math.min(2500, Math.max(500, mine ? Math.ceil(mine / 100) * 100 + 200 : 1400));
+    const s = goalSlider(start, { label: 'The rating you want', onstep(v, grew) {
+      save.disabled = v === now; play(grew ? 'move' : 'count');
+      if (grew) anim(s.pic, [{ transform: 'translateY(-14px) scale(1.1)' }, { transform: 'scale(1.1, .88)', offset: .65 }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+    } });
+    const save = h('button', { type: 'button', class: 'btn sm', 'data-sound': 'none', disabled: !!now, onclick: () => { if (setGoal(s.value())) play('done'); draw(true); } }, now ? 'Save the new goal' : 'Set my goal');
+    const note = h('p', { class: 'small muted', role: 'status', tabindex: '-1' }, until ? `${saved ? 'Saved. ' : ''}You can change it again on ${day(until)}.` : 'The rating you want to reach. You can change it once every 7 days.');
+    el.replaceChildren(h('h2', null, 'Rating goal'), note, h('div', { class: 'set-goal' }, s.pic, s.num), ...(until ? [] : [s.input, save]));
+    if (saved) note.focus();
+  }
+  draw();
+  return { el, redraw: () => draw() };   // changed on another device
+}
 
 export function render(main) {
   const list = h('div', { class: 'set-list' }), prev = h('div', { class: 'card set-prev' });
   main.append(h('div', { class: 'wrap' }, h('h1', null, 'Settings'), h('div', { class: 'set-grid' }, list, prev)));
 
-  const voice = voicePanel();
+  const voice = voicePanel(), target = goalCard();
   const choice = (options, current, pick) => h('div', { class: 'choice' }, options.map(([v, label, mark]) =>
     h('button', { type: 'button', 'aria-pressed': String(v === current), onclick: () => pick(v) }, mark || null, label)));
   const squares = (a, b) => h('span', { class: 'sqs', style: { '--a': a, '--b': b } });
@@ -21,7 +44,7 @@ export function render(main) {
   function draw() {
     const board = store.get('boardTheme', 'brown'), pieces = store.get('pieceSet', 'staunty');
     const focused = document.activeElement?.dataset?.dark;
-    list.replaceChildren(
+    list.replaceChildren(target.el,
       h('section', { class: 'card' }, h('h2', null, 'Mode'), choice([['light', '☀ Light'], ['dark', '☾ Dark']], theme(), setTheme)),
       h('section', { class: 'card' }, h('h2', null, 'Dark mode colors'), h('div', { class: 'darks' }, DARKS.map(([id, name]) =>
         h('button', { type: 'button', class: 'dk', 'data-dark': id, 'aria-pressed': String(theme() === 'dark' && id === dark()), onclick: () => setDark(id) },
@@ -41,6 +64,7 @@ export function render(main) {
       h('div', { class: 'row' }, h('b', null, 'Preview'), h('span', { class: 'btn sm' }, 'Button')));
   }
   window.addEventListener('chessora-look', draw);
+  window.addEventListener('chessora-news', target.redraw);
   draw();
-  return () => { window.removeEventListener('chessora-look', draw); voice.off(); };
+  return () => { window.removeEventListener('chessora-look', draw); window.removeEventListener('chessora-news', target.redraw); voice.off(); };
 }

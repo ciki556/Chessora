@@ -42,11 +42,7 @@ body { background: #0f0905; overflow: hidden; }
 
 /* the rating: a row of squares, one for every hundred, with the knight to drag */
 .r-goal { display: grid; justify-items: center; margin-top: 26px; } .r-goal img { width: 128px; height: 128px; transform-origin: 50% 100%; } .r-goal output { font-size: 4.4rem; line-height: 1; font-weight: 800; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-#phone input.r-slide { -webkit-appearance: none; appearance: none; height: 60px; margin: 18px 0 0; padding: 0; border: 0; border-radius: 12px; background: none; cursor: grab; touch-action: pan-y; } #phone input.r-slide:active { cursor: grabbing; }
-.r-slide::-webkit-slider-runnable-track { height: 28px; border-radius: 7px; background: linear-gradient(90deg, transparent calc(var(--at) * 100% / (var(--n) - 1)), rgba(28, 17, 10, .76) 0), linear-gradient(90deg, var(--d) 50%, var(--l) 0) 0 0 / calc(200% / (var(--n) - 1)) 100%; }
-.r-slide::-moz-range-track { height: 28px; border-radius: 7px; background: linear-gradient(90deg, transparent calc(var(--at) * 100% / (var(--n) - 1)), rgba(28, 17, 10, .76) 0), linear-gradient(90deg, var(--d) 50%, var(--l) 0) 0 0 / calc(200% / (var(--n) - 1)) 100%; }
-.r-slide::-webkit-slider-thumb { -webkit-appearance: none; width: 48px; height: 52px; margin-top: -14px; border: 0; border-radius: 13px; background: var(--hot) url(../img/pieces/staunty/wN.svg) center / 42px no-repeat; box-shadow: 0 4px 0 #a23f10; }
-.r-slide::-moz-range-thumb { width: 48px; height: 52px; border: 0; border-radius: 13px; background: var(--hot) url(../img/pieces/staunty/wN.svg) center / 42px no-repeat; box-shadow: 0 4px 0 #a23f10; }
+#phone input.r-slide { --thumb-sh: #a23f10; --off: rgba(28, 17, 10, .76); height: 60px; margin: 18px 0 0; padding: 0; border: 0; border-radius: 12px; background: none; }
 .r-ends { display: flex; justify-content: space-between; margin-top: 6px; font-weight: 650; color: var(--soft); }
 
 #phone input { display: block; width: 100%; height: 60px; padding: 0 18px; border: 2px solid transparent; border-radius: 16px; background: var(--wood-2); color: var(--cream); font: 600 1.12rem var(--font); } #phone input::placeholder { color: #a48d77; font-weight: 450; }

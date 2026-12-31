@@ -6,8 +6,9 @@ import { Board } from '../js/board.js';
 import { mascot } from '../js/mascot.js';
 import * as fx from '../js/fx.js';
 import { mateScene } from '../js/mate.js';
+import { GOAL, figureFor, goalSlider } from '../js/goal.js';
 import { belt } from './belt.js';
-import { QUESTIONS, testFor, makePlan, firstGoal, figureFor } from './plan.js';
+import { QUESTIONS, testFor, makePlan, firstGoal } from './plan.js';
 
 const screen = document.getElementById('screen'), phone = document.getElementById('phone');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -250,24 +251,17 @@ function question(q, n) {
 
 /** A number on a row of squares; the figure above it grows with the number. */
 function slider(q, body, t, parts) {
-  const { min, max, step } = q.slider, sites = (a.place || []).filter(p => p === 'chesscom' || p === 'lichess').map(p => labelOf('place', p));
-  const pic = h('img', { alt: '' }), num = h('output', { for: 'slide' });
-  const input = h('input', { id: 'slide', class: 'r-slide', type: 'range', min, max, step, value: a[q.id] || firstGoal(a), 'aria-label': q.ask, style: { '--n': (max - min) / step + 1 } });
-  let figure = '';
-  const draw = first => {
-    const v = Number(input.value), f = figureFor(v);
-    num.textContent = v; input.style.setProperty('--at', (v - min) / step);
-    if (f !== figure) {
-      figure = f; pic.src = `img/pieces/staunty/w${f}.svg`;
-      if (!first) { t.knight.face(f === 'K' ? 'wow' : 'happy'); fx.play('move'); fx.anim(pic, [{ transform: 'translateY(-26px) scale(1.12)' }, { transform: 'scale(1.12, .86)', offset: .65 }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); }
-    } else if (!first) fx.play('count');
-  };
-  input.addEventListener('input', () => { draw(); set(q.id, Number(input.value)); });
-  draw(true);
+  const sites = (a.place || []).filter(p => p === 'chesscom' || p === 'lichess').map(p => labelOf('place', p));
+  const { pic, num, input, value } = goalSlider(a[q.id] || firstGoal(a), { label: q.ask, onstep(v, grew) {
+    set(q.id, v);
+    if (!grew) { fx.play('count'); return; }
+    t.knight.face(figureFor(v) === 'K' ? 'wow' : 'happy'); fx.play('move'); hopIn(pic);
+  } });
   body.append(h('p', { class: 'p-lead' }, sites.length ? `Your goal on ${sites.join(' or ')}.` : 'An online rating, like on chess.com.'),
-    h('div', { class: 'r-goal' }, pic, num), input, h('div', { class: 'r-ends', 'aria-hidden': 'true' }, h('span', null, min), h('span', null, max)));
-  parts.push(thumb(btn('Continue', () => { set(q.id, Number(input.value)); next(); })));
+    h('div', { class: 'r-goal' }, pic, num), input, h('div', { class: 'r-ends', 'aria-hidden': 'true' }, h('span', null, GOAL.min), h('span', null, GOAL.max)));
+  parts.push(thumb(btn('Continue', () => { set(q.id, value()); next(); })));
 }
+const hopIn = pic => fx.anim(pic, [{ transform: 'translateY(-26px) scale(1.12)' }, { transform: 'scale(1.12, .86)', offset: .65 }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
 
 /** One position to play, one try. */
 function board(q, body, t, parts) {
