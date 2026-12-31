@@ -1,5 +1,6 @@
 import { REEL, RETURNS, TASKS, TRIO, REST } from './content.js';
 import { startPuzzles } from './puzzle.js';
+import { startGuide } from './guide.js';
 import { lostForm } from './lostform.js';
 import { store } from '../../js/store.js';
 
@@ -19,6 +20,7 @@ $('tasks').innerHTML = TASKS.map(([p, t, d, m]) => `<li><img src="${piece(p)}" a
 $('trio').innerHTML = TRIO.map(([s, t, d, alt]) => `<div><div class="pw"><div class="phone"><div class="glass"><img src="${shot(s)}" alt="${alt}" loading="lazy" width="900" height="1948"></div></div></div><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('rest').innerHTML = REST.map(([p, t, d]) => `<div><img src="${piece(p)}" alt=""><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 startPuzzles();
+startGuide();
 
 /* ---- the hero phone and the list next to it ---- */
 const HOLD = 5200;                       // ms per screen
@@ -34,6 +36,7 @@ function show(i, byHand) {
   now = i; spent = 0;
   tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); b.style.setProperty('--p', paused ? 1 : 0); });
   view?.show(REEL[i]);
+  dispatchEvent(new Event('chessora-screen'));
   if (byHand) $('shows').textContent = 'On the phone: ' + REEL[i].alt;
 }
 function setPaused(v) { paused = v; pause.textContent = v ? 'Play' : 'Pause'; pause.setAttribute('aria-pressed', String(v)); tabs[now]?.style.setProperty('--p', v ? 1 : spent / HOLD); view?.run(!v && visible); }

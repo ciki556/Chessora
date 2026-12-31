@@ -42,11 +42,12 @@ http://localhost:1300/website/.
 | **Profile** | Log in, link a chess.com or Lichess account (or both) and see your ratings. Setup: `supabase/README.md`. |
 | **Progress** | Rating graph, training calendar, serious mistakes per game by month, puzzle rating. |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
+| **Play the Coach** | A whole game against the knight at a rating from 400 to 2600, with three presets (600, 1200, 1900). It says what its moves do, stops you before a mistake so you can try again, and gives hints. *Mark mistakes and blunders* (off by default) labels the bad moves of both sides, the coach's own included. Ratings are approximate: `tools/calibrate_coach.mjs` plays them against each other. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. *Your weak spots* starts from positions where you went wrong in your own games and tells you whether you avoided the mistake. |
 | **My Mistakes** | Link a chess.com or Lichess account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
 | **Game Review** | Pick a chess.com or Lichess game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. Your serious mistakes can be saved as puzzles for *My Mistakes*. |
 | **My Games** | Recent games from chess.com or Lichess, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
-| **Tour** | After the first log-in to a new account the knight shows the site around (`js/tour/`: `steps.js` holds the words, `acts.js` his moves). Replay it from Settings. |
+| **Tour** | Right after the first log-in to a new account, whatever page it lands on, Home opens and the knight shows the site around (`js/tour/`: `steps.js` holds the words, `acts.js` his moves). Replay it from Settings. |
 | **Settings** | Light or dark mode, five dark colorways (Graphite by default, Espresso, Baize, Midnight, Plum), accent color, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
 
@@ -115,6 +116,7 @@ python tools/annotate_openings.py path/to/stockfish.js   # what each opening mov
 node tools/build_eco.mjs path/to/lichess-org/chess-openings   # opening names for the Game Review -> data/eco.json
 node tools/test_review.mjs                                    # checks of the Game Review's rules (no engine needed)
 node tools/build_masters.mjs                                  # famous games for Guess the Move -> data/masters.json (takes about 6 minutes)
+node tools/calibrate_coach.mjs 900-1200                         # plays two ratings of the coach against each other for 50 seconds
 node tools/test_training.mjs                                  # checks of Lichess games, missed puzzles and Guess the Move data
 ```
 

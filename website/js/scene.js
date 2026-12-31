@@ -11,11 +11,11 @@ const ease = t => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), clamp = t 
 
 // which piece stands where, in squares from the phone (x to the right, z towards you), and how it is turned
 const PIECES = [
-  ['king', 'orange', 0.98, -1.05, 0.6, 0.92], ['knight', 'ivory', -1.12, 0.32, 0.3, 0.92], ['pawn', 'orange', 1.5, 0.9, 0, 0.82],
-  ['pawn', 'ivory', 2.42, -0.1, 0, 0.82], ['rook', 'dark', -2.45, 1.02, 0, 0.8],
+  ['king', 'dark', 0.98, -1.05, 0.6, 0.92], ['pawn', 'dark', 1.5, 0.9, 0, 0.82],
+  ['pawn', 'light', 2.42, -0.1, 0, 0.82],
 ];
 const NARROW = [
-  ['king', 'orange', 0.92, -1.1, 0.6, 0.95], ['knight', 'ivory', -0.95, 0.5, 0.3, 0.8], ['pawn', 'orange', 0.98, 0.6, 0, 0.8], ['bishop', 'ivory', -1.05, -1.2, 0, 0.95],
+  ['king', 'dark', 0.92, -1.1, 0.6, 0.95], ['pawn', 'dark', 0.98, 0.6, 0, 0.8], ['bishop', 'light', -1.05, -1.2, 0, 0.95],
 ];
 
 function boardTexture() {
@@ -76,8 +76,8 @@ export async function createScene({ canvas, slot, hero, calm, src, first, rest, 
     if (narrow === small) return;
     narrow = small; if (men) world.remove(men);
     men = new THREE.Group();
-    for (const [kind, colour, x, z, turn, scale] of small ? NARROW : PIECES) {
-      const p = buildPiece(kind, colour); p.position.set(x * SQUARE, 0, z * SQUARE); p.rotation.y = turn; p.scale.setScalar(scale); men.add(p);
+    for (const [kind, look, x, z, turn, scale] of small ? NARROW : PIECES) {
+      const p = buildPiece(kind, look); p.position.set(x * SQUARE, 0, z * SQUARE); p.rotation.y = turn; p.scale.setScalar(scale); men.add(p);
     }
     world.add(men);
     fade.value.set(...(small ? [40, 220] : [10, 130]));
@@ -107,16 +107,13 @@ export async function createScene({ canvas, slot, hero, calm, src, first, rest, 
     keepClear(at.left + at.width / 2, at.top + at.height / 2, fill / SIZE.h);
     draw(performance.now());
   }
-  // pieces never stand behind words: the king slips behind the phone, the knight gets smaller.
-  // The numbers are where they appear in the picture, in millimetres from the middle of the phone.
+  // the king never stands behind words: he slips behind the phone. The numbers are where he appears in the picture, in
+  // millimetres from the middle of the phone.
   function keepClear(cx, cy, scale) {
-    const [king, horse] = men.children, list = hero.querySelector('.reel').getBoundingClientRect(), note = hero.querySelector('.copy small');
+    const king = men.children[0], list = hero.querySelector('.reel').getBoundingClientRect();
     if (narrow) return;
     const right = list.top < cy ? (list.left - 14 - cx) / scale : 99;
     king.position.x = (0.98 * SQUARE) - Math.max(0, 60 - right) * 1.2;
-    const r = document.createRange(); r.selectNodeContents(note);
-    const t = r.getBoundingClientRect(), under = (t.right + 14 - cx) / scale > -90 ? (t.bottom + 10 - cy) / scale : -99;
-    horse.scale.setScalar(0.92 * Math.min(1, Math.max(0.45, (80 - under) / 63)));
   }
 
   // ---- motion

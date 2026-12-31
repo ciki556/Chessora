@@ -79,7 +79,7 @@ function swing(p, us) {
 }
 
 /** Why a move is bad: what the answer is, or what was there instead. */
-function trouble(p, me) {
+export function trouble(p, me) {
   const { m, b, a } = p, foe = who(other(m.color), me), us = who(m.color, me);
   const c = new Chess(m.after);
   if (c.isStalemate()) return `It is stalemate: ${foe.has} no legal move, so the game is a draw.`;
