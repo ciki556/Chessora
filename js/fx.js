@@ -15,21 +15,21 @@ reduce.addEventListener('change', setMotion);
 export const calm = () => root.dataset.motion === 'calm';
 export function forceMotion(on) { forced = on; setMotion(); }
 
-const css = v => getComputedStyle(root).getPropertyValue(v).trim();
-const SPRING = 'cubic-bezier(.2, 1.5, .4, 1)', OUT = 'cubic-bezier(.2, .8, .3, 1)';
+export const css = v => getComputedStyle(root).getPropertyValue(v).trim();
+export const SPRING = 'cubic-bezier(.2, 1.5, .4, 1)', OUT = 'cubic-bezier(.2, .8, .3, 1)';
 const wait = ms => sleep(calm() ? Math.min(ms, 60) : ms);
 /** element.animate that never throws and is instant when motion is reduced. Resolves when it ends. */
-function anim(el, frames, opts) {
+export function anim(el, frames, opts) {
   const a = el.animate(frames, calm() ? { ...opts, duration: 1, delay: 0, iterations: 1 } : opts);
   return a.finished.catch(() => {});
 }
-const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
+export const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
 const rnd = (a, b) => a + Math.random() * (b - a);
-const buzz = p => { try { navigator.vibrate?.(p); } catch { /* not allowed */ } };
+export const buzz = p => { try { navigator.vibrate?.(p); } catch { /* not allowed */ } };
 
 /* ------------------------------------------------------------------ particles: one canvas per host, gone when empty */
 const layers = new WeakMap();
-function emit(host, list) {
+export function emit(host, list) {
   if (calm()) return;
   let L = layers.get(host);
   if (!L) {
@@ -71,11 +71,11 @@ function draw(g, p, dt) {
   }
   g.restore();
 }
-const chips = (x, y, n, { speed = 260, colors, up = 0, size = [5, 10], life = [.5, .9], g = 700 }) => Array.from({ length: n }, () => {
+export const chips = (x, y, n, { speed = 260, colors, up = 0, size = [5, 10], life = [.5, .9], g = 700 }) => Array.from({ length: n }, () => {
   const a = Math.random() * Math.PI * 2, s = rnd(.3, 1) * speed;
   return { kind: 'square', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - up, g, drag: 1.4, size: rnd(...size), rot: rnd(0, 6), vr: rnd(-9, 9), life: rnd(...life), color: colors[Math.floor(Math.random() * colors.length)] };
 });
-const rays = (x, y, n, { speed = 420, color, r = 0, size = 3 }) => Array.from({ length: n }, (_, i) => {
+export const rays = (x, y, n, { speed = 420, color, r = 0, size = 3 }) => Array.from({ length: n }, (_, i) => {
   const a = (i / n) * Math.PI * 2;
   return { kind: 'line', x: x + Math.cos(a) * r, y: y + Math.sin(a) * r, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, drag: 5, size, life: .5, color };
 });
@@ -142,9 +142,9 @@ export function slideSeg(seg) {
 }
 
 /* ------------------------------------------------------------------ board */
-const pieceEl = (board, sq) => board.pieces.get(sq)?.el;
-const onPiece = (el, frames, opts) => { const at = el.style.transform; return anim(el, frames.map(({ t, ...f }) => ({ ...f, transform: `${at} ${t}` })), opts); };
-const sqMid = (board, sq) => mid(board.sqEls.get(sq));
+export const pieceEl = (board, sq) => board.pieces.get(sq)?.el;
+export const onPiece = (el, frames, opts) => { const at = el.style.transform; return anim(el, frames.map(({ t, ...f }) => ({ ...f, transform: `${at} ${t}` })), opts); };
+export const sqMid = (board, sq) => mid(board.sqEls.get(sq));
 
 /** Pieces rise when picked up. Call once per board. */
 export function liveBoard(board) {
@@ -185,7 +185,7 @@ function topple(board, sq, el) {
   // the board moves pieces by changing style.transform: when it does, let go
   new MutationObserver((_, o) => { if (el.style.transform !== at) { a.cancel(); el.style.transformOrigin = ''; o.disconnect(); } }).observe(el, { attributes: true, attributeFilter: ['style'] });
 }
-function ringAt(board, sq, cls) {
+export function ringAt(board, sq, cls) {
   const [x, y] = board.xy(sq), el = h('div', { class: 'fx-ring ' + cls, style: { left: x * 12.5 + '%', top: y * 12.5 + '%' } });
   board.root.append(el);
   anim(el, [{ transform: 'scale(.5)', opacity: 1 }, { transform: 'scale(1.75)', opacity: 0 }], { duration: 520, easing: OUT }).then(() => el.remove());
@@ -208,6 +208,24 @@ export function wrong(board, sq) {
 }
 
 /* ------------------------------------------------------------------ puzzle solved */
+/** The squares light up in rings from one square, each ring a note higher. Resolves when the last ring starts. */
+export async function wave(board, sq, { color = '', step = 62 } = {}) {
+  const [cx, cy] = board.xy(sq), grid = h('div', { class: 'fx-grid', 'aria-hidden': 'true', style: { '--glow': color } });
+  let far = 0;
+  for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) {
+    const d = Math.max(Math.abs(i - cx), Math.abs(j - cy)), c = h('i');
+    far = Math.max(far, d); grid.append(c);
+    anim(c, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: .95, transform: 'scale(1)', offset: .3 }, { opacity: 0, transform: 'scale(1)' }], { duration: 560, delay: d * step, easing: 'ease-out', fill: 'both' });
+  }
+  board.root.append(grid);
+  for (let d = 0; d <= far; d++) play('ring', { i: d + 2, delay: d * step });
+  for (const [s, p] of board.pieces) {
+    const [i, j] = board.xy(s), d = Math.max(Math.abs(i - cx), Math.abs(j - cy));
+    if (p.type !== 'k') onPiece(p.el, [{ t: 'translateY(0)' }, { t: 'translateY(-16%)' }, { t: 'translateY(0)' }], { duration: 300, delay: d * step + 30, easing: 'ease-out' });
+  }
+  setTimeout(() => grid.remove(), far * step + 640);
+  await wait(far * step + 120);
+}
 export const FINALES = [['wave', 'Wave'], ['knight', 'Knight'], ['chips', 'Chips']];
 /** first = solved without a mistake. Otherwise the board only nods: the big moment is kept for a clean solve. */
 export async function solved(board, sq, { style = 'wave', first = true, host = document.body } = {}) {
@@ -216,23 +234,9 @@ export async function solved(board, sq, { style = 'wave', first = true, host = d
   if (calm()) { play('solved'); return; }
   const [x, y, w] = sqMid(board, sq);
   if (style === 'wave') {
-    const [cx, cy] = board.xy(sq), grid = h('div', { class: 'fx-grid', 'aria-hidden': 'true' });
-    let far = 0;
-    for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) {
-      const d = Math.max(Math.abs(i - cx), Math.abs(j - cy)), c = h('i');
-      far = Math.max(far, d); grid.append(c);
-      anim(c, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: .95, transform: 'scale(1)', offset: .3 }, { opacity: 0, transform: 'scale(1)' }], { duration: 560, delay: d * 62, easing: 'ease-out', fill: 'both' });
-    }
-    board.root.append(grid);
-    for (let d = 0; d <= far; d++) play('ring', { i: d + 2, delay: d * 62 });
-    for (const [s, p] of board.pieces) {
-      const [i, j] = board.xy(s), d = Math.max(Math.abs(i - cx), Math.abs(j - cy));
-      if (p.type !== 'k') onPiece(p.el, [{ t: 'translateY(0)' }, { t: 'translateY(-16%)' }, { t: 'translateY(0)' }], { duration: 300, delay: d * 62 + 30, easing: 'ease-out' });
-    }
-    await wait(far * 62 + 120);
+    await wave(board, sq);
     play('solved');
     await wait(520);
-    grid.remove();
   } else if (style === 'knight') {
     const m = mascot({ size: Math.round(w * 2.5), face: 'happy' }), bub = h('b', { class: 'fx-bubble' }, 'Solved!');
     const box = h('div', { class: 'fx-knight', 'aria-hidden': 'true' }, m.el, bub);

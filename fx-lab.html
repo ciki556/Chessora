@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Chessora motion and sound</title>
-<meta name="claude:search" content="Playable mocks of the animations and sounds planned for the Chessora chess training site. Try button presses, a puzzle with three solved finales, three ways to light the day streak, milestones, board moves and rating changes, switch between three sound sets, then copy your picks. Shows a phone mock with a working chessboard in warm wood and orange colours.">
+<meta name="claude:search" content="Playable mocks of the animations and sounds planned for the Chessora chess training site. Try three checkmate scenes, button presses, a puzzle with three solved finales, three ways to light the day streak, milestones, board moves and rating changes, switch between three sound sets, then copy your picks. Shows a phone mock with a working chessboard in warm wood and orange colours.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* the viewer may set dark or light; otherwise follow the device */
 { const r = document.documentElement, d = matchMedia('(prefers-color-scheme: dark)'), fit = () => { if (!r.dataset.theme) r.dataset.theme = d.matches ? 'dark' : 'light'; }; r.dataset.accent = 'orange'; fit(); new MutationObserver(fit).observe(r, { attributes: true, attributeFilter: ['data-theme'] }); }</script>
@@ -37,6 +37,7 @@ html, body { height: auto; } html { overflow-x: clip; }
 .demo h3 { margin: 0 0 12px; font-size: 1.02rem; } .demo .row { min-height: 54px; } .demo .bar { height: 12px; }
 .two { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 36px; align-items: start; }
 .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; } .keys .btn { min-height: 48px; padding-inline: 10px; }
+.big3 .btn { min-height: 60px; font-size: 1.08rem; } .big3 + h3 { margin: 26px 0 10px; } .wrapc { flex-wrap: wrap; } .wrapc button { flex: 1 0 40%; } #mSay { margin: 20px 0 6px; color: var(--text); font-size: 1.15rem; font-weight: 650; min-height: 1.6em; }
 .num { font-size: 2.4rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .runs { display: inline-flex; align-items: center; gap: 8px; font-weight: 680; font-size: 1.15rem; } .runs .flame svg { width: 32px; height: 32px; }
 .chap { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; font-weight: 650; } .chap .n { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--card-hi); display: grid; place-items: center; color: var(--muted); }
@@ -65,11 +66,17 @@ html, body { height: auto; } html { overflow-x: clip; }
   <div class="phone" id="phone"></div>
 </div></header>
 <main>
-  <section class="band"><div class="in"><h2>Buttons</h2><div class="demo" id="dButtons"></div></div></section>
-  <section class="band alt"><div class="in"><h2>On the board</h2><div class="two"><div id="dBoard"></div><div><div class="keys" id="dMoves"></div></div></div></div></section>
-  <section class="band"><div class="in"><h2>Progress</h2><div class="demo" id="dProg"></div></div></section>
-  <section class="band alt"><div class="in"><h2>Streak, full screen</h2><div class="keys" id="dMile"></div></div></section>
-  <section class="band"><div class="in"><h2>Every sound</h2><div class="keys" id="dSounds"></div></div></section>
+  <section class="band"><div class="in"><h2>Checkmate</h2><div class="two"><div id="mBoard"></div><div>
+    <div class="keys big3" id="mStyles"></div>
+    <h3 id="l5">The mate</h3><div class="choice wrapc" id="mPos" role="group" aria-labelledby="l5"></div>
+    <p class="muted" id="mSay" role="status"></p>
+    <p class="muted">Tap the board to skip. It plays when a game against a bot ends in mate, and in Game Review when you reach the mating move.</p>
+  </div></div></div></section>
+  <section class="band alt"><div class="in"><h2>Buttons</h2><div class="demo" id="dButtons"></div></div></section>
+  <section class="band"><div class="in"><h2>On the board</h2><div class="two"><div id="dBoard"></div><div><div class="keys" id="dMoves"></div></div></div></div></section>
+  <section class="band alt"><div class="in"><h2>Progress</h2><div class="demo" id="dProg"></div></div></section>
+  <section class="band"><div class="in"><h2>Streak, full screen</h2><div class="keys" id="dMile"></div></div></section>
+  <section class="band alt"><div class="in"><h2>Every sound</h2><div class="keys" id="dSounds"></div></div></section>
 </main>
 <footer class="band end"><div class="in"><div><h2>Your picks</h2><p id="sum"></p></div><button class="btn sec" id="copy" type="button">Copy my picks</button></div></footer>
 <script type="module" src="js/fx-lab.js"></script>

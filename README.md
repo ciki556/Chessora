@@ -47,8 +47,9 @@ pages about your own play read your games from the public APIs of chess.com and 
 
 ## Animations and sounds
 
-`js/fx.js`, `css/fx.css` and `js/sound.js` hold the animations and the sounds (made with Web Audio, no files). They are not
-used by the pages yet: open http://localhost:1300/fx-lab.html to try them and pick the versions.
+`js/fx.js`, `css/fx.css` and `js/sound.js` hold the animations and the sounds (made with Web Audio, no files); `js/mate.js` has the
+three checkmate scenes, used in Sparring and Game Review and chosen in Settings. The other animations are not used by the pages yet:
+open http://localhost:1300/fx-lab.html to try everything.
 
 ## Where the teaching comes from
 

@@ -5,6 +5,7 @@ import { Chess } from '../../vendor/chess.js';
 import { Board } from '../board.js';
 import { getEngine } from '../engine.js';
 import { store, touchToday } from '../store.js';
+import { playMate, clearMate } from '../mate.js';
 import { mascot } from '../mascot.js';
 import { accounts, linkedGames, gamesOf, gid, sideOf } from '../accounts.js';
 import { gameById } from '../lichess.js';
@@ -197,11 +198,13 @@ async function game(main, id, fen) {
     placeStamp();
   }
 
+  let mated = null;                                  // the checkmate on the board, so it plays once on arrival
   /** Put the current position on the board and let the knight comment on it. */
   function show({ quiet = false } = {}) {
     const m = moveNow(), f = fenNow();
     board.setArrows([]); board.clearMarks();
-    const chess = new Chess(f);
+    const chess = new Chess(f), mate = mode === 'moves' && m?.san.endsWith('#') ? f : null;
+    if (mated !== mate) clearMate(board);
     board.chess = chess;
     board.setPosition(f, { lastMove: m ? [m.from, m.to] : null });
     if (mode === 'moves') board.enableMoves(chess, { color: 'both', onMove: userMove }); else board.disableMoves();
@@ -209,6 +212,8 @@ async function game(main, id, fen) {
     mark(retry != null && !vm() ? null : p?.kind, m?.to);
     drawArrows(p);
     drawBars(); drawEval(); markList();
+    if (mate && mated !== mate) playMate(board, m, { won: me ? m.color === me : undefined });
+    mated = mate;
     if (!quiet) talk();
     live();
   }

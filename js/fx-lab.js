@@ -6,6 +6,7 @@ import { flame } from './streak.js';
 import { picture, PICTURES } from './pictures.js';
 import { play, sound, SOUNDS, PACKS } from './sound.js';
 import * as fx from './fx.js';
+import { MATES, mateScene, clearMate } from './mate.js';
 
 const $ = id => document.getElementById(id);
 const btn = (label, onclick, cls = 'sec', more = {}) => h('button', { type: 'button', class: 'btn ' + cls, onclick, ...more }, label);
@@ -212,6 +213,29 @@ const row = (...kids) => h('div', { class: 'row' }, kids);
     await sleep(120); if (my === run) fx.solved(b, 'd8', { style: id });
   }, '', SILENT)));
 }
+{ // checkmate: [name, position, move, what the app says, won]
+  const L = [
+    ['Queen takes', 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', 'h5f7', 'Checkmate — you won!', true],
+    ['Smothered by a knight', '6rk/6pp/7N/8/2Q5/8/5PPP/6K1 w - - 0 1', 'h6f7', 'Checkmate — you won!', true],
+    ['Rook on the back rank', '6k1/5ppp/8/8/8/1P6/P4PPP/3R2K1 w - - 0 1', 'd1d8', 'Checkmate — you won!', true],
+    ['The bot mates you', 'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2', 'd8h4', 'Checkmate — you lost.', false],
+  ];
+  let at = 0, run = 0;
+  const b = new Board($('mBoard'), { fen: L[0][1] }), say = $('mSay');
+  const posBtns = L.map(([name], i) => h('button', { type: 'button', onclick: () => { at = i; draw(); reset(); } }, name));
+  const draw = () => posBtns.forEach((x, i) => x.setAttribute('aria-pressed', String(i === at)));
+  const reset = () => { run++; clearMate(b); say.textContent = ''; b.setPosition(L[at][1], { animate: false, lastMove: null }); };
+  $('mPos').append(...posBtns); draw();
+  $('mStyles').append(...MATES.map(([id, name]) => btn(name, async () => {
+    reset();
+    const my = run, m = new Chess(L[at][1]).move(uciToMove(L[at][2]));
+    if (innerWidth <= 760) $('mBoard').scrollIntoView({ block: 'center' });
+    await sleep(300);
+    if (my !== run) return;
+    await mateScene(b, m, { style: id, won: L[at][4] });
+    if (my === run) say.textContent = L[at][3];
+  }, '', SILENT)));
+}
 { // progress
   let rating = 1024, n = 0, step = 0, good = 0, left = 5, timer = null, q = 0;
   const num = h('b', null, rating), box = h('span', { class: 'num' }, num);
@@ -233,7 +257,7 @@ const row = (...kids) => h('div', { class: 'row' }, kids);
     demo('A streak goes out', row(fl), row(btn('Miss a day', () => { fl.classList.replace('off', 'on'); fx.streakOut(fl); }, 'sec sm', SILENT))));
 }
 $('dMile').append(...[3, 7, 30, 100].map(n => btn(`${n} days`, () => fx.milestone(n), '', SILENT)), ...fx.STREAKS.map(([id, name]) => btn(`Day 12: ${name.toLowerCase()}`, () => fx.streakLight({ to: 12, done: week, today, style: id }), 'sec', SILENT)));
-const LABEL = { tap: 'Button', tapSoft: 'Second button', on: 'Switch on', off: 'Switch off', open: 'Open', close: 'Close', done: 'Saved', pick: 'Pick up', move: 'Move', capture: 'Capture', castle: 'Castle', check: 'Check', promote: 'Promote', topple: 'King falls', right: 'Right', wrong: 'Wrong', solved: 'Solved', solvedLate: 'Solved, not first try', ring: 'Rising note', hop: 'Knight jumps', match: 'Match', ignite: 'Flame lights', milestone: 'Streak goal', out: 'Flame goes out', count: 'Counting', tick: 'Clock', timeUp: 'Time is up', step: 'Part done', session: 'Session done', page: 'Chapter read' };
+const LABEL = { tap: 'Button', tapSoft: 'Second button', on: 'Switch on', off: 'Switch off', open: 'Open', close: 'Close', done: 'Saved', pick: 'Pick up', move: 'Move', capture: 'Capture', castle: 'Castle', check: 'Check', promote: 'Promote', topple: 'King falls', right: 'Right', wrong: 'Wrong', solved: 'Solved', solvedLate: 'Solved, not first try', ring: 'Rising note', hop: 'Knight jumps', match: 'Match', ignite: 'Flame lights', milestone: 'Streak goal', out: 'Flame goes out', focus: 'Spotlight', charge: 'Piece draws back', strike: 'Piece flies', slam: 'Blow', beat: 'Heartbeat', panel: 'Manga panel', lock: 'Way out shut', tear: 'Tear', hash: 'The # lands', mateWon: 'Mate, you won', mateLost: 'Mate, you lost', count: 'Counting', tick: 'Clock', timeUp: 'Time is up', step: 'Part done', session: 'Session done', page: 'Chapter read' };
 let up = 0;
 $('dSounds').append(...SOUNDS.map(s => btn(LABEL[s], () => play(s, { i: s === 'ring' ? up++ % 14 : 0 }), 'sec sm', SILENT)));
 goHome(); summary();

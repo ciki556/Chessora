@@ -33,7 +33,7 @@ html[data-theme="dark"] .fx-thumb { background: var(--btn2); }
 .fx-stamp { position: absolute; z-index: 7; width: 5.6%; min-width: 20px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #fff; background: #3b8a46; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); pointer-events: none; }
 .fx-stamp.no { background: #d2331f; } .fx-stamp svg { width: 80%; height: 80%; }
 .fx-grid { position: absolute; inset: 0; z-index: 3; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); pointer-events: none; mix-blend-mode: hard-light; }
-.fx-grid i { background: #ffc23d; }
+.fx-grid i { background: var(--glow, #ffc23d); }
 .board .pieces { z-index: 4; }
 .fx-knight { position: absolute; z-index: 9; left: 0; right: 0; bottom: -2%; display: flex; align-items: flex-start; justify-content: center; pointer-events: none; }
 .fx-bubble { margin: 4% 0 0 6px; padding: 8px 16px; border-radius: 16px 16px 16px 4px; background: #fffdf8; color: #2a2621; font-size: 1.25rem; font-weight: 750; letter-spacing: -.02em; box-shadow: 0 4px 16px rgba(0, 0, 0, .3); transform-origin: 0 100%; }
@@ -73,3 +73,32 @@ html[data-theme="dark"] .fx-thumb { background: var(--btn2); }
 
 html[data-motion="calm"] :is(.burn .o, .burn .i, .fx-stamp path, .fx-ticked path) { animation: none; }
 html[data-motion="calm"] :is(.fx-thumb, .fx-switch::after, .fx-bar > i) { transition: none; }
+
+/* ------------------------------------------------------------------ checkmate (js/mate.js): a scene laid over the board */
+.mt { position: absolute; inset: 0; z-index: 30; overflow: hidden; border-radius: inherit; cursor: pointer; background: #0b0912; container-type: inline-size; }
+.mt-cam { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; } .mt-cam .board { width: 100%; height: 100%; border-radius: 0; overflow: hidden; pointer-events: none; isolation: isolate; }
+.mt-dark { position: absolute; left: -150%; top: -150%; width: 400%; height: 400%; opacity: 0; pointer-events: none; background: radial-gradient(circle closest-side, transparent 5%, rgba(9, 6, 18, .88) 9.5%); }
+.mt-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.mt-mover { position: absolute; z-index: 6; left: 0; top: 0; width: 12.5%; height: 12.5%; pointer-events: none; } .mt-mover div, .mt-ghost { width: 100%; height: 100%; background-size: 100% 100%; } .mt-ghost { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; z-index: 5; }
+.mt-night { position: absolute; inset: 0; z-index: 1; background: rgba(12, 7, 28, .8); opacity: 0; }
+.mt-lines { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px #a874ff); }
+.mt-tile { position: absolute; z-index: 2; width: 12.5%; height: 12.5%; display: grid; place-items: center; background: rgba(138, 79, 216, .42); box-shadow: inset 0 0 0 3px #b58cff; } .mt-tile svg { width: 60%; fill: none; stroke: #e2d2ff; stroke-width: 3; stroke-linecap: round; } .mt-tile.own { background: rgba(120, 116, 140, .35); box-shadow: inset 0 0 0 3px #8d88a6; }
+/* what stays on the board: the king's face, a tear and the # */
+.mt-king { position: absolute; inset: 0; background-size: 100% 100%; transform-origin: 50% 84%; } .mt-king.fallen { transform: translate(var(--lie), -12%) rotate(var(--fall)); }
+.mt-face { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.mt-tear { position: absolute; left: 24%; top: 46%; width: 15%; height: 20%; } .mt-tear.low { top: 30%; } .mt-tear svg { display: block; width: 100%; height: 100%; }
+.mt-tear.run { animation: mt-tear 1.7s ease-in 3 backwards; } @keyframes mt-tear { from { transform: scale(.2); opacity: 0; } 30% { transform: none; opacity: 1; } 75% { transform: translateY(120%); opacity: 1; } 90% { transform: translateY(150%) scale(1.3, .4); opacity: 0; } 91% { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+.mt-hash { position: absolute; right: 0; top: 0; width: 42%; height: 42%; display: grid; place-items: center; border-radius: 50%; background: #8440d6; box-shadow: 0 1px 4px rgba(0, 0, 0, .45); } .mt-hash svg, .mt-hashbig svg { width: 64%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+/* manga page */
+.mt-manga { background: none; } .mt-paper { position: absolute; inset: 0; background: #fbfaf6; }
+.mt-panel { position: absolute; inset: 0; background: #fff; will-change: transform; } .mt-panel > svg.edge { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #111; } .mt-panel > svg.edge polygon { stroke-width: 8; vector-effect: non-scaling-stroke; }
+.mt-p1 { clip-path: polygon(1.5% 1.5%, 98.5% 1.5%, 98.5% 31%, 1.5% 39%); } .mt-p2 { clip-path: polygon(1.5% 41.5%, 98.5% 33.5%, 98.5% 66%, 1.5% 58.5%); background: #15131a; } .mt-p3 { clip-path: polygon(1.5% 61%, 98.5% 68.5%, 98.5% 98.5%, 1.5% 98.5%); }
+.mt-tone { position: absolute; inset: 0; background: radial-gradient(circle, #111 26%, transparent 29%) 0 0 / 1.7cqw 1.7cqw; opacity: .5; } .mt-p1 .mt-tone { -webkit-mask: linear-gradient(100deg, transparent 38%, #000); mask: linear-gradient(100deg, transparent 38%, #000); } .mt-p3 .mt-tone { -webkit-mask: linear-gradient(290deg, transparent 45%, #000 95%); mask: linear-gradient(290deg, transparent 45%, #000 95%); }
+.mt-p2 .mt-cam { filter: grayscale(1) contrast(1.15); }
+.mt-wind { max-width: none; position: absolute; left: 0; top: 0; width: 200%; height: 100%; fill: #111; animation: mt-wind .5s linear infinite; } .mt-wind.white { fill: #fff; opacity: .85; } @keyframes mt-wind { from { transform: translateX(-50%); } to { transform: none; } }
+.mt-focus { position: absolute; inset: 0; width: 100%; height: 100%; fill: #111; animation: mt-jit .16s steps(2) infinite; } @keyframes mt-jit { 50% { transform: rotate(1.6deg) scale(1.03); } }
+.mt-big { position: absolute; width: 60%; height: 60%; } .mt-big > div { position: absolute; inset: 0; background-size: 100% 100%; } .mt-p1 .mt-big { left: 3%; top: 0; } .mt-p3 .mt-big { right: 5%; top: 57%; width: 52%; height: 52%; } .mt-big .mt-tear { left: 27%; }
+.mt-cry { position: absolute; font: 900 italic 17cqw/1 var(--font); letter-spacing: -.06em; color: #111; -webkit-text-stroke: 1.6cqw #fff; paint-order: stroke fill; transform-origin: 50% 80%; }
+.mt-swish { position: absolute; left: 9%; top: 7%; font: 900 italic 19cqw/1 var(--font); letter-spacing: -.05em; color: #111; -webkit-text-stroke: 1.8cqw #fff; paint-order: stroke fill; }
+.mt-hashbig { position: absolute; left: 17%; top: 71%; width: 23%; height: 23%; display: grid; place-items: center; border-radius: 50%; background: #8440d6; border: 1cqw solid #111; }
+.set-mate .choice { flex-wrap: wrap; } .set-mate .choice button { flex: 1 0 28%; }
