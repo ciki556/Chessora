@@ -14,7 +14,7 @@ import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
 // the wide part of each picture shown on the "next" card
 const WIDE = {
-  day_safety: { at: 'a1', n: 8, rows: 5 }, mate2: { at: 'a5', n: 8, rows: 4 },
+  mate2: { at: 'a5', n: 8, rows: 4 },
   pawnend: { at: 'a5', n: 8, rows: 4 }, day_book: { at: 'a3', n: 8, rows: 5 }, day_review: { at: 'a3', n: 8, rows: 4 },
 };
 
@@ -46,11 +46,10 @@ export async function render(main) {
   const egAll = eg ? eg.groups.flatMap(g => g.items) : [];
   const egDone = egAll.filter(i => store.get('eg.' + i.id, 0) === 2).length;
 
-  // the warm-up has its own blunder checks and puzzles: those do not tick off the longer sets below it
+  // the warm-up has its own puzzles: those do not tick off the longer set below it
   const at = warmState().at;
   const tasks = [
     { done: today.warmup, title: 'Warm up', desc: at ? `${at} of ${TOTAL} done, on to the next one.` : 'Eight short exercises to get going.', href: '#/warmup', time: '7 min', go: at ? 'Continue' : 'Start', warm: true },
-    { done: (today.safety || 0) > inWarmup('safety', at), title: 'Blunder check', desc: 'Ten rounds of "Safe or blunder?" and loose pieces.', href: '#/safety', time: '5 min', pic: 'day_safety' },
     { done: (today.puzzle || 0) > inWarmup('puzzle', at), title: 'Calculate', desc: 'Solve the full line before you move.', href: '#/puzzles', time: '10 min', pic: 'mate2' },
     { done: today.endgame, title: 'Endgame', desc: `One or two positions against perfect defence. ${egDone} of ${egAll.length} mastered.`, href: '#/endgames', time: '10 min', pic: 'pawnend' },
     { done: today.book, title: 'Lesson', desc: `${nextCh.title}, live with the knight.`, href: '#/learn/' + nextCh.id, time: '10 min', pic: 'day_book' },

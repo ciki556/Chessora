@@ -51,7 +51,6 @@ export const PICTURES = {
   gym_efficiency: { fen: '6k1/5ppp/8/4n3/2B5/5N2/8/6K1 w - - 0 1', at: 'c3', n: 6, arrows: ['oA:c4f7', 'oB:f3g5', 'gC:f3e5'], hot: ['e5'] },
   gym_speed: { fen: '6k1/5ppp/8/8/4R3/8/8/6K1 w - - 0 1', at: 'd4', n: 5, arrows: ['g:e4e8'], hot: ['g8'], icon: 'clock' },
   // Home: today's session
-  day_safety: { fen: '6k1/8/6p1/7p/8/8/5PPP/3Q2K1 w - - 0 1', at: 'd1', n: 5, arrows: ['o?:d1g4', 'r:h5g4'], hot: ['g4'] },
   day_book: { fen: '7k/8/8/8/8/8/8/K7 w - - 0 1', at: 'b3', n: 5, icon: 'book' },
   day_review: { fen: 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3', icon: 'lens' },
 };

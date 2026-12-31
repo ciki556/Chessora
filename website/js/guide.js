@@ -31,7 +31,7 @@ const STOPS = [
     at: () => on($('.duo .front'), small() ? .2 : .5, small() ? 26 : 14) },
   { id: 'returns', side: 'left', lit: '.returns', face: 'happy', text: 'Right first time? Then I wait a little longer before I ask again.', walk: () => [...document.querySelectorAll('#returns li')],
     at: () => { const b = box([...document.querySelectorAll('#returns li')].at(-1)); return { x: b.x + b.w / 2 - (small() ? 10 : 0), y: b.y - 13 }; } },
-  { id: 'daily', side: 'left', lit: '#tasks', face: 'happy', text: 'Six small jobs. Do one and today counts for your streak.', hops: true, at: () => on($('#tasks'), small() ? .84 : .9) },
+  { id: 'daily', side: 'left', lit: '#tasks', face: 'happy', text: 'Five small jobs. Do one and today counts for your streak.', hops: true, at: () => on($('#tasks'), small() ? .84 : .9) },
   { id: 'coach', side: 'left', lit: '.coach .phone', face: 'happy', text: 'This is me at work. I explain, you answer on the board.', at: () => on($('.coach .phone'), small() ? .78 : .6, 3) },
   { id: 'inside', side: 'right', lit: '#trio', face: 'happy', text: 'Openings, endgames and a whole book. I know my way around all of it.',
     at: () => on($('#trio .phone'), small() ? .22 : .5) },
@@ -129,7 +129,7 @@ export function startGuide() {
       fx.sparks(k.x, k.y, 7, .6);
     }
   }
-  /** Over the six exercises, one hop each, and back. */
+  /** Over the five exercises, one hop each, and back. */
   async function jobs(s) {
     const tiles = [...document.querySelectorAll('#tasks li')], home = k.x;
     if (small()) return;

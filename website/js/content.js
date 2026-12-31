@@ -12,11 +12,10 @@ export const RETURNS = [1, 3, 7, 21, 60];
 
 export const TASKS = [
   ['bB', 'Warm up', '3 blunder checks, 3 puzzles, a calculation, knight hops', '7 min'],
-  ['wP', 'Blunder check', 'Safe or blunder? Ten rounds', '5 min'],
-  ['bQ', 'Calculate', 'See the full line before you move', '10 min'],
-  ['wK', 'Endgame', 'One or two against perfect defence', '10 min'],
-  ['bR', 'Read', 'The next chapter of the book', '10 min'],
-  ['wQ', 'Play and review', 'A 10-minute game, then find the mistakes that decided it', '1 game'],
+  ['wQ', 'Calculate', 'See the full line before you move', '10 min'],
+  ['bK', 'Endgame', 'One or two against perfect defence', '10 min'],
+  ['wR', 'Read', 'The next chapter of the book', '10 min'],
+  ['wN', 'Play and review', 'A 10-minute game, then find the mistakes that decided it', '1 game'],
 ];
 
 export const TRIO = [

@@ -40,5 +40,4 @@ ok(after('gym_tactical', g => !g.board().flat().some(x => x?.type === 'r')), 'gy
 ok(after('gym_response', g => g.isCheckmate()), 'gym_response is not mate');
 ok(P.gym_blind.arrows.every(a => { const [f, t] = [a.slice(-4, -2), a.slice(-2)], d = [Math.abs(f.charCodeAt(0) - t.charCodeAt(0)), Math.abs(f[1] - t[1])]; return d[0] * d[1] === 2; }), 'gym_blind: not knight moves');
 ok(!new Chess(P.gym_efficiency.fen).attackers('e5', 'b').length, 'gym_efficiency: the knight is defended');
-ok((() => { const g = new Chess(P.day_safety.fen); play(g, 'd1g4'); return play(g, 'h5g4').captured === 'q'; })(), 'day_safety');
 console.log(bad ? bad + ' problems' : 'all pictures check out');
