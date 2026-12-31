@@ -40,7 +40,7 @@ export async function render(main, args) {
   /** Look through a loss while its moves run past on a board. Resolves to the deciding mistake or null. */
   async function inspect(g, me) {
     const c = new Chess();
-    c.loadPgn(g.pgn);
+    try { c.loadPgn(g.pgn); } catch (e) { console.warn('game skipped', g.url, e); return null; }
     const hist = c.history({ verbose: true }), opp = me === 'w' ? g.black : g.white;
     const holder = h('div', { class: 'lost-scan' }), bar = h('i', { style: { width: '0%' } });
     wrap.replaceChildren(h('div', { class: 'lost-wait' }, h('h1', null, 'Looking for the move'),
