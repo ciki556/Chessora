@@ -5,6 +5,7 @@ import { loadBook } from './book.js';
 import { puzzleRating } from './puzzles.js';
 import { PICTURES, picture } from '../pictures.js';
 import { live, linkedUser } from '../me.js';
+import { lostForm } from '../lostform.js';
 import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
 const START_GOAL = 1300;
@@ -43,6 +44,9 @@ export async function render(main) {
   const s = streakInfo();
   const row = t => h('a', { class: 'home-row' + (t.done ? ' done' : ''), href: t.href }, h('div', { class: 'th' }, picture(PICTURES[t.pic], '')),
     h('b', null, t.title), h('span', null, t.done ? '✓ Done' : t.time));
+  // someone we know nothing about yet: show what the site does with their own last game
+  if (!linkedUser()) wrap.append(h('section', { class: 'card lost-hero' }, h('div', null, h('h2', null, 'Find the move that lost you the game'),
+    h('p', { class: 'muted' }, 'Type your username. We take your last loss, find the moment it slipped away, and you play that move again.')), lostForm()));
   wrap.append(h('h1', { class: 'sr' }, 'Home'),
     h('div', { class: 'home-top' },
       h('section', null,

@@ -44,6 +44,7 @@ const routes = {
   signup: () => import('./views/signup.js'),
   review: () => import('./views/review.js'),
   games: () => import('./views/games.js'),
+  lost: () => import('./views/lost.js'),
   sources: () => import('./views/sources.js'),
   settings: () => import('./views/settings.js'),
 };
@@ -70,13 +71,13 @@ function drawNav(active) {
     (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
 }
 
-function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
+function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'lost' ? 'mistakes' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
 async function route() {
   const my = ++token;
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const name = routes[parts[0]] ? parts[0] : '';
-  drawNav(name === 'train' ? 'openings' : name);
+  drawNav(currentNav());
   toggleMenu(false);
   try { cleanup?.(); } catch { /* ignore */ }
   cleanup = null;

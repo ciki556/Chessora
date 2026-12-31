@@ -75,9 +75,9 @@ function gameLine(g) {
     h('a', { href: g.url, target: '_blank', rel: 'noopener' }, 'open the game'));
 }
 
-function explainHtml(p, data) {
+export function explainHtml(p, data = null) {
   const [title, what, ch, chTitle] = motif(p.motif);
-  const op = p.opening && data.openNames[p.opening];
+  const op = p.opening && data?.openNames[p.opening];
   return `<div class="label" style="margin-top:10px">What happened in your game</div>
     <p style="margin:4px 0">You played <b>${p.played}</b>${p.winBefore != null ? ` — your winning chance went from ${Math.round(p.winBefore)}% to ${Math.round(p.winAfter)}%` : ''}${p.spent != null ? `, after ${Math.round(p.spent)} s on the clock` : ''}.
     ${p.punish ? `The opponent's best answer was <b>${p.punish}</b>.` : ''}</p>
@@ -85,6 +85,18 @@ function explainHtml(p, data) {
     ${p.motif ? `<p style="margin:4px 0"><span class="pill r">${title}</span> ${what} Read: <a href="#/book/${ch}">${chTitle}</a>.</p>` : ''}
     ${op ? `<p style="margin:4px 0" class="small">Opening: <a href="#/book/op-${p.opening}">${op}</a></p>` : ''}`;
 }
+
+/** For solveBoard: another move is right too when Stockfish finds it about as good as the best one. */
+export const acceptMove = p => async (uci, fenAfter, san) => {
+  // the opponent is to move in fenAfter: their score, turned round, is yours
+  if (uci === p.playedUci) return null;
+  const r = await getEngine().search(fenAfter, { depth: 12 });
+  const mine = winPct(-Math.max(-10000, Math.min(10000, lineScore(r.lines[0]))));
+  const target = p.winBefore ?? 50;
+  return mine >= target - 6 && mine >= 40
+    ? `<b>${san}</b> works too: Stockfish rates it close to ${p.best} (about ${Math.round(mine)}% for you). The engine's first choice was <b>${p.best}</b>.`
+    : null;
+};
 
 /* ------------------------------------------------------------------ training session */
 function session(main, data, list, title, filtered, max = 20) {
@@ -124,16 +136,7 @@ function session(main, data, list, title, filtered, max = 20) {
       fen: p.fen, moves: [p.bestUci],
       prompt: `Move ${p.moveNo}, ${side} to move. In the game you played ${p.repeated ? `${p.played} here ${p.count} times` : 'a move that lost a lot'}. Find a better one.`,
       explain: explainHtml(p, data),
-      accept: async (uci, fenAfter, san) => {
-        // the opponent is to move in fenAfter: their score, turned round, is yours
-        if (uci === p.playedUci) return null;
-        const r = await getEngine().search(fenAfter, { depth: 12 });
-        const mine = winPct(-Math.max(-10000, Math.min(10000, lineScore(r.lines[0]))));
-        const target = p.winBefore ?? 50;
-        return mine >= target - 6 && mine >= 40
-          ? `<b>${san}</b> works too: Stockfish rates it close to ${p.best} (about ${Math.round(mine)}% for you). The engine's first choice was <b>${p.best}</b>.`
-          : null;
-      },
+      accept: acceptMove(p),
     }, {
       onResult: r => { if (r.firstTry) ok++; record(p.id, r.firstTry); drawHead(); },
       onNext: () => { i++; next(); },

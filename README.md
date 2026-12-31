@@ -18,7 +18,7 @@ You need Python 3 *or* Node.js installed — nothing else; there is no install s
 Everything runs on your computer. Progress is stored in your browser (*My Games → Export progress* makes a
 backup). Two things use the internet when it is there: the Endgame Trainer asks the Lichess tablebase for
 perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* reads your recent
-games from chess.com's public API.
+games from chess.com's public API (*Find the move that lost you the game* also reads Lichess).
 
 ## What is in it
 
@@ -35,6 +35,7 @@ games from chess.com's public API.
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
 | **My Mistakes** | Link a chess.com account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
+| **Find the move that lost you the game** | On the home page until a chess.com account is linked, and at `#/lost`. Type a chess.com or Lichess username, no account needed: Stockfish finds the move that decided your last loss and you play that position again. |
 | **Game Review** | Pick a chess.com game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. |
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
 | **Settings** | Accent color, light or dark mode, board colors and piece set. |

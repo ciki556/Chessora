@@ -14,3 +14,26 @@ export async function player(username) {
     ratings: { rapid: perf('rapid'), blitz: perf('blitz'), bullet: perf('bullet'), classical: perf('classical'), puzzle: perf('puzzle') },
   };
 }
+
+const RESULTS = { mate: 'checkmated', resign: 'resigned', outoftime: 'timeout' };
+/** A Lichess game in the shape of a chess.com one, so everything that reads games works with both. */
+export function asGame(g) {
+  const side = c => {
+    const p = g.players?.[c] || {};
+    return { username: p.user?.name || (p.aiLevel ? `Stockfish level ${p.aiLevel}` : 'Anonymous'), rating: p.rating ?? '?',
+      result: g.winner === c ? 'win' : g.winner ? RESULTS[g.status] || 'lose' : 'draw' };
+  };
+  return { url: 'https://lichess.org/' + g.id, pgn: g.pgn, rules: g.variant === 'standard' ? 'chess' : g.variant, white: side('white'), black: side('black'),
+    end_time: Math.round((g.lastMoveAt || g.createdAt) / 1000), time_class: g.speed, time_control: g.clock ? `${g.clock.initial}+${g.clock.increment}` : '-' };
+}
+
+/** The newest finished standard games, newest first. */
+export async function recentGames(username, { max = 40 } = {}) {
+  const q = new URLSearchParams({ max, perfType: 'rapid,blitz,classical,correspondence', pgnInJson: 'true', clocks: 'true', finished: 'true' });
+  let r;
+  try { r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(username.trim())}?${q}`, { headers: { Accept: 'application/x-ndjson' } }); } catch { throw new Error('Could not reach Lichess. Check your connection.'); }
+  if (r.status === 404) throw new Error('Lichess has no player with that username.');
+  if (r.status === 429) throw new Error('Lichess is limiting requests. Wait a minute and try again.');
+  if (!r.ok) throw new Error(`Lichess answered ${r.status}.`);
+  return (await r.text()).split('\n').filter(l => l.trim()).map(l => asGame(JSON.parse(l))).filter(g => g.rules === 'chess' && g.pgn);
+}
