@@ -30,7 +30,7 @@ http://localhost:1300/website/.
 
 | Page | What it does |
 | --- | --- |
-| **Home** | Your rating and the next hundred, everything due for repetition today (own mistakes, opening lines, missed puzzles), what your own games say (clock use, short losses, thrown wins, stalemates), and a 40-minute daily session. |
+| **Home** | Your rating and the next hundred, everything due for repetition today (own mistakes, opening lines, missed puzzles), and a 40-minute daily session. |
 | **Lessons** | A trail through the whole book. Each stop is a short live lesson: the knight talks (out loud if you like), shows moves on the board and asks you to answer, with puzzles, endgames and games in between. Every lesson can also be read as a chapter. |
 | **The Book** | 40 chapters in 8 parts: Stop blundering · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
 | **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
@@ -39,7 +39,7 @@ http://localhost:1300/website/.
 | **Guess the Move** | 14 famous games from the winner's side, whole or only the key moments. Points for the move played or one as good, with the notes of the Wikipedia articles (`tools/build_masters.mjs` builds `data/masters.json`). |
 | **Blunder Check** | *Safe or blunder?* · *Find the loose pieces* · *Count the checks and captures* · *Think it through* (the five-question routine on real positions). |
 | **Calculation Gym** | Five modules (blind calculation, tactical calculation, opponent response, calculation efficiency, speed), a Calculation Rating per skill, a 25-minute daily session and a progress dashboard. Positions from Lichess and your games, every move pre-scored by Stockfish (`tools/build_calc.py` builds `data/calc.json`). |
-| **Profile** | Log in, link a chess.com or Lichess account (or both) and see what your games say. Setup: `supabase/README.md`. |
+| **Profile** | Log in, link a chess.com or Lichess account (or both) and see your ratings. Setup: `supabase/README.md`. |
 | **Progress** | Rating graph, training calendar, serious mistakes per game by month, puzzle rating. |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. *Your weak spots* starts from positions where you went wrong in your own games and tells you whether you avoided the mistake. |
