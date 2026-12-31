@@ -31,7 +31,7 @@ const BEND = [0, -.5, 0, 1, 1.5, 1, .2, -.4];   // how far each square stands to
 
 export function trailView(main, book, { ask } = {}) {
   let dead = false, watch = null;
-  const bg = h('div', { class: 'tl-bg', 'aria-hidden': 'true' }, [12, 31, 47, 66, 83, 94].map((x, i) => h('i', { style: { left: x + '%', animationDelay: -i * 2.3 + 's', animationDuration: 9 + (i * 5) % 7 + 's' } })));
+  const bg = h('div', { class: 'tl-bg', 'aria-hidden': 'true' });
   const wrap = h('div', { class: 'tl' });
   main.append(bg, wrap);
   loadLessons().then(data => {
@@ -98,7 +98,7 @@ export function trailView(main, book, { ask } = {}) {
     if (at > 0) {
       requestAnimationFrame(() => requestAnimationFrame(() => { if (!dead) els[at].li.scrollIntoView({ block: at > 1 ? 'center' : 'nearest' }); }));
     }
-    if (at >= 0) { const io = new IntersectionObserver(([e]) => { back.hidden = e.isIntersecting; }); io.observe(els[at].li); const w = watch; watch = { disconnect() { io.disconnect(); w.disconnect(); } }; }
+    if (at >= 0) { const io = new IntersectionObserver(es => { back.hidden = es.at(-1).isIntersecting; }); io.observe(els[at].li); const w = watch; watch = { disconnect() { io.disconnect(); w.disconnect(); } }; }
   }).catch(err => { wrap.append(h('p', { class: 'muted' }, 'Could not load the lessons: ' + err.message)); });
   return () => { dead = true; watch?.disconnect(); };
 }
