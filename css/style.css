@@ -469,8 +469,6 @@ body.focus #main { padding: 12px 24px 16px; }
 .me-box { background: var(--card); border-radius: 14px; padding: 12px 16px; margin: 0 0 1.1em; font-size: .95rem; }
 .me-box b { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 2px; } .me-box p { margin: 0; }
 [hidden] { display: none !important; }
-.yours-tag { margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--muted); }
-.yours-tag.featured { color: var(--gold); }
 
 /* My Mistakes */
 .mini-board { width: 180px; flex: 0 0 180px; }

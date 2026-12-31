@@ -1,5 +1,5 @@
-// The boxes "In your games": the reader's own numbers next to the text they belong to. Shown in sparring;
-// the ones in the book are hidden for now (case 'me' in js/views/book.js).
+// The boxes "In your games": the reader's own numbers next to the text they belong to. Not used at the moment:
+// they are hidden in the book (case 'me' in js/views/book.js), the openings list and sparring until they return as a paid feature.
 import { h } from './util.js';
 import { live, linkPrompt } from './me.js';
 import { myPuzzles } from './finder.js';
