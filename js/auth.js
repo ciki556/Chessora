@@ -40,7 +40,7 @@ export let linkError = '';
 
 /** Opened from a link in an email: log in with what the link carries and go to the right page. */
 export async function openEmailLink(q) {
-  let to = q.get('type') === 'recovery' ? '#/login/reset' : '#/';   // a new account: Home, where the tour starts
+  let to = q.get('type') === 'recovery' ? '#/login/reset' : '#/profile';
   if (q.get('access_token')) {
     const c = await client();
     const { error } = await c.auth.setSession({ access_token: q.get('access_token'), refresh_token: q.get('refresh_token') });
@@ -85,12 +85,7 @@ export async function logOut() {
   const c = await client();
   // save the last changes first, but do not wait for a bad connection
   await Promise.race([import('./sync.js').then(s => s.syncNow()), new Promise(r => setTimeout(r, 4000))]).catch(() => {});
-  const { error } = await c.auth.signOut();
-  if (error && localStorage.getItem('p1300.auth')) {   // the server could not be reached: log out in this browser anyway
-    localStorage.removeItem('p1300.auth');
-    store.set('acct.user', null);
-    window.dispatchEvent(new Event('chessora-account'));
-  }
+  await c.auth.signOut();
 }
 export async function sendReset(email) {
   const c = await client();

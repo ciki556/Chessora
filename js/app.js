@@ -3,7 +3,7 @@ import { h, esc } from './util.js';
 import { store, streak } from './store.js';
 import { theme, setTheme } from './look.js';
 import { flame, doneOn, celebrate } from './streak.js';
-import { locked, front, pass, next } from './gate.js';
+import { locked, front, pass } from './gate.js';
 
 // On a PC the bar at the top picks a section and the sidebar lists its pages: [path, name, icon]
 const SECTIONS = [
@@ -44,7 +44,6 @@ const routes = {
   streak: () => import('./views/streak.js'),
   progress: () => import('./views/progress.js'),
   masters: () => import('./views/masters.js'),
-  welcome: () => import('./views/welcome.js'),
   login: () => import('./views/login.js'),
   signup: () => import('./views/signup.js'),
   review: () => import('./views/review.js'),
@@ -183,12 +182,6 @@ import('./auth.js').then(async auth => {
     drawNav(currentNav());
     // logged out, here or because the session ended: back to the log-in page
     if (locked() ? !pass(location.hash) : document.documentElement.classList.contains('locked') && !pass(location.hash)) route();
-    else if (!locked() && location.hash === '#/welcome') location.replace(next());
-  });
-  // logged in or out in another tab: follow it here (js/store.js has taken over the change by now)
-  window.addEventListener('storage', () => {
-    if (locked() === document.documentElement.classList.contains('locked')) return;
-    if (locked()) route(); else location.replace(pass(location.hash) ? next() : location.hash);
   });
   if (localStorage.getItem('p1300.auth')) await auth.client();
   drawNav(currentNav());

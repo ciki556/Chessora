@@ -684,8 +684,8 @@ body.focus #topbar, body.focus #fab, body.focus #menu { display: none !important
 .auth-brand:hover { text-decoration: none; }
 .auth-form { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
 .auth-l { display: flex; flex-direction: column; gap: 5px; font-size: .84rem; font-weight: 700; color: var(--muted); }
-.auth-in, .auth-form input.auth-in[type] { font: inherit; font-size: 1rem; font-weight: 500; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; outline: none; min-width: 0; }
-.auth-in:focus, .auth-form input.auth-in[type]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.auth-in { font: inherit; font-size: 1rem; color: var(--text); background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; outline: none; min-width: 0; }
+.auth-in:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 form.row .auth-in { flex: 1 1 200px; }
 .auth-go { width: 100%; padding: 12px; font-size: 1rem; margin-top: 4px; }
 .auth-err { color: var(--red); font-size: .88rem; font-weight: 600; } .auth-err:empty, .auth-ok:empty { display: none; }

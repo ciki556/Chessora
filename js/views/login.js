@@ -2,7 +2,7 @@
 //   #/login   #/signup   #/login/forgot   #/login/reset (opened from the password-reset email)
 import { h } from '../util.js';
 import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError } from '../auth.js';
-import { next, hasProgress, locked } from '../gate.js';
+import { next, hasProgress } from '../gate.js';
 
 function field(label, attrs) {
   const input = h('input', { class: 'auth-in', ...attrs });
@@ -15,7 +15,7 @@ export async function render(main, args, opts = {}) {
   main.append(wrap);
   const card = h('div', { class: 'auth-card' });
   wrap.append(card);
-  card.append(h('a', { class: 'auth-brand', href: locked() ? '#/welcome' : '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Chess', h('b', null, 'ora'))));
+  card.append(h('a', { class: 'auth-brand', href: '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Chess', h('b', null, 'ora'))));
 
   if (!configured()) {
     card.append(h('h1', null, 'Accounts are not set up yet'),
@@ -25,7 +25,7 @@ export async function render(main, args, opts = {}) {
   }
   await client();
   const user = await currentUser();
-  if (user && (mode === 'login' || mode === 'signup')) { location.replace(next()); return; }
+  if (user && (mode === 'login' || mode === 'signup')) { location.hash = next(); return; }
 
   const err = h('div', { class: 'auth-err', role: 'alert' }, mode === 'login' ? linkError : '');
   const ok = h('div', { class: 'auth-ok', role: 'status' });
@@ -53,8 +53,8 @@ export async function render(main, args, opts = {}) {
         if (pw.value !== pw2.value) throw new Error('The two passwords are not the same.');
         const r = await signUp(email.value.trim(), pw.value, name.value.trim());
         if (r.needsConfirm) {
-          form.replaceChildren(h('div', { class: 'auth-ok' }, `Almost done: we sent a link to ${email.value.trim()}. Open it to confirm your email, and you will be logged in. Nothing there? Look in the spam folder. If you already have an account with this email, log in instead.`));
-        } else { next(); location.replace('#/'); }   // Home, where the tour starts
+          form.replaceChildren(h('div', { class: 'auth-ok' }, `Almost done: we sent a link to ${email.value.trim()}. Open it to confirm your email, and you will be logged in.`));
+        } else location.hash = next();
       });
     });
     card.append(form, h('p', { class: 'auth-alt' }, 'Already have an account? ', h('a', { href: '#/login' }, 'Log in')));
@@ -99,7 +99,7 @@ export async function render(main, args, opts = {}) {
       busy(async () => {
         if (!email.value || !pw.value) throw new Error('Enter your email and password.');
         await logIn(email.value.trim(), pw.value);
-        location.replace(next());
+        location.hash = next();
       });
     });
     card.append(form, h('p', { class: 'auth-alt' }, 'New here? ', h('a', { href: '#/signup' }, 'Create an account')));

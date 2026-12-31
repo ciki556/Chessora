@@ -4,8 +4,8 @@
 trainer against perfect defence, puzzles, blunder-check drills, board-vision sprints, a sparring bot that
 plays the openings you actually face, and training made from your own chess.com and Lichess games.
 
-Every push to main is deployed to chessora.net by Cloudflare. The app needs an account (`js/gate.js`): visitors
-land on its welcome page, sign up and get the tour. The separate website with the open demo is at `/website/`.
+Every push to main is deployed to chessora.net by Cloudflare. Visitors land on the website (`website/`), which has a demo
+open to everyone and links to the app; the app itself needs an account (`js/gate.js`).
 
 ## Run it
 
@@ -18,12 +18,10 @@ land on its welcome page, sign up and get the tour. The separate website with th
 You need Python 3 *or* Node.js installed — nothing else; there is no install step. Do not open
 `index.html` directly: browsers block the chess engine on `file://` pages.
 
-You need an account: until you log in, the site shows only a welcome page, log-in and sign-up (accounts live in
-Supabase, see `supabase/README.md`; with the two values in `js/config.js` left empty the site is open).
-After that everything runs on your computer. Progress is stored in your browser and saved to your account
-(*My Games → Export progress* makes a backup). Two more things use the internet when it is there: the Endgame
-Trainer asks the Lichess tablebase for perfect moves (it falls back to the built-in Stockfish when offline), and
-*My Games* and the other pages about your own play read your games from the public APIs of chess.com and Lichess.
+Everything runs on your computer. Progress is stored in your browser (*My Games → Export progress* makes a
+backup). Two things use the internet when it is there: the Endgame Trainer asks the Lichess tablebase for
+perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* and the other
+pages about your own play read your games from the public APIs of chess.com and Lichess.
 
 The public website that presents the app is in `website/` (see `website/README.md`); with the local site running it is at
 http://localhost:1300/website/.
@@ -41,14 +39,13 @@ http://localhost:1300/website/.
 | **Guess the Move** | 14 famous games from the winner's side, whole or only the key moments. Points for the move played or one as good, with the notes of the Wikipedia articles (`tools/build_masters.mjs` builds `data/masters.json`). |
 | **Blunder Check** | *Safe or blunder?* · *Find the loose pieces* · *Count the checks and captures* · *Think it through* (the five-question routine on real positions). |
 | **Calculation Gym** | Five modules (blind calculation, tactical calculation, opponent response, calculation efficiency, speed), a Calculation Rating per skill, a 25-minute daily session and a progress dashboard. Positions from Lichess and your games, every move pre-scored by Stockfish (`tools/build_calc.py` builds `data/calc.json`). |
-| **Profile** | Link a chess.com or Lichess account (or both) and see what your games say. Setup: `supabase/README.md`. |
+| **Profile** | Log in, link a chess.com or Lichess account (or both) and see what your games say. Setup: `supabase/README.md`. |
 | **Progress** | Rating graph, training calendar, serious mistakes per game by month, puzzle rating. |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. *Your weak spots* starts from positions where you went wrong in your own games and tells you whether you avoided the mistake. |
 | **My Mistakes** | Link a chess.com or Lichess account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
 | **Game Review** | Pick a chess.com or Lichess game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. Your serious mistakes can be saved as puzzles for *My Mistakes*. |
 | **My Games** | Recent games from chess.com or Lichess, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
-| **Welcome** | What people without an account see first (`js/views/welcome.js`): one board that starts as a puzzle and then shows each part of the site while you scroll. Then sign-up, then the tour. |
 | **Tour** | After the first log-in to a new account the knight shows the site around (`js/tour/`: `steps.js` holds the words, `acts.js` his moves). Replay it from Settings. |
 | **Settings** | Light or dark mode, five dark colorways (Graphite by default, Espresso, Baize, Midnight, Plum), accent color, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |

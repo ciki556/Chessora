@@ -4,7 +4,7 @@ The public page for the app. No build step: plain HTML, CSS and modules, three.j
 
 - Open it: start the local site (`./start.sh` or `start.bat`) and go to http://localhost:1300/website/
 - It uses files of the app next to it (`../js`, `../css`, `../vendor`), so both are published together. Visitors without an
-  account who open the app's address get the app's own welcome page (`../js/gate.js`), not this one.
+  account who open the app's address are sent here (`../js/gate.js`).
 - `demo.html`, `js/demo.js`, `js/lostform.js`, `js/lostmove.js`: *Find the move that lost you the game*, open to everyone.
   Checks: `node website/tools/test_lost.mjs`
 - `js/content.js`: the screens and the texts that repeat
