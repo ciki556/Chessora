@@ -73,7 +73,6 @@ function stars(host) {
 
 export async function render(main, args) {
   const data = await loadOpenings();
-  document.body.classList.add('focus');
   let queue = null, lineId = args[0], side = args[1];
   if (args[0] === 'review') {
     const all = Object.values(data.lines).flatMap(l => drillSides(l).map(s => ({ id: l.id, s })));
@@ -352,7 +351,7 @@ export async function render(main, args) {
 
   evalBar.style.display = store.get('train.eval', true) ? '' : 'none';
   restart();
-  return () => { dead = true; document.body.classList.remove('focus'); };
+  return () => { dead = true; };
 }
 
 export function applyTheme() {
