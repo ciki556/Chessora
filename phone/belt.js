@@ -17,7 +17,8 @@ function boardCard(s) {
   const box = h('div', { class: 'c-pic' }), b = new Board(box, { wrap: false, coords: false, fen: s.fen, orientation: s.side || 'white' });
   const badge = h('span', { class: 'i-badge', hidden: true }, '??'); b.root.append(badge);
   const draw = (fen, d = {}, last = null, animate = true) => {
-    b.setPosition(fen, { animate, lastMove: last }); b.setMarks(d.marks); b.setArrows(d.arrows);
+    b.setPosition(fen, { animate }); b.setLastMove(last);   // apart, so that these boards make no sound
+    b.setMarks(d.marks); b.setArrows(d.arrows);
     badge.hidden = !d.badge;
     if (d.badge) { const [x, y] = b.xy(d.badge); badge.style.left = (x + 1) * 12.5 + '%'; badge.style.top = y * 12.5 + '%'; }
   };

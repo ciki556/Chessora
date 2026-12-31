@@ -1,15 +1,16 @@
-// The first screens of the phone app: a welcome, seven questions, the plan they make, what the app does, the account.
+// The first screens of the phone app: a welcome, five questions, what the training starts with, what the app does, the account.
 // A working mock-up: nothing is linked to it and nothing typed here is sent or kept after the tab closes.
 import { h } from '../js/util.js';
 import { Chess } from '../vendor/chess.js';
 import { Board } from '../js/board.js';
 import { mascot } from '../js/mascot.js';
+import * as fx from '../js/fx.js';
 import { belt } from './belt.js';
-import { QUESTIONS, testFor, makePlan, DAYS } from './plan.js';
+import { QUESTIONS, testFor, makePlan } from './plan.js';
 
-const screen = document.getElementById('screen');
+const screen = document.getElementById('screen'), phone = document.getElementById('phone');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FLOW = ['welcome', ...QUESTIONS.map(q => q.id), 'building', 'week', 'inside', 'signup', 'mail', 'ready'];
+const FLOW = ['welcome', ...QUESTIONS.map(q => q.id), 'building', 'start', 'inside', 'signup', 'mail', 'ready'];
 const ALL = [...FLOW, 'login', 'forgot'];
 
 // ---------------------------------------------------------------- answers (this tab only; never a password)
@@ -30,21 +31,36 @@ const forName = (before, after = '') => (a.name ? `${before}, ${a.name}${after}`
 
 const go = to => { location.hash = to; };
 const next = () => go(FLOW[FLOW.indexOf(now) + 1]);
-const before = () => ({ login: 'welcome', forgot: 'login', week: 'minutes', mail: 'signup' }[now] || FLOW[FLOW.indexOf(now) - 1]);
+const before = () => ({ login: 'welcome', forgot: 'login', start: 'place', mail: 'signup' }[now] || FLOW[FLOW.indexOf(now) - 1]);
 const top = (progress = null) => h('header', { class: 'p-top' },
   h('button', { type: 'button', class: 'p-back', 'aria-label': 'Back', onclick: () => go(before()), html: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>' }),
-  // the questions are a row of squares, and the knight stands on the one you are at
-  progress === null ? null : h('div', { class: 'p-row', role: 'progressbar', 'aria-label': 'Question', 'aria-valuemin': 1, 'aria-valuemax': QUESTIONS.length, 'aria-valuenow': progress + 1 },
-    QUESTIONS.map((_, i) => h('i', { class: i < progress ? 'was' : i === progress ? 'at' : '' }))));
+  progress === null ? null : row(progress));
+
+// The questions are a row of squares, and the knight hops along it to the one you are at.
+let stood = 0;
+function row(at) {
+  const knight = h('b', null, h('img', { src: 'img/pieces/staunty/wN.svg', alt: '' })), from = stood; stood = at;
+  const el = h('div', { class: 'p-row', style: { '--n': QUESTIONS.length, '--at': at }, role: 'progressbar', 'aria-label': 'Question', 'aria-valuemin': 1, 'aria-valuemax': QUESTIONS.length, 'aria-valuenow': at + 1 },
+    QUESTIONS.map((_, i) => h('i', { class: i < at ? 'was' : '' })), knight);
+  if (from !== at) {
+    const x = (from - at) * 100;
+    fx.anim(knight, [{ transform: `translate(${x}%, 0)` }, { transform: `translate(${x / 2}%, -16px) rotate(${from < at ? 10 : -10}deg)`, offset: .5 }, { transform: 'none' }], { duration: 380, delay: 120, easing: 'ease-in-out', fill: 'backwards' });
+    fx.play('hopDown', { i: at, delay: 440 });
+  }
+  return el;
+}
 
 /** The knight and what he says. */
 function talker(text, face = 'happy') {
   const k = mascot({ size: 58, face }), p = h('p', { 'aria-live': 'polite' }, text);
-  const say = (t, f) => { p.textContent = t; k.face(f); if (!calm) k.talk(Math.min(1600, t.length * 30)); };
-  if (!calm) k.talk(Math.min(1600, text.length * 30));
+  const pop = () => fx.anim(p, [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: fx.SPRING, fill: 'backwards' });
+  const say = (t, f) => { p.textContent = t; pop(); k.face(f); if (!calm) k.talk(Math.min(1600, t.length * 30)); };
+  pop(); if (!calm) k.talk(Math.min(1600, text.length * 30));
   return { el: h('div', { class: 'p-says' }, k.el, p), say, knight: k };
 }
 const labelOf = (id, v) => (id === 'test' ? { found: 'Found it', missed: 'Not this time', skip: 'I skipped it' }[v] : QUESTIONS.find(q => q.id === id).options?.find(o => o[0] === v)?.[1] || v);
+const COLORS = ['#edd6b0', '#b88762', '#ee6a2c', '#e7b84a'];
+const burst = (el, n, up = 120) => { const r = el.getBoundingClientRect(); fx.emit(phone, fx.chips(r.left + r.width / 2, r.bottom, n, { speed: 260, up, colors: COLORS })); };
 
 const WHY = { blunders: 'First we stop the pieces from falling off.', winning: 'First you learn to finish what you started.', openings: 'First we get you safely out of the opening.', ahead: 'First we train your eyes to look ahead.' };
 
@@ -57,50 +73,41 @@ const SCREENS = {
       h('div', { class: 'w-scene', 'aria-hidden': 'true' }, h('div', { class: 'w-light' }), h('div', { class: 'w-floor' }, h('i')), b.el, h('div', { class: 'w-knight' }, k.el)),
       h('div', { class: 'w-brand' }, h('img', { src: 'img/logo.png', alt: '' }), 'Chessora'),
       h('div', { class: 'w-body' }, title('Stop giving your pieces away.'),
-        h('p', null, 'Answer seven quick questions and get a training week made for you. ', h('strong', { class: 'p-free' }, 'It’s free.'))),
+        h('p', null, 'Answer five quick questions and I’ll set up your training. ', h('strong', { class: 'p-free' }, 'It’s free.'))),
       thumb(btn('Let’s get started', next), link('I already have an account', () => go('login')))];
   },
 
   building() {
-    const p = makePlan(a), days = p.week.flatMap((d, i) => (d ? [DAYS[i].slice(0, 3)] : []));
+    const p = makePlan(a);
     const steps = [
       ['Setting your level', { new: 'From the very beginning', rules: 'Short lines, clear positions', plays: 'Puzzles that make you think', club: 'Straight to the hard ones' }[a.level || 'plays']],
-      ['Choosing what to train first', p.focus.join(' and ')],
+      ['Choosing what to train first', p.steps[0].name],
       ['Picking your first lesson', p.lesson],
-      [p.online ? 'Making room for your own games' : 'Finding you an opponent', p.online ? `From ${labelOf('place', a.place)}` : 'The Chessora bot, at your strength'],
-      ['Setting the clock', `${days.length === 7 ? 'Every day' : days.join(', ')}. Up to ${a.minutes || 20} minutes`]];
+      p.sites ? ['Adding your own games', `From ${p.sites}`] : ['Finding you an opponent', 'The Chessora bot, at your strength']];
     const rows = steps.map(([t, x]) => h('li', null, h('i'), h('div', null, h('b', null, t), h('span', null, x))));
     const k = mascot({ size: 44, face: 'think' });
     const list = h('ol', { class: 'b-steps' }, rows, h('div', { class: 'b-knight' }, k.el));
-    const head = title(forName('Getting your week ready', '.'));
     (async () => {
       const my = run; await wait(500);
       for (const [i, r] of rows.entries()) {
-        list.style.setProperty('--at', i); k.el.classList.remove('jump'); void k.el.offsetWidth; k.el.classList.add('jump');
-        await wait(420); r.classList.add('on'); await wait(720);
+        list.style.setProperty('--at', i);
+        fx.anim(k.el, [{ transform: 'none' }, { transform: 'translateY(-24px) rotate(-7deg)', offset: .45 }, { transform: 'scale(1.12, .84)', offset: .8 }, { transform: 'none' }], { duration: 500 });
+        await wait(390); fx.play('hopDown', { i: i * 2 }); r.classList.add('on'); await wait(720);
       }
-      k.face('wow'); await wait(500);
-      if (my === run) location.replace(location.href.split('#')[0] + '#week');
+      k.face('wow'); fx.play('arrive'); burst(rows.at(-1).firstChild, 30); await wait(750);
+      if (my === run) location.replace(location.href.split('#')[0] + '#start');
     })();
-    return [h('div', { class: 'p-body b-body' }, head, list)];
+    return [h('div', { class: 'p-body b-body' }, title(forName('Setting up your training', '.')), list)];
   },
 
-  week() {
-    const p = makePlan(a), first = p.week.findIndex(Boolean);
-    const shown = h('div', { class: 'k-day', id: 'day', role: 'tabpanel' });
-    const tabs = p.week.map((d, i) => h('button', { type: 'button', role: 'tab', 'aria-controls': 'day', class: d ? 'train' : '', 'aria-label': `${DAYS[i]}, ${d ? d.min + ' minutes' : 'rest'}`, onclick: () => pick(i) }, h('span', null, DAYS[i][0]), h('i', null, d ? h('img', { src: 'img/pieces/staunty/wN.svg', alt: '' }) : null)));
-    function pick(i) {
-      const d = p.week[i];
-      tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i)));
-      shown.replaceChildren(h('h2', null, DAYS[i], h('span', null, d ? `${d.min} min` : 'Rest')),
-        d ? h('ul', null, d.tasks.map(t => h('li', null, icon(t.icon), h('div', null, h('b', null, t.name), h('span', null, t.text)), h('em', null, `${t.min} min`))))
-          : h('p', null, 'No training today. Play a game for fun, or do nothing at all.'));
-    }
-    pick(first);
-    const n = p.week.filter(Boolean).length;
-    return [top(), h('div', { class: 'p-body' }, title(a.name ? `${a.name}, this is your week.` : 'This is your week.'),
-      h('p', { class: 'p-lead' }, `${n === 7 ? 'A short session every day' : n + ' short sessions'}. ${WHY[a.goal || 'blunders']} `, h('strong', { class: 'p-free' }, 'All of it is free.')),
-      h('div', { class: 'k-week', role: 'tablist', 'aria-label': 'Days' }, tabs), shown),
+  start() {
+    const [first, ...rest] = makePlan(a).steps;
+    const items = [h('div', { class: 'k-first' }, icon(first.icon), h('div', null, h('h2', null, first.name), h('p', null, first.text))),
+      ...rest.map(s => h('div', { class: 'k-then' }, h('i', null, icon(s.icon)), h('div', null, h('b', null, s.name), h('span', null, s.text))))];
+    items.forEach((el, i) => fx.anim(el, [{ transform: 'translateY(22px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: 150 + i * 110, easing: fx.SPRING, fill: 'backwards' }));
+    items.forEach((_, i) => fx.play('tick', { delay: 180 + i * 110 }));
+    return [top(), h('div', { class: 'p-body' }, title(a.name ? `${a.name}, we start here.` : 'We start here.'),
+      h('p', { class: 'p-lead' }, `${WHY[a.goal || 'blunders']} `, h('strong', { class: 'p-free' }, 'All of it is free.')), h('div', { class: 'k-path' }, items)),
     thumb(btn('Looks good', next))];
   },
 
@@ -118,18 +125,18 @@ const SCREENS = {
       if (s.badge) { const [x, y] = b.xy(s.badge); b.root.append(h('span', { class: 'i-badge', style: { left: (x + 1) * 12.5 + '%', top: y * 12.5 + '%' } }, '??')); }
       return h('section', null, box, h('h2', null, s.t), h('p', null, s.x));
     });
-    const mark = i => { at = i; dots.forEach((d, k) => d.classList.toggle('on', k === i)); main.textContent = i === slides.length - 1 ? 'Save my week' : 'Next'; };
+    const mark = i => { at = i; dots.forEach((d, k) => d.classList.toggle('on', k === i)); main.textContent = i === slides.length - 1 ? 'Create my account' : 'Next'; };
     const rail = h('div', { class: 'i-rail', tabindex: '0', 'aria-label': 'What the app does', onscroll: () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (i !== at) mark(i); } }, cards);
     mark(0);
     return [top(), h('div', { class: 'p-body i-body' }, h('h1', { class: 'p-sr', tabindex: '-1' }, 'What is inside'), rail, h('div', { class: 'i-dots', 'aria-hidden': 'true' }, dots)), thumb(main)];
   },
 
   signup() {
-    return account({ head: a.name ? `Save your week, ${a.name}.` : 'Save your week.', lead: ['Your week, your mistakes and your streak, on every device. ', h('strong', { class: 'p-free' }, 'Free, no card needed.')], fields: ['email', 'new'], go: 'Create my free account',
-      done: () => go('mail'), alt: ['I already have an account', () => go('login')] });
+    return account({ head: a.name ? `Make it yours, ${a.name}.` : 'Make it yours.', lead: ['Your training, your mistakes and your streak, on every device. ', h('strong', { class: 'p-free' }, 'Free, no card needed.')], fields: ['email', 'new'], go: 'Create my free account',
+      done: () => go('mail'), alt: ['I already have an account', () => go('login')], knight: true });
   },
   login() {
-    return account({ head: 'Welcome back.', lead: 'Your streak has been waiting for you.', fields: ['email', 'password'], go: 'Log in', done: () => go('ready'), extra: ['Forgot your password?', () => go('forgot')], alt: ['I am new here', () => go('welcome')] });
+    return account({ head: 'Welcome back.', lead: 'Your streak has been waiting for you.', fields: ['email', 'password'], go: 'Log in', done: () => go('ready'), extra: ['Forgot your password?', () => go('forgot')], alt: ['I am new here', () => go('welcome')], knight: true });
   },
   forgot() {
     return account({ head: 'Forgot your password?', lead: 'It happens. We send you a link to choose a new one.', fields: ['email'], go: 'Send the link', done: () => go('mail') });
@@ -141,14 +148,33 @@ const SCREENS = {
   },
   ready() {
     const k = mascot({ size: 150, face: 'happy' });
+    fx.play('arrive', { delay: 150 });
     if (!calm) k.el.classList.add('jump');
     return [h('div', { class: 'r-dark', 'aria-hidden': 'true' }), h('div', { class: 'r-body' }, k.el,
       h('div', { class: 'r-card' }, title(a.name ? `Come in, ${a.name}!` : 'Come in!'), h('p', null, 'I will show you around. It takes half a minute.'), h('p', { class: 'r-note' }, 'In the app, the knight’s tour starts here.'), btn('See it from the start', () => { a = {}; try { sessionStorage.removeItem(KEEP); } catch { /* storage blocked */ } go('welcome'); })))];
   },
 };
 
+/** The knight jumps in from the side and lands on the button, which gives way under him. */
+function jumpOnto(button) {
+  const k = mascot({ size: 78, face: 'wow' }), hop = h('div', null, k.el), el = h('div', { class: 'a-knight', 'aria-hidden': 'true' }, hop), box = h('div', { class: 'a-seat' }, el, button), my = run;
+  (async () => {
+    if (calm) { k.face('happy'); return; }
+    el.style.visibility = 'hidden'; await new Promise(ok => setTimeout(ok, 420)); if (my !== run) return;
+    el.style.visibility = ''; fx.play('hop');
+    fx.anim(el, [{ transform: 'translateX(260px)' }, { transform: 'none' }], { duration: 640, easing: 'linear' });
+    await fx.anim(hop, [{ transform: 'translateY(-60px) rotate(22deg)', easing: 'cubic-bezier(.2, .6, .5, 1)' }, { transform: 'translateY(-215px) rotate(6deg)', offset: .46, easing: 'cubic-bezier(.5, 0, .9, .5)' }, { transform: 'rotate(-5deg)' }], { duration: 640 });
+    if (my !== run) return;
+    fx.play('arrive'); fx.buzz(20); burst(el, 26, 160); k.face('happy');
+    fx.anim(box, [{ transform: 'none' }, { transform: 'translateY(7px)', offset: .25 }, { transform: 'translateY(-3px)', offset: .6 }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
+    fx.anim(hop, [{ transform: 'scale(1.22, .72)' }, { transform: 'translateY(-26px) scale(.95, 1.06)', offset: .4 }, { transform: 'scale(1.08, .9)', offset: .75 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+  })();
+  return { box, knight: k };
+}
+
 /** Email and password screens. The fields are checked, never sent. */
-function account({ head, lead, fields, go: goText, done, extra, alt }) {
+function account({ head, lead, fields, go: goText, done, extra, alt, knight }) {
+  const submit = h('button', { type: 'submit', form: 'f', class: 'p-btn' }, goText), on = knight ? jumpOnto(submit) : null;
   const err = h('p', { class: 'p-err', role: 'alert' }), inputs = {};
   const row = {
     email: () => h('label', { for: 'email' }, 'Email', inputs.email = h('input', { id: 'email', type: 'email', autocomplete: 'email', inputmode: 'email', autocapitalize: 'none', enterkeyhint: 'next', value: a.email || '' })),
@@ -160,13 +186,16 @@ function account({ head, lead, fields, go: goText, done, extra, alt }) {
   };
   const form = h('form', { novalidate: true, id: 'f', onsubmit: e => {
     e.preventDefault();
+    if (submit.getAttribute('aria-busy')) return;
     const bad = !/^\S+@\S+\.\S+$/.test(inputs.email.value.trim()) ? ['email', 'That email does not look right.'] : inputs.password && inputs.password.value.length < (fields.includes('new') ? 8 : 1) ? ['password', fields.includes('new') ? 'Use at least 8 characters.' : 'Type your password.'] : null;
     Object.values(inputs).forEach(i => i.removeAttribute('aria-invalid'));
     err.textContent = bad ? bad[1] : '';
-    if (bad) { inputs[bad[0]].setAttribute('aria-invalid', 'true'); inputs[bad[0]].focus(); return; }
-    set('email', inputs.email.value.trim()); done();
+    if (bad) { inputs[bad[0]].setAttribute('aria-invalid', 'true'); inputs[bad[0]].focus(); fx.shake(inputs[bad[0]]); fx.play('wrong'); on?.knight.face('worried'); return; }
+    set('email', inputs.email.value.trim()); on?.knight.face('happy');
+    const my = run, w = fx.working(submit);
+    setTimeout(() => { if (my !== run) return; w.done('Done', 0); on?.knight.face('wow'); on?.knight.talk(500); setTimeout(() => my === run && done(), 750); }, 900);   // here the app talks to the server
   } }, fields.map(f => row[f]()), err, extra ? link(...extra) : null);
-  return [top(), h('div', { class: 'p-body' }, title(head), h('p', { class: 'p-lead' }, lead), form), thumb(h('button', { type: 'submit', form: 'f', class: 'p-btn' }, goText), alt ? link(...alt) : null)];
+  return [top(), h('div', { class: 'p-body' }, title(head), h('p', { class: 'p-lead' }, lead), form), thumb(on ? on.box : submit, alt ? link(...alt) : null)];
 }
 
 // ---------------------------------------------------------------- the questions
@@ -174,6 +203,7 @@ function question(q, n) {
   const prev = QUESTIONS[n - 1], said = prev && a[prev.id] ? h('p', { class: 'p-me' }, labelOf(prev.id, a[prev.id])) : null;
   const t = talker(q.react(a)), body = h('div', { class: 'p-body' }, said, t.el, title(q.ask));
   const parts = [top(n), body];
+  if (said) fx.anim(said, [{ transform: 'translateY(40px) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: fx.SPRING });
   if (q.id === 'name') {
     const ok = btn('Continue', () => form.requestSubmit());
     const input = h('input', { id: 'name', type: 'text', maxlength: 30, autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'next', placeholder: 'Your first name', 'aria-label': 'Your first name', value: a.name || '', oninput: () => { ok.disabled = !input.value.trim(); } });
@@ -183,11 +213,28 @@ function question(q, n) {
   } else if (q.id === 'test') board(q, body, t, parts);
   else {
     let picked = false;
-    body.append(h('div', { class: 'p-answers' }, q.options.map(([v, label, note]) => h('button', { type: 'button', 'aria-pressed': String(a[q.id] === v), onclick: async e => {
-      if (picked) return; picked = true;
-      body.querySelectorAll('.p-answers button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-      set(q.id, v); await wait(330); next();
-    } }, h('i', null, h('img', { src: 'img/pieces/staunty/wN.svg', alt: '' })), h('span', null, h('b', null, label), note)))));
+    const has = v => (q.many ? (a[q.id] || []).includes(v) : a[q.id] === v), ok = q.many ? btn('Continue', next) : null;
+    const buttons = q.options.map(([v, label, note, figure]) => {
+      const piece = h('img', { src: `img/pieces/staunty/w${figure || 'N'}.svg`, alt: '' });
+      return h('button', { type: 'button', 'aria-pressed': 'false', class: figure ? 'figure' : '', onclick: async () => {
+        if (picked) return;
+        if (q.many) {
+          // 'nowhere yet' does not go together with the others
+          const was = a[q.id] || [], now = has(v) ? was.filter(x => x !== v) : v === 'none' ? [v] : [...was.filter(x => x !== 'none'), v];
+          set(q.id, q.options.map(o => o[0]).filter(x => now.includes(x)));
+        } else { picked = true; set(q.id, v); }
+        draw();
+        if (has(v)) {
+          fx.play('move', { delay: figure ? 200 : 60 });
+          fx.anim(piece, figure ? [{ transform: 'none' }, { transform: 'translateY(-16px) scale(1.12)', offset: .45 }, { transform: 'scale(1.14, .86)', offset: .75 }, { transform: 'none' }] : [{ transform: 'translate(-22px, -34px) scale(1.25)' }, { transform: 'scale(1.12, .88)', offset: .7 }, { transform: 'none' }], { duration: figure ? 380 : 280, easing: 'ease-out' });
+        } else fx.play('tapSoft');
+        if (!q.many) { await wait(520); next(); }
+      } }, h('i', null, piece), h('span', null, h('b', null, label), note));
+    });
+    const draw = () => { buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(has(q.options[i][0])))); if (ok) ok.disabled = !(a[q.id] || []).length; };
+    draw();
+    if (q.many) { body.append(h('p', { class: 'p-lead' }, 'Pick all that fit.')); parts.push(thumb(ok)); }
+    body.append(h('div', { class: 'p-answers' }, buttons));
   }
   return parts;
 }
@@ -202,13 +249,13 @@ function board(q, body, t, parts) {
   b.enableMoves(game, { color: 'w', onMove: async m => {
     const my = run;
     if (m.from + m.to !== z.moves[at] && !game.isCheckmate()) {
-      b.setMoveColor('none'); b.mark(m.to, 'bad'); await wait(700);
+      b.setMoveColor('none'); fx.wrong(b, m.to); await wait(900);
       game.undo(); b.clearMarks(); b.sync(null);
       const w = z.moves[at]; b.setArrows([{ from: w.slice(0, 2), to: w.slice(2), color: 'green' }]);
       return end('missed', z.wrong, 'calm');
     }
-    if (game.isCheckmate()) { b.mark(m.to, 'good'); return end('found', z.right, 'wow'); }
-    b.setMoveColor('none'); t.say('Yes! And now?', 'happy'); await wait(550);
+    if (game.isCheckmate()) { fx.right(b, m.to); end('found', z.right, 'wow'); await wait(420); if (my === run) fx.solved(b, m.to, { host: phone }); return; }
+    b.setMoveColor('none'); fx.right(b, m.to); t.say('Yes! And now?', 'happy'); await wait(750);
     if (my !== run) return;
     const r = z.moves[at + 1]; at += 2; game.move({ from: r.slice(0, 2), to: r.slice(2) });
     b.sync([r.slice(0, 2), r.slice(2)]); b.setMoveColor('w');
@@ -228,5 +275,7 @@ function show() {
   screen.scrollTop = 0;
   screen.querySelector('h1')?.focus({ preventScroll: true });
 }
+// the sound of every button (the answers have their own)
+document.addEventListener('click', e => { const b = e.target.closest?.('.p-btn, .p-link, .p-back, .p-eye'); if (b && !b.disabled) fx.play(b.matches('.p-btn') ? 'tap' : 'tapSoft'); }, true);
 addEventListener('hashchange', show);
 show();
