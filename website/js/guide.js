@@ -45,13 +45,15 @@ export function startGuide() {
   const bubble = h('div', { class: 'g-bubble', role: 'region', 'aria-label': 'The knight' }, bye, text, h('div', { class: 'g-row' }, lead, stop));
   const back = $('#callKnight');
   const told = new Set();
-  let cur = null, leading = false, resting = false, gone = false, seenAt = null, since = 0, side = 'left', auto = false, lit = null, stirred = 0, asleep = false;
+  let cur = null, visits = 0, scrolled = scrollY, moving = 0, wide = innerWidth, leading = false, resting = false, gone = false, seenAt = null, since = 0, side = 'left', auto = false, lit = null, stirred = 0, asleep = false;
 
   const clk = clock((dt, now) => {
-    if (resting) { const p = cur.at(); k.x = p.x; k.y = p.y; fx.ground = p.y; }
+    if (resting) { const p = spot(cur); k.x = p.x; k.y = p.y; fx.ground = p.y; }
     k.draw(dt, now); fx.draw(dt, now); putBubble(); watch(now);
   });
   const size = s => (s?.big ? (small() ? 150 : 250) : small() ? 78 : 108);
+  /** Where he stands at a stop: never partly past the edge of the screen. */
+  const spot = s => { const p = s.at(), m = size(s) * .46 + 2; return { x: Math.max(m, Math.min(document.documentElement.clientWidth - m, p.x)), y: p.y }; };
   const k = knight(size(), clk), fx = k.fx = effects(k);
   const poke = h('button', { class: 'g-poke', type: 'button', tabindex: -1, 'aria-hidden': 'true', onclick: tickle });
   k.el.append(poke);
@@ -90,21 +92,25 @@ export function startGuide() {
   for (const ev of ['scroll', 'pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { stirred = 0; if (asleep) { asleep = false; k.face('wow'); if (!calm) react(); } }, { passive: true });
   setInterval(() => { if (!document.hidden && resting && !leading && !asleep && ++stirred >= NAP) { asleep = true; hush(); k.face('sleep'); } }, 1000);
   function watch(now) {
+    if (Math.abs(scrollY - scrolled) > 9) moving = now;   // a swipe is still running: he waits until it slows down
+    scrolled = scrollY;
     if (leading || gone || !cur) return;
     const s = here();
     if (s !== seenAt) { seenAt = s; since = now; }
-    if (s && s !== cur && now - since > .14) visit(s);   // not for parts that only fly past
+    if (s && s !== cur && now - since > .14 && now - moving > .1) visit(s);   // not for parts that only fly past
   }
 
   async function visit(s) {
-    clk.cut(); hush(); resting = false;
+    clk.cut(); hush(); resting = false; visits++;
     const from = cur, again = told.has(s.id);
     cur = s; seenAt = s;
-    const p = s.at(), top = scrollY, big = size(s), small0 = k.size;
+    const p = spot(s), top = scrollY, big = size(s), small0 = k.size;
     try {
       if (calm) { setSize(big); k.sx = k.sy = 1; k.rot = 0; } else {
+        const y = Math.min(top + innerHeight + k.size * 1.3, Math.max(top - 20, k.y)), r0 = ((k.rot % 360) + 540) % 360 - 180, { sx, sy, lean } = k;
+        if (from && y === k.y && Math.abs(r0) + Math.abs(lean) + Math.abs(sy - 1) * 90 > 4) await clk.tween(130, t => { k.rot = mix(r0, 0, t); k.lean = mix(lean, 0, t); k.sx = mix(sx, 1, t); k.sy = mix(sy, 1, t); }, ease.out);   // stopped in mid-air: straighten up first
         k.sx = k.sy = 1; k.rot = 0; k.lean = 0;
-        if (from) k.y = Math.min(top + innerHeight + k.size * 1.3, Math.max(top - 20, k.y));   // he was left behind: come in over the edge
+        if (from) k.y = y;   // he was left behind: come in over the edge
         else { k.x = p.x - 220; k.y = top - 40; }
         fx.shadow = 1; fx.ground = k.y; k.face('happy');
         if (big !== small0) clk.tween(760, t => setSize(mix(small0, big, t)), ease.io).catch(() => {});
@@ -124,7 +130,7 @@ export function startGuide() {
   async function walk(dots) {
     const last = dots.length - 1;
     for (let i = 0; i <= last; i++) {
-      const b = box(dots[i]), x = i === last ? cur.at().x : b.x + b.w / 2, far = Math.abs(x - k.x);
+      const b = box(dots[i]), x = i === last ? spot(cur).x : b.x + b.w / 2, far = Math.abs(x - k.x);
       await k.jump(x, b.y - 13, { ms: i ? 260 + far * .55 : 620, high: i ? 34 + far * .16 : undefined, flips: i === last || !i ? 1 : 0, crouch: 60, power: .5 });
       fx.sparks(k.x, k.y, 7, .6);
     }
@@ -176,9 +182,9 @@ export function startGuide() {
     if (gone || !resting || giggling) return;
     if (words) say(words, face);
     if (calm) return;
-    giggling = true; resting = false;
+    const mine = visits; giggling = true; resting = false;
     if (party) { fx.confetti(k.x, k.y - k.size * .7, party); }
-    try { await k.hop(party ? 70 : 24, party ? 420 : 240); if (party) await k.hop(40, 300); } catch (e) { if (e !== CUT) throw e; } finally { giggling = false; if (!gone) resting = true; }
+    try { await k.hop(party ? 70 : 24, party ? 420 : 240); if (party) await k.hop(40, 300); } catch (e) { if (e !== CUT) throw e; } finally { giggling = false; if (!gone && mine === visits) resting = true; }   // not when he has left for another stop meanwhile
   }
   addEventListener('chessora-puzzle', e => { if (cur?.id === 'try') ({ wrong: () => react('Not that one. Look for a check.', 'worried'), half: () => react('Yes! One more move.', 'happy'), mate: () => react('Checkmate! Now do that every day.', 'wow', 46) })[e.detail]?.(); });
   addEventListener('chessora-screen', () => { if (cur?.id === 'hero' && small()) react(); });   // the phone he stands on hops
@@ -193,7 +199,7 @@ export function startGuide() {
     clk.tween(420, t => { k.y = mix(y0, scrollY - 60, t); k.sy = 1 + .3 * t; k.sx = 1 / k.sy; }, ease.in).then(end, end);
   }
   back.addEventListener('click', () => { gone = false; layer.hidden = false; back.hidden = true; try { sessionStorage.removeItem('chessora.knight'); } catch { /* private mode */ } cur = null; k.sx = k.sy = 1; visit(here() || STOPS.at(-1)); });
-  addEventListener('resize', () => { if (cur) setSize(size(cur)); fx.size(); });
+  addEventListener('resize', () => { fx.size(); if (innerWidth !== wide) { wide = innerWidth; if (cur) setSize(size(cur)); } });   // a phone's address bar coming or going is no reason to touch him
 
   let away = false;
   try { away = sessionStorage.getItem('chessora.knight') === 'away'; } catch { /* private mode */ }
