@@ -1,0 +1,67 @@
+<!-- Anand's Immortal | revision 1356335986 | 2026-05-27T04:06:27Z -->
+{{Short description|Chess game played by Viswanathan Anand}}
+[[File:Aronian vs. Anand, Wijk aan Zee 2013.gif|thumb|Game animation]]
+
+'''Anand's Immortal''' is a [[chess]] game played by [[Levon Aronian]] as White against [[Viswanathan Anand]] as Black in Round 4 of the 2013 [[Tata Steel Chess Tournament]].<ref>{{cite web|url=https://www.chess.com/news/view/tata-steel-2013-round-4-1639|title=Tata Steel 2013 Round 4|date=15 January 2013 }}</ref>
+
+The game is considered one of Anand's greatest masterpieces; [[Chess.com]] staff ranked it as the third-best chess game of all time, behind [[Kasparov's Immortal]] and the [[Opera Game]].<ref>{{cite web|url=https://www.chess.com/article/view/the-best-chess-games-of-all-time|title=The Best Chess Games Of All Time|date=18 August 2018 }}</ref>
+
+==The game==
+{{algebraic notation|pos=secleft}}
+[[White and Black in chess|White]]: Aronian {{pad|2}} Black: Anand {{pad|2}} [[Chess opening|Opening]]: [[Semi-Slav_Defense#Meran_Variation:_6.Bd3|Semi-Slav Defense: Meran Variation]] (''[[Encyclopaedia of Chess Openings|ECO]]'' D47)
+
+;1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bd6 9. O-O O-O 10. Qc2 Bb7 11. a3 Rc8 
+
+:The game opens up in a very theoretical and well-known fashion. Only at move 12 do the players start innovating with novel ideas.<ref name="nytimes">{{cite web |url=https://www.nytimes.com/2013/01/27/crosswords/chess/chess-anand-and-aronians-game-for-the-ages.html |title=Two of the World's Best in a Game for the Ages |website=[[The New York Times]] |date=January 2013 |access-date=30 July 2023}}</ref>
+
+{{Chess diagram small|align=floatright|fen=2rq1rk1/pb1n1ppp/2pbpn2/1p4N1/3P4/P1NBP3/1PQ2PPP/R1B2RK1 b - - 2 12|footer=Position after 12. Ng5}}
+
+;12. Ng5?!
+
+:Aronian tempts Anand to play 12...Bxh2+, winning a pawn, where white might enjoy greater piece activity.<ref name="nytimes" />
+
+;12...c5! 
+
+:Anand responds with a pawn sacrifice (h7) of his own, which Aronian accepts.
+
+;13. Nxh7 Ng4
+
+This calls to mind the similar 20...Ng4 from the game [[Rotlewi versus Rubinstein]].<ref name="nytimes" />
+
+; 14. f4?
+
+:White should have played 14. h3!, which gives an unclear position after 14...Bh2+ 15. Kh1 Qh4.<ref name="copeland">{{cite web |url=https://www.chess.com/blog/SamCopeland/anands-immortal-chess-game-aronian-vs-anand-2013 |title=Anand's Immortal Chess Game - Aronian Vs. Anand, 2013 |website=[[Chess.com]] |date=November 2019 |access-date=30 July 2023}}</ref>
+
+;14...cxd4 15. exd4 Bc5!
+
+:The first of a series of sacrifices to come. If white accepts the sacrifice, Black will capture back on c5, followed by a quick invasion with Qd4+ and Nf2. <ref name="nytimes" /><ref name="copeland" />
+
+{{Chess diagram small|align=floatright|fen=2rq1rk1/pb1n1ppN/4p3/1pb5/3P1Pn1/P1N5/1PQ1B1PP/R1B2RK1 b - - 2 16|footer=Position after 16. Be2}}
+
+;16. Be2 Nde5!!
+
+:Black is still trying to clear the way for Qxd4+ and Nf2 and doesn't mind giving up a knight to do so.
+
+;17. Bxg4 Bxd4+ 18. Kh1 Nxg4 19. Nxf8
+
+:If white plays 19. Ng5, black would continue similar to the game with f5, followed by either Rf6-h6 or Qh4.
+
+;19...f5!
+
+:Black cuts off white's chances of defense against the black queen.<ref>{{cite web |url=https://www.chess.com/news/view/tata-steel-2013-round-4-1639 |title=Tata Steel 2013 Round 4 - A Superb Win By Vishy Anand! |website=[[Chess.com]] |date=January 2013 |access-date=30 July 2023}}</ref>
+
+;20. Ng6 Qf6 21. h3 Qxg6 22. Qe2 
+
+:White cannot take the knight on g4 as there would be Qh5#.<ref name="copeland" />
+
+{{Chess diagram small|align=floatright|fen=2r3k1/pb4p1/4p3/1p3p1q/5Pn1/P1NQb2P/1P4P1/R1B2R1K w - - 4 24|footer=The final position}}
+
+;22...Qh5 23. Qd3 Be3! 0-1
+
+:Interfering white's defense against Qxh3+ (the g-pawn is pinned). Aronian sees no way out and finally resigns.<ref name ="copeland" />
+
+==References==
+{{reflist}}
+
+[[Category:Chess games]]
+[[Category:2013 in chess]]

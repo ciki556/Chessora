@@ -1,6 +1,6 @@
 // My Mistakes: your own blunders as puzzles (spaced repetition), the patterns behind them, and the opening
-// positions where you keep playing the same bad move. Two sources: the site's own analyzer (js/finder.js), which works
-// for any linked chess.com account, and data/coach.json (tools/import_coach.py), used only when the player it was made from is linked.
+// positions where you keep playing the same bad move. Sources: the site's own analyzer (js/finder.js), which works for any
+// linked chess.com or Lichess account, mistakes saved from a Game Review, and data/coach.json (tools/import_coach.py), used only when the player it was made from is linked.
 import { h, loadJSON, plural } from '../util.js';
 import { Chess } from '../../vendor/chess.js';
 import { picCard } from '../pictures.js';
@@ -10,6 +10,7 @@ import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
 import { found, start, stop, job, PER_DAY, leftToday, myPuzzles, latestPuzzles } from '../finder.js';
 import { linkedUser, COACH_USER, myStats, ensureStats } from '../me.js';
+import { playerKey, siteNames } from '../accounts.js';
 
 const STEPS = [1, 3, 7, 21, 60];   // days until a position comes back, after each first-try solve
 const NEW_PER_DAY = 8;
@@ -35,16 +36,16 @@ export const MOTIFS = {
   passed_pawn: ['Passed pawn', '', 'pawn-endings', 'Pawn endings with more pawns'],
   positional: ['Positional mistake', 'No single tactic: the move was simply much worse than Stockfish\'s choice.', 'piece-activity', 'Reading what a piece is worth right now'],
 };
-const motif = k => MOTIFS[k] || MOTIFS.positional;
-const winPct = cp => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
+export const motif = k => MOTIFS[k] || MOTIFS.positional;
+export const winPct = cp => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * cp)) - 1);
 const today = () => dayKey();
 const addDays = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return dayKey(x); };
 const card = id => store.get('my.cards', {})[id];
-const isDue = id => { const c = card(id); return c && c.due <= today(); };
+export const isDue = id => { const c = card(id); return c && c.due <= today(); };
 const sideOf = fen => fen.split(' ')[1];
 
 /** Puzzles from the latest check that have not been tried yet. */
-const untried = user => latestPuzzles(user).filter(p => !card(p.id));
+const untried = () => latestPuzzles().filter(p => !card(p.id));
 
 function record(id, firstTry) {
   store.update('my.cards', cards => {
@@ -70,9 +71,9 @@ function queue(list, { extra = false } = {}) {
 }
 
 function gameLine(g) {
-  const res = { W: 'won', L: 'lost', D: 'drew' }[g.res];
-  return h('span', null, `${g.color === 'w' ? 'White' : 'Black'} vs ${g.opp} (${g.oppRating}) · ${g.tc} · ${g.date} · you ${res} · `,
-    h('a', { href: g.url, target: '_blank', rel: 'noopener' }, 'open the game'));
+  const res = { W: 'you won', L: 'you lost', D: 'you drew' }[g.res];
+  return h('span', null, [`${g.color === 'w' ? 'White' : 'Black'} vs ${g.opp}${g.oppRating ? ` (${g.oppRating})` : ''}`, g.tc, g.date, res].filter(Boolean).join(' · '),
+    g.url ? [' · ', h('a', { href: g.url, target: '_blank', rel: 'noopener' }, 'open the game')] : null);
 }
 
 function explainHtml(p, data) {
@@ -158,27 +159,27 @@ const mmss = ms => (ms < 60000 ? `${Math.max(1, Math.round(ms / 1000))} s` : `${
 /** "Find mistakes in my games": progress and buttons. Returns the card and a clean-up function. */
 function finderCard(data, onNew) {
   const el = h('div', { class: 'card finder' });
-  const go = () => start(data.user, { skip: data.skip });
-  let shown = found(data.user).puzzles.length;
+  const go = () => start({ skip: data.skip });
+  let shown = found().puzzles.length;
   function draw() {
     if (!data.user) {
-      el.replaceChildren(h('h2', null, 'Puzzles from your own games'), h('p', { class: 'muted' }, 'Link your chess.com account. You can then turn up to ' + PER_DAY + ' of your games a day into puzzles, on this device.'),
-        h('a', { class: 'btn', href: '#/profile' }, 'Link chess.com'));
+      el.replaceChildren(h('h2', null, 'Puzzles from your own games'), h('p', { class: 'muted' }, 'Link your chess.com or Lichess account. You can then turn up to ' + PER_DAY + ' of your games a day into puzzles, on this device.'),
+        h('a', { class: 'btn', href: '#/profile' }, 'Link an account'));
       return;
     }
-    const f = found(data.user), mine = job.user === data.user, run = mine && (job.state === 'running' || job.state === 'stopping');
-    const fresh = untried(data.user).length;
+    const f = found(), mine = job.key === data.user, run = mine && (job.state === 'running' || job.state === 'stopping');
+    const fresh = untried().length;
     const train = fresh ? h('a', { class: 'btn' + (run ? ' sm' : ''), href: '#/mistakes/train/new' }, `Solve ${plural(fresh, 'new puzzle')} now`) : null;
     const kids = [h('h2', null, run ? 'Looking through your games' : 'Find mistakes in your latest games')];
     if (run) {
       const left = f.n && job.total ? (f.ms / f.n) * (job.total - job.i - job.part) : 0;
       kids.push(h('div', { class: 'bar' }, h('i', { style: { width: (job.total ? 100 * (job.i + job.part) / job.total : 0) + '%' } })),
-        h('p', { class: 'muted' }, !job.total ? 'Reading your games from chess.com…' : `${job.i} of ${job.total} games. ${plural(job.added, 'new puzzle')}.${left ? ` About ${mmss(left)} left.` : ''}`),
+        h('p', { class: 'muted' }, !job.total ? 'Reading your games…' : `${job.i} of ${job.total} games. ${plural(job.added, 'new puzzle')}.${left ? ` About ${mmss(left)} left.` : ''}`),
         h('p', { class: 'small muted' }, 'You can train or read meanwhile. Keep the site open; every finished game is saved.'),
         h('div', { class: 'row' }, train, h('button', { class: 'btn sec sm', disabled: job.state === 'stopping', onclick: stop }, 'Pause')));
     } else {
       const msg = !mine ? '' : job.state === 'error' ? job.error : job.state === 'done' ? (job.total ? `Done. ${plural(job.added, 'new puzzle')} from ${plural(job.i, 'game')}.` : 'No new games to look at.') : job.state === 'stopped' ? `Paused. ${plural(job.added, 'new puzzle')} so far.` : '';
-      kids.push(h('p', { class: 'muted' }, f.n ? `${plural(f.n, 'game')} checked for ${data.user}, ${plural(f.puzzles.length, 'puzzle')} found. About ${mmss(f.ms / f.n)} a game on this device.` : `Stockfish goes through the latest rapid, blitz and daily games of ${data.user} on this device and turns the blunders into puzzles. ${PER_DAY} games a day, newest first.`),
+      kids.push(h('p', { class: 'muted' }, f.n ? `${plural(f.n, 'game')} checked from ${siteNames()}, ${plural(f.puzzles.length, 'puzzle')} found. About ${mmss(f.ms / f.n)} a game on this device.` : `Stockfish goes through the latest rapid, blitz and daily games of ${data.user} on this device and turns the blunders into puzzles. ${PER_DAY} games a day, newest first.`),
         msg ? h('p', { role: 'status', class: job.state === 'error' ? 'auth-err' : '' }, msg) : null,
         train ? h('p', null, train) : null,
         leftToday() ? h('button', { class: 'btn' + (f.n ? ' sec' : ''), onclick: go }, leftToday() < PER_DAY ? `Make puzzles from ${plural(leftToday(), 'more game')}` : `Make puzzles from ${PER_DAY} games`)
@@ -186,22 +187,23 @@ function finderCard(data, onNew) {
     }
     el.replaceChildren(...kids.filter(Boolean));
   }
-  const on = () => { draw(); const n = found(data.user).puzzles.length; if (n !== shown) { shown = n; onNew(); } };
+  const on = () => { draw(); const n = found().puzzles.length; if (n !== shown) { shown = n; onNew(); } };
   window.addEventListener('chessora-finder', on);
   draw();
   return { el, off: () => window.removeEventListener('chessora-finder', on) };
 }
 
 function trainTab(box, data) {
-  if (!data.user) return;
-  if (!data.puzzles.length) { box.append(h('p', { class: 'muted' }, 'Your puzzles appear here as soon as the first ones are found.')); return; }
+  if (!data.puzzles.length) {
+    if (!data.user) return;
+    box.append(h('p', { class: 'muted' }, 'Your puzzles appear here as soon as the first ones are found.')); return; }
   const all = data.puzzles;
   const q = queue(all);
   const nDue = all.filter(p => isDue(p.id)).length;
   const seen = all.filter(p => card(p.id)).length;
   box.append(h('div', { class: 'card' },
     h('h2', { style: { marginTop: 0 } }, 'Your blunders, as puzzles'),
-    h('p', { class: 'muted' }, `Every position from your games where one move dropped your winning chance by 20 points or more (from a position that was not already lost): ${all.length} positions. You get the position before your move; find a better one. Only the first try counts. A miss comes back tomorrow; a solve comes back after ${STEPS.join(', ')} days. ${NEW_PER_DAY} new positions a day.`),
+    h('p', { class: 'muted' }, `Every position from your games where one move dropped your winning chance by 20 points or more (from a position that was not already lost): ${all.length} position${all.length === 1 ? '' : 's'}. You get the position before your move; find a better one. Only the first try counts. A miss comes back tomorrow; a solve comes back after ${STEPS.join(', ')} days. ${NEW_PER_DAY} new positions a day.`),
     h('div', { class: 'row' },
       h('a', { class: 'btn' + (q.length ? '' : ' sec'), href: '#/mistakes/train' }, q.length ? `Train ${q.length} now (${nDue} due, ${q.length - nDue} new)` : 'Nothing due — train more anyway'),
       h('span', { class: 'small muted' }, `${seen} of ${all.length} seen so far`))));
@@ -355,18 +357,18 @@ async function refresh(data) {
   if (data.coach) return;
   data.repeated = repeatedOf(data.puzzles);
   data.habits = data.user ? myStats()?.habits : null;
-  const n = found(data.user).n, count = {};
-  for (const p of data.puzzles) if (!['punished', 'positional'].includes(p.motif)) count[p.motif] = (count[p.motif] || 0) + 1;   // these two say too little to work on
+  const n = found().n, count = {};
+  for (const p of found().puzzles) if (!['punished', 'positional'].includes(p.motif)) count[p.motif] = (count[p.motif] || 0) + 1;   // these two say too little to work on
   const top = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
   data.focus = n >= 10 && top && top[1] >= 3 ? { key: top[0], games: n, count: top[1], per10: +(10 * top[1] / n).toFixed(1), target: Math.floor(6 * top[1] / n) } : null;
 }
 
 export async function render(main, args) {
-  const user = linkedUser(), own = user === COACH_USER;
+  const user = playerKey(), own = linkedUser() === COACH_USER;
   const [ops, coach] = await Promise.all([loadJSON('data/opening_lines.json'), own ? loadJSON('data/coach.json') : null]);
   const data = own ? { ...coach, coach: true } : { puzzles: [], repeated: [] };
   data.user = user;
-  data.skip = g => own && dayKey(new Date(g.end_time * 1000)) <= coach.asOf;   // the coach already went through these
+  data.skip = g => own && g.acct.site === 'chesscom' && dayKey(new Date(g.end_time * 1000)) <= coach.asOf;   // the coach already went through these
   await refresh(data);
   data.openings = Object.fromEntries(Object.values(ops.openings).map(o => {
     const g = new Chess();
@@ -383,7 +385,9 @@ export async function render(main, args) {
       if (args[2]) list = list.filter(r => r.opening === args[2]);
       title = 'Opening mistakes you repeat';
     }
-    if (args[1] === 'new') { list = untried(user); title = 'New puzzles'; }
+    if (args[1] === 'due') { list = list.filter(p => isDue(p.id)); title = 'Due today'; }
+    if (args[1] === 'game') { list = list.filter(p => p.id.startsWith(args[2] + ':')); title = 'From this game'; }
+    if (args[1] === 'new') { list = untried(); title = 'New puzzles'; }
     if (list.length) return session(main, data, list, title, !!args[1], args[1] === 'new' ? list.length : undefined);
   }
   return hub(main, data, args[0]);

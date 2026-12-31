@@ -6,21 +6,21 @@ import { flame, doneOn, celebrate } from './streak.js';
 
 // On a PC the bar at the top picks a section and the sidebar lists its pages: [path, name, icon]
 const SECTIONS = [
-  { label: 'Learn', icon: 'learn', pages: [['', 'Home', 'home'], ['book', 'The Book', 'book'], ['openings', 'Openings', 'openings'], ['sources', 'Sources', 'sources']] },
+  { label: 'Learn', icon: 'learn', pages: [['', 'Home', 'home'], ['book', 'Lessons', 'book'], ['openings', 'Openings', 'openings'], ['masters', 'Guess the Move', 'masters'], ['sources', 'Sources', 'sources']] },
   { label: 'Practise', icon: 'training', pages: [['puzzles', 'Puzzles', 'puzzles'], ['calc', 'Calculation Gym', 'calc'], ['safety', 'Blunder Check', 'safety'], ['vision', 'Board Vision', 'vision'], ['endgames', 'Endgame Trainer', 'endgames'], ['spar', 'Sparring', 'spar']] },
   { label: 'Review', icon: 'review', pages: [['games', 'My Games', 'games'], ['review', 'Game Review', 'gamereview'], ['mistakes', 'My Mistakes', 'mistakes']] },
-  { label: 'You', icon: 'profile', pages: [['profile', 'Profile', 'profile'], ['streak', 'Streak', 'streak'], ['settings', 'Settings', 'settings']] },
+  { label: 'You', icon: 'profile', pages: [['profile', 'Profile', 'profile'], ['progress', 'Progress', 'progress'], ['streak', 'Streak', 'streak'], ['settings', 'Settings', 'settings']] },
 ];
 // On a phone related pages share one menu entry, and tabs at the top of those pages switch between them.
 // Listed bottom to top: Home is nearest the thumb.
 const MENU = [
   { label: 'Settings', icon: 'settings', pages: [['settings', 'Settings']] },
-  { label: 'Profile', icon: 'profile', pages: [['profile', 'Profile'], ['streak', 'Streak']] },
+  { label: 'Profile', icon: 'profile', pages: [['profile', 'Profile'], ['progress', 'Progress'], ['streak', 'Streak']] },
   { label: 'My games', icon: 'games', pages: [['games', 'My games'], ['review', 'Review'], ['mistakes', 'Mistakes']] },
   { label: 'Training', icon: 'training', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['spar', 'Sparring']] },
   { label: 'Puzzles', icon: 'puzzles', pages: [['puzzles', 'Puzzles']] },
   { label: 'Openings', icon: 'openings', pages: [['openings', 'Openings']] },
-  { label: 'Book', icon: 'book', pages: [['book', 'Chapters'], ['sources', 'Sources']] },
+  { label: 'Lessons', icon: 'book', pages: [['book', 'Lessons'], ['masters', 'Guess the move'], ['sources', 'Sources']] },
   { label: 'Home', icon: 'home', pages: [['', 'Home']] },
 ];
 const groupOf = (p, list = MENU) => list.find(g => g.pages.some(x => x[0] === p));
@@ -29,6 +29,7 @@ const pageIcon = name => h('img', { src: `img/icons/${name}.svg`, alt: '' });
 const routes = {
   '': () => import('./views/home.js'),
   book: () => import('./views/book.js'),
+  learn: () => import('./views/lesson.js'),
   openings: () => import('./views/openings.js'),
   train: () => import('./views/train.js'),
   endgames: () => import('./views/endgames.js'),
@@ -40,6 +41,8 @@ const routes = {
   mistakes: () => import('./views/mistakes.js'),
   profile: () => import('./views/profile.js'),
   streak: () => import('./views/streak.js'),
+  progress: () => import('./views/progress.js'),
+  masters: () => import('./views/masters.js'),
   login: () => import('./views/login.js'),
   signup: () => import('./views/signup.js'),
   review: () => import('./views/review.js'),
@@ -66,17 +69,17 @@ function drawNav(active) {
   }
   const acct = store.get('acct.user', null);
   document.getElementById('sideFoot').innerHTML =
-    `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> chapters read<br>` +
+    `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> lessons done<br>` +
     (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
 }
 
-function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
+function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'learn' ? 'book' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
 async function route() {
   const my = ++token;
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const name = routes[parts[0]] ? parts[0] : '';
-  drawNav(name ? currentNav() : '');
+  drawNav(currentNav());
   toggleMenu(false);
   try { cleanup?.(); } catch { /* ignore */ }
   cleanup = null;
@@ -114,7 +117,7 @@ const icon = name => h('span', { class: 'mi', 'aria-hidden': 'true', html: `<svg
 /** Phones: tabs between the pages of one menu entry; none while solving, playing or reading a chapter. */
 function sectionTabs(name, args) {
   const g = groupOf(name);
-  if (!g || g.pages.length < 2 || (args.length && ['calc', 'spar', 'book', 'review'].includes(name)) || args[0] === 'train') return null;
+  if (!g || g.pages.length < 2 || (args.length && args[0] !== 'all' && ['calc', 'spar', 'book', 'review', 'masters'].includes(name)) || args[0] === 'train') return null;
   return h('nav', { class: 'sec-tabs', 'aria-label': g.label }, g.pages.map(([p, label]) =>
     h('a', { href: '#/' + p, class: p === name ? 'on' : '', ...(p === name ? { 'aria-current': 'page' } : {}) }, label)));
 }
@@ -159,7 +162,7 @@ function drawTheme() {
   const light = theme() === 'light';
   for (const b of themeBtns) { b.textContent = light ? '☾  Dark mode' : '☀  Light mode'; b.title = `Switch to ${light ? 'dark' : 'light'} mode`; }
   // the strip behind the phone's clock matches the page
-  document.querySelector('meta[name="theme-color"]').content = light ? '#f5f1e8' : '#1b1f27';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 }
 for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
 window.addEventListener('chessora-look', drawTheme);
@@ -179,5 +182,7 @@ import('./auth.js').then(async auth => {
 // progress arrived from another device: show it on the overview pages (never in the middle of an exercise)
 window.addEventListener('chessora-news', () => {
   const [page, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
-  if (['', 'mistakes', 'games', 'streak', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
+  if (['', 'mistakes', 'games', 'streak', 'progress', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
 });
+// a new account gets a tour of the site from the knight after its first log-in
+import('./tour/index.js').then(t => t.watchNewAccounts());

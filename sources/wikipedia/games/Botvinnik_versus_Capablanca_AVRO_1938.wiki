@@ -1,0 +1,94 @@
+<!-- Botvinnik versus Capablanca, AVRO 1938 | revision 1373178719 | 2026-09-04T12:29:55Z -->
+[[File:Botvinnik versus Capablanca, AVRO 1938.gif|thumb|upright=1.2|Animation of the game]]
+On 22 November 1938, [[Mikhail Botvinnik]] (as [[White and Black in chess|White]]) defeated [[José Raúl Capablanca]] (as Black) in one of the most famous games in [[chess]] history. The game<ref>{{cite web |url=http://www.chessgames.com/perl/chessgame?gid=1031957 |title=Mikhail Botvinnik vs. Jose Raul Capablanca, The Netherlands 1938 |accessdate=January 1, 2012 |website=[[Chessgames.com]] }}</ref> was played in round 11 of the [[AVRO 1938 chess tournament|AVRO tournament]] in [[Rotterdam]].<ref>{{cite web|last1=Winter|first1=Edward|title=Chess Jottings|url=http://www.chesshistory.com/winter/extra/jottings.html|website=www.chesshistory.com|accessdate=26 February 2017}}</ref> Capablanca was a former [[World Chess Championship|world chess champion]] (1921–1927), while Botvinnik would later become world champion himself (1948–1957).
+
+The game was widely praised, including by [[Garry Kasparov]] who said: <blockquote>[...] Botvinnik played what was altogether the "game of his life" against Capablanca. It was not just that it was judged the most brilliant in the tournament and to be worth two first prizes, but it was even suggested that, by analogy with the "[[Immortal Game|immortal]]" and "[[Evergreen Game|evergreen]]" games, it should be called "peerless" or "classical"!<ref>Kasparov (2003), p. 125</ref></blockquote>
+
+This was the last game between the two before Capablanca's death in 1942; he was [[AVRO_1938_chess_tournament#Capablanca's_health|suffering poor health during the tournament]]. Botvinnik and Capablanca had previously played seven other games of competitive [[chess tournament|tournament chess]], including another game with the opposite colours at the same tournament a few days prior, which was drawn. In 1925, Botvinnik (then aged 14) had beaten Capablanca in an exhibition [[simultaneous exhibition|simultaneous game]].
+{{AN chess|pos=toc}}
+
+== The game ==
+White: Mikhail Botvinnik {{pad|2}} Black: José Capablanca {{pad|2}} Tournament: AVRO, Netherlands 1938 {{pad|2}} [[Chess opening|Opening]]: [[Nimzo-Indian Defense]] (''[[Encyclopaedia of Chess Openings|ECO]]'' E40)
+
+'''1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 d5 5. a3 Bxc3+ 6. bxc3'''
+:White gets [[doubled pawns]] but they quickly get undoubled.
+
+'''6... c5 7. cxd5 exd5 8. Bd3 0-0 9. Ne2 b6 10. 0-0 Ba6 11. Bxa6 Nxa6 12. Bb2 Qd7 13. a4 Rfe8 14. Qd3 c4'''
+:After the game, Botvinnik suggested<ref>Kasparov (2003), p. 126</ref> 14...Qb7 as an alternative here.
+
+'''15. Qc2 Nb8 16. Rae1 Nc6 17. Ng3 Na5{{chesspunc|?}} 18. f3'''
+:White prepares to make use of his central {{chessgloss|majority|pawn majority}} in order to gain {{chessgloss|space}}, and, later on, to attack Black's king. Black's knight moves to an [[Outpost (chess)|outpost]] on the b3-square, but it proves unable to defend against White's advances.
+
+{{Chess diagram
+ |floatright
+ | 
+ |  |  |  |  |  |  |  |  
+ |pd|  |  |  |qd|  |kd|pd
+ |  |pd|  |  |pl|nd|pd|  
+ |  |  |  |pd|ql|  |  |  
+ |  |  |pd|pl|  |  |  |  
+ |  |nd|pl|  |  |  |nl|  
+ |  |bl|  |  |  |  |pl|pl
+ |  |  |  |  |  |  |kl|  
+ |Position after 29...Qe7?, and before Botvinnik's famous 30.Ba3!
+}}
+'''18... Nb3 19. e4 Qxa4 20. e5 Nd7 21. Qf2 g6 22. f4 f5 23. exf6 e.p. Nxf6 24. f5 Rxe1 25. Rxe1 Re8? 26. Re6 Rxe6 27. fxe6 Kg7 28. Qf4 Qe8 29. Qe5? Qe7?'''<ref name="jimloy">{{cite web|url=http://www.jimloy.com/chess/botvinnk.htm|title=M. Botvinnik - J. R. Capablanca, 1938 AVRO Tournament|author=Loy, Jim|year=2003|accessdate=January 2, 2012|url-status=dead|archiveurl=https://web.archive.org/web/20120105053902/http://www.jimloy.com/chess/botvinnk.htm|archivedate=January 5, 2012}}</ref> (see diagram)
+
+:According to [[Graham Burgess]],<ref>Burgess, Nunn, & Emms, 2004, pp. 167–68</ref> Black's best try was 29...h6{{chesspunc|!}} 30.h4! (30.Ne2{{chesspunc|!?}} might [[draw (chess)|draw]]) 30...Na5! 31.Bc1! Qe7 32.Bg5! with winning chances for White; however, the move played leads to a tactical [[combination (chess)|combination]] that wins instantly.
+
+'''30. Ba3{{chesspunc|!}}'''
+:White draws Black's queen away from blockading the [[passed pawn]].
+
+'''30... Qxa3'''
+:Black has no choice because otherwise White's passed pawn advances (31.e7).
+
+'''31. Nh5+!'''
+:This [[Sacrifice (chess)|sacrifice]] of the knight must be accepted because of the [[Fork (chess)|fork]] of Black's knight and king. Black's knight cannot take White's, however, due to the [[Pin (chess)|pin]] on it by White's queen. White regains the knight by a queen fork next move.
+
+'''31... gxh5 32. Qg5+ Kf8 33. Qxf6+ Kg8 34. e7 Qc1+ 35. Kf2 Qc2+ 36. Kg3 Qd3+ 37. Kh4 Qe4+ 38. Kxh5 Qe2+ 39. Kh4 Qe4+ 40. g4 Qe1+ 41. Kh5''' 
+:Black is out of useful [[check (chess)|checks]] and is faced with the threat of [[Checkmate|mate]] with Qf8{{chessAN|#}}. If 41...h6, then White [[Promotion (chess)|promotes]] the pawn after 42.Qg6+ Kh8 43.e8=Q+, mating after 43...Qxe8 44.Qxe8+ Kg7 45.Qe7+ followed by 46.Kxh6 and 47.Qg7#.
+
+'''{{chessAN|1–0}}''' 
+:Black [[Rules of chess#Resigning|resigned]].
+
+== See also ==
+*[[List of chess games]]
+*[[Passed pawn]]
+
+== Notes ==
+{{Reflist}}
+
+== References ==
+*{{Citation
+ |last=Burgess
+ |first=Graham
+ |authorlink=Graham Burgess
+ |last2=Nunn
+ |first2=John
+ |authorlink2=John Nunn
+ |last3=Emms
+ |first3=John
+ |authorlink3=John Emms (chess player)
+ |title=The Mammoth Book of the World's Greatest Chess Games
+ |year=2004
+ |edition=2nd
+ |publisher=Carroll & Graf
+ |isbn=978-0-7867-1411-7
+ |url-access=registration
+ |url=https://archive.org/details/mammothbookofwor0000burg
+ }}
+*{{Citation
+ |last=Kasparov|first=Garry|authorlink=Garry Kasparov
+ |year=2003
+ |title=[[My Great Predecessors]], part II
+ |publisher = [[Everyman Chess]]
+ |isbn= 1-85744-342-X
+}}
+
+== External links ==
+* [http://www.chessgames.com/perl/chessgame?gid=1031957 Game score with annotations] at [[Chessgames.com]]
+* [https://www.youtube.com/watch?v=d6DNg9_RnoA Analysis of the game] ([[YouTube]])
+
+[[Category:Chess games]]
+[[Category:1938 in chess]]
+[[Category:November 1938 sports events in Europe]]

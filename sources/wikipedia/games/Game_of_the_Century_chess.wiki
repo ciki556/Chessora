@@ -1,0 +1,304 @@
+<!-- Game of the Century (chess) | revision 1382823337 | 2026-10-30T14:04:25Z -->
+{{short description|1956 chess game}}
+{{Other uses|The Game of the Century (disambiguation)}}
+The '''Game of the Century''' is a chess game that was won by the 13-year-old future [[World Chess Championship|world champion]] [[Bobby Fischer]] against [[Donald Byrne]] in the Rosenwald Memorial Tournament at the [[Marshall Chess Club]] in [[New York City]] on October 17, 1956. In ''[[Chess Review]]'', [[Hans Kmoch]] dubbed it "The Game of the Century" and wrote: "The following game, a stunning masterpiece of [[Combination (chess)|combination]] play performed by a boy of 13 against a formidable opponent, matches the finest on record in the history of chess prodigies."<ref name=Kmoch>{{cite magazine|url=http://uscf1-nyc1.aodhosting.com/CL-AND-CR-ALL/CR-ALL/CR1956/CR1956_12.pdf|title=The Third Rosenwald Tournament: Game of the Century|last=Kmoch|first=Hans|author-link=Hans Kmoch|magazine=[[Chess Review]]|year=1956}}</ref>
+
+==Background==
+[[Donald Byrne]] (1930–1976) was one of the leading American [[chess master]]s at the time of this game. He won the 1953 [[U.S. Open Chess Championship|U.S. Open Championship]], and represented the United States in the 1962, 1964, and 1968 [[Chess Olympiad]]s.<ref>Burgess, Nunn, and Emms (1998), p. 213.</ref> He became an [[International Master]] in 1962, and probably would have risen further if not for ill health.<ref>Golombek (1977), p. 52.</ref> [[Bobby Fischer]] (1943–2008) was at this time a promising junior facing one of his first real tests against master-level opposition. His overall performance in the tournament was mediocre,<ref>{{cite web |url=http://www.chessgames.com/perl/chess.pl?tid=79984 |title=Third Rosenwald Trophy (1956) |website=[[Chessgames.com]] }}</ref> but he soon had a meteoric rise, winning the 1957 U.S. Open on [[Tie-breaking in Swiss system tournaments|tiebreaks]], winning the 1957–58 [[U.S. Chess Championship|U.S. (Closed) Championship]] (and all seven later championships in which he played), qualifying for the [[Candidates Tournament]] and becoming in 1958 the world's youngest [[Grandmaster (chess)|Grandmaster]] at age 15. He won the [[1972 World Chess Championship|world championship in 1972]], and is considered one of the greatest chess players of all time.
+
+In this game, Fischer (playing [[White and Black in chess|Black]]) demonstrates noteworthy innovation and improvisation. Byrne (playing [[White and Black in chess|White]]), after a standard [[Chess opening|opening]], makes a seemingly minor mistake on move 11, losing a [[Tempo (chess)|tempo]] by moving the same piece twice. Fischer pounces with brilliant [[Sacrifice (chess)|sacrificial]] play, culminating in a [[queen sacrifice]] on move 17. Byrne captures the queen, but Fischer gets copious material for it – a [[Rook (chess)|rook]], two [[Bishop (chess)|bishops]], and a [[Pawn (chess)|pawn]]. At the end, Fischer's pieces coordinate to {{chessgloss|forced mate|force checkmate}}, while Byrne's queen sits useless on the other side of the board.
+
+==The game==
+{{AN chess|pos=secright}}
+White: [[Donald Byrne]] {{pad|2}} Black: [[Bobby Fischer]] {{pad|2}} Opening: [[Grünfeld Defense]] (''[[Encyclopaedia of Chess Openings|ECO]]'' D92)<!--Url for interactive game at https://lichess.org/WvGIuetA and here is the PGN:
+
+[Event "Third Rosenwald Trophy"]
+[Site "New York, NY USA"]
+[Date "1956.10.17"]
+[EventDate "1956.10.07"]
+[Round "8"]
+[Result "0-1"]
+[White "Donald Byrne"]
+[Black "Robert James Fischer"]
+[ECO "D92"]
+[WhiteElo "?"]
+[BlackElo "?"]
+[PlyCount "82"]
+
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6
+8. e4 Nbd7 9. Rd1 Nb6 10. Qc5 Bg4 11. Bg5  Na4  12. Qa3  Nxc3  13. bxc3
+Nxe4  14. Bxe7 Qb6 15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6  18. Bxb6
+Bxc4+ 19. Kg1 Ne2+ 20. Kf1 Nxd4+  21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6
+24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+
+Bf8 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5  33. h4 h5 34. Ne5 Kg7 35. Kg1
+Bc5+ 36. Kf1 Ng3+  37. Ke1 Bb4+ 38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+
+41. Kc1 Rc2# 0-1
+-->
+
+'''1. Nf3'''
+:A noncommittal move by Byrne. From here, the game can develop into a number of different openings.<ref name=NCO>{{cite book|last1=Nunn|first1=John|author-link1=John Nunn|last2=Burgess|first2=Graham|author-link2=Graham Burgess|last3=Emms|first3=John|author-link3=John Emms (chess player)|last4=Gallagher|first4=Joe|author-link4=Joseph Gallagher|title=Nunn's Chess Openings|publisher=[[Everyman Chess]]|year=1999|page=8}}</ref>
+
+'''1... Nf6 2. c4 g6 3. Nc3 Bg7'''
+:Fischer defends based on "[[hypermodernism (chess)|hypermodern]]" principles, inviting Byrne to establish a classical pawn stronghold in the {{chessgloss|center}}, which Fischer intends to target and undermine with his [[fianchetto]]ed bishop and other pieces.<ref name=Bogdanov>{{cite book|last=Bogdanov|first=Valentin|title=Chess Explained: The Grünfeld|publisher=[[Gambit Publications]]|year=2009}}</ref>
+
+'''4. d4 0-0'''
+:Fischer [[Castling|castles]], bringing his king to safety. The Black move 4...d5 would have reached the Grünfeld Defense immediately. After Fischer's 4...0-0, Byrne could have played 5.e4, whereupon 5...d6 6.Be2 e5 reaches the main line of the [[King's Indian Defense]].<ref name=Davies>{{cite book|last=Davies|first=Nigel|author-link=Nigel Davies (chess player)|title=opening repertoire: the Grünfeld defence|publisher=[[Everyman Chess]]|year=2020|isbn=9781781945742}}</ref>
+
+{{Chess diagram small|align=floatright|fen=rnbq1rk1/ppp1ppbp/5np1/3p4/2PP1B2/2N2N2/PP2PPPP/R2QKB1R w KQ - 0 6|footer=Position after 5...d5}}
+'''5. Bf4 d5''' (diagram) 
+:The game has now [[Transposition (chess)|transposed]] to the Grünfeld Defense (5...d5, ''ECO'' code D92), in a line with Bf4.  The Grünfeld is usually initiated by 1.d4 Nf6 2.c4 g6 3.Nc3 d5.<ref name=Davies />
+
+'''6. Qb3'''
+:A form of the so-called Russian System (the usual move order is 1.d4 Nf6 2.c4 g6 3.Nc3 d5 4.Nf3 Bg7 5.Qb3), putting pressure on Fischer's central d5-pawn.<ref name=Davies />  [[Garry Kasparov]] points out that 6.Rc1 or 6.e3 both have extensive [[Chess theory#Opening theory|theory]] behind them, and that 6.cxd5 Nxd5 7.Nxd5 Qxd5 8.Bxc7 favors Black.<ref name=Predecessors4>{{cite book |last=Kasparov |first=Garry |title=Garry Kasparov on Fischer: [[My Great Predecessors]] Part IV |publisher=[[Everyman Chess]] }}</ref>
+
+'''6... dxc4'''
+:Fischer relinquishes his center, but draws Byrne's queen to a square where it is exposed and can be attacked.<ref name=Bogdanov />
+
+'''7. Qxc4 c6 8. e4 Nbd7'''
+:In later games, Black played the more active 8...b5 followed by 9...Qa5.<ref name="Burgess p. 214">Burgess, Nunn, and Emms (1998), p. 214.</ref><ref>[[Arthur Bisguier]] and [[Andrew Soltis]], ''American Chess Masters from [[Paul Morphy|Morphy]] to Fischer'', Macmillan, 1974, pp. 272, 275. {{ISBN|0-02-511050-0}}.</ref> An example is [[Arthur Bisguier|Bisguier]]–[[Pal Benko|Benko]], U.S. Championship 1963–64.<ref>{{cite web |url=http://www.chessgames.com/perl/chessgame?gid=1028467 |title=Bisguier vs. Benko, U.S. Championship 1963–64 |website=[[Chessgames.com]] }}</ref> Fischer's choice is a little slow, although one would not guess that from the subsequent play. Another possible move for Black is 8...Qa5, Boleslavsky's move.<ref name=Predecessors4 /><!-- 8...Qa5 is also Stockfish's favorite move in this position, but I don't completely trust Stockfish to improve opening theory; Stockfish after all thinks 1...e6 is Black's best response to 1. e4, even though the French doesn't get more wins in computer-vs-computer matches, and even though consensus generally is that 1...e5 or 1...c5 are better for Black -->
+
+'''9. Rd1 Nb6 10. Qc5'''
+:An awkward square for the queen, which leaves it exposed to a possible ...Na4 or ...Ne4, as Fischer demonstrates. Since both those squares are protected by Byrne's knight on c3, he understandably did not appreciate the danger. 10.Qd3 would have left the queen better placed.<ref name=Kmoch /> 
+
+'''10... Bg4'''
+:Byrne's pawns control the center squares, but Fischer is ahead in {{chessgloss|development}} and has castled, while Byrne's king is still in the center. These factors would not have been very significant had Byrne attended to his development on his next move.
+
+{{chess diagram small
+ |floatright
+ | 
+ |rd|  |  |qd|  |rd|kd|  
+ |pd|pd|  |  |pd|pd|bd|pd
+ |  |nd|pd|  |  |nd|pd|  
+ |  |  |ql|  |  |  |bl|  
+ |  |  |  |pl|pl|  |bd|  
+ |  |  |nl|  |  |nl|  |  
+ |pl|pl|  |  |  |pl|pl|pl
+ |  |  |  |rl|kl|bl|  |rl
+ |Position after 11.Bg5
+}}
+'''11. Bg5{{chesspunc|?}}''' (diagram)
+:Intended to prevent 11...Nfd7 followed by ...e5, but Byrne errs by not completing his development.<ref name="Alexander p. 36">Alexander (1972), p. 36.</ref> Numerous authors suggest 11.Be2 instead, protecting the king and preparing {{chessgloss|kingside}} castling.<ref name=Kmoch /><ref name="Burgess p. 214" /><ref name="Alexander p. 36"/><ref>[[Robert Wade (chess player)|Robert Wade]] and [[Kevin O'Connell (chess player)|Kevin J. O'Connell]], ''Bobby Fischer's Chess Games'' (2nd ed. 1973), p. 111. {{ISBN|0-385-08627-X}}.</ref> Flear–Morris, Dublin 1991, continued 11.Be2 Nfd7 12.Qa3 Bxf3 13.Bxf3 e5 14.dxe5 Qe8 15.Be2 Nxe5 16.0-0 and White was slightly better.<ref name="Burgess  p. 214" />
+
+'''11... Na4{{chesspunc|!!}}'''
+:When this move was made, a number of people went over to the table to start watching the game.<ref name=Kmoch /> 
+
+:"One of the most powerful moves of all time." ([[Jonathan Rowson]]).<ref>{{cite book |last=Rowson |first=Jonathan |author-link=Jonathan Rowson|title=Understanding the Grünfeld |year=1999 |publisher=Gambit Publications |isbn=1-901983-09-9 |page=17}}</ref> Fischer offers a knight [[Sacrifice (chess)|sacrifice]]. If Byrne plays 12.Nxa4, Fischer will reply 12...Nxe4, leaving Byrne with some terrible choices:<ref name=Mammoth>{{cite book|last1=So|first1=Wesley|author-link1=Wesley So|last2=Adams|first2=Michael|author-link2=Michael Adams (chess player)|last3=Burgess|first3=Graham|author-link3=Graham Burgess|last4=Nunn|first4=John|author-link4=John Nunn|last5=Emms|first5=John|author-link5=John Emms (chess player)|title=The Mammoth Book of the World's Greatest Chess Games: New, Updated, and Expanded Edition – Now with 145 Games|publisher=[[Constable & Robinson]]}}</ref>
+:*13.Qxe7 Qa5+ 14.b4 Qxa4 15.Qxe4 Rfe8 16.Be7 Bxf3 17.gxf3 Bf8 produces a deadly [[Pin (chess)|pin]];
+:*13.Bxe7 Nxc5 14.Bxd8 Nxa4 15.Bg5 Bxf3 16.gxf3 Nxb2 gives Fischer an extra pawn and ruins Byrne's [[pawn structure]];
+:*13.Qc1 Qa5+ 14.Nc3 Bxf3 15.gxf3 Nxg5 regains the sacrificed piece with a better position and extra pawn;
+:*13.Qb4 Nxg5 14.Nxg5 Bxd1 15.Kxd1 Bxd4 16.Qd2 Bxf2 with a winning {{chessgloss|material}} advantage.
+
+'''12. Qa3 Nxc3 13. bxc3 Nxe4{{chesspunc|!}}'''
+:Fischer again offers material in order to open the e-file and get at White's uncastled king.<ref name=Mammoth />
+
+'''14. Bxe7 Qb6 15. Bc4'''
+:Byrne wisely declines the offered material. If 15.Bxf8 Bxf8 16.Qb3, we have 16...Nxc3! 17.Qxb6 (17.Qxc3{{chesspunc|??}} Bb4 wins the queen) axb6 18.Ra1 Bxf3 (Fischer's 1959 analysis gives instead 18...Re8+ 19.Kd2 Ne4+ 20.Kc2 Nxf2 21.Rg1 Bf5+ and winning<ref>{{cite book |last=Fischer |first=Bobby |title=Bobby Fischer's Games of Chess |year=1959 |url=https://www.chesshistory.com/winter/extra/byrnefischer.html}}</ref>) 19.gxf3 Ba3 20.Kd2 Bb2 21.Re1 Nd5 and Black is winning.<ref name=Mammoth />  
+
+'''15... Nxc3!''' 
+:If 16.Qxc3, then 16...Rfe8 17.Qe3 Bxf3! (and {{em|not}} 17...Qc7 because of 18.Bxf7+!)<ref name=Predecessors4 /> 18.gxf3 Qc7; if 16.Bxf8, then 16...Bxf8 17.Qxc3 Bb4.<ref name=Mammoth /><ref name="Alexander p. 37">Alexander (1972), p. 37.</ref>
+ 
+{{chess diagram small
+ |floatright
+ |
+ |rd|  |  |  |rd|  |kd|  
+ |pd|pd|  |  |  |pd|bd|pd
+ |  |qd|pd|  |  |  |pd|  
+ |  |  |bl|  |  |  |  |  
+ |  |  |bl|pl|  |  |bd|  
+ |ql|  |nd|  |  |nl|  |  
+ |pl|  |  |  |  |pl|pl|pl
+ |  |  |  |rl|  |kl|  |rl
+ |Position after 17.Kf1. Instead of protecting his queen, Fischer launches a stunning counterattack with 17...Be6!!
+}}
+'''16. Bc5 Rfe8+ 17. Kf1''' (see diagram)
+:Byrne threatens Fischer's queen; Fischer brings his rook into play, displacing Byrne's king. It appears that Fischer must solve his problems with his queen, whereupon White can play 18.Qxc3, with a winning material advantage. Jack Straley Battell writes that the masters observing the game considered Black's position lost.<ref>Jack Straley Battell, ''[[Collier's Encyclopedia]]'' Vol 6 (1966), p. 196.</ref>
+
+'''17... Be6!!'''
+:This is the move that made this game famous. Instead of saving his queen, Fischer offers to sacrifice it. Fischer pointed out that 17...Nb5? loses to 18.Bxf7+ Kxf7 19.Qb3+ Be6 20.Ng5+ Kg8 21.Nxe6 Nxd4 22.Nxd4+ Qxb3 23.Nxb3.<ref>Fischer (1959), p. 65.</ref>
+
+{{Chess diagram small|align=floatright|fen=r3r1k1/pp3pbp/1Bp1b1p1/8/2BP4/Q1n2N2/P4PPP/3R1K1R b - - 0 18|footer=Position after 18.Bxb6}}
+'''18. Bxb6?''' (diagram)
+:Byrne takes the offered queen, hoping to outplay his 13-year-old opponent in the ensuing complications, but Fischer gets far too much for it, leaving Byrne with a hopeless game. 18.Bxe6? would have been even worse, leading to a [[smothered mate]] with 18...Qb5+ 19.Kg1 Ne2+ 20.Kf1 Ng3+ 21.Kg1 Qf1+! 22.Rxf1 Ne2{{chessAN|#}}.<ref name=Predecessors4 /> 18.Qxc3 would have been met by 18...Qxc5! and if 19.dxc5, 19...Bxc3 and Black should win the endgame. White's best chance may have been 18.Bd3 Nb5!, which Kmoch wrote would also result in "a win for Black in the long run".<ref>Horowitz and Battell (1965), pp. 329–30.</ref>
+
+'''18... Bxc4+'''
+:Fischer now begins a '[[Windmill (chess)|windmill]]' series of {{chessgloss|discovered checks}}, picking up material.
+
+'''19. Kg1 Ne2+ 20. Kf1 Nxd4+ 21. Kg1 '''
+:21.Rd3? axb6 22.Qc3 Nxf3 23.Qxc4 Re1#<ref name=Davies />
+
+'''21... Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6'''
+:Fischer captures a piece, simultaneously revealing a [[discovered attack]] against Byrne's queen.<ref name=Davies />
+
+'''24. Qb4 Ra4!'''
+:Fischer was now sitting very calmly and making moves at a steady pace.<ref name=Kmoch /> His pieces cooperate nicely: the bishop on g7 protects the knight on c3, which protects the rook on a4, which in turn protects the bishop on c4 and forces Byrne's queen away. 24...Nxd1? 25.Qxc4 is much less clear.
+
+'''25. Qxb6'''
+:Trying to protect his rook with 25.Qd6 loses the queen to 25...Nxd1 26.Qxd1 Rxa2 threatening 27...Ra1.<ref name="Alexander p. 37"/>
+
+{{chess diagram small
+ |floatright
+ |
+ |  |  |  |  |rd|  |kd|  
+ |  |pd|  |  |  |pd|bd|pd
+ |  |ql|pd|  |  |  |pd|  
+ |  |  |  |  |  |  |  |  
+ |rd|  |bd|  |  |  |  |  
+ |  |  |  |  |  |nl|  |  
+ |pl|  |  |  |  |pl|pl|pl
+ |  |  |  |nd|  |  |kl|rl
+ |Position after 25...Nxd1. Fischer has more than enough material for his sacrificed queen.
+}}
+'''25... Nxd1''' (see diagram)
+:Fischer has gained a rook, two bishops, and a pawn for his sacrificed queen, leaving him ahead the equivalent, roughly, of one {{chessgloss|minor piece}} – an easily winning advantage in master play. White's queen is far outmatched by Black's pieces, which dominate the board and will soon overrun White's position. Moreover, Byrne's remaining rook is stuck on h1 and it will take precious time (and the loss of the pawn on f2) to free it. Byrne could have [[Rules of chess#Resigning|resigned]] here, but chose to play on until [[checkmate]], as a courtesy to Fischer's skill.<ref>One of Byrne's chess students related later why he played on: "First of all, you have to remember that in 1956 no one knew that Bobby Fischer was going to become ''Bobby Fischer''! He was just a very promising 13-year-old kid who played a great game against me. When it got to the position where I was lost, I asked some of the other competitors if it might be a nice thing to let the kid mate me, as a kind of tribute to the fine game he played. They said, 'Sure, why not?' and so I did." [[Tim Krabbé]], [http://www.xs4all.nl/~timkr/chess2/diary_13.htm Open Chess Diary (scroll down to No. 241)] (quoting Dan Heisman).</ref>
+
+'''26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5'''
+:Every piece and pawn of Black's is defended, leaving White's queen with nothing to do.
+
+'''33. h4 h5 34. Ne5 Kg7'''
+:Fischer breaks the pin, allowing the bishop to attack as well.
+
+{{chess diagram small
+ |floatright
+ |
+ |  |ql|  |  |  |  |  |  
+ |  |  |  |  |  |pd|kd|  
+ |  |  |pd|  |  |  |pd|  
+ |  |pd|bd|bd|nl|  |  |pd
+ |  |  |  |  |nd|  |  |pl
+ |  |  |  |  |  |  |  |  
+ |rd|  |  |  |  |  |pl|  
+ |  |  |  |  |  |  |kl|  
+ |Position after 35...Bc5+. Mate is inevitable.
+}}
+'''35. Kg1 Bc5+''' (see diagram)
+:Now Fischer uses his pieces in concert to force [[Checkmate|mate]].<ref name=Mammoth />
+
+'''36. Kf1 Ng3+ 37. Ke1 Bb4+'''
+:Kmoch notes that with 37...Re2+ Fischer could have mated a move sooner.<ref>Horowitz and Battell (1965), p. 330.</ref>
+
+'''38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2{{chessAN|#}} {{chessAN|0–1}}'''
+
+{{chess diagram
+ |floatleft
+ |
+ |  |ql|  |  |  |  |  |  
+ |  |  |  |  |  |pd|kd|  
+ |  |  |pd|  |  |  |pd|  
+ |  |pd|  |  |nl|  |  |pd
+ |  |bd|  |  |  |  |  |pl
+ |  |bd|nd|  |  |  |  |  
+ |  |  |rd|  |  |  |pl|  
+ |  |  |kl|  |  |  |  |  
+ |Final position after 41...Rc2# (a [[pure mate]])
+}}
+{{clear left}}
+
+Asked how he was able to pull off such a brilliant win, Fischer said: "I just made the moves I thought were best. I was just lucky."<ref>{{cite book |last=Brady |first=Frank |authorlink=Frank Brady (writer) |title=Endgame |publisher=[[Crown Publishing Group|Crown Publishers]] |year=2011 |page=64 |isbn=978-0-307-46390-6 }}</ref>
+
+==See also==
+* [[Immortal Game]]
+* [[List of books and documentaries by or about Bobby Fischer]]
+* [[List of chess games]]
+
+==Notes==
+{{reflist|30em}}
+
+==References==
+*{{cite book
+ |last=Alexander 
+ |first=C.H.O'D.  
+ |authorlink=Conel Hugh O'Donel Alexander
+ |title=Fischer v. Spassky
+ |publisher=[[Vintage Books]]
+ |year=1972
+ |pages=36–37
+ |isbn=0-394-71830-5}}
+*{{cite book
+ |last1=Burgess
+ |first1=Graham
+ |authorlink1=Graham Burgess
+ |last2=Nunn
+ |first2=John
+ |authorlink2=John Nunn
+ |last3=Emms
+ |first3=John
+ |authorlink3=John Emms (chess player)
+ |title=The Mammoth Book of The World's Greatest Chess Games
+ |year=1998
+ |pages=213–16
+ |publisher=Running Press
+ |isbn=0-7867-0587-6 }}
+*{{cite book
+ |last=Eade
+ |first=James
+ |authorlink=James Eade
+ |title=Chess for Dummies
+ |publisher=[[IDG Books]]
+ |location=New York, NY
+ |year=1996
+ |isbn=0-7645-5003-9 }}
+*{{cite book
+ |last=Fischer 
+ |first=Bobby  
+ |authorlink=Bobby Fischer
+ |title=Bobby Fischer's Games of Chess
+ |publisher=[[Simon & Schuster]]
+ |year=1959
+ |pages=63–67 
+ |isbn= }}
+*{{cite book 
+ |editor-last=Golombek 
+ |editor-first=Harry 
+ |editor-link=Harry Golombek 
+ |year=1977 
+ |title=Golombek's Encyclopedia of Chess 
+ |publisher=Batsford 
+ |contribution=Byrne, Donald
+ |pages=
+ |isbn=0-517-53146-1}} 
+*{{cite book
+ |last1=Horowitz
+ |first1=I. A.
+ |authorlink1=Israel Albert Horowitz
+ |last2=Battell
+ |first2=Jack Straley
+ |authorlink2=
+ |title=The Best in Chess
+ |publisher=[[E. P. Dutton|E. P. Dutton and Company, Inc]]
+ |year=1965
+ |edition=First
+ |asin=B000GQNYGK}}
+* [[Robert Wade (chess player)|Wade, Robert G.]] and Kevin J. O'Connell.  ''Bobby Fischer's Chess Games''. 1972. {{ISBN|0-385-08627-X}}. pp.&nbsp;110–13 (game 179).
+
+==Further reading==
+*{{Cite book
+ |last=Kasparov |first=Garry |author-link=Garry Kasparov
+ |year=2004
+ |title=[[My Great Predecessors]], part IV
+ |publisher=[[Everyman Chess]]
+ |pages=210–13
+ |isbn=1-85744-395-0}}
+
+==External links==
+* [https://web.archive.org/web/20071006070900/www.dwheeler.com/misc/game_of_the_century.txt Annotated text of The Game of the Century] source for this article, with permission
+* The game online {{cite web |url=http://www.chessgames.com/perl/chessgame?gid=1008361 |title=Donald Byrne vs. Robert James Fischer; New York, NY (1956) |website=[[Chessgames.com]] }} 
+* {{cite web |url=https://en.chessbase.com/post/brady-bobby-fischer-s-game-of-the-century |title=Brady – Bobby Fischer's Game of the Century |date=May 29, 2011 |website=[[ChessBase]] }}
+* [http://www.chesshistory.com/winter/extra/byrnefischer.html "The Byrne v Fischer 'Game of the Century'"] by [[Edward Winter (chess historian)|Edward Winter]]
+* [https://lichess.org/ZAMs9lOM Visualization, FEN and PGN of the game] analyzed by [[Stockfish (chess)|Stockfish]] on [[Lichess]]
+
+'''Videos'''
+* {{YouTube|M624T3PTggU|Game of the Century – Bobby Fischer vs Donald Byrne}} by thechesswebsite
+* {{YouTube|wsaD8GLw0qw|Game of the Century Chess – Donald Byrne vs Bobby Fischer}} by ChessNetwork
+* {{YouTube|qRco7tzqckk|Amazing Game: Bobby Fischer Chess: The "Game of the Century" (Chessworld.net)}} by kingscrusher
+
+{{Bobby Fischer}}
+{{Chess|sp=us}}
+{{Authority control}}
+{{DEFAULTSORT:Game of the Century}}
+[[Category:Chess games]]
+[[Category:Chess in the United States]]
+[[Category:1956 in chess]]
+[[Category:1956 in sports in New York City]]
+[[Category:Bobby Fischer]]
+[[Category:October 1956 sports events in the United States]]
+[[Category:Nicknamed sporting events]]
