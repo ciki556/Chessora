@@ -4,6 +4,8 @@
 trainer against perfect defence, puzzles, blunder-check drills, board-vision sprints, a sparring bot that
 plays the openings you actually face, and a mistake log for your own games.
 
+Every push to main is deployed to chessora.net by Cloudflare.
+
 ## Run it
 
 1. Get the files: `git clone https://github.com/ciki556/chessora` (or *Code → Download ZIP* on GitHub).
