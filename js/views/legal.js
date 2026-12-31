@@ -11,15 +11,14 @@ const p = (...x) => h('p', null, ...x);
 const h2 = t => h('h2', null, t);
 const ul = (...items) => h('ul', null, items.map(i => h('li', null, i)));
 const b = t => h('b', null, t);
-export const mail = () => (OPERATOR.email ? h('a', { href: 'mailto:' + OPERATOR.email }, OPERATOR.email) : h('span', { class: 'pill r' }, 'contact address to be added'));
+const mail = (to = OPERATOR.email) => (to ? h('a', { href: 'mailto:' + to }, to) : h('span', { class: 'pill r' }, 'contact address to be added'));
 const who = () => (OPERATOR.name ? [OPERATOR.name, OPERATOR.country].filter(Boolean).join(', ') : h('span', { class: 'pill r' }, 'name to be added'));
 const NOT_AFFILIATED = 'Chessora is an independent site. It is not affiliated with, endorsed by or sponsored by Chess.com or Lichess. Chess.com is a trademark of Chess.com, LLC.';
 
 const PAGES = {
   about: () => [h('h1', null, 'About Chessora'),
     p('Chessora is a free site for studying chess. It is aimed at players working towards a rating of about 1300. There are no ads and nothing to buy.'),
-    h2('Who runs it'), p('Operator: ', who()), p('Contact: ', mail()),
-    p('Write to this address about anything: a mistake in the book, a question about your data, a copyright concern, or a problem with your account.'),
+    h2('Who runs it'), p('Operator: ', who()), p('Your account or your data: ', mail()), p('Anything else, such as a mistake in the book or a copyright concern: ', mail(OPERATOR.info)),
     h2('Not affiliated'), p(NOT_AFFILIATED),
     h2('The rest'), p(a('#/privacy', 'Privacy policy'), ' · ', a('#/terms', 'Terms of use'), ' · ', a('#/licences', 'Licences and credits'), ' · ', a('#/sources', 'Sources of the book'))],
 
@@ -71,7 +70,7 @@ const PAGES = {
     h2('Our content'), p('The software, texts, pieces and data come under several licences, some of which let you reuse them. They are listed under ', a('#/licences', 'Licences and credits'), '.'),
     h2('Closing accounts and the site'), p('We may suspend or close an account that breaks these terms, and will say why unless the law prevents it. If we close the site, we will announce it in advance where we can, so you can download your data.'),
     h2('Responsibility'), p('The site is free and provided as it is. We do not guarantee that it is always available or free of errors. As far as the law allows, we are not liable for loss caused by using it or by its being unavailable. This does not limit liability that the law does not let us limit, such as for intent or gross negligence, and it takes away none of the rights you have as a consumer.'),
-    h2('Copyright concerns'), p('If you think something here uses your work without permission, write to ', mail(), ' with a link to it and we will look into it promptly.'),
+    h2('Copyright concerns'), p('If you think something here uses your work without permission, write to ', mail(OPERATOR.info), ' with a link to it and we will look into it promptly.'),
     h2('Not affiliated'), p(NOT_AFFILIATED),
     h2('Changes and law'), p('We may change these terms. We will tell account holders about important changes before they apply, and you can delete your account if you disagree. The law of the operator’s country applies, together with the consumer protection you have where you live.')],
 

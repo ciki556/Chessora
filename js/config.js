@@ -4,6 +4,6 @@
 export const SUPABASE_URL = 'https://jdtgxrnoxfxvcgrmqyjf.supabase.co';
 export const SUPABASE_ANON_KEY = 'sb_publishable_fWVlmaUXVGJrGqnF4vrl3w_vbgiiy3H';
 
-// Who runs the site. Shown on the About, Privacy and Terms pages (js/views/legal.js), so fill in all three before the site
-// takes sign-ups. Everyone can read this: use an email address meant for the public.
-export const OPERATOR = { name: '', country: '', email: '' };
+// Who runs the site. Shown on the About, Privacy and Terms pages (js/views/legal.js), so fill in everything before the site
+// takes sign-ups. Everyone can read this. email: accounts, data and privacy; info: everything else.
+export const OPERATOR = { name: '', country: '', email: 'support@chessora.net', info: 'info@chessora.net' };
