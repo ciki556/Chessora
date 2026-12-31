@@ -90,7 +90,7 @@ function safeOrBlunder(stage, data, redraw) {
     btns.append(h('button', { class: 'btn sec sm', onclick: redraw }, 'Skip'));
   }
   btns.append(h('button', { class: 'btn', onclick: () => answer(false) }, '✓ Safe'),
-    h('button', { class: 'btn', style: { background: '#c9402f' }, onclick: () => answer(true) }, '✗ Blunder'));
+    h('button', { class: 'btn', style: { background: '#c9402f', color: '#fff' }, onclick: () => answer(true) }, '✗ Blunder'));
   panel.append(h('div', { class: 'small dim' }, `Puzzle rating ${rating}`));
 }
 
