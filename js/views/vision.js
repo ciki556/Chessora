@@ -3,6 +3,7 @@ import { h, rand, pick, FILES, sqColor } from '../util.js';
 import { store, touchToday } from '../store.js';
 import * as fx from '../fx.js';
 import { Board } from '../board.js';
+import { visionScene, drillPic } from '../scenes.js';
 
 const randSq = () => FILES[rand(8)] + (1 + rand(8));
 const xy = sq => [FILES.indexOf(sq[0]), Number(sq[1]) - 1];
@@ -147,19 +148,20 @@ export function sprint(stage, id, opts, onEnd) {
 export async function render(main, args) {
   const drill = DRILLS.find(d => d.id === args[0]) || DRILLS[0];
   const wrap = h('div', { class: 'wrap' });
-  wrap.append(h('div', { class: 'hero' }, h('h1', null, 'Board Vision'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '700px' } }, 'Timed sprints. The aim is to know the board so well that square colours, diagonals and knight jumps cost you no effort during a game. A minute or two a day is enough.'),
-    h('p', { style: { margin: '10px 0 0' } }, h('a', { href: '#/book/visualisation' }, 'Read the chapter: Visualisation →'), ' · ', h('a', { href: '#/puzzles' }, 'Blind puzzles →'))));
-  const tabs = h('div', { class: 'tabs' });
-  DRILLS.forEach(d => tabs.append(h('button', { class: d.id === drill.id ? 'on' : '', onclick: () => { location.hash = '#/vision/' + d.id; } }, d.name)));
+  const tabs = h('nav', { class: 'drills', 'aria-label': 'Drills' }, DRILLS.map(d => {
+    const best = store.get('vision.best.' + d.id, 0);
+    return h('a', { class: d.id === drill.id ? 'on' : '', href: '#/vision/' + d.id, ...(d.id === drill.id ? { 'aria-current': 'true' } : {}) }, drillPic(d.id), h('b', null, d.name), h('small', null, best ? `Best ${best}` : 'New'));
+  }));
   const stage = h('div', { class: 'card' });
-  wrap.append(tabs, stage);
+  wrap.append(h('div', { class: 'vi-top' }, visionScene(), tabs), stage,
+    h('p', { class: 'vi-more' }, h('a', { href: '#/book/visualisation' }, 'Read the chapter: Visualisation →'), h('a', { href: '#/puzzles' }, 'Blind puzzles →')));
   main.append(wrap);
   let stop = null;
   const opts = { side: 'white', board: true };
 
   function lobby(last) {
     stop = null;
+    wrap.classList.remove('running');
     stage.textContent = '';
     const best = store.get('vision.best.' + drill.id, 0);
     const history = store.get('vision.hist.' + drill.id, []);
@@ -178,6 +180,8 @@ export async function render(main, args) {
     stage.append(row, h('p', { class: 'small muted', style: { marginTop: '14px' } }, `Best: ${best}` + (history.length ? ` · last runs: ${history.slice(-8).join(', ')}` : '')));
   }
   function start() {
+    wrap.classList.add('running');   // on a phone the board gets the whole screen
+    window.scrollTo(0, 0);
     stop = sprint(stage, drill.id, opts, lobby);
   }
   lobby();

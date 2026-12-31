@@ -42,7 +42,7 @@ export function chart({ points, kind = 'line', fmt = String, xTicks, label, cols
     const rule = s('line', { class: 'rule', y1: T, y2: H - B, visibility: 'hidden' }), dot = s('circle', { class: 'dot', r: 5, visibility: 'hidden' });
     let bars = [];
     if (kind === 'line') {
-      svg.append(rule, s('path', { class: 'line', d: points.map((p, i) => `${i ? 'L' : 'M'}${X(p).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('') }), s('circle', { class: 'dot', r: 4, cx: X(points.at(-1)), cy: Y(points.at(-1).y) }), dot);
+      svg.append(s('path', { class: 'area', d: points.map((p, i) => `${i ? 'L' : 'M'}${X(p).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('') + `L${X(points.at(-1)).toFixed(1)} ${H - B}L${X(points[0]).toFixed(1)} ${H - B}Z` }), rule, s('path', { class: 'line', d: points.map((p, i) => `${i ? 'L' : 'M'}${X(p).toFixed(1)} ${Y(p.y).toFixed(1)}`).join('') }), s('circle', { class: 'dot', r: 4, cx: X(points.at(-1)), cy: Y(points.at(-1).y) }), dot);
     } else {
       const w = Math.min(34, bw - 4), base = Y(0);
       bars = points.map((p, i) => { const x = X(p, i) - w / 2, y = Y(p.y), r = Math.min(4, base - y); return s('path', { class: 'col', d: `M${x} ${base}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${base}Z` }); });

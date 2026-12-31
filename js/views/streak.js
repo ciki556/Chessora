@@ -1,7 +1,7 @@
 // #/streak: current and best streak, a month of flames, and the next milestones.
 import { h } from '../util.js';
 import { dayKey } from '../store.js';
-import { stander } from '../mascot.js';
+import { streakScene, medal } from '../scenes.js';
 import { flame, streakInfo, streakLine, days, doneOn, MILESTONES } from '../streak.js';
 
 export function render(main) {
@@ -28,10 +28,11 @@ export function render(main) {
   draw();
 
   main.append(h('div', { class: 'wrap st-page' },
-    h('div', { class: 'st-top' }, stander({ size: 84, flip: true, face: s.today ? 'happy' : s.now ? 'worried' : 'think' }).el, h('div', null, h('h1', null, `${s.now} day streak`), h('p', { class: 'muted' }, streakLine(s)))),
+    streakScene(s, h('h1', null, h('span', { class: 'big' }, s.now), ' day streak'), streakLine(s)),
+    h('p', { class: 'small muted scene-p' }, s.total ? 'Every day you train lights a star and feeds the fire.' : 'Train today to light the fire and your first star.'),
     h('div', { class: 'st-nums' }, [['Best streak', days(s.best)], ['Days trained', s.total], ['Next goal', s.next ? days(s.next) : 'All reached']].map(([k, v]) => h('div', null, h('b', null, v), h('span', null, k)))),
     cal,
-    h('h2', null, 'Goals'),
-    h('div', { class: 'st-goals' }, MILESTONES.map(g => h('div', { class: s.best >= g ? 'on' : '' }, flame(s.best >= g), h('b', null, days(g)), h('span', null, s.best >= g ? 'Reached' : `${g - s.now} to go`)))),
+    h('h2', null, 'Medals'),
+    h('div', { class: 'st-goals' }, MILESTONES.map(g => h('div', { class: s.best >= g ? 'on' : '' }, medal(g, s.best >= g ? 1 : s.now / g), h('b', null, days(g)), h('span', null, s.best >= g ? 'Reached' : `${g - s.now} to go`)))),
     h('p', { class: 'small muted' }, 'A day counts when you finish at least one exercise, opening line, chapter or game review.')));
 }

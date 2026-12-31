@@ -1,11 +1,12 @@
 // Progress: ratings over time, days trained, serious mistakes per game and the puzzle rating.
 import { h, plural } from '../util.js';
 import { store, dayKey } from '../store.js';
-import { live, loadingStats } from '../me.js';
+import { live, loadingStats, myRating } from '../me.js';
 import { playerKey } from '../accounts.js';
 import { found } from '../finder.js';
 import { addDays, streakInfo } from '../streak.js';
 import { chart } from '../chart.js';
+import { progressScene } from '../scenes.js';
 
 const DAY = 864e5, WEEKS = 16;
 const KINDS = { warmup: 'warm-up', puzzle: 'puzzle', book: 'chapter', endgame: 'endgame', opening: 'opening line', vision: 'vision drill', safety: 'blunder check', review: 'review', spar: 'sparring game', coach: 'game against the coach', mistake: 'own mistake', calc: 'calculation drill', masters: 'classic game' };
@@ -78,14 +79,14 @@ function puzzles() {
 }
 
 export async function render(main) {
-  const card = (title, body) => h('section', { class: 'card pg-card' }, h('h2', null, title), body);
+  const card = (title, icon, body) => h('section', { class: 'card pg-card' }, h('h2', null, h('img', { src: `img/icons/${icon}.svg`, alt: '' }), title), body);
   const wrap = h('div', { class: 'wrap pg' });
   main.append(wrap);
   const onStats = fn => live(st => fn(st), { always: true });
-  wrap.append(h('div', { class: 'hero' }, h('h1', null, 'Progress')),
-    card('Rating', onStats(st => (st ? ratings(st) : playerKey() ? h('p', { class: 'muted' }, loadingStats() ? 'Reading your games…' : 'Your games could not be read just now. Open this page again in a few minutes.') : h('div', null, h('p', { class: 'muted' }, 'Link your chess.com or Lichess account to see your rating over the last year.'), h('a', { class: 'btn', href: '#/profile' }, 'Link an account'))))),
-    card('Training days', calendar()),
-    card('Serious mistakes per game', onStats(mistakes)),
-    card('Puzzles', puzzles()));
+  wrap.append(live(() => progressScene(myRating()?.value ?? null), { always: true }),
+    card('Rating', 'progress', onStats(st => (st ? ratings(st) : playerKey() ? h('p', { class: 'muted' }, loadingStats() ? 'Reading your games…' : 'Your games could not be read just now. Open this page again in a few minutes.') : h('div', null, h('p', { class: 'muted' }, 'Link your chess.com or Lichess account to see your rating over the last year.'), h('a', { class: 'btn', href: '#/profile' }, 'Link an account'))))),
+    card('Training days', 'training', calendar()),
+    card('Serious mistakes per game', 'mistakes', onStats(mistakes)),
+    card('Puzzles', 'puzzles', puzzles()));
   return null;
 }

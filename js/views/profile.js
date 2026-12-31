@@ -7,10 +7,16 @@ import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
 import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut } from '../auth.js';
 import { player } from '../chesscom.js';
+import { stander } from '../mascot.js';
+import { profileScene, rateIcon } from '../scenes.js';
 import { playerKey } from '../accounts.js';
 
 const CC = { name: 'chess.com', field: 'chesscom_username', player, ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i, what: 'Shows your ratings here and turns your own mistakes into puzzles.' };
 const LI = { name: 'Lichess', field: 'lichess_username', player: lichess.player, ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i, what: 'Shows your ratings here and turns your own mistakes into puzzles.' };
+
+/** One rating: its sign, the number, a line below, and how close it is to the best ever (0 to 1). */
+const tile = (kind, label, value, note, part = 0) => h('div', { class: 'prof-r r-' + kind }, h('small', null, rateIcon(kind), label), h('b', null, value ?? '—'), note ? h('small', { class: 'muted' }, note) : null,
+  part ? h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: { width: Math.min(100, 100 * part) + '%' } })) : null);
 
 /** For visitors: linking works without an account, but only in this browser. */
 function invite() {
@@ -50,7 +56,7 @@ export async function render(main) {
 
   // ---------------------------------------------------------------- header
   const shown = () => prof.display_name || (user ? user.email.split('@')[0] : prof.chesscom_username || prof.lichess_username || 'Your profile');
-  const nameEl = h('h1', { style: { margin: 0 } }, shown());
+  const nameEl = h('h1', null, shown());
   const editName = h('button', { class: 'btn ghost sm', title: 'Change your name', 'aria-label': 'Change your name' }, '✎');
   editName.addEventListener('click', async () => {
     const v = prompt('Your name on this site', prof.display_name || '');
@@ -61,9 +67,8 @@ export async function render(main) {
   const s = streakInfo();
   const out = user ? h('button', { class: 'btn sec sm' }, 'Log out') : null;
   out?.addEventListener('click', async () => { await logOut(); location.hash = '#/login'; });
-  wrap.append(h('div', { class: 'prof-head' }, h('div', null, h('div', { class: 'row', style: { gap: '4px' } }, nameEl, editName),
-    h('div', { class: 'small muted' }, user ? user.email : 'Saved in this browser')), h('span', { class: 'spacer' }), out),
-  h('a', { class: 'prof-streak', href: '#/streak' }, flame(s.today, 'lg'), h('b', null, `${s.now} day streak`), h('span', null, `Best ${days(s.best)}`)));
+  wrap.append(profileScene(h('div', { class: 'prof-name' }, nameEl, editName), user ? user.email : 'Saved in this browser', s.today ? 'happy' : 'calm'),
+    h('div', { class: 'prof-head' }, h('a', { class: 'prof-streak', href: '#/streak' }, flame(s.today, 'lg'), h('b', null, `${s.now} day streak`), h('span', null, `Best ${days(s.best)}`)), h('span', { class: 'spacer' }), out));
 
   if (local && configured()) wrap.append(invite());
   const body = h('div');
@@ -99,8 +104,8 @@ export async function render(main) {
         draw();
       } catch (e2) { err.textContent = e2.message; w.fail(); }
     });
-    el.append(h('div', { class: 'card' }, h('h2', null, `Link ${site.name}`),
-      h('p', { class: 'small muted' }, `${site.what} No ${site.name} password is needed.`), form, err));
+    el.append(h('div', { class: 'card' }, h('div', { class: 'kn-row' }, h('div', null, h('h2', null, `Link ${site.name}`),
+      h('p', { class: 'small muted' }, `${site.what} No ${site.name} password is needed.`)), stander({ size: 58, face: 'think', hop: false }).el), form, err));
   }
 
   // ---------------------------------------------------------------- linked
@@ -110,7 +115,7 @@ export async function render(main) {
     let p;
     try { p = await player(prof.chesscom_username); } catch (e) { card.replaceChildren(h('p', null, e.message), changeBtn(CC)); return; }
     if (p.ratings.rapid) store.set('rating.rapid', p.ratings.rapid);   // the number on the home page
-    const rt = (k, label) => h('div', { class: 'prof-r' }, h('small', null, label), h('b', null, p.ratings[k] ?? '—'), p.best[k] ? h('small', { class: 'muted' }, `best ${p.best[k]}`) : null);
+const rt = (k, label) => tile(k, label, p.ratings[k], p.best[k] ? `best ${p.best[k]}` : '', p.best[k] ? p.ratings[k] / p.best[k] : 0);
     const badge = local ? null : prof.chesscom_verified ? h('span', { class: 'pill g' }, '✓ Verified') : h('span', { class: 'pill o' }, 'Not verified');
     card.replaceChildren(
       h('div', { class: 'prof-cc-top' },
@@ -120,7 +125,7 @@ export async function render(main) {
           h('div', { class: 'small muted' }, ['chess.com', p.joined ? 'since ' + new Date(p.joined * 1000).getFullYear() : null].filter(Boolean).join(' · '))),
         h('span', { class: 'spacer' }), changeBtn(CC)),
       h('div', { class: 'prof-rs' }, rt('rapid', 'Rapid'), rt('blitz', 'Blitz'), rt('bullet', 'Bullet'), rt('daily', 'Daily'),
-        h('div', { class: 'prof-r' }, h('small', null, 'Puzzles'), h('b', null, p.puzzles ?? '—'), h('small', { class: 'muted' }, 'highest'))));
+        tile('puzzle', 'Puzzles', p.puzzles, 'highest')));
     if (!local && !prof.chesscom_verified) card.append(verifyBox());
   }
 
@@ -130,7 +135,7 @@ export async function render(main) {
     let p;
     try { p = await lichess.player(prof.lichess_username); } catch (e) { card.replaceChildren(h('p', null, e.message), changeBtn(LI)); return; }
     if (!prof.chesscom_username && p.ratings.rapid) store.set('rating.rapid', p.ratings.rapid.rating);
-    const rt = (k, label) => { const r = p.ratings[k]; return h('div', { class: 'prof-r' }, h('small', null, label), h('b', null, r ? r.rating + (r.prov ? '?' : '') : '—'), r ? h('small', { class: 'muted' }, `${r.games.toLocaleString('en-US')} ${k === 'puzzle' ? 'solved' : r.games === 1 ? 'game' : 'games'}`) : null); };
+    const rt = (k, label) => { const r = p.ratings[k]; return tile(k, label, r && r.rating + (r.prov ? '?' : ''), r ? `${r.games.toLocaleString('en-US')} ${k === 'puzzle' ? 'solved' : r.games === 1 ? 'game' : 'games'}` : ''); };
     card.replaceChildren(
       h('div', { class: 'prof-cc-top' }, h('div', { class: 'prof-av blank' }, p.username[0].toUpperCase()),
         h('div', null,
