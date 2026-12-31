@@ -7,7 +7,7 @@ import { flame, doneOn, celebrate } from './streak.js';
 const NAV = [
   { sec: 'Learn' },
   { path: '', label: 'Home', icon: 'wP' },
-  { path: 'book', label: 'The Book', icon: 'wB' },
+  { path: 'book', label: 'Lessons', icon: 'wB' },
   { path: 'openings', label: 'Openings', icon: 'wQ' },
   { sec: 'Practise' },
   { path: 'endgames', label: 'Endgame Trainer', icon: 'wK' },
@@ -29,6 +29,7 @@ const NAV = [
 const routes = {
   '': () => import('./views/home.js'),
   book: () => import('./views/book.js'),
+  learn: () => import('./views/lesson.js'),
   openings: () => import('./views/openings.js'),
   train: () => import('./views/train.js'),
   endgames: () => import('./views/endgames.js'),
@@ -66,17 +67,17 @@ function drawNav(active) {
   chip.setAttribute('aria-label', `${s} day streak`);
   const acct = store.get('acct.user', null);
   document.getElementById('sideFoot').innerHTML =
-    `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> chapters read<br>` +
+    `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> lessons done<br>` +
     (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
 }
 
-function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
+function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'learn' ? 'book' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
 async function route() {
   const my = ++token;
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');
   const name = routes[parts[0]] ? parts[0] : '';
-  drawNav(name === 'train' ? 'openings' : name);
+  drawNav(currentNav());
   toggleMenu(false);
   try { cleanup?.(); } catch { /* ignore */ }
   cleanup = null;
@@ -103,7 +104,7 @@ async function route() {
 }
 
 window.addEventListener('hashchange', route);
-store.onChange(() => drawNav((location.hash.replace(/^#\/?/, '').split('/')[0]) || ''));
+store.onChange(() => drawNav(currentNav()));
 
 // ---- phone menu: a button in the bottom left corner opens a full-screen list, Home nearest the thumb.
 // Related pages share one entry; tabs at the top of those pages switch between them.
@@ -126,14 +127,14 @@ const MENU = [
   { label: 'Training', icon: 'target', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['spar', 'Sparring']] },
   { label: 'Puzzles', icon: 'puzzle', pages: [['puzzles', 'Puzzles']] },
   { label: 'Openings', icon: 'rook', pages: [['openings', 'Openings']] },
-  { label: 'Book', icon: 'book', pages: [['book', 'Chapters'], ['sources', 'Sources']] },
+  { label: 'Lessons', icon: 'book', pages: [['book', 'Lessons'], ['sources', 'Sources']] },
   { label: 'Home', icon: 'home', pages: [['', 'Home']] },
 ];
 const groupOf = p => MENU.find(g => g.pages.some(x => x[0] === p));
 /** Tabs between the pages of one menu entry; none while solving, playing or reading a chapter. */
 function sectionTabs(name, args) {
   const g = groupOf(name);
-  if (!g || g.pages.length < 2 || (args.length && ['calc', 'spar', 'book', 'review'].includes(name)) || args[0] === 'train') return null;
+  if (!g || g.pages.length < 2 || (args.length && args[0] !== 'all' && ['calc', 'spar', 'book', 'review'].includes(name)) || args[0] === 'train') return null;
   return h('nav', { class: 'sec-tabs', 'aria-label': g.label }, g.pages.map(([p, label]) =>
     h('a', { href: '#/' + p, class: p === name ? 'on' : '', ...(p === name ? { 'aria-current': 'page' } : {}) }, label)));
 }
