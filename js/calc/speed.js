@@ -4,6 +4,7 @@
 import { h, shuffle } from '../util.js';
 import { store } from '../store.js';
 import { Board } from '../board.js';
+import { play } from '../fx.js';
 import { calcData, scoreMoves, scoreOne, equallyGood, bestOf, sanOf, stage, ratingLine, conceptFor, fenAfter , add } from './core.js';
 import { record, rating, CATS } from './rating.js';
 
@@ -82,6 +83,7 @@ export async function run(main, opts = {}) {
     record('speed', ex.r, score, { m: 'speed', mode, ms: Math.round(ms), ok });
     store.update(`calc.speed.${mode}`, s => ({ n: (s?.n || 0) + 1, ok: (s?.ok || 0) + (ok ? 1 : 0), ms: (s?.ms || 0) + (ok ? ms : 0) }), {});
     dots.children[i].className = ok ? 'ok' : 'no';
+    play(ok ? 'right' : 'wrong');
     board.setPosition(fenAfter(ex.fen, [ex.sol]), { lastMove: [ex.sol.slice(0, 2), ex.sol.slice(2, 4)] });
     if (!ok && ans) board.setArrows([{ from: ans.slice(0, 2), to: ans.slice(2, 4), color: 'red' }]);
     msg.textContent = ok ? `✓ ${(ms / 1000).toFixed(1)} s` : ans ? `✗ The move was ${sanOf(ex.fen, ex.sol)}.` : `Time! The move was ${sanOf(ex.fen, ex.sol)}.`;

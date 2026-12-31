@@ -3,6 +3,8 @@ import { openReview } from '../review/saved.js';
 import { Chess } from '../../vendor/chess.js';
 import { h, esc, loadJSON, sleep, uciToMove, fmtClock, toast } from '../util.js';
 import { store, touchToday } from '../store.js';
+import * as fx from '../fx.js';
+import { playMate } from '../mate.js';
 import { Board } from '../board.js';
 import { picCard } from '../pictures.js';
 import { botMove, BOT_LEVELS, getEngine, lineScore, fmtScore } from '../engine.js';
@@ -98,6 +100,7 @@ function game(main, data, book, o) {
   barBot.append(h('img', { src: `img/pieces/${you}K.svg`, width: 22, alt: '' }), 'You', clockBot);
   left.append(barTop);
   const board = new Board(left, { orientation: you === 'w' ? 'white' : 'black', fen: chess.fen(), wrap: false });
+  board.scene = true;     // checkmate has its own animation
   left.append(barBot);
   const fb = h('div', { class: 'feedback info' });
   const movesEl = h('div', { class: 'moves' });
@@ -143,19 +146,24 @@ function game(main, data, book, o) {
     clockTop.textContent = fmtClock(time[opp]); clockBot.textContent = fmtClock(time[you]);
     clockTop.classList.toggle('on', !over && chess.turn() === opp); clockBot.classList.toggle('on', !over && chess.turn() === you);
   }
+  let sec = 0;
   const tick = setInterval(() => {
     if (over || !base || chess.history().length < 2) { lastStamp = Date.now(); drawClocks(); return; }
     const now = Date.now(); time[chess.turn()] -= now - lastStamp; lastStamp = now;
     if (time[chess.turn()] <= 0) end(chess.turn() === you ? 'l' : 'w', chess.turn() === you ? 'You ran out of time.' : 'The bot ran out of time — you win.');
+    const s = Math.ceil(time[you] / 1000);
+    if (!over && chess.turn() === you && s !== sec) { sec = s; if (s > 0 && s <= 5) fx.lastSeconds(clockBot, s); }
     drawClocks();
   }, 200);
 
-  function end(res, text) {
+  /** scene: something to wait for before the result is told (the checkmate animation). */
+  async function end(res, text, scene) {
     if (over) return;
     over = true;
     board.disableMoves(); drawClocks();
-    if (weak) { report(res, text); return; }
+    if (weak) { if (scene) await scene(); report(res, text); return; }
     store.update('spar.rec.' + o.id, r => ({ w: (r?.w || 0) + (res === 'w' ? 1 : 0), d: (r?.d || 0) + (res === 'd' ? 1 : 0), l: (r?.l || 0) + (res === 'l' ? 1 : 0) }), null);
+    if (scene) await scene(); else fx.play(res === 'w' ? 'solved' : 'solvedLate', { delay: 250 });
     touchToday('spar');
     say(text + ' ', res === 'w' ? 'ok' : res === 'l' ? 'no' : 'warn');
     if (chess.history().length > 1) fb.append(h('div', { style: { marginTop: '8px' } }, h('button', { class: 'btn sm', onclick: () => openReview({ pgn: pgn(), me: you, result: res === 'd' ? '1/2-1/2' : (res === 'w') === (you === 'w') ? '1-0' : '0-1' }) }, 'Review this game')));
@@ -183,7 +191,7 @@ function game(main, data, book, o) {
     say(avoided ? `<b>${mv.san}</b> avoids the mistake. Now play the position out.` : mv.from + mv.to + (mv.promotion || '') === weak.playedUci ? `<b>${mv.san}</b> is the move you played in your game. See what the bot does with it.` : `<b>${mv.san}</b> is a different move, but it loses a lot too. See what the bot does with it.`, avoided ? 'ok' : 'warn');
   }
   function checkEnd() {
-    if (chess.isCheckmate()) { end(chess.turn() === you ? 'l' : 'w', chess.turn() === you ? 'Checkmate — you lost.' : 'Checkmate — you won!'); return true; }
+    if (chess.isCheckmate()) { end(chess.turn() === you ? 'l' : 'w', chess.turn() === you ? 'Checkmate — you lost.' : 'Checkmate — you won!', () => playMate(board, chess.history({ verbose: true }).at(-1), { won: chess.turn() !== you })); return true; }
     if (chess.isDraw() || chess.isStalemate() || chess.isThreefoldRepetition()) { end('d', chess.isStalemate() ? 'Stalemate — draw.' : 'Draw.'); return true; }
     return false;
   }

@@ -7,6 +7,7 @@ import { PICTURES, picture } from '../pictures.js';
 import { live, myRating } from '../me.js';
 import { playerKey } from '../accounts.js';
 import { dueToday } from '../due.js';
+import { growBar } from '../fx.js';
 import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
 // the wide part of each picture shown on the "next" card
@@ -83,5 +84,6 @@ export async function render(main) {
     prog('Endgames mastered', egDone, egAll.length, '#/endgames'),
     prog('Puzzle rating', puzzleRating(), null, '#/puzzles'),
     prog('Mistakes logged', store.get('log', []).length, null, '#/games')));
+  wrap.querySelectorAll('.home-prog .bar').forEach((b, i) => growBar(b, 'home' + i));
   return null;
 }

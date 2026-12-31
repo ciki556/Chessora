@@ -2,6 +2,7 @@
 //   #/login   #/signup   #/login/forgot   #/login/reset (opened from the password-reset email)
 import { h } from '../util.js';
 import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError } from '../auth.js';
+import { working } from '../fx.js';
 import { next, hasProgress } from '../gate.js';
 
 function field(label, attrs) {
@@ -33,8 +34,9 @@ export async function render(main, args, opts = {}) {
   const submit = h('button', { class: 'btn auth-go', type: 'submit' });
   const busy = async (fn) => {
     err.textContent = ''; ok.textContent = '';
-    submit.disabled = true; const t = submit.textContent; submit.textContent = 'Please wait…';
-    try { await fn(); } catch (e) { err.textContent = e.message; } finally { submit.disabled = false; submit.textContent = t; }
+    if (submit.getAttribute('aria-busy')) return;
+    const w = working(submit);
+    try { await fn(); w.done('Done'); } catch (e) { err.textContent = e.message; w.fail(); }
   };
 
   if (mode === 'signup') {

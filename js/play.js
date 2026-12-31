@@ -3,6 +3,7 @@
 // trainer and by "play it out" boards inside chapters.
 import { Chess } from '../vendor/chess.js';
 import { h, sleep, uciToMove, rand, FILES } from './util.js';
+import * as fx from './fx.js';
 import { Board } from './board.js';
 import { judge, bestReply, getEngine } from './engine.js';
 
@@ -146,7 +147,7 @@ export class PlaySession {
         : this.goal === 'draw' ? `<b>${move.san}</b> loses — the position was still a draw.`
         : `<b>${move.san}</b> lets the win slip — the position is now a ${after === 'draw' ? 'draw' : 'loss'}.`;
       this.say(`${what}${bestSan ? ` The move was <b>${bestSan}</b>.` : ''} ${before.exact ? '' : '<span class="small">(engine estimate)</span>'} Take it back and try again.`, 'no');
-      this.board.mark(move.to, 'bad');
+      fx.wrong(this.board, move.to);
       if (before.best) this.board.setArrows([{ from: before.best.slice(0, 2), to: before.best.slice(2, 4), color: 'green' }]);
       this.board.setMoveColor('none');
       this.awaitingTakeBack = true;
@@ -218,6 +219,9 @@ export class PlaySession {
     const clean = result === 'ok' && this.mistakes === 0 && this.hints === 0;
     const extra = result === 'ok' ? (clean ? ' <b>Clean run.</b>' : ` (${this.mistakes} slip${this.mistakes === 1 ? '' : 's'}, ${this.hints} hint${this.hints === 1 ? '' : 's'} — repeat it until it is clean.)`) : ' Press Restart to try again.';
     this.say(text + extra, result);
+    const last = this.chess.history({ verbose: true }).at(-1), won = last?.color === this.side && result === 'ok';
+    if (result !== 'ok') fx.play('out', { delay: 500 });
+    else fx.hold(sleep(this.chess.isCheckmate() ? 720 : 250).then(() => (this.dead ? null : won ? fx.solved(this.board, last.to, { first: clean }) : fx.play('solved'))));
     if (result === 'ok') this.onDone?.({ clean, mistakes: this.mistakes, hints: this.hints });
   }
 

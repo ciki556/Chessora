@@ -1,8 +1,9 @@
 // App shell: section bar, sidebar navigation + hash router. Each page lives in js/views/*.js.
-import { h, esc } from './util.js';
+import { h, esc, sleep } from './util.js';
 import { store, streak } from './store.js';
 import { theme, setTheme } from './look.js';
-import { flame, doneOn, celebrate } from './streak.js';
+import { flame, doneOn, streakInfo } from './streak.js';
+import * as fx from './fx.js';
 import { locked, front, pass } from './gate.js';
 
 // On a PC the bar at the top picks a section and the sidebar lists its pages: [path, name, icon]
@@ -170,7 +171,9 @@ function drawTheme() {
 }
 for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
 window.addEventListener('chessora-look', drawTheme);
-window.addEventListener('chessora-streak', celebrate);
+fx.initButtons('push'); fx.initSegs();
+// the first exercise of the day lights the flame, after whatever is being celebrated on the board
+window.addEventListener('chessora-streak', async () => { await sleep(200); await fx.settled(); fx.streakLight({ to: streakInfo().now, style: 'note' }); });
 drawTheme();
 const fromEmail = /[#&](access_token|error)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
 if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(fromEmail)).catch(() => {}).then(route); else route();

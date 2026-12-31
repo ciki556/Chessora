@@ -32,6 +32,18 @@ export function trail(book, data) {
   return { nodes, at };
 }
 
+/** A chapter was read to its end instead of done live. */
+export function markRead(id) {
+  const was = store.get('book.read.' + id);
+  if (was && was !== 'known') return;
+  store.set('book.read.' + id, dayKey());
+  touchToday('book');
+}
+const PAWN = 'p1300.pawn';
+/** Where the pawn stood when the trail was last looked at (a node's id), and where it stands now. */
+export const pawnWas = () => { try { return localStorage.getItem(PAWN); } catch { return null; } };
+export const pawnIs = id => { try { localStorage.setItem(PAWN, id); } catch { /* private mode */ } };
+
 /** A lesson or stop is finished. right of n: answered at the first try. */
 export function finish(node, right, n) {
   if (node.kind === 'lesson') {

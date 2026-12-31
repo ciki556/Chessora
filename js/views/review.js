@@ -5,6 +5,7 @@ import { Chess } from '../../vendor/chess.js';
 import { Board } from '../board.js';
 import { getEngine } from '../engine.js';
 import { store, touchToday } from '../store.js';
+import { playMate, clearMate } from '../mate.js';
 import { talkingKnight } from '../talker.js';
 import { accounts, linkedGames, gamesOf, gid, sideOf } from '../accounts.js';
 import { gameById } from '../lichess.js';
@@ -127,6 +128,7 @@ async function game(main, id, fen) {
   const evalBar = h('div', { class: 'tr-eval' }, h('i'), h('span'));
   const holder = h('div', { class: 'rv-board' });
   const board = new Board(holder, { orientation: me === 'b' ? 'black' : 'white', fen: G.fens[0], wrap: false });
+  board.scene = true;     // checkmate has its own animation
   const stamp = h('div', { class: 'rv-stamp' });
   board.root.append(stamp);
   const body = h('div', { class: 'rv-body' }), linesBox = h('div', { class: 'rv-lines', hidden: true });
@@ -179,11 +181,13 @@ async function game(main, id, fen) {
     placeStamp();
   }
 
+  let mated = null;                                  // the checkmate on the board, so it plays once on arrival
   /** Put the current position on the board and let the knight comment on it. */
   function show({ quiet = false } = {}) {
     const m = moveNow(), f = fenNow();
     board.setArrows([]); board.clearMarks();
-    const chess = new Chess(f);
+    const chess = new Chess(f), mate = mode === 'moves' && m?.san.endsWith('#') ? f : null;
+    if (mated !== mate) clearMate(board);
     board.chess = chess;
     board.setPosition(f, { lastMove: m ? [m.from, m.to] : null });
     if (mode === 'moves') board.enableMoves(chess, { color: 'both', onMove: userMove }); else board.disableMoves();
@@ -191,6 +195,8 @@ async function game(main, id, fen) {
     mark(retry != null && !vm() ? null : p?.kind, m?.to);
     drawArrows(p);
     drawBars(); drawEval(); markList();
+    if (mate && mated !== mate) playMate(board, m, { won: me ? m.color === me : undefined });
+    mated = mate;
     if (!quiet) talk();
     live();
   }

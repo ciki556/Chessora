@@ -1,7 +1,9 @@
 // The front page of the lessons: a winding trail of board squares. The wooden pawn stands on the next thing to do.
 import { h } from '../util.js';
 import { store } from '../store.js';
-import { loadLessons, trail, openStop } from '../trail.js';
+import { loadLessons, trail, openStop, pawnWas, pawnIs } from '../trail.js';
+import { anim, calm, emit, rays, embers, css, play, hold, SPRING } from '../fx.js';
+import { scroller } from '../tour/layout.js';
 
 const GLYPH = {
   lesson: 'M12 6.8C10 5.1 7 4.7 3.6 5V18.2C7 17.9 10 18.3 12 20C14 18.3 17 17.9 20.4 18.2V5C17 4.7 14 5.1 12 6.8ZM12 6.8V20',
@@ -18,14 +20,14 @@ const glyphOf = n => (n.done ? 'done' : n.kind === 'go' ? n.stop.kind : n.kind =
 const PAWN = `<svg class="tl-pawn" viewBox="0 0 80 112" aria-hidden="true"><defs>
   <linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#a06a2c"/><stop offset=".22" stop-color="#d9a75c"/><stop offset=".42" stop-color="#f3d79b"/><stop offset=".7" stop-color="#c98f45"/><stop offset="1" stop-color="#7d4e1e"/></linearGradient>
   <radialGradient id="wh" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fbe6b6"/><stop offset=".45" stop-color="#dba95e"/><stop offset="1" stop-color="#85531f"/></radialGradient></defs>
-  <ellipse cx="40" cy="98" rx="39" ry="11" fill="#000" opacity=".3"/>
+  <ellipse class="sh" cx="40" cy="98" rx="39" ry="11" fill="#000" opacity=".3"/>
   <path fill="url(#wd)" d="M4 90C4 82 9 79 13 76C24 69 31 58 32 42H48C49 58 56 69 67 76C71 79 76 82 76 90V95C76 101 60 106 40 106S4 101 4 95Z"/>
   <path fill="none" stroke="#7d4e1e" stroke-opacity=".5" stroke-width="1.4" d="M5 91C12 98 26 100 40 100S68 98 75 91M12 77C20 83 30 84.500 40 84.500S60 83 68 77"/>
   <path fill="none" stroke="#8a5a26" stroke-opacity=".28" stroke-width="1" d="M36 46C35 62 28 74 19 82M41 46C41 64 39 74 36 83M45 47C47 62 53 73 61 80"/>
   <ellipse cx="40" cy="39" rx="19" ry="5.600" fill="url(#wd)"/><ellipse cx="40" cy="37" rx="17" ry="4" fill="#efcf90" opacity=".55"/>
   <circle cx="40" cy="19" r="18" fill="url(#wh)"/><path fill="none" stroke="#8a5a26" stroke-opacity=".25" stroke-width="1" d="M26 12C34 18 46 17 54 9M23 20C33 27 48 26 57 18M27 30C35 34 46 33 53 29"/></svg>`;
 const tile = n => `<svg class="tl-sq" viewBox="0 0 148 104" aria-hidden="true"><path class="l" d="M2 38L74 74V102L2 66Z"/><path class="r" d="M146 38L74 74V102L146 66Z"/><path class="t" d="M74 2L146 38L74 74L2 38Z"/>
-  <g transform="translate(74 38) scale(2 1.050) translate(-12 -12)"><path class="g" d="${GLYPH[glyphOf(n)]}"/></g></svg>`;
+  <g transform="translate(74 38) scale(2 1.050) translate(-12 -12)"><path class="g" pathLength="1" d="${GLYPH[glyphOf(n)]}"/></g></svg>`;
 
 const BEND = [0, -.5, 0, 1, 1.5, 1, .2, -.4];   // how far each square stands to the side
 
@@ -44,6 +46,11 @@ export function trailView(main, book, { ask } = {}) {
     const list = h('ol', { class: 'tl-list' });
     wrap.append(h('header', { class: 'tl-top' }, h('div', null, h('h1', null, 'Lessons'), h('p', null, `${done} of ${lessons.length} done`)),
       h('div', { class: 'tl-links' }, h('a', { class: 'btn sec sm', href: '#/book/all' }, 'All chapters'), h('button', { class: 'btn ghost sm', type: 'button', onclick: () => ask?.() }, 'Find my level'))), dots, list);
+
+    // since the last visit the pupil has moved on: the pawn goes there from where it stood
+    const old = nodes.findIndex(n => n.id === pawnWas()), from = at > 0 && old >= 0 && old < at && nodes[old].done && !calm() ? Math.max(old, at - 4) : -1;
+    if (at >= 0) pawnIs(nodes[at].id);
+    let lit = Infinity, circles = [];      // how far down the dots are lit while the pawn is on its way
 
     let open = at, part = null, step = 0;
     const els = nodes.map((n, i) => {
@@ -86,16 +93,75 @@ export function trailView(main, book, { ask } = {}) {
         const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / 13)), bend = (x2 - x1) * .16;
         for (let k = 0; k <= n; k++) {
           const t = k / n, s = t * t * (3 - 2 * t);
-          out += `<circle class="${els[i].n.done ? 'on' : ''}" cx="${(x1 + (x2 - x1) * s + Math.sin(t * Math.PI) * bend * .3).toFixed(1)}" cy="${(y1 + (y2 - y1) * t).toFixed(1)}" r="3.600"/>`;
+          out += `<circle class="${els[i].n.done || els[i].n.passed ? 'on' : ''}" data-i="${i}" cx="${(x1 + (x2 - x1) * s + Math.sin(t * Math.PI) * bend * .3).toFixed(1)}" cy="${(y1 + (y2 - y1) * t).toFixed(1)}" r="3.600"/>`;
         }
       }
       dots.innerHTML = out;
+      circles = [...dots.children].filter(c => from >= 0 && c.dataset.i >= from && c.dataset.i < at && c.classList.contains('on'));
+      light();
+    }
+    const light = () => circles.forEach(c => c.classList.toggle('on', Number(c.getAttribute('cy')) <= lit));
+
+    /** The pawn hops down the dots, square by square. Each square it leaves gets its tick; the one it reaches lights up. */
+    async function walk() {
+      const goal = els[at].li, still = goal.querySelector('.tl-pawn'), page = scroller();
+      wrap.classList.add('walking'); goal.classList.add('ahead');
+      for (let i = from; i < at; i++) if (els[i].n.done) els[i].li.classList.add('leaving');
+      const pic = still.getBoundingClientRect(), tile = goal.querySelector('.tl-sq').getBoundingClientRect(), dx = pic.left - tile.left, dy = pic.bottom - tile.top;
+      const shade = h('i', { class: 'tl-shade', style: { width: pic.width * .9 + 'px' } }), pawn = h('div', { class: 'tl-walker', style: { width: pic.width + 'px' }, html: PAWN });
+      wrap.append(shade, pawn);
+      const spot = i => { const b = wrap.getBoundingClientRect(), r = els[i].li.querySelector('.tl-sq').getBoundingClientRect(); return [r.left - b.left + dx + pic.width / 2, r.top - b.top + dy, r]; };
+      let x, y, follow = true;
+      const free = () => { follow = false; };                      // the reader scrolls: leave the page alone
+      for (const e of ['wheel', 'touchmove']) addEventListener(e, free, { passive: true, once: true });
+      const put = (px, py, up, sx = 1, sy = 1) => {
+        pawn.style.transform = `translate(${px - pic.width / 2}px, ${py - pic.height - up}px) scale(${sx}, ${sy})`;
+        shade.style.transform = `translate(${px - pic.width * .45}px, ${py - pic.width * .2}px) scale(${1 - up / 260})`;
+        lit = py; light();
+        if (follow) { const want = page.scrollTop + pawn.getBoundingClientRect().bottom - innerHeight * .52; page.scrollTop += (want - page.scrollTop) * .14; }
+      };
+      const run = (ms, f) => new Promise(res => { const t0 = performance.now(), step = t => { if (dead) return res(); const k = Math.max(0, Math.min(1, (t - t0) / ms)); f(k); if (k < 1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+      const squash = (ms, by) => run(ms, k => { const s = Math.sin(k * Math.PI) * by; put(x, y, 0, 1 + s, 1 - s); });
+      [x, y] = spot(from); put(x, y, 0);
+      page.scrollTop += pawn.getBoundingClientRect().bottom - innerHeight * .52;
+      await run(520, () => {});
+      let n = 0;
+      for (let i = from; i < at && !dead; i++) {
+        const [x0, y0] = [x, y], [x1, y1] = spot(i + 1), hops = i + 1 < at ? 2 : Math.max(2, Math.min(4, Math.round((y1 - y0) / 85)));
+        for (let j = 1; j <= hops && !dead; j++) {
+          const end = j === hops, t = j / hops, s = t * t * (3 - 2 * t), ax = x, ay = y, bx = x0 + (x1 - x0) * s, by = y0 + (y1 - y0) * t, high = end ? 74 : 40;
+          await squash(110, .13);
+          if (dead) return;
+          await run(end ? 380 : 270, k => { const up = 4 * high * k * (1 - k), v = Math.abs(1 - 2 * k) * .1; put(ax + (bx - ax) * k, ay + (by - ay) * k, up, 1 - v, 1 + v); });
+          [x, y] = [bx, by];
+          if (dead) return;
+          if (j === 1) tick(els[i].li);
+          if (!(end && i + 1 === at)) play('hopDown', { i: n++ });
+        }
+      }
+      if (dead) return;
+      play('arrive');
+      goal.classList.remove('ahead'); wrap.classList.remove('walking'); pawn.remove(); shade.remove(); lit = Infinity; light();
+      anim(goal.querySelector('.tl-pic'), [{ transform: 'none' }, { transform: 'translateY(11px)', offset: .3 }, { transform: 'translateY(-3px)', offset: .65 }, { transform: 'none' }], { duration: 480, easing: 'ease-out' });
+      anim(still, [{ transform: 'scale(1.16, .8)' }, { transform: 'scale(.95, 1.07)', offset: .5 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+      anim(goal.querySelector('.tl-acts'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 160, easing: SPRING, fill: 'backwards' });
+      const r = still.getBoundingClientRect();
+      emit(document.body, [...rays(r.left + r.width / 2, r.bottom - 8, 16, { color: css('--accent'), r: r.width * .5, speed: 300 }), ...embers(r.left + r.width / 2, r.bottom - 10, 14, { spread: r.width * .6 })]);
+      for (const e of ['wheel', 'touchmove']) removeEventListener(e, free);
+    }
+    function tick(li) {
+      if (!li.classList.contains('leaving')) return;
+      li.classList.replace('leaving', 'ticked');
+      play('page');
+      anim(li.querySelector('.tl-sq .g'), [{ strokeDasharray: '1 2', strokeDashoffset: 1 }, { strokeDasharray: '1 2', strokeDashoffset: 0 }], { duration: 380, delay: 120, easing: 'ease-out', fill: 'backwards' });
+      anim(li.querySelector('.tl-pic'), [{ transform: 'none' }, { transform: 'translateY(6px)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
     }
     const back = h('button', { type: 'button', class: 'btn tl-back', hidden: true, onclick: () => { show(at); els[at].li.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 'Back to my lesson');
     wrap.append(back);
     show(at);
     watch = new ResizeObserver(draw); watch.observe(wrap);
-    if (at > 0) {
+    if (from >= 0) requestAnimationFrame(() => requestAnimationFrame(() => { if (!dead) hold(walk()); }));
+    else if (at > 0) {
       requestAnimationFrame(() => requestAnimationFrame(() => { if (!dead) els[at].li.scrollIntoView({ block: at > 1 ? 'center' : 'nearest' }); }));
     }
     if (at >= 0) { const io = new IntersectionObserver(es => { back.hidden = es.at(-1).isIntersecting; }); io.observe(els[at].li); const w = watch; watch = { disconnect() { io.disconnect(); w.disconnect(); } }; }

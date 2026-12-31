@@ -50,6 +50,15 @@ http://localhost:1300/website/.
 | **Settings** | Light or dark mode, five dark colorways (Graphite by default, Espresso, Baize, Midnight, Plum), accent color, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
 
+## Animations and sounds
+
+- `js/fx.js` with `css/fx.css`: buttons, moves on every board (`Board.moved`), right and wrong answers, the wave over a solved puzzle, the streak note, ratings.
+- `js/sound.js`: the everyday sounds, made with Web Audio (no files), on the sound set chosen in Settings (wood by default).
+- `js/mate.js`: the three checkmate scenes of Sparring and Game Review, chosen in Settings. `js/cine.js` is their own sound, apart from the sound sets.
+- `js/views/trail.js`: the pawn hops down to the next lesson. Going on from the end of a chapter counts it as read.
+
+With "reduce motion" on, only the sounds and the end states stay. To try everything, open http://localhost:1300/fx-lab.html.
+
 ## Where the teaching comes from
 
 Nothing in the book is original writing.
