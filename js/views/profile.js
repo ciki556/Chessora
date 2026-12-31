@@ -5,10 +5,11 @@ import { h } from '../util.js';
 import { store } from '../store.js';
 import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
-import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut } from '../auth.js';
+import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut, accountData, deleteAccount, clearBrowser } from '../auth.js';
 import { sync, syncNow } from '../sync.js';
 import { player, gameStats, STATS_V } from '../chesscom.js';
 import { keepStats } from '../me.js';
+import { saved } from '../review/saved.js';
 
 const STALE_MS = 12 * 3600 * 1000;   // recompute the game facts after 12 hours
 
@@ -104,6 +105,7 @@ export async function render(main) {
     prof.chesscom_username ? linked(cc, statsBox) : unlinked(cc, CC);
     prof.lichess_username ? linkedLichess(li) : unlinked(li, LI);
     if (user) progressCard(body);
+    dataCard(body);
   };
 
   // ---------------------------------------------------------------- not linked yet
@@ -125,7 +127,7 @@ export async function render(main) {
       } catch (e2) { err.textContent = e2.message; } finally { btn.disabled = false; btn.textContent = 'Link'; }
     });
     el.append(h('div', { class: 'card' }, h('h2', null, `Link ${site.name}`),
-      h('p', { class: 'small muted' }, `${site.what} No ${site.name} password is needed.`), form, err));
+      h('p', { class: 'small muted' }, `${site.what} No ${site.name} password is needed. Link only an account that is yours.`), form, err));
   }
 
   // ---------------------------------------------------------------- linked
@@ -228,6 +230,44 @@ export async function render(main) {
     el.append(h('div', { class: 'card', style: { marginTop: '16px' } }, h('div', { class: 'label' }, 'Training progress'),
       h('p', { class: 'small muted' }, 'Saved to your account by itself, a few seconds after every change. Log in on another device and your progress is there too.'),
       h('div', { class: 'row' }, btn, info)));
+  }
+
+  // ---------------------------------------------------------------- download, clear, delete
+  function dataCard(el) {
+    const err = h('div', { class: 'auth-err', role: 'alert' });
+    const button = (label, cls, fn) => { const x = h('button', { class: `btn ${cls} sm`, type: 'button' }, label); x.addEventListener('click', async () => { err.textContent = ''; x.disabled = true; try { await fn(); } catch (e) { err.textContent = e.message; } finally { x.disabled = false; } }); return x; };
+    const leave = () => { clearBrowser(); location.hash = '#/'; location.reload(); };
+    const download = button('Download my data', 'sec', async () => {
+      const all = { ...(user ? await accountData() : {}), thisBrowser: JSON.parse(store.exportJSON()), reviews: saved() };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(all, null, 2)], { type: 'application/json' }));
+      h('a', { href: url, download: 'chessora-my-data.json' }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    });
+    const clear = button('Clear this browser', 'sec', async () => {
+      if (!confirm(user ? 'Log out and remove everything Chessora keeps in this browser? What is saved to your account stays there. Game reviews are kept only here and will be lost.' : 'Remove everything Chessora keeps in this browser? Your progress is saved only here, so it will be lost.')) return;
+      if (user) {
+        if (!await syncNow() && !confirm('Your latest progress could not be saved to your account. Clear this browser anyway?')) return;
+        await logOut();
+      }
+      leave();
+    });
+    const card = h('div', { class: 'card', style: { marginTop: '16px' } }, h('div', { class: 'label' }, 'Your data'),
+      h('p', { class: 'small muted' }, 'What the site keeps and why is in the ', h('a', { href: '#/privacy' }, 'privacy policy'), '.'));
+    if (!user) { card.append(h('div', { class: 'row' }, download, clear), err); el.append(card); return; }
+    const pw = h('input', { class: 'auth-in', type: 'password', autocomplete: 'current-password', 'aria-label': 'Your password', placeholder: 'Your password' });
+    const form = h('form', { class: 'prof-form', hidden: true, style: { marginTop: '12px' } }, pw, h('button', { class: 'btn', type: 'submit' }, 'Delete for good'));
+    const warn = h('p', { class: 'small', hidden: true, style: { margin: '12px 0 0' } }, 'This deletes your login, profile and saved progress, and clears this browser. Other browsers you used keep their own copy until you clear them there. It cannot be undone. Enter your password to confirm.');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const go = form.querySelector('button');
+      err.textContent = '';
+      if (!pw.value) { err.textContent = 'Enter your password.'; return; }
+      go.disabled = true; go.textContent = 'Deleting…';
+      try { await deleteAccount(pw.value); leave(); } catch (e2) { err.textContent = e2.message; go.disabled = false; go.textContent = 'Delete for good'; }
+    });
+    const del = h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { form.hidden = warn.hidden = !form.hidden; if (!form.hidden) pw.focus(); } }, 'Delete my account');
+    card.append(h('div', { class: 'row' }, download, clear, del), warn, form, err);
+    el.append(card);
   }
 
   draw();

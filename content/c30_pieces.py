@@ -1,5 +1,5 @@
 """Part: What the pieces are worth. Sources: Capablanca §5 and §14, Wikipedia (Chess piece relative value, Chess strategy,
-Exchange, The exchange, Outpost, Open file, Chess endgame), Edward Lasker."""
+Exchange, The exchange, Outpost, Open file, Chess endgame)."""
 from booklib import *
 from c00_sources import wp
 
@@ -32,11 +32,11 @@ table(['Knight', 'Bishop', 'Rook', 'Queen', 'King (as a fighting piece)', 'Sourc
 quote(W_VAL, 'Piece values are valid for, and conceptually averaged over', 'will not happen.')
 h2('Capablanca\'s version')
 quote('cap', 'Before going on to the general principles of the openings', 'once the end-game stage is reached.', loc='Part I, ch. I, §5')
-quote('edl', 'It is difficult to compare the relative value of the different pieces', 'two Rooks or three minor pieces.', loc='ch. II, footnote')
+note('')   # keeps the block numbers that content/prose/piece-values.txt uses
 points([
-    ('<b>Bishop against knight.</b> Capablanca: "the Bishop will prove the more valuable piece in most cases". The modern systems agree in direction — Fischer, Kasparov, AlphaZero and Kaufman\'s later figures all put the bishop a little above the knight — while the standard count and Edward Lasker treat them as equal.', ['cap', W_VAL, 'edl']),
+    ('<b>Bishop against knight.</b> Capablanca: "the Bishop will prove the more valuable piece in most cases". The modern systems agree in direction — Fischer, Kasparov, AlphaZero and Kaufman\'s later figures all put the bishop a little above the knight — while the standard count treats them as equal.', ['cap', W_VAL]),
     ('<b>Two bishops.</b> Capablanca: "two Bishops are almost always better than two Knights". Kaufman\'s conclusion in Wikipedia: "the paired bishops are an advantage … and this advantage increases in the endgame".', ['cap', W_VAL]),
-    ('<b>Rook against minor piece.</b> Capablanca and Edward Lasker both put the rook at a minor piece plus one or two pawns; Wikipedia notes that although many tables show a 2-point gap, most theorists put the difference at about one and a half points.', ['cap', 'edl', W_VAL]),
+    ('<b>Rook against minor piece.</b> Capablanca puts the rook at a minor piece plus one or two pawns; Wikipedia notes that although many tables show a 2-point gap, most theorists put the difference at about one and a half points.', ['cap', W_VAL]),
     ('<b>Queen against two rooks.</b> Capablanca: "Two Rooks are slightly stronger than a Queen." Wikipedia\'s summary: equal in the middlegame, the rooks "somewhat more powerful" in the endgame.', ['cap', W_VAL]),
     ('<b>The king.</b> Capablanca: purely defensive in the middlegame, "an offensive piece once all the pieces are off the board". Wikipedia puts its fighting value in the endgame at "about four points" — more than a minor piece, less than a rook.', ['cap', W_VAL]),
 ], title='Where the sources agree and differ')
@@ -112,7 +112,7 @@ points([
     ('<b>Under attack or short of space: trade.</b> "Exchanging also benefits the player who is being attacked, the player who controls less space".', [W_STR]),
     ('<b>Trade your worse piece for their better one.</b> "A player may decide to take an opponent\'s well-posted or well-developed pieces in exchange for undeveloped, poorly developed, immobile, or otherwise poorly posted pieces".', [W_EX]),
     ('<b>Think before giving up the bishop pair,</b> and before trading a bishop for a knight in an open position (or the reverse in a closed one).', [W_EX, 'cap', W_VAL]),
-    ('<b>Count first.</b> Every exchange on a defended square is a counting problem: number of attackers and defenders, <i>and</i> their values.', ['edl']),
+    ('<b>Count first.</b> Every exchange on a defended square is a counting problem: number of attackers and defenders, <i>and</i> their values.', [W_EX]),
 ], title='The rules of thumb, with their sources')
 quote(W_STR, 'When playing against stronger players, many beginners attempt', 'the more complicated middlegame.')
 h2('"The exchange"')

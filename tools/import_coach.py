@@ -254,7 +254,9 @@ out = dict(asOf=dt.date.fromtimestamp(games[-1]['end_time']).isoformat() if game
            source='Šah trener (your own coach): Stockfish analysis of every move of your chess.com games',
            puzzles=puzzles, repeated=repeated, trend=trend, focus=focus, habits=habits,
            motifTotals=dict(motif_counts(games)))
-json.dump(out, open(os.path.join(ROOT, 'data', 'coach.json'), 'w'), separators=(',', ':'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import anon  # noqa: E402  (data/coach.json is public: no opponents, links or game numbers)
+json.dump(anon.coach(out), open(os.path.join(ROOT, 'data', 'coach.json'), 'w'), separators=(',', ':'))
 print(f"wrote data/coach.json: {len(games)} games, {len(puzzles)} blunder puzzles, {len(repeated)} repeated opening mistakes")
 print('motifs:', dict(collections.Counter(p['motif'] for p in puzzles).most_common()))
 print('focus:', focus and focus['key'], focus and focus['per10'])

@@ -1,8 +1,9 @@
 """Part: Starting from zero. The rules, reading moves, first captures and a first game plan.
-Fully read: Edward Lasker (Chess Strategy, Part I, ch. I "Rules of the Game"), Capablanca, Wikipedia. The text is in content/prose/."""
+Fully read: Capablanca, Wikipedia. The text is in content/prose/."""
 from booklib import *
 from c00_sources import wp
 
+wp('Knight (chess)')
 W_RULES, W_ALG, W_CAS, W_EP, W_CHK, W_FOOL, W_SM = wp('Rules of chess'), wp('Algebraic notation (chess)'), wp('Castling'), wp('En passant'), wp('Check (chess)'), wp("Fool's mate"), wp("Scholar's mate")
 wp('Chess piece relative value'), wp('Stalemate'), wp('Checkmate'), wp('Chess opening')
 
@@ -29,8 +30,8 @@ line(chess.STARTING_FEN, '1. e4 {ed: A pawn move: only the square is written.} e
 drill('#/vision', 'Practise the names of the squares', 'Short sprints: find the square, name its colour.', 'wN')
 
 chapter('first-captures', 'What to take and what to leave', 'The value of the pieces, protected and unprotected, and the one question to ask before every capture.', 12)
-solve('6k1/5ppp/4p3/3p4/n7/8/5PPP/3Q2K1 w - - 0 1', 'Qxa4', title='One is free, one is protected', src='edl', prompt='White to move. The queen can take the pawn on d5 or the knight on a4. Which one is safe?', explain='ed:Nothing protects the knight. The pawn on d5 is protected by the pawn on e6, so taking it would cost the queen.')
-solve('6k1/5ppp/1b6/8/3r4/4P3/5PPP/3Q2K1 w - - 0 1', 'exd4', title='Take with the right piece', src='edl', prompt='White to move. Two of your pieces can take the rook, and the bishop on b6 protects it. Which one should take?', explain='ed:If the bishop takes back, you lose a pawn for a rook. Taking with the queen would cost the queen.')
+solve('6k1/5ppp/4p3/3p4/n7/8/5PPP/3Q2K1 w - - 0 1', 'Qxa4', title='One is free, one is protected', prompt='White to move. The queen can take the pawn on d5 or the knight on a4. Which one is safe?', explain='ed:Nothing protects the knight. The pawn on d5 is protected by the pawn on e6, so taking it would cost the queen.')
+solve('6k1/5ppp/1b6/8/3r4/4P3/5PPP/3Q2K1 w - - 0 1', 'exd4', title='Take with the right piece', prompt='White to move. Two of your pieces can take the rook, and the bishop on b6 protects it. Which one should take?', explain='ed:If the bishop takes back, you lose a pawn for a rook. Taking with the queen would cost the queen.')
 drill('#/puzzles/hanging', 'Puzzles: take the free piece', '', 'wQ')
 drill('#/safety/safe', 'Safe or blunder?', 'Decide whether a move loses something.', 'wP')
 

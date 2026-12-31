@@ -17,17 +17,17 @@ Every push to main is deployed to chessora.net by Cloudflare.
 You need Python 3 *or* Node.js installed — nothing else; there is no install step. Do not open
 `index.html` directly: browsers block the chess engine on `file://` pages.
 
-Everything runs on your computer. Progress is stored in your browser (*My Games → Export progress* makes a
-backup). Two things use the internet when it is there: the Endgame Trainer asks the Lichess tablebase for
-perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* reads your recent
-games from chess.com's public API.
+The exercises and the engine run on your computer, and progress is stored in your browser (*Profile → Download my data*
+makes a copy). If you log in, your progress and profile are also saved to the site's Supabase database. The site also
+talks to chess.com (linked account and games) and Lichess (linked account, and perfect moves for the Endgame Trainer,
+which falls back to the built-in Stockfish when offline). What is stored and why: `#/privacy` (`js/views/legal.js`).
 
 ## What is in it
 
 | Page | What it does |
 | --- | --- |
 | **Home** | Your rating against the goal, what your own games say (clock use, short losses, thrown wins, stalemates), and a 40-minute daily session. |
-| **The Book** | 40 chapters in 8 parts: Stop blundering · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
+| **The Book** | 46 chapters in 9 parts: Stop blundering · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
 | **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
 | **Endgame Trainer** | 26 theoretical positions (basic mates, king and pawn, pawn endings, Lucena, Philidor, queen v pawn…). Every move you make is checked; a slip is shown with the move that kept the result. |
 | **Puzzles** | 4,481 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. **Blind** mode freezes the board after the first move. |
@@ -41,24 +41,23 @@ games from chess.com's public API.
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
 | **Settings** | Accent color, light or dark mode, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
+| **About, Privacy, Terms, Licences** | Who runs the site, what it stores, the rules, and credits. Name and contact come from `OPERATOR` in `js/config.js`. |
 
 ## Where the teaching comes from
 
-Nothing in the book is original writing.
+The book retells its sources; it does not claim to be new teaching.
 
-- **Read in full and quoted word for word:** J. R. Capablanca, *Chess Fundamentals* (1921) and Edward
-  Lasker, *Chess Strategy* (1915) — both public domain — about 60 Wikipedia articles, and 267 pages of the
-  Wikibooks opening book *Chess Opening Theory* (both CC BY-SA 4.0), stored in `sources/`.
-- **Checked by machine:** every endgame position against the Lichess seven-piece tablebase, every tactical
-  line with Stockfish (`tools/verify.py`, 69 checks). Where an old verdict does not hold up, the chapter says so.
-- **Cited but not read:** modern coaching material (Heisman, Silman, Nunn, Kotov, Studer, ChessDojo, the
-  Woodpecker Method…) could not be opened on the machine that built the site. It appears only as clearly
-  marked paraphrase with a dashed source chip, never as a quotation. Treat those entries as the reading list.
+- **Stored in `sources/` and retold:** J. R. Capablanca, *Chess Fundamentals* (1921, public domain) and Wikipedia
+  articles; opening explanations are excerpts from the Wikibooks book *Chess Opening Theory* (both CC BY-SA 4.0).
+- **Checked by machine:** endgame positions against the Lichess seven-piece tablebase, tactical lines with Stockfish
+  (`tools/verify.py`, 81 checks). Where an old verdict does not hold up, the chapter says so.
+- **Cited but not read:** modern coaching material (Heisman, Silman, Nunn, Studer, ChessDojo, the Woodpecker
+  Method…). What the book says about most of it comes from search-engine summaries; the notes say so. Treat those
+  entries as the reading list and check the original before relying on a detail.
+- **Written for this site:** the counting chapter and its positions, the training plan and the statistics.
 
-The build enforces this: `tools/build_book.py` cuts each quotation out of the stored text by its first and
-last words, refuses any board comment or quoted phrase that is not found word for word in its source, and
-replays every move. Blue "Editor's note" boxes, the statistics from your games and the training plan are the
-only parts written for this site, and they are labelled.
+The build (`tools/build_book.py`) refuses any board comment that is not found word for word in its source, and replays
+every move.
 
 ## Rebuilding (optional)
 
@@ -73,7 +72,7 @@ python tools/verify.py path/to/stockfish.js     # tablebase + engine check of ev
 ```
 
 ```bash
-python3 tools/import_coach.py "/path/to/Sah trener 2"   # refresh data/coach.json (My Mistakes) after Šah trener has analysed new games
+python3 tools/import_coach.py "/path/to/Sah trener 2"   # refresh data/coach.json (My Mistakes) after Šah trener has analysed new games (opponents are removed: tools/anon.py)
 python3 tools/build_book.py                              # then rebuild, so the opening chapters link to the new counts
 ```
 
@@ -100,4 +99,5 @@ download (`lichess_db_puzzle.csv.zst`, about 300 MB; needs `pip install zstandar
 ## Licences
 
 Bundled engine, pieces, texts and data: see [LICENSES.md](LICENSES.md). The colour scheme is inspired by
-chess.com; no chess.com code or artwork is used, and the project is not affiliated with chess.com or Lichess.
+chess.com. Apart from the open-source engine, no chess.com code or artwork is used, and the project is not affiliated
+with chess.com or Lichess.

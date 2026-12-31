@@ -218,7 +218,7 @@ function chapterView(main, book, id, term) {
         const s = book.sources[n.src] || {};
         ol.append(h('li', { id: 'fn-' + n.n, value: n.n },
           h('a', { href: '#/sources/' + n.src }, `${s.author ? s.author + ', ' : ''}${s.title || n.src}`),
-          s.year ? ` (${s.year})` : '', n.loc ? `, ${n.loc}` : '', s.access === 'cited' ? ' — reported in the sources read for this book' : '', '.'));
+          s.year ? ` (${s.year})` : '', n.loc ? `, ${n.loc}` : '', s.access !== 'cited' ? '' : s.via === 'summary' ? ' — not read; known only from search summaries' : ' — not read; reported in another source of this book', '.'));
       }
       wrap.append(h('div', { class: 'notes-box' }, h('h2', null, 'Notes'), ol));
     }

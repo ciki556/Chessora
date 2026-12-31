@@ -22,8 +22,10 @@ export function render(main) {
         h('button', { type: 'button', class: 'swatch', 'data-accent': id, 'aria-pressed': String(id === accent()), onclick: () => setAccent(id) }, h('i'), name)))),
       h('section', { class: 'card' }, h('h2', null, 'Mode'), choice([['light', '☀ Light'], ['dark', '☾ Dark']], theme(), setTheme)),
       h('section', { class: 'card' }, h('h2', null, 'Board'), choice([['brown', 'Brown', squares('#edd6b0', '#b88762')], ['green', 'Green', squares('#ebecd0', '#739552')]], board, v => { store.set('boardTheme', v); draw(); })),
-      h('section', { class: 'card' }, h('h2', null, 'Pieces'), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })),
-      h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review.'), voice.el));
+      h('section', { class: 'card' }, h('h2', null, 'Pieces'), h('p', { class: 'small muted' }, 'Staunty by sadsnake1 (CC BY-NC-SA 4.0), Classic by Colin M. L. Burnett. ', h('a', { href: '#/licences' }, 'Licences and credits')), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })),
+      h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review.'), voice.el),
+      h('section', { class: 'card' }, h('h2', null, 'About Chessora'), h('p', { class: 'small muted' }, 'Not affiliated with chess.com or Lichess.'),
+        h('p', { style: { margin: 0 } }, h('a', { href: '#/about' }, 'About and contact'), ' · ', h('a', { href: '#/privacy' }, 'Privacy'), ' · ', h('a', { href: '#/terms' }, 'Terms'), ' · ', h('a', { href: '#/licences' }, 'Licences'))));
     prev.replaceChildren(picture(PICTURES.fork, 'Preview'), h('div', { class: 'bar', style: { marginTop: '12px' } }, h('i', { style: { width: '60%' } })),
       h('div', { class: 'row' }, h('b', null, 'Preview'), h('span', { class: 'btn sm' }, 'Button')));
   }

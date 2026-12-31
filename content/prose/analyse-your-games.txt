@@ -17,7 +17,7 @@ Second, go through the game once without the engine. Where did you feel unsure? 
 
 Only then, third, switch on the engine and compare, much as you would check your answers against an answer key.[^pruijssers] This is where the report from your analysis tool belongs.
 
-Fourth, for each big mistake find the reason, not just the better move. Noël Studer calls this the step almost everyone skips: without it your decision-making does not change, and the same mistake comes back.[^studer]
+Fourth, for each big mistake find the reason, not just the better move. Noël Studer makes the same point: without it your decision-making does not change, and the same mistake comes back.[^studer]
 
 Fifth, put it on a list. Axel Smith's method is to keep a list of your mistakes and to sort them into categories.[^smith-pump] On this site the My Games page is that list.
 

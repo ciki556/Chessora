@@ -1,5 +1,5 @@
 % How a line works — book-style text. Facts from: Wikipedia (Glossary of chess, Chess tactic, Tempo, Initiative,
-% Zwischenzug, Blunder), Capablanca (Chess Fundamentals, Examples 11–13), Edward Lasker.
+% Zwischenzug, Blunder), Capablanca (Chess Fundamentals, Examples 11–13).
 
 Chess players talk about *lines* all the time, and the word deserves a precise meaning. A *variation*, also called a continuation or a line, is a sequence of moves, or an alternative sequence; it does not have to have been played in a game, and may exist only in analysis.[^wp:Glossary_of_chess] To *calculate* is to plan such a series of moves in your head, together with the possible replies, without actually moving the pieces.[^wp:Glossary_of_chess] This chapter is about what makes a line hold together, and what makes it fall apart.
 
@@ -47,7 +47,7 @@ A reply is only forced if every alternative is worse. "He has to take back" is a
 
 The bishop cannot control h8, and once the black king sits there it cannot be chased away, so White cannot promote his pawn; the extra rook pawn makes no difference, and the players agreed a draw a few moves later.[^wp:Blunder_chess]
 
-Edward Lasker's counting examples in the previous part teach the same lesson from the other side: the arithmetic on one square is upset when a move elsewhere carries a bigger threat.[^edl] The puzzles below are all built on in-between moves.
+The counting examples in the previous part teach the same lesson from the other side: the arithmetic on one square is upset when a move elsewhere carries a bigger threat. The puzzles below are all built on in-between moves.
 
 @use b18
 

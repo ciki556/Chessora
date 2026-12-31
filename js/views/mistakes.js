@@ -71,8 +71,9 @@ function queue(list, { extra = false } = {}) {
 
 function gameLine(g) {
   const res = { W: 'won', L: 'lost', D: 'drew' }[g.res];
-  return h('span', null, `${g.color === 'w' ? 'White' : 'Black'} vs ${g.opp} (${g.oppRating}) · ${g.tc} · ${g.date} · you ${res} · `,
-    h('a', { href: g.url, target: '_blank', rel: 'noopener' }, 'open the game'));
+  // games in data/coach.json have no opponent and no link (tools/anon.py)
+  return h('span', null, `${g.color === 'w' ? 'White' : 'Black'}${g.opp ? ` vs ${g.opp} (${g.oppRating})` : ''} · ${g.tc} · ${g.date} · you ${res}`,
+    g.url ? [' · ', h('a', { href: g.url, target: '_blank', rel: 'noopener' }, 'open the game')] : null);
 }
 
 function explainHtml(p, data) {
@@ -247,7 +248,7 @@ function openingTab(box, data) {
         h('div', { style: { fontWeight: 800 } }, `Move ${r.moveNo}: you played ${r.played} ${r.count}×`),
         h('div', { class: 'small muted' }, `${r.reached ? `Reached ${plural(r.reached, 'time')}. ` : ''}Stockfish: ${r.best} (${r.line}). Average loss ${r.drop} points.`),
         op ? h('div', { class: 'small' }, h('a', { href: `#/book/op-${r.opening}` }, op)) : null,
-        h('div', { class: 'small dim' }, r.games.map(g => `${g.opp} ${g.date}`).join(' · ')))));
+        h('div', { class: 'small dim' }, r.games.map(g => [g.opp, g.date].filter(Boolean).join(' ')).join(' · ')))));
   }
   box.append(grid);
 }

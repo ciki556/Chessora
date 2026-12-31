@@ -1,4 +1,4 @@
-% The point count — book-style text. Facts from: Wikipedia (Chess piece relative value), Capablanca, Edward Lasker.
+% The point count — book-style text. Facts from: Wikipedia (Chess piece relative value), Capablanca.
 
 Nothing in the rules of chess says that a rook is worth more than a knight. Piece values are a convention, a number given to each piece as an aid to judging whether an exchange is a good one.[^wp:Chess_piece_relative_value] The best-known system gives 1 point to a pawn, 3 to a knight or a bishop, 5 to a rook and 9 to the queen. By that count, giving up a knight or bishop is still a fair trade if you are sure of winning three or more pawns in return.[^wp:Chess_piece_relative_value]
 
@@ -8,13 +8,13 @@ The count is only a rough guide. What a piece is really worth can vary a great d
 
 # Capablanca's version
 
-Capablanca thought that no complete and accurate table could be drawn up, and that the only honest thing to do was to compare the pieces two at a time.[^cap|Part I, ch. I, §5] Edward Lasker begins in the same spirit: so much depends on the peculiarities of each position that comparison is difficult. His rough scale is that the bishop and knight are equal, a rook is worth a minor piece and one or two pawns, and the queen is worth two rooks or three minor pieces. To have a rook against a minor piece is to be "the exchange" ahead.[^edl|ch. II, footnote]
+Capablanca thought that no complete and accurate table could be drawn up, and that the only honest thing to do was to compare the pieces two at a time.[^cap|Part I, ch. I, §5] To have a rook against a minor piece is to be "the exchange" ahead.[^wp:The_exchange_chess]
 
 ## Bishop and knight
 
 For general purposes Capablanca treated the two minor pieces as equal, but in his opinion the bishop proves the more valuable piece in most cases, and two bishops are almost always better than two knights.[^cap|Part I, ch. I, §5] The bishop is stronger against pawns, and together with pawns it is also stronger against a rook than a knight would be. A bishop will often be worth more than three pawns; a knight very seldom, and sometimes not even that much.[^cap|Part I, ch. I, §5]
 
-The modern figures lean the same way. Fischer, Kasparov, AlphaZero and Kaufman's later figures all put the bishop a little above the knight, while the standard count and Edward Lasker keep them equal.[^wp:Chess_piece_relative_value][^edl] Kaufman also concluded that the pair of bishops is an advantage in itself, and that this advantage grows in the endgame.[^wp:Chess_piece_relative_value]
+The modern figures lean the same way. Fischer, Kasparov, AlphaZero and Kaufman's later figures all put the bishop a little above the knight, while the standard count keeps them equal.[^wp:Chess_piece_relative_value] Kaufman also concluded that the pair of bishops is an advantage in itself, and that this advantage grows in the endgame.[^wp:Chess_piece_relative_value]
 
 ## Rook, queen and king
 

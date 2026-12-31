@@ -43,7 +43,7 @@ export async function render(main, args, opts = {}) {
     const [l3, pw] = field('Password', { type: 'password', autocomplete: 'new-password', minlength: 8, required: true });
     const [l4, pw2] = field('Repeat the password', { type: 'password', autocomplete: 'new-password', required: true });
     submit.textContent = 'Sign up';
-    form.append(l1, l2, l3, l4, err, ok, submit);
+    form.append(l1, l2, l3, l4, h('p', { class: 'small muted', style: { margin: 0 } }, 'By signing up you accept the ', h('a', { href: '#/terms' }, 'terms of use'), ' and confirm that you are 15 or older, or that a parent or guardian agrees. The ', h('a', { href: '#/privacy' }, 'privacy policy'), ' says what we store.'), err, ok, submit);
     form.addEventListener('submit', e => {
       e.preventDefault();
       busy(async () => {

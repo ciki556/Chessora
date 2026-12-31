@@ -78,3 +78,13 @@ alter table public.progress enable row level security;
 drop policy if exists "own progress" on public.progress;
 create policy "own progress" on public.progress for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 grant select, insert, update on public.progress to authenticated;
+
+-- "Delete my account" on the Profile page. Removes the caller's own login; the profile and progress rows go with it (on delete cascade).
+create or replace function public.delete_my_account() returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'Log in first.'; end if;
+  delete from auth.users where id = auth.uid();
+end $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;

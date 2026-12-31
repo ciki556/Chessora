@@ -1,6 +1,6 @@
 // Accounts: Supabase auth (email + password) and the profile row that links a chess.com username.
 // The Supabase client is the vendored UMD build (vendor/supabase), loaded only when an account page needs it.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, OPERATOR } from './config.js';
 import { store } from './store.js';
 
 export const configured = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);
@@ -61,7 +61,7 @@ const msg = e => {
   if (/Invalid login credentials/i.test(m)) return 'Wrong email or password.';
   if (/Email not confirmed/i.test(m)) return 'Confirm your email first: open the link in the email we sent you.';
   if (/User already registered/i.test(m)) return 'There is already an account with this email. Log in instead.';
-  if (/Password should be at least/i.test(m)) return 'The password needs at least 6 characters.';
+  if (/Password should be at least/i.test(m)) return 'The password is too short. Use at least 8 characters.';
   if (/rate limit/i.test(m)) return 'Too many tries. Wait a minute and try again.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Could not reach the account server. Check your connection.';
   return m;
@@ -111,6 +111,29 @@ export async function updateProfile(fields) {
   const { data, error } = await c.from('profiles').update(fields).eq('id', u.id).select('*').single();
   if (error) throw new Error(msg(error));
   return data;
+}
+/** Everything the account holds: login, profile row and progress. */
+export async function accountData() {
+  const c = await client(), u = await currentUser();
+  const get = async t => { const { data, error } = await c.from(t).select('*').eq(t === 'profiles' ? 'id' : 'user_id', u.id).maybeSingle(); if (error) throw new Error(msg(error)); return data; };
+  return { account: { id: u.id, email: u.email, created_at: u.created_at, last_sign_in_at: u.last_sign_in_at }, profile: await get('profiles'), progress: await get('progress') };
+}
+/** Delete the account for good (public.delete_my_account in supabase/schema.sql). The password is asked again first. */
+export async function deleteAccount(password) {
+  const c = await client(), u = await currentUser();
+  if (!u) throw new Error('Log in first.');
+  const { error: wrong } = await c.auth.signInWithPassword({ email: u.email, password });
+  if (wrong) throw new Error(/Invalid login credentials/i.test(wrong.message) ? 'Wrong password.' : msg(wrong));
+  const { error } = await c.rpc('delete_my_account');
+  if (error) {
+    console.error(error);
+    throw new Error(`The account could not be deleted here. Nothing was removed.${OPERATOR.email ? ` Write to ${OPERATOR.email} and we will delete it for you.` : ''}`);
+  }
+  await c.auth.signOut({ scope: 'local' }).catch(() => {});
+}
+/** Remove everything the site keeps in this browser. Reload the page afterwards. */
+export function clearBrowser() {
+  for (const k of Object.keys(localStorage)) if (k === 'project1300.v1' || k.startsWith('p1300.')) localStorage.removeItem(k);
 }
 export async function verifyChesscom() {
   const c = await client();

@@ -11,13 +11,7 @@ source('cap', short='Capablanca', author='José Raúl Capablanca', title='Chess 
        used='Basic mates, king-and-pawn endings, the opposition, piece values, knight against bishop, the initiative, attack, opening principles.',
        checked='Every Capablanca position on this site was rebuilt from the book\'s diagrams, his move lines were replayed for legality, '
                'and his verdicts (win / draw) were compared with the Lichess endgame tablebase or Stockfish. Any disagreement is stated on the page.')
-source('edl', short='Ed. Lasker', author='Edward Lasker', title='Chess Strategy', year=1915,
-       file='edlasker_chess_strategy.txt', kind='book', license='Public domain',
-       strip=[r'^\s+-{20,}\s*$', r'^\s*[1-8]? ?\|.*\|\s*$', r'^\s+A\s+B\s+C\s+D.*$', r'^\s+Diag\. ?\d+\.?\s*$'],
-       url='https://www.gutenberg.org/ebooks/5614',
-       trust='Edward Lasker was an International Master and five-time US Open champion; the book was a standard English-language primer for decades.',
-       used='Opening principles, development and mobility, general middlegame principles.',
-       checked='Used alongside Capablanca; where the two agree the point is given with both chips.')
+# Edward Lasker's Chess Strategy is deliberately not used: he died in 1981, so it is public domain in the US only (LICENSES.md).
 
 # ---- read in full: Wikipedia articles (CC BY-SA 4.0), pinned to a revision --------------------
 _idx_path = SRC / 'wikipedia' / 'index.json'
@@ -49,14 +43,14 @@ def wp(title):
                year=m['timestamp'][:4], file=f'wikipedia/{slug}.txt', kind='wikipedia', license='CC BY-SA 4.0', url=m['url'],
                trust='Wikipedia is a tertiary source, so it is used here for standard, well-referenced theory rather than opinion. '
                      + WP_NOTES.get(slug, 'The article gives references to the chess literature for its statements.'),
-               used='', checked=f"Revision {m['revid']} of {m['timestamp'][:10]} is stored in sources/wikipedia so every quote can be checked.")
+               used='', checked=(f"Revision {m['revid']} of {m['timestamp'][:10]}" if m['revid'] else f"A copy taken on {m['timestamp'][:10]}") + ' is stored in sources/wikipedia so every quote can be checked. The chapters retell and shorten the article.')
     return sid
 
 
 # ---- data ------------------------------------------------------------------------------------
 source('lichess-db', short='Lichess DB', author='Lichess.org', title='Lichess puzzle database', year=2026, access='data', kind='data',
        license='CC0 (public domain dedication)', url='https://database.lichess.org/#puzzles',
-       trust='Puzzles are generated from real games and verified by Stockfish; each has been played thousands of times, and only puzzles with high popularity and stable ratings were kept.',
+       trust='Puzzles are generated from real games and verified by Stockfish; each used here has been played at least 800 times, and only puzzles with high popularity and stable ratings were kept.',
        used='All puzzles, the Blunder Check drills and the blind-solving positions (4,481 puzzles).',
        checked='Every puzzle line was replayed for legality; the "safe move" in Safe-or-blunder was chosen by Stockfish and must beat the game move by at least 2.5 pawns.')
 source('lichess-tb', short='Tablebase', author='Lichess.org (Syzygy tablebases by Ronald de Man)', title='Lichess endgame tablebase', year=2026, access='data', kind='data',
@@ -70,7 +64,7 @@ source('stockfish', short='Stockfish', author='The Stockfish developers', title=
        used='The sparring bot, the blunder alarm, and checking middlegame positions and opening lines.', checked='')
 # ---- cited, not read in full --------------------------------------------------------------------
 def cited(id, short, author, title, year, trust, via, url=None):
-    source(id, short=short, author=author, title=title, year=year, access='cited', kind='book', license='In copyright — not reproduced here',
+    source(id, short=short, author=author, title=title, year=year, access='cited', via='read', kind='book', license='In copyright — not reproduced here',
            url=url, trust=trust, used='', checked='Known here only through: ' + via)
 
 
@@ -91,7 +85,7 @@ cited('averbakh', 'Averbakh', 'Yuri Averbakh', 'Chess Endings: Essential Knowled
 # Modern coaching sources. None of these could be opened during the build; what is said about them comes from
 # search-engine summaries of the pages named, and (where noted) from a Wikipedia article that was read.
 def reported(id, short, author, title, year, trust, via, url=None):
-    source(id, short=short, author=author, title=title, year=year, access='cited', kind='web', license='In copyright — paraphrased only',
+    source(id, short=short, author=author, title=title, year=year, access='cited', via='summary', kind='web', license='In copyright — paraphrased only',
            url=url, trust=trust, used='',
            checked='NOT read at source. Known here only through search-engine summaries of: ' + via + '. Anything attributed to this source on the site is a paraphrase, never a quotation — read the original before relying on the detail.')
 
@@ -105,7 +99,7 @@ reported('studer', 'Studer', 'GM Noël Studer', 'Next Level Chess (blog)', '2020
 reported('nunn-spc', 'Nunn', 'GM John Nunn', 'Secrets of Practical Chess', 1998,
          'Grandmaster and one of the most respected chess authors and analysts.',
          'a ChessCafe review of the book; the book\'s existence and editions are confirmed by Wikipedia: John Nunn')
-reported('kotov-tlg', 'Kotov', 'GM Alexander Kotov', 'Think Like a Grandmaster', 1971,
+cited('kotov-tlg', 'Kotov', 'GM Alexander Kotov', 'Think Like a Grandmaster', 1971,
          'Soviet grandmaster and two-time world title Candidate; the book introduced "candidate moves" to club players.',
          'Wikipedia: Alexander Kotov, Candidate move and Blunder (chess), which summarise and cite it (those articles were read in full)')
 reported('silman-hanging', 'Silman (article)', 'IM Jeremy Silman', '"Training Yourself to Avoid Hanging Stuff" (chess.com)', 2012,
@@ -113,7 +107,7 @@ reported('silman-hanging', 'Silman (article)', 'IM Jeremy Silman', '"Training Yo
 reported('tisdall', 'Tisdall', 'GM Jonathan Tisdall', 'Improve Your Chess Now', 1997,
          'Grandmaster and chess journalist; the book is the source of the "stepping stones" visualisation method.', 'reviews of the book')
 reported('hertan', 'Hertan', 'FM Charles Hertan', 'Forcing Chess Moves', 2008,
-         'FIDE Master and coach; the book won the ChessCafe Book of the Year award (per Wikipedia: Charles Hertan). Aimed at roughly 1800–2200, so only its central principle is used.', 'the publisher\'s description and reviews')
+         'FIDE Master and coach; the book won the ChessCafe Book of the Year award (as reported by its publisher). Aimed at roughly 1800–2200, so only its central principle is used.', 'the publisher\'s description and reviews')
 reported('woodpecker', 'Smith & Tikkanen', 'GM Axel Smith and GM Hans Tikkanen', 'The Woodpecker Method', 2018,
          'Both authors are grandmasters who credit the method for their own titles.', 'the publisher\'s excerpt and summaries')
 reported('chessdojo', 'ChessDojo', 'GM Jesse Kraai and colleagues', 'ChessDojo Training Program', '2022–',

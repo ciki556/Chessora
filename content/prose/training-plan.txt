@@ -9,7 +9,7 @@ Capablanca adds a warning of his own. A book, he reminds the student, cannot by 
 
 Your own games are the core of it. The ChessDojo programme calls game analysis the most substantial route to improvement, with playing and annotating your own games as a central task.[^chessdojo]
 
-Play slower when you can. The same programme sets minimum time controls of 30 minutes plus an increment for players under 800, and 45 minutes plus 15 seconds from 800 to 1200, which is far slower than ten minutes.[^chessdojo] Dan Heisman and Jeremy Silman likewise recommend longer games for players who hang pieces.[^heisman][^silman-hanging] If rapid is all you have time for, 15+10 gives the safety check more room than 10+0.
+Play slower when you can. ChessDojo's guides ask for games of at least 30 minutes a side, which is far slower than ten minutes.[^chessdojo] Dan Heisman and Jeremy Silman likewise recommend longer games for players who hang pieces.[^heisman][^silman-hanging] If rapid is all you have time for, 15+10 gives the safety check more room than 10+0.
 
 Tactics should be practised in two ways: easy and repeated, and slow and exact. Heisman's advice is to repeat easy problems until you recognise them at sight.[^heisman] The Woodpecker Method repeats one fixed set of puzzles in less and less time.[^woodpecker] Studer and Yusupov, from the other side, insist that you solve a position fully before you move.[^studer][^yusupov]
 

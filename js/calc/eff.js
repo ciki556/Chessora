@@ -9,6 +9,7 @@ import { linkedUser, COACH_USER } from '../me.js';
 import { calcData, FrozenBoard, sanOf, sanLine, fenAfter, scoreOne, equallyGood, bestOf, judgeOf, JUDGE, fmtCp, moveKind,
   stage, stepper, scoreBadge, ratingLine, miniBoard, conceptFor , add } from './core.js';
 import { record, rating, choose, markSeen, CATS } from './rating.js';
+import { moveIds } from '../ids.js';
 
 const MAXC = 3;
 const JIDX = Object.fromEntries(JUDGE.map((j, i) => [j[0], i]));
@@ -29,6 +30,7 @@ function choice(box, question, options) {
 
 export async function run(main, opts = {}) {
   const data = await calcData();
+  moveIds('calc.seen.eff', new Set(data.eff.map(x => x.id)), 'g:');
   const ex = opts.ex || choose(data.eff, rating('eff'), e => e.r, 'calc.seen.eff');
   markSeen('calc.seen.eff', ex.id);
   window.__calcEx = ex;   // read by the browser tests

@@ -1,4 +1,4 @@
-"""Part: Stop blundering. Sources: Wikipedia (Blunder, Glossary, Time trouble, de Groot, Kotov), Edward Lasker (public domain);
+"""Part: Stop blundering. Sources: Wikipedia (Blunder, Glossary, Time trouble, de Groot, Kotov);
 modern coaches are cited as reported, not quoted."""
 from booklib import *
 from c00_sources import wp
@@ -50,7 +50,7 @@ points([
     ('<b>1. What does the opponent\'s last move do?</b> All of it — what it attacks, what it stops defending, what it opens. Heisman\'s first question after every opponent move is reported as: what are <i>all</i> the things that move does?', ['heisman', W_BL]),
     ('<b>2. Your candidates: checks, captures, threats.</b> "In particular, checks, captures, and threats need to be considered at each move." Look at your forcing moves first, then at quiet ones.', [W_BL, W_CM, 'hertan']),
     ('<b>3. Is it safe?</b> For the move you want to play, list the opponent\'s checks, captures and threats <i>after</i> it. Heisman calls skipping this step "Hope Chess": moving, and only then finding out whether you can cope with the reply. His book <i>Is Your Move Safe?</i> is built entirely on this question.', ['heisman', W_BL]),
-    ('<b>4. The last look.</b> Decide — then, before your hand moves, look once more with a beginner\'s eyes: is there a mate in one, is anything simply hanging? Kotov passes this on as Blumenfeld\'s rule; in his day you wrote the move down first, which the rules no longer allow.', [W_BL, 'kotov-tlg']),
+    ('<b>4. The last look.</b> Decide — then, before your hand moves, look once more with a beginner\'s eyes: is there a mate in one, is anything simply hanging? In Kotov\'s day you wrote the move down first, which the rules no longer allow.', [W_BL, 'kotov-tlg']),
 ], title='Four questions, every move')
 quote(W_BL, 'One technique formerly recommended to avoid blunders', 'before being written down.')
 quote(W_DG, 'Four stages in the task of choosing the next move were noted.', 'results of the investigation were valid.')
@@ -87,45 +87,25 @@ drill('#/safety', 'Drill: Safe or blunder?', 'A move is proposed. Decide before 
 drill('#/puzzles/backrank', 'Back-rank puzzles', '', 'wR')
 
 # =============================================================================================
-chapter('counting', 'Counting: is the capture safe?', 'Edward Lasker\'s "matter of elementary arithmetic" — and the four ways it goes wrong.', 25)
-
-quote('edl', 'It will be found a little later that a single pawn may suffice', 'impetuous plans of attack.', loc='ch. II, Hints for beginners')
-quote('edl', 'Let us master a simple device that makes most combinations easy', 'at a material disadvantage.')
-diagram('4r2k/ppqnr1p1/2nbp2p/8/5P2/1P1N1N2/PB1QR1PP/4R1K1 b - - 0 1', title='Edward Lasker, Diagram 4', src='edl', orient='black', arrows='Ge6e5',
-        text='ed: Black to move wants to play …e5. Count the attackers and defenders of e5 before you read on.')
-quote('edl', 'It is Black\'s move, and we will suppose he wishes to play', 'without any fear.',
-      subs=[('P-K4', '…e5'), ('P-K4', '…e5'), ('P-K4', '…e5'), ('at K4', 'on e5'), ('the KP', 'the e-pawn')])
-quote('edl', 'Therefore: in any combination which includes a number of exchanges on one square', 'the latter must never be forgotten.')
-line('4r1k1/2p1r1pp/1p1n1p2/8/4P3/2P3N1/PPB3PP/3R1K2 b - - 0 1', '1... Nxe4 2. Nxe4 Rxe4 3. Bxe4 Rxe4',
-     title='Edward Lasker, Diagram 5: three attackers, two defenders — and still wrong', src='edl', orient='black',
-     intro='If Black were to play [[KtxP=>...Nxe4]] in the following position, because the pawn at [[K 5=>e4]] is attacked three times, and only supported twice, it would be an obvious miscalculation, for the value of the defending pieces is smaller.')
-note('Count what comes off: Black takes a pawn, a knight and a bishop (7 points) and gives a knight and a rook (8). '
-     'The number of attackers is only half the sum; the order and value of the pieces is the other half. '
-     'This is what the glossary means by a piece "attacked by a less valuable attacker" being en prise even when it is defended.')
-
-h2('Four ways the arithmetic is upset')
-quote('edl', 'Chess would be an easy game if all combinations could be tested', 'being exchanged or sacrificed.')
-line('2r2rk1/p4ppp/1pbR1n2/2p5/4P3/1BP2N2/1P3PPP/4R1K1 b - - 0 1', '1... Nxe4 2. Rxc6 {fails on account of [[R X B=>Rxc6]]; this leaves the Knight unprotected, and White wins two pieces for his Rook.} Rxc6 3. Rxe4',
-     title='1. A defender is exchanged off (Diagram 6)', src='edl', orient='black',
-     intro='ed: e4 is attacked twice (knight, bishop) and defended once. Black takes…')
-line('8/6pk/bp5p/2pPn3/2P5/4N1B1/P6P/K7 b - - 0 1', '1... Nxc4 2. d6 Bb5 3. Nxc4',
-     title='2. A defender is forced away (Diagram 7)', src='edl', orient='black',
-     intro='A second important case, in which our simple calculation is of no avail, occurs in a position where one of the defending pieces is forced away by a threat, the evasion of which is more important than the capture of the unit it defends.')
-quote('edl', 'In Diagram 7, for instance, Black may not play', 'and the Knight would be lost.',
-      subs=[('KtxP', '…Nxc4'), ('P- Q6', 'd6'), ('Kt4 or B1', 'b5 or c8')])
-solve('2b1qr1k/4n1pp/pN6/2R1N3/2Q5/8/P5PP/6K1 w - - 0 1', 'Nxc8 Nxc8 Rxc8 Qxc8 Nf7+ Kg8 Nh6+ Kh8 Qg8+ Rxg8 Nf7#', src='edl',
-      title='3. A defender is tied to something bigger (Diagram 8)', prompt='White to move. The bishop on c8 is defended three times. Take it anyway — and finish the job.',
-      explain='ed: the black queen is tied to f7 because of the smothered mate. Edward Lasker: "a peculiar mating threat, which occurs not infrequently in practical play".')
-line('r1b1k2r/pp3npp/2pn4/8/4PN2/6B1/PP4PP/RN3RK1 b kq - 0 1', '1... Nxe4 2. Re1 Bf5 3. Nc3 Nd6 4. Rxe4+ Nxe4 5. Re1',
-     title='4. A defender is pinned (Diagram 12)', src='edl', orient='black',
-     intro='In Diagram 12 it seems at first sight as if Black could play [[KtxP=>...Nxe4]]: although White can pin the Knight with [[R-K1=>Re1]] and then attack it once more with his Knight, Black would appear to have sufficient protection available, with his Kt and B.')
-quote('edl', 'But White can, by a simple sacrifice, bring the slumbering R', 'into sudden action:', subs=[('R at R1', 'rook on a1')])
-note('Stockfish check on Diagram 12: the exchange Lasker describes does happen — White gets two pieces for a rook — but Black has won a pawn first, and the engine rates the final position as level. '
-     'So his example shows the mechanism (a pinned piece does not defend), not a losing blunder. The other four examples lose material exactly as he says.')
-quote('edl', 'These illustrations will be sufficient to give the beginner', 'in the fire of practical experience.')
+chapter('counting', 'Counting: is the capture safe?', 'Count the attackers, count the defenders, compare their values — and four ways the sum goes wrong.', 25)
+# The positions of this chapter were made for this site and checked with Stockfish.
+line('4r1k1/1ppb1ppp/p1n5/4p3/8/1P3N2/PBP2PPP/4R1K1 w - - 0 1', '1. Nxe5 {ed: A pawn for White.} Nxe5 2. Bxe5 {ed: A knight each. If Black goes on with 2...Rxe5, 3.Rxe5 costs him a rook for a bishop, so he stops here, a pawn down.}',
+     title='Three attackers, two defenders', intro='ed: White to move wants to take the pawn on e5. Count the attackers and the defenders before you play through it.')
+diagram('4r1k1/1pp2ppp/p1nb4/4p3/8/1P3N2/PBP2PPP/4R1K1 w - - 0 1', title='The bishop on d6 makes three', arrows='Rd6e5',
+        text='ed: The same position with the black bishop on d6. Is 1.Nxe5 still good?')
+line('5rk1/p1b2ppp/2p2n2/3p4/8/1BN5/PPP2PPP/3R2K1 w - - 0 1', '1. Nxd5 cxd5 2. Bxd5 Nxd5 3. Rxd5 {ed: White has given a knight and a bishop, six points, for two pawns and a knight, five points.}',
+     title='Three against two, and still wrong', intro='ed: The pawn on d5 is attacked by knight, bishop and rook. It is defended by the pawn on c6 and the knight on f6.')
+solve('r4rk1/pp3ppp/5n2/3b2B1/8/8/PP2BPPP/2RR2K1 w - - 0 1', 'Bxf6 gxf6 Rxd5', title='1. Take the defender',
+      prompt='White to move. The bishop on d5 is attacked once and defended once. Win a piece.', explain='ed:The knight on f6 was the only defender. White takes it first, and whatever Black does he comes out a piece ahead.')
+solve('4r1k1/p4ppp/1pn5/8/1P1b4/7P/P4PP1/2NR1BK1 w - - 0 1', 'b5', title='2. Chase the defender away',
+      prompt='White to move. The knight on c6 defends the bishop on d4. Win a piece.', explain='ed:The pawn attacks the knight. If the knight moves, the rook takes the bishop; if the bishop moves, the pawn takes the knight.')
+solve('3q2k1/1p3ppp/pn6/8/8/1Q6/PP3PPP/4R1K1 w - - 0 1', 'Qxb6 Qxb6 Re8#', title='3. The defender has a second job',
+      prompt='White to move. The queen on d8 defends the knight on b6. Take it anyway.', explain='ed:The black queen also has to guard e8. She cannot do both.')
+solve('r3k2r/pp3ppp/4p3/3n4/8/2N5/PP3PPP/R3R1K1 w kq - 0 1', 'Nxd5', title='4. The defender is pinned',
+      prompt='White to move. The pawn on e6 defends the knight on d5. Does it really?', explain='ed:The pawn is pinned to the king by the rook on e1, so it may not take back. White wins a knight for nothing.')
 points([
-    ('Dan Heisman is reported to rank counting as the second level of tactics — after simple hanging pieces and before forks and pins — and to say that players under about 1400 lose many games to it. That matches Edward Lasker\'s decision in 1915 to teach it before anything else.', ['heisman', 'edl']),
-    ('Lasker\'s lines were replayed and checked with Stockfish. In Diagrams 5, 6, 7 and 8 the "obvious" capture costs material exactly as he says; Diagram 12 ends level (see the note above).', ['stockfish', 'edl']),
+    ('Dan Heisman is reported to rank counting as the second level of tactics — after simple hanging pieces and before forks and pins — and to say that players under about 1400 lose many games to it.', ['heisman']),
+    ('A piece attacked by a less valuable attacker is en prise even when it is defended.', [W_GL]),
 ])
 drill('#/safety/count', 'Drill: checks & captures', 'Count every forcing move in the position.', 'bP')
 drill('#/puzzles/removedefender', 'Puzzles: capture the defender', '', 'wN')
@@ -146,10 +126,10 @@ points([
 h2('The long think that ends in a blunder')
 quote(W_KO, 'he described a situation when a player thinks very hard', 'often a blunder.', loc='"Kotov syndrome"')
 points([
-    ('Heisman\'s remedy, as reported, is a pair of "triggers" for when to stop thinking: either you have shown which move is best, or you have not — and good time management says play the best move you have found so far.', ['heisman']),
+    ('Heisman\'s remedy is a pair of "triggers" for when to stop thinking: you have found a move that cannot be bettered, or you have used a reasonable amount of time for this move — and then you play the best move you have found so far.', ['heisman']),
 ])
 h2('A budget for 10 minutes, no increment')
-note('This arithmetic is mine, built on the rule of thumb Heisman is reported to give (about 20% of your time for the first 15 moves of a normal opening): '
+note('This arithmetic is mine, built on what Heisman\'s glossary calls Botvinnik\'s rule (about 20% of your time for the first 15 moves of a normal opening): '
      '<b>moves 1–15:</b> about 2 minutes in total — known moves, principles, 5–10 seconds each. '
      '<b>Middlegame:</b> about 5–6 minutes — this is where your games are decided; allow yourself 20–40 seconds when pieces are in contact, and two or three longer thinks. '
      '<b>Keep 2 minutes</b> in reserve for the ending, because 10+0 has no increment. '

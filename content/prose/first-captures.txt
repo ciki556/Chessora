@@ -1,4 +1,4 @@
-% Values, protected and unprotected pieces. Facts from: Edward Lasker, Part I, ch. I; Wikipedia (Chess piece relative value).
+% Values, protected and unprotected pieces. Facts from: Wikipedia (Chess piece relative value).
 
 You now know how the pieces move. The next question decides most games between beginners: is it safe to take that?
 
@@ -10,9 +10,9 @@ So a knight for a bishop is an even trade, a rook for a knight is a good trade f
 
 # Protected and unprotected
 
-A piece is *protected* when, if it is captured, you can capture back.[^edl|Part I, ch. I] A piece that is attacked and not protected can simply be taken. Beginners often call that a *hanging* piece.
+A piece is *protected* when, if it is captured, you can capture back. A piece that is attacked and not protected can simply be taken. Beginners often call that a *hanging* piece.
 
-@fig 6k1/5ppp/4p3/3p4/8/1n6/8/3Q2K1 w - - 0 1 | The knight on b3 is not protected and can be taken. The pawn on d5 is protected by the pawn on e6.[^edl|Part I, ch. I] | arrows=d1b3,e6d5:red | marks=b3:good,d5:bad
+@fig 6k1/5ppp/4p3/3p4/8/1n6/8/3Q2K1 w - - 0 1 | The knight on b3 is not protected and can be taken. The pawn on d5 is protected by the pawn on e6. | arrows=d1b3,e6d5:red | marks=b3:good,d5:bad
 
 @use b1
 

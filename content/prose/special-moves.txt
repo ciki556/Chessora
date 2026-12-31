@@ -1,14 +1,14 @@
-% Castling, en passant, promotion. Facts from: Edward Lasker, Part I, ch. I; Wikipedia (Rules of chess, Castling, En passant).
+% Castling, en passant, promotion. Facts from: Wikipedia (Rules of chess, Castling, En passant).
 
 Three moves break the pattern of the last chapter. All three turn up in ordinary games, and all three look like a mistake the first time an opponent plays them.
 
 # Castling
 
-*Castling* is the only move in which two pieces move at once. The king goes two squares towards a rook, and the rook lands on the square the king has just crossed.[^wp:Castling] Each player may do it once in a game.[^edl|Part I, ch. I]
+*Castling* is the only move in which two pieces move at once. The king goes two squares towards a rook, and the rook lands on the square the king has just crossed.[^wp:Castling] Each player may do it once in a game.[^wp:Castling]
 
 @fig r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1 | White can castle on either side: the king goes to g1 or to c1.[^wp:Castling] | arrows=e1g1,e1c1
 
-You may castle only when all of this is true:[^wp:Castling][^edl|Part I, ch. I]
+You may castle only when all of this is true:[^wp:Castling]
 
 @list
 - Neither the king nor that rook has moved before.
@@ -22,7 +22,7 @@ The rook has no such limits: it may be under attack, and it may cross an attacke
 
 # En passant
 
-*En passant* is French for "in passing". When an enemy pawn uses its first move to go two squares and lands beside your pawn, you may capture it as if it had gone only one.[^wp:En_passant] You have to do it at once: on the next move the right is gone.[^wp:En_passant][^edl|Part I, ch. I] Only pawns can capture this way, and only pawns can be captured this way.[^wp:En_passant]
+*En passant* is French for "in passing". When an enemy pawn uses its first move to go two squares and lands beside your pawn, you may capture it as if it had gone only one.[^wp:En_passant] You have to do it at once: on the next move the right is gone.[^wp:En_passant] Only pawns can capture this way, and only pawns can be captured this way.[^wp:En_passant]
 
 @use b2
 

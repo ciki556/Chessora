@@ -19,11 +19,11 @@ If you do run short yourself, the advice is simple: make sure your pieces stay p
 
 Alexander Kotov described a situation every player knows. You think very hard for a long time in a complicated position, you cannot find a clear path, and then, running low on time, you quickly play a poor move, often a blunder.[^wp:Alexander_Kotov]
 
-Heisman's remedy is a pair of "triggers" that tell you when to stop thinking. Either you have shown which move is best, or you have not; and if you have not, good time management says play the best move you have found so far.[^heisman]
+Heisman's remedy is a pair of "triggers" that tell you when to stop thinking. The first is that you have found a move that cannot be bettered. The second is that you have used a reasonable amount of time for this move; then you play the best one you have found so far.[^heisman]
 
 # A budget for ten minutes with no increment
 
-Heisman's rule of thumb is to spend about 20% of your time on the first 15 moves of a normal opening.[^heisman] Built on that, a budget for a 10-minute game looks like this:
+Heisman's glossary lists it as Botvinnik's rule: in a normal opening, use roughly 20% of your time for the first 15 moves.[^heisman] Built on that, a budget for a 10-minute game looks like this:
 
 @list
 - Moves 1–15: about two minutes in all. These are known moves and principles, five to ten seconds each.

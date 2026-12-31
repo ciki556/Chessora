@@ -17,11 +17,12 @@ import booklib
 
 METHOD = """
 <div class="label" style="margin-bottom:6px">How this book was put together</div>
-<p class="small">1. <b>Texts were downloaded, not remembered.</b> Capablanca's <i>Chess Fundamentals</i> and Edward Lasker's <i>Chess Strategy</i> come from Project Gutenberg's mirror; Wikipedia articles are stored at a fixed revision. They are all in the <code>sources/</code> folder of this project.</p>
-<p class="small">2. <b>The text is retold from those sources, not invented.</b> Each chapter reads as one continuous text, but every fact in it carries a footnote number; the notes at the end of the chapter say which book or article it comes from and where. Comments on the boards are still copied word for word from their sources, and the build stops if one does not match.</p>
+<p class="small">1. <b>Texts were downloaded, not remembered.</b> Capablanca's <i>Chess Fundamentals</i> comes from Project Gutenberg's mirror; the Wikipedia articles are stored as they were on the day they were copied. They are all in the <code>sources/</code> folder of this project.</p>
+<p class="small">2. <b>The text is retold from those sources, not invented.</b> Each chapter reads as one continuous text, and facts taken from a source carry a footnote number; the notes at the end of the chapter say which book or article it comes from and where. Comments on the boards are still copied word for word from their sources, and the build stops if one does not match.</p>
 <p class="small">3. <b>Positions are checked by machine.</b> Each endgame position was compared with the seven-piece tablebase, each tactical solution with Stockfish. Where a century-old line turns out not to be the best, the page says so.</p>
-<p class="small">4. <b>Cross-checking.</b> Where several sources state the same point, the footnote names all of them. Books that could not be opened during the build are marked in the notes as known only through a source that was read; treat those as a reading list.</p>
-<p class="small" style="margin:0">5. <b>What is not from a source.</b> The choice and order of the material, the practical instructions for using the site, the statistics from your linked games, and the software. Diagrams were drawn for the text and each caption was checked by a program.</p>
+<p class="small">4. <b>Cross-checking.</b> Where several sources state the same point, the footnote names all of them. Modern books and articles that could not be opened are marked in the notes as not read: what is said about most of them comes from search-engine summaries. Treat those as a reading list and check the original before relying on a detail.</p>
+<p class="small" style="margin:0">5. <b>What is not from a source.</b> The chapter on counting and its positions, the choice and order of the material, the practical instructions for using the site, the statistics from your linked games, and the software. Diagrams were drawn for the text and each caption was checked by a program.</p>
+<p class="small" style="margin:10px 0 0">The text of the book is adapted from Wikipedia and other sources and is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. See <a href="#/licences">Licences and credits</a>.</p>
 """
 
 for f in sorted((HERE.parent / 'content').glob('c*.py')):

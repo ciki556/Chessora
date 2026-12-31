@@ -46,6 +46,10 @@ const routes = {
   games: () => import('./views/games.js'),
   sources: () => import('./views/sources.js'),
   settings: () => import('./views/settings.js'),
+  about: () => import('./views/legal.js'),
+  privacy: () => import('./views/legal.js'),
+  terms: () => import('./views/legal.js'),
+  licences: () => import('./views/legal.js'),
 };
 
 const main = document.getElementById('main');
@@ -67,7 +71,8 @@ function drawNav(active) {
   const acct = store.get('acct.user', null);
   document.getElementById('sideFoot').innerHTML =
     `<b>${s}</b> day streak · <b>${Object.keys(store.get('book.read', {})).length}</b> chapters read<br>` +
-    (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`);
+    (acct ? `Saved to your account · <a href="#/profile">${esc(acct.email)}</a>` : `Progress is saved in this browser. <a href="#/login">Log in</a> · <a href="#/signup">Sign up</a>`) +
+    `<div class="legal-links"><a href="#/about">About</a> · <a href="#/privacy">Privacy</a> · <a href="#/terms">Terms</a> · <a href="#/licences">Licences</a></div>Not affiliated with chess.com or Lichess.`;
 }
 
 function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'signup' || n === 'login' ? 'profile' : n; }
@@ -89,7 +94,7 @@ async function route() {
     main.textContent = '';
     const tabs = sectionTabs(name, parts.slice(1));
     if (tabs) main.append(tabs);
-    const c = await mod.render(main, parts.slice(1));
+    const c = await mod.render(main, parts.slice(1), name);
     if (my !== token) { try { c?.(); } catch { /* ignore */ } return; }
     cleanup = c || null;
   } catch (err) {

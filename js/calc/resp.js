@@ -7,11 +7,13 @@ import { linkedUser, COACH_USER } from '../me.js';
 import { calcData, FrozenBoard, sanOf, equallyGood, bestOf, fmtCp, moveKind, fenAfter,
   stage, stepper, scoreBadge, ratingLine, miniBoard, conceptFor, winPct , add } from './core.js';
 import { record, rating, choose, markSeen, CATS } from './rating.js';
+import { moveIds } from '../ids.js';
 
 export const KINDS = { mate: 'Checkmate', check: 'A check', capture: 'A capture', quiet: 'A quiet move (a threat)' };
 
 export async function run(main, opts = {}) {
   const data = await calcData();
+  moveIds('calc.seen.resp', new Set(data.resp.map(x => x.id)), 'g:');
   const ex = opts.ex || choose(data.resp, rating('opp'), e => e.r, 'calc.seen.resp');
   markSeen('calc.seen.resp', ex.id);
   window.__calcEx = ex;   // read by the browser tests

@@ -1,5 +1,5 @@
 """Part: Calculation and visualisation. Sources: Wikipedia (Tempo, Initiative, Zwischenzug, Chess tactic, Candidate move,
-Kotov, de Groot, Blindfold chess, Chunking, tactic articles), Capablanca, Edward Lasker; modern coaches as reported."""
+Kotov, de Groot, Blindfold chess, Chunking, tactic articles), Capablanca; modern coaches as reported."""
 from booklib import *
 from c00_sources import wp
 
@@ -51,7 +51,7 @@ line('8/6k1/4K2n/6P1/4B3/8/7P/8 w - - 0 54', '54. gxh6+ Kh8 {ed: Draw: with the 
      intro='Chandler realized that after 54.gxh6+ Kxh6 he will be left with the considerable material advantage of a rook pawn and bishop against a bare king.')
 points([
     ('A reply is only forced if every alternative is worse. "He has to take back" is an assumption until you have looked at his checks, captures and threats first.', [W_ZW, W_BL]),
-    ('Edward Lasker\'s counting examples (previous part) are the same lesson from the other side: the arithmetic on one square is upset when a move elsewhere carries a bigger threat.', ['edl']),
+    ('The counting examples in the previous part are the same lesson from the other side: the arithmetic on one square is upset when a move elsewhere carries a bigger threat.', [W_ZW]),
 ])
 drill('#/puzzles/intermezzo', 'Puzzles: the in-between move', '', 'wN')
 
@@ -79,13 +79,13 @@ solve('8/p2Rbk1p/6p1/8/2rN4/1P6/P6K/8 b - - 0 40', 'Rc7 Rxc7', lead=True, src=W_
 quote(W_KO, 'he described a situation when a player thinks very hard', 'often a blunder.', loc='3. "Kotov syndrome"')
 points([
     ('After every exchange in your head, re-read the new position: which lines opened, which pieces are now pinned, which piece can come back.', [W_BL]),
-    ('Jonathan Tisdall\'s "stepping stones", as reported: when the picture in your head goes fuzzy, stop, fix that intermediate position firmly, and only then calculate on from it. ChessDojo\'s version: calculate to the fog, replay the line from the start, and try to see the same position more clearly.', ['tisdall', 'chessdojo']),
+    ('Jonathan Tisdall\'s "stepping stones", as reported: when the picture in your head goes fuzzy, stop, fix that intermediate position firmly, and only then calculate on from it. ChessDojo\'s version: calculate until the picture is fuzzy, replay the line from the start, and try to see the same position more clearly.', ['tisdall', 'chessdojo']),
 ])
 h2('How to train it')
 points([
     ('<b>Solve in your head; commit before you move.</b> The glossary definition of calculating ends "without actually moving the pieces". GM Noël Studer is reported as telling students to write the whole solution down first; GM Artur Yusupov\'s instructions, as reported, are to spend at least five minutes on every test position before looking.', [W_GL, 'studer', 'yusupov']),
     ('<b>Accuracy first, speed later.</b> Reported from the Woodpecker Method (GMs Smith and Tikkanen): solve a fixed set slowly and carefully, rest, then solve the same set again in half the time, and repeat. Heisman\'s reported target for easy problems is 85% or better at 10–15 seconds each — recognised, not worked out.', ['woodpecker', 'heisman']),
-    ('<b>Two different exercises.</b> Slow, written, full-line solving trains calculation. Fast repetition of easy, known patterns trains recognition. Racing through unseen puzzles for a score is reported by ChessDojo as not counting as serious work.', ['chessdojo', 'studer']),
+    ('<b>Two different exercises.</b> Slow, written, full-line solving trains calculation. Fast repetition of easy, known patterns trains recognition. ChessDojo\'s guide puts accuracy before speed.', ['chessdojo', 'studer']),
 ])
 note('On this site: use the normal puzzle mode for the slow exercise — decide the whole line first, the board will tell you if the first move is wrong. '
      'Use <b>Blind</b> mode for calculation proper: after the first move the picture stops updating and you must carry the position yourself.')

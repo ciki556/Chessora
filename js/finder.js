@@ -6,6 +6,7 @@ import { Engine, engineBusy } from './engine.js';
 import { analyzeGame } from './analyze.js';
 import { sleep, loadJSON } from './util.js';
 import { linkedUser, COACH_USER } from './me.js';
+import { pid, moveIds } from './ids.js';
 
 export const PER_DAY = 10;                          // games a day, counted on the player's own calendar
 const KEEP = 400;                                   // newest puzzles kept, so the browser's storage never fills up
@@ -76,5 +77,6 @@ export async function myPuzzles() {
   const user = linkedUser();
   if (!user) return [];
   const base = user === COACH_USER ? (await loadJSON('data/coach.json')).puzzles : [], ids = new Set(base.map(p => p.id));
-  return [...base, ...found(user).puzzles.filter(p => !ids.has(p.id))];
+  if (base.length) moveIds('my.cards', ids);
+  return [...base, ...found(user).puzzles.filter(p => !ids.has(pid(p.id)))];
 }

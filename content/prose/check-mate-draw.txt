@@ -1,10 +1,10 @@
-% Check, checkmate, draws. Facts from: Edward Lasker, Part I, ch. I; Wikipedia (Rules of chess, Check, Stalemate, Fool's mate, Checkmate).
+% Check, checkmate, draws. Facts from: Wikipedia (Rules of chess, Check, Stalemate, Fool's mate, Checkmate).
 
 The aim of the game is to trap the enemy king. Everything else, winning pieces included, is a way of getting there.
 
 # Check
 
-The king is in *check* when an enemy piece attacks him. You must deal with it at once, and you may never make a move that leaves your own king in check.[^wp:Check_chess] There are three ways out:[^wp:Rules_of_chess][^edl|Part I, ch. I]
+The king is in *check* when an enemy piece attacks him. You must deal with it at once, and you may never make a move that leaves your own king in check.[^wp:Check_chess] There are three ways out:[^wp:Rules_of_chess]
 
 @list
 - Move the king to a square that is not attacked.
@@ -13,11 +13,11 @@ The king is in *check* when an enemy piece attacks him. You must deal with it at
 
 @fig 4k3/8/8/8/1b6/8/3P1PPP/3QKBNR b - - 0 1 | The bishop on b4 looks at the white king, but the pawn on d2 stands in between. This is what blocking a check looks like.[^wp:Check_chess] | arrows=b4d2:red
 
-A check from a knight cannot be blocked, because the knight jumps. A check from a pawn cannot be blocked either.[^edl|Part I, ch. I]
+A check from a knight cannot be blocked, because the knight jumps. A check from a pawn cannot be blocked either.[^wp:Check_chess]
 
 # Checkmate
 
-If the king is in check and none of the three ways works, it is *checkmate* and the game is over.[^wp:Rules_of_chess][^edl|Part I, ch. I] The king himself is never captured.[^wp:Rules_of_chess]
+If the king is in check and none of the three ways works, it is *checkmate* and the game is over.[^wp:Rules_of_chess] The king himself is never captured.[^wp:Rules_of_chess]
 
 @use b1
 

@@ -1,5 +1,5 @@
 """Part: Attack, defence and plans. Sources: Capablanca ch. III-V, Wikipedia (Wilhelm Steinitz, Greek gift sacrifice,
-Chess strategy, Initiative, Hole, Backward pawn, Isolated pawn), Edward Lasker."""
+Chess strategy, Initiative, Hole, Backward pawn, Isolated pawn)."""
 from booklib import *
 from c00_sources import wp
 

@@ -128,8 +128,7 @@ for q in COACH['puzzles'][-160:]:
     rep = all_moves(b)
     if not rep:
         continue
-    out['resp'].append(dict(id='g:' + q['id'], fen=q['fen'], cand=q['playedUci'], replies=rep, r=1100, theme=q['motif'], src='yours',
-                            game=q['game']))
+    out['resp'].append(dict(id='g:' + q['id'], fen=q['fen'], cand=q['playedUci'], replies=rep, r=1100, theme=q['motif'], src='yours'))
 print('resp', len(out['resp']), round(time.time() - t0), 's', flush=True)
 
 
@@ -166,8 +165,7 @@ for q in COACH['puzzles'][-120:]:
     ms = all_moves(b, 11)
     if len(ms) < 4 or q['playedUci'] not in ms:
         continue
-    out['eff'].append(dict(id='g:' + q['id'], fen=q['fen'], moves=ms, kind='trap', tempt=q['playedUci'], r=1150, theme=q['motif'], src='yours',
-                           game=q['game']))
+    out['eff'].append(dict(id='g:' + q['id'], fen=q['fen'], moves=ms, kind='trap', tempt=q['playedUci'], r=1150, theme=q['motif'], src='yours'))
 print('eff', len(out['eff']), round(time.time() - t0), 's', flush=True)
 ENG.quit()
 (ROOT / 'data' / 'calc.json').write_text(json.dumps(out, separators=(',', ':')))

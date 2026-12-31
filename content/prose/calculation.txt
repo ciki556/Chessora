@@ -25,7 +25,7 @@ The second error is calculating with the old position in your head. In the next 
 
 @fig 8/p1R1bk1p/6p1/8/3N4/1P6/P6K/8 b - - 0 41 | After 41.Rxc7 the bishop on e7 stands between the rook and its own king. It is pinned and cannot give the check on d6, so Black has simply lost a rook.[^wp:Blunder_chess] | arrows=c7f7:red | marks=e7:bad
 
-The habit that prevents it is simple: after every exchange you play in your head, read the new position again. Which lines have opened, which pieces are now pinned, which piece can come back?[^wp:Blunder_chess] When the picture goes fuzzy, Tisdall's advice is to use "stepping stones": stop, fix that intermediate position firmly in your mind, and only then calculate on from it. ChessDojo's version is to calculate as far as the fog, replay the line from the start, and try to see the same position more clearly.[^tisdall][^chessdojo]
+The habit that prevents it is simple: after every exchange you play in your head, read the new position again. Which lines have opened, which pieces are now pinned, which piece can come back?[^wp:Blunder_chess] When the picture goes fuzzy, Tisdall's advice is to use "stepping stones": stop, fix that intermediate position firmly in your mind, and only then calculate on from it. ChessDojo's version is to calculate until the picture is fuzzy, replay the line from the start, and try to see the same position more clearly.[^tisdall][^chessdojo]
 
 The third error is the one Kotov described: you think very hard for a long time in a complicated position without finding a clear path, then, running short of time, you quickly play a poor move, often a blunder.[^wp:Alexander_Kotov] The cure for it is in the chapter on time.
 
@@ -35,7 +35,7 @@ Calculation is trained by solving in your head and committing to the whole answe
 
 Accuracy comes first and speed later. The Woodpecker Method of Axel Smith and Hans Tikkanen has you solve a fixed set of puzzles slowly and carefully, rest, then solve the same set again in half the time, and repeat.[^woodpecker] Heisman's target for easy problems is 85% or better at 10 to 15 seconds each: positions you recognise rather than work out.[^heisman]
 
-These are two different exercises. Slow, written, full-line solving trains calculation; fast repetition of easy, known patterns trains recognition. Racing through unseen puzzles for a score, ChessDojo says, does not count as serious work.[^chessdojo][^studer]
+These are two different exercises. Slow, written, full-line solving trains calculation; fast repetition of easy, known patterns trains recognition. ChessDojo's guide puts accuracy before speed.[^chessdojo][^studer]
 
 On this site, use the normal puzzle mode for the slow exercise: decide the whole line first, and the board will tell you if the first move is wrong. Use Blind mode for calculation proper. After the first move the picture stops changing, and you have to carry the position yourself.
 

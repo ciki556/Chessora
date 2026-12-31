@@ -75,9 +75,24 @@
 "best:d2f3:lead:a3a1"
 ],
 [
-"counting: 3. A defender is tied to something bigger (Diagram 8) [best move]",
-"2b1qr1k/4n1pp/pN6/2R1N3/2Q5/8/P5PP/6K1 w - - 0 1",
-"best:b6c8"
+"counting: 1. Take the defender [best move]",
+"r4rk1/pp3ppp/5n2/3b2B1/8/8/PP2BPPP/2RR2K1 w - - 0 1",
+"best:g5f6"
+],
+[
+"counting: 2. Chase the defender away [best move]",
+"4r1k1/p4ppp/1pn5/8/1P1b4/7P/P4PP1/2NR1BK1 w - - 0 1",
+"best:b4b5"
+],
+[
+"counting: 3. The defender has a second job [best move]",
+"3q2k1/1p3ppp/pn6/8/8/1Q6/PP3PPP/4R1K1 w - - 0 1",
+"best:b3b6"
+],
+[
+"counting: 4. The defender is pinned [best move]",
+"r3k2r/pp3ppp/4p3/3n4/8/2N5/PP3PPP/R3R1K1 w kq - 0 1",
+"best:c3d5"
 ],
 [
 "how-lines-work: Capablanca, Example 13",
