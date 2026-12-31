@@ -46,6 +46,7 @@ const routes = {
   streak: () => import('./views/streak.js'),
   progress: () => import('./views/progress.js'),
   masters: () => import('./views/masters.js'),
+  welcome: () => import('./views/welcome.js'),
   login: () => import('./views/login.js'),
   signup: () => import('./views/signup.js'),
   review: () => import('./views/review.js'),
@@ -78,17 +79,20 @@ function drawNav(active) {
 
 function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'learn' ? 'book' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
-// ---- the site is for people with an account: everyone else only gets the log-in and sign-up pages.
+// ---- the site is for people with an account: everyone else gets the welcome page, log-in and sign-up.
 // Without a Supabase project in js/config.js there are no accounts, and the site is open.
-const OPEN = ['login', 'signup'];
+const OPEN = ['welcome', 'login', 'signup'];
+/** Where someone without a session goes: a link into the site from a browser that has been logged in before means "log in again". */
+const door = () => { let known = false; try { known = !!localStorage.getItem('p1300.sync'); } catch { /* storage blocked */ } return known && location.hash.replace(/^#\/?/, '') ? '#/login' : '#/welcome'; };
 const lockedOut = () => auth.configured() && !auth.loggedIn();
 
 async function route() {
   const my = ++token;
   const locked = lockedOut();
   if (locked && !OPEN.includes(location.hash.replace(/^#\/?/, '').split('/')[0])) {
+    const to = door();
     auth.askFor(location.hash);
-    history.replaceState(null, '', location.pathname + location.search + '#/login');
+    history.replaceState(null, '', location.pathname + location.search + to);
   }
   document.documentElement.classList.toggle('locked', locked);   // no menus around the log-in pages
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/');

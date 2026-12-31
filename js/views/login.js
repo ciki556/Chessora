@@ -1,7 +1,7 @@
 // Log in, sign up, forgotten password and choosing a new password. Routes:
 //   #/login   #/signup   #/login/forgot   #/login/reset (opened from the password-reset email)
 import { h } from '../util.js';
-import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError, afterLogIn } from '../auth.js';
+import { configured, client, currentUser, logIn, signUp, sendReset, setPassword, linkError, afterLogIn, loggedIn } from '../auth.js';
 
 function field(label, attrs) {
   const input = h('input', { class: 'auth-in', ...attrs });
@@ -14,7 +14,7 @@ export async function render(main, args, opts = {}) {
   main.append(wrap);
   const card = h('div', { class: 'auth-card' });
   wrap.append(card);
-  card.append(h('a', { class: 'auth-brand', href: '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Chess', h('b', null, 'ora'))));
+  card.append(h('a', { class: 'auth-brand', href: configured() && !loggedIn() ? '#/welcome' : '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Chess', h('b', null, 'ora'))));
 
   if (!configured()) {
     card.append(h('h1', null, 'Accounts are not set up yet'),
@@ -53,7 +53,7 @@ export async function render(main, args, opts = {}) {
         const r = await signUp(email.value.trim(), pw.value, name.value.trim());
         if (r.needsConfirm) {
           form.replaceChildren(h('div', { class: 'auth-ok' }, `Almost done: we sent a link to ${email.value.trim()}. Open it to confirm your email, and you will be logged in. Nothing there? Look in the spam folder. If you already have an account with this email, log in instead.`));
-        } else location.replace(afterLogIn('#/profile'));
+        } else { afterLogIn(); location.replace('#/'); }   // Home, where the tour starts
       });
     });
     card.append(form, h('p', { class: 'auth-alt' }, 'Already have an account? ', h('a', { href: '#/login' }, 'Log in')));

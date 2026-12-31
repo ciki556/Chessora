@@ -49,7 +49,7 @@ export let linkError = '';
 
 /** Opened from a link in an email: log in with what the link carries and go to the right page. */
 export async function openEmailLink(q) {
-  let to = q.get('type') === 'recovery' ? '#/login/reset' : '#/profile';
+  let to = q.get('type') === 'recovery' ? '#/login/reset' : '#/';   // a new account: Home, where the tour starts
   if (q.get('access_token')) {
     const c = await client();
     const { error } = await c.auth.setSession({ access_token: q.get('access_token'), refresh_token: q.get('refresh_token') });
