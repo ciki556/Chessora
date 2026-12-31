@@ -9,6 +9,11 @@ export const figureFor = r => (r < 900 ? 'P' : r < 1300 ? 'B' : r < 1700 ? 'R' :
 
 /** The saved goal, or null when none was set yet. */
 export const goal = () => store.get('goal.rating', null);
+/** What a rating climbs to: { to, left, share, own }. The saved goal (own), or the next hundred without one; share is how much of the way from 0 is done, at most 1. */
+export function climb(rating) {
+  const own = goal(), to = own || 100 * (Math.floor(rating / 100) + 1);
+  return { to, left: Math.max(0, to - rating), share: Math.min(1, rating / to), own: !!own };
+}
 /** When it can be changed again, as a time; 0 when it can be changed now. A time saved by a clock that ran ahead does not count. */
 export function lockedUntil(now = Date.now()) {
   const at = goal() ? store.get('goal.at', 0) : 0;

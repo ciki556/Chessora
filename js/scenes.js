@@ -5,6 +5,7 @@ import { h, pieceImg } from './util.js';
 import { picture } from './pictures.js';
 import { parsePlacement } from './board.js';
 import { stander } from './mascot.js';
+import { climb } from './goal.js';
 
 const W = 1200, H = 230;
 const f1 = n => +n.toFixed(1);
@@ -91,11 +92,11 @@ export function profileScene(title, sub, face) {
     <g style="filter:brightness(.5) sepia(.5) hue-rotate(70deg)">${row}</g><ellipse cx="1112" cy="214" rx="46" ry="6" fill="#1a0d05" opacity=".5"/>`, title, sub, knightAt(1112, 216, { size: 92, face }).el);
 }
 
-// ---------------------------------------------------------------- progress: the climb to the next hundred
+// ---------------------------------------------------------------- progress: the climb to the rating goal (without one: to the next hundred)
 export function progressScene(rating) {
-  // the path from the foot (n00) to the summit (the next hundred)
+  // the path from the foot (0) to the summit (the goal)
   const path = [[880, 212], [952, 196], [918, 178], [1000, 160], [978, 143], [1046, 120], [1036, 103], [1082, 78]];
-  const base = rating == null ? null : Math.floor(rating / 100) * 100, t = rating == null ? 0 : (rating - base) / 100;
+  const { to, left: togo, share: t } = rating == null ? { share: 0 } : climb(rating);
   const seg = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1])), all = seg.reduce((a, b) => a + b, 0);
   let left = t * all, i = 0;
   while (i < seg.length - 1 && left > seg[i]) left -= seg[i++];
@@ -111,9 +112,9 @@ export function progressScene(rating) {
     <path d="${line(path)}" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" stroke-linejoin="round"/>
     ${rating == null ? '' : `<path d="${line([...path.slice(0, i + 1), at])}" fill="none" stroke="#ffb35c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`}
     <path d="M1088 60V18" stroke="#f6efe5" stroke-width="3" stroke-linecap="round"/><path class="pg-flag" d="M1089 18H1150L1140 30L1150 42H1089Z" fill="#e2622a"/>
-    <text x="1114" y="35.500" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="var(--font)">${rating == null ? '♞' : base + 100}</text>
+    <text x="1114" y="35.500" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="var(--font)">${rating == null ? '♞' : to}</text>
     <path d="M0 230V216Q200 200 420 214T860 218T1200 208V230Z" fill="#0d1330"/>`,
-  'Progress', rating == null ? 'Link an account to climb' : `${base + 100 - rating} points to ${base + 100}`, knightAt(at[0], at[1] + 3, { size: 40, face: 'happy', flip: true, hop: false }).el);
+  'Progress', rating == null ? 'Link an account to climb' : togo ? `${togo} points to ${to}` : `You reached ${to}`, knightAt(at[0], at[1] + 3, { size: 40, face: 'happy', flip: true, hop: false }).el);
 }
 
 // ---------------------------------------------------------------- streak: a camp fire that grows; one star for every day trained
