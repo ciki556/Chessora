@@ -843,7 +843,7 @@ form.row .auth-in { flex: 1 1 200px; }
 .home-rate { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
 .home-rate b { font-size: 3.5rem; line-height: 1; letter-spacing: -.04em; font-weight: 680; } .home-rate span { color: var(--muted); }
 .home-top .bar { height: 6px; }
-.home-streak { display: block; color: var(--text); margin: 22px 0 24px; } .home-streak:hover { text-decoration: none; }
+.home-streak { display: block; background: var(--card); border-radius: 22px; padding: 18px; color: var(--text); margin: 22px 0 24px; } .home-streak .flame.off .i { fill: var(--card); } .home-streak:hover { text-decoration: none; }
 .hs-n { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; } .hs-n b { display: block; font-size: 1.2rem; font-weight: 680; letter-spacing: -.015em; line-height: 1.2; } .hs-n div span { color: var(--muted); font-size: .94rem; }
 .home-next { display: block; background: var(--card); border-radius: 22px; overflow: hidden; color: var(--text); } .home-next:hover { text-decoration: none; }
 .home-next .pic { height: auto; } .home-next .b { padding: 16px 18px 18px; } .home-next h2 { margin: 0 0 2px; font-size: 1.45rem; } .home-next p { margin: 0 0 14px; line-height: 1.4; }
