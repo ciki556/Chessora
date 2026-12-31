@@ -21,7 +21,7 @@ try {
     s.add(new THREE.AmbientLight(0xffeee2, 1.4));
     const l = new THREE.DirectionalLight(0xffffff, 2); l.position.set(-160, 230, 60); l.castShadow = true; l.shadow.mapSize.setScalar(2048); l.shadow.radius = 9; l.shadow.blurSamples = 25; l.shadow.normalBias = 0.5;
     Object.assign(l.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, far: 600 }); s.add(l);
-    const k = buildPiece('knight', 'orange'); k.rotation.y = Math.PI - 0.42; s.add(k);
+    const k = buildPiece('knight', 0x9a3a10); k.rotation.y = Math.PI - 0.42; s.add(k);
     const f = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.ShadowMaterial({ color: 0x3a1804, opacity: 0.5 })); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; s.add(f);
     const c = new THREE.PerspectiveCamera(20, 1, 10, 2000); c.position.set(12, 125, 250); c.lookAt(12, 31, 0);
     r.render(s, c);
