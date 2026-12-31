@@ -17,7 +17,7 @@ ENGINE = sys.argv[2] if len(sys.argv) > 2 else None
 random.seed(1300)
 
 GROUPS = [
-    ('Stop hanging pieces', 'The most common way games are decided below 1300.', ['hanging', 'trapped', 'defensive']),
+    ('Stop hanging pieces', 'The most common way games are lost.', ['hanging', 'trapped', 'defensive']),
     ('Checkmates', 'Patterns to recognise on sight.', ['mate1', 'mate2', 'mate3', 'backrank', 'smothered']),
     ('Tactical motifs', 'One idea per set.', ['fork', 'pin', 'skewer', 'discovered', 'doublecheck', 'removedefender', 'deflection', 'intermezzo']),
     ('Attacking the king', 'When the king is short of defenders.', ['f2f7', 'exposedking', 'sacrifice']),

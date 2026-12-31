@@ -1,0 +1,55 @@
+<!-- Uruguayan Immortal | revision 1356335969 | 2026-05-27T04:06:17Z -->
+The '''Uruguayan Immortal''' is a game of [[chess]] played in the 1943 [[Uruguayan Chess Championship]] between B. Molinari and [[Luis Roux Cabral]]. The game is famous for the brilliant [[Combination (chess)|combination]] play by Cabral, who would become a two-time Uruguayan champion (1948 and 1971).
+{{AN chess|pos=toc}}
+
+==The game==
+White: Molinari {{pad|2}} Black: Cabral {{pad|2}} [[Chess opening|Opening]]: [[Semi-Slav Defense]], [[Semi-Slav Defense#Meran Variation|Meran Variation]] (''[[Encyclopaedia of Chess Openings|ECO]]'' D48)
+{{Chess diagram small
+ |floatright
+ |
+ |  |  |  |  |  |  |kd|  
+ |  |  |  |  |  |pd|pd|pd
+ |  |  |  |  |pd|  |  |  
+ |pd|  |bd|  |nd|  |  |qd
+ |pl|pd|pl|  |pl|  |  |  
+ |  |  |  |  |  |bd|  |pl
+ |  |  |  |  |bl|bl|  |  
+ |rl|  |  |  |rl|ql|kl|  
+ |After 30.Bxf2. Black [[Checkmate|mates]] in six.
+}}
+'''1. d4 Nf6 2. Nf3 d5 3. c4 c6 4. Nc3 Nbd7 5. e3 e6 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 a6 9. 0-0 c5 10. b3 Bb7 11. Qe2 Qb6 12. Rd1 Be7 13. a4 b4 14. Nb1 Rc8 15. Nbd2 cxd4 16. Nc4 Qa7 17. Nxd4 0-0 18. Bd2 a5 19. Nb5 Qa8 20. Nbd6 Bxg2 21. Nxc8 Rxc8 22. Re1 Bf3 23. Qf1 Qd5 24. e4 Rxc4 25. bxc4 Qh5 26. Bf4 Ng4 27. Be2 Nde5 28. h3 Bc5 29. Bg3 Nxf2 30. Bxf2''' (see diagram) '''Qg5+ 31. Kh2 Qf4+ 32. Bg3 Bg1+ 33. Qxg1 Ng4+'''
+:Cabral is two rooks down and his queen and knight are ''{{chessgloss|en prise}}'', yet Molinari is helpless to stop [[checkmate]].
+
+'''{{chessAN|0–1}}''' White [[Rules of chess#Resigning|resigns]].<ref>{{cite web |url=http://www.chessgames.com/perl/chessgame?gid=1278766 |title=B Molinari vs. Luis Roux Cabral, Uruguay (1943) |website=[[Chessgames.com]] }}</ref> 
+{{Chess diagram 
+ |floatleft
+ |
+ |  |  |  |  |  |  |kd|  
+ |  |  |  |  |  |pd|pd|pd
+ |  |  |  |  |pd|  |  |  
+ |pd|  |  |  |  |  |  |  
+ |pl|pd|pl|  |pl|qd|nd|  
+ |  |  |  |  |  |bd|bl|pl
+ |  |  |  |  |bl|  |  |kl  
+ |rl|  |  |  |rl|  |ql|  
+ |Final position after 33...Ng4+
+}}
+{{clear left}}
+
+[[Fred Reinfeld]] annotated the game in the ''Chess Correspondent'', May–June 1944, pages 11–12. His final remark was: "A game destined for immortality."<ref>{{cite web |url=https://www.chesshistory.com/winter/winter45.html#CN_5523 |title=Chess Notes by Edward Winter: 5529. Uruguayan brilliancy |last=Winter |first=Edward |authorlink=Edward Winter (chess historian) |website=ChessHistory.com |accessdate=28 August 2011 }}</ref>
+
+==See also==
+* [[Peruvian Immortal]]
+* [[Polish Immortal]]
+
+==References==
+{{reflist}}
+
+[[Category:Chess games]]
+[[Category:1943 in chess]]
+[[Category:Chess in Uruguay]]
+[[Category:1943 in Uruguayan sport]]
+[[Category:Nicknamed sporting events]]
+
+{{chess-stub}}
+{{Uruguay-stub}}

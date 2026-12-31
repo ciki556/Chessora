@@ -38,7 +38,7 @@ function hub(main, data) {
   const draw = st => {
   const rec = st?.opening.op || {}, all = Object.values(data.openings), out = [];
   const often = all.filter(o => rec[o.id]?.n >= MANY).sort((a, b) => rec[b.id].n - rec[a.id].n);
-  const sections = [[often.length ? 'From your games' : '', 'The openings you meet most in your own chess.com games, most frequent first. Start here.', often], [often.length ? 'More openings' : '', '', all.filter(o => !often.includes(o))]];
+  const sections = [[often.length ? 'From your games' : '', 'The openings you meet most in your own games, most frequent first. Start here.', often], [often.length ? 'More openings' : '', '', all.filter(o => !often.includes(o))]];
   for (const [title, blurb, list] of sections) {
     if (!list.length) continue;
     if (title) out.push(h('h2', { style: { margin: '22px 0 4px' } }, title), blurb ? h('p', { class: 'muted', style: { margin: '0 0 12px' } }, blurb) : '');

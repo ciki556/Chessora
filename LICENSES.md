@@ -10,10 +10,11 @@
 | J. R. Capablanca, *Chess Fundamentals* (1921) | `sources/` | Public domain; text from Project Gutenberg ebook 33870 |
 | Edward Lasker, *Chess Strategy* (1915) | `sources/` | Public domain; text from Project Gutenberg ebook 5614 |
 | Wikipedia articles | `sources/wikipedia/`, quoted in `data/book.json` | CC BY-SA 4.0 — each article's revision is recorded in `sources/wikipedia/index.json` |
+| Wikipedia articles on 14 famous games | `sources/wikipedia/games/`, moves and shortened notes in `data/masters.json` | CC BY-SA 4.0 — the revision is on the first line of each file and linked from each game |
 | Wikibooks, *Chess Opening Theory* | `sources/wikibooks/`, quoted in `data/opening_lines.json` | CC BY-SA 4.0 — page addresses in `sources/wikibooks/index.json` |
 | Lichess chess-openings (opening names) | `data/eco.json` | CC0 — https://github.com/lichess-org/chess-openings |
 | Lichess puzzle database | `data/puzzles.json`, `data/safety.json` | CC0 |
-| chess.com and Lichess player APIs | used live by the Profile page | public APIs |
+| chess.com and Lichess player APIs | used live by the pages about the player's own games | public APIs |
 | Lichess tablebase API | used live by the Endgame Trainer | public API (Syzygy tablebases) |
 
 The site's own code (`js/`, `css/`, `tools/`, `content/`) may be used under the MIT licence. Text quoted

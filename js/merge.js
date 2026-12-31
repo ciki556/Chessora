@@ -23,6 +23,7 @@ export function merge(base, local, remote, prefer = 'local', path = []) {
   if (remote === undefined) return local;
   const winner = prefer === 'local' ? local : remote;
   if (path.length === 1 && WHOLE.includes(path[0])) return winner;
+  if (path.length === 3 && path[0] === 'pz' && path[1] === 'redo') return winner;   // the step and its date belong together
   if (isObj(local) && isObj(remote)) {
     const b = isObj(base) ? base : {}, out = {};
     for (const k of new Set([...Object.keys(remote), ...Object.keys(local)])) {

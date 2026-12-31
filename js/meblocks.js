@@ -13,7 +13,7 @@ const num = (k, san) => `${(k >> 1) + 1}${k % 2 ? '...' : '.'}${san}`;
 export const meetShort = (st, id) => { const m = st.opening.meet[id]; return m ? `${pl(m.n, 'game')}: ${wl(m)}` : ''; };
 
 const FACTS = {
-  losses: st => { const f = st.facts; return f.losses < 5 ? null : `Of your ${f.losses} rapid losses on chess.com, ${f.lossesUnder25} were over inside 25 moves; ${f.mated} ended in checkmate and ${f.resigned} in resignation.`
+  losses: st => { const f = st.facts; return f.losses < 5 ? null : `Of your ${f.losses} rapid losses, ${f.lossesUnder25} were over inside 25 moves; ${f.mated} ended in checkmate and ${f.resigned} in resignation.`
     + (f.clockMedianLeft != null ? ` In the typical loss you still had about ${f.clockMedianLeft}% of your clock left` : '') + (f.blownLeads ? `${f.clockMedianLeft != null ? ', and in' : ' In'} ${f.blownLeads} of those games you had been at least a piece ahead at some point.` : f.clockMedianLeft != null ? '.' : ''); },
   clock: st => { const f = st.facts; return f.lossesTimed < 5 ? null : `In your rapid losses that ended in mate or resignation, the median clock at the end showed ${f.clockMedianLeft}% of your time still left, and ${f.lossesWithHalfClock} of ${f.lossesTimed} such games ended with more than half of it unused. You lost on time in ${f.flagged} of ${f.losses} losses.`; },
   leads: st => { const f = st.facts; return f.blownLeads ? `You have lost ${pl(f.blownLeads, 'rapid game')} from positions in which you were at least a piece ahead.` : null; },
