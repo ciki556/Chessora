@@ -5,6 +5,7 @@ import { Chess } from '../vendor/chess.js';
 import { Board } from '../js/board.js';
 import { mascot } from '../js/mascot.js';
 import * as fx from '../js/fx.js';
+import { mateScene } from '../js/mate.js';
 import { belt } from './belt.js';
 import { QUESTIONS, testFor, makePlan } from './plan.js';
 
@@ -58,7 +59,8 @@ function talker(text, face = 'happy') {
   pop(); if (!calm) k.talk(Math.min(1600, text.length * 30));
   return { el: h('div', { class: 'p-says' }, k.el, p), say, knight: k };
 }
-const labelOf = (id, v) => (id === 'test' ? { found: 'Found it', missed: 'Not this time', skip: 'I skipped it' }[v] : QUESTIONS.find(q => q.id === id).options?.find(o => o[0] === v)?.[1] || v);
+// several answers: the first one, and how many more
+const labelOf = (id, v) => (Array.isArray(v) ? labelOf(id, v[0]) + (v.length > 1 ? `, and ${v.length - 1} more` : '') : id === 'test' ? { found: 'Found it', missed: 'Not this time', skip: 'I skipped it' }[v] : QUESTIONS.find(q => q.id === id).options?.find(o => o[0] === v)?.[1] || v);
 const COLORS = ['#edd6b0', '#b88762', '#ee6a2c', '#e7b84a'];
 const burst = (el, n, up = 120) => { const r = el.getBoundingClientRect(); fx.emit(phone, fx.chips(r.left + r.width / 2, r.bottom, n, { speed: 260, up, colors: COLORS })); };
 
@@ -81,7 +83,7 @@ const SCREENS = {
     const p = makePlan(a);
     const steps = [
       ['Setting your level', { new: 'From the very beginning', rules: 'Short lines, clear positions', plays: 'Puzzles that make you think', club: 'Straight to the hard ones' }[a.level || 'plays']],
-      ['Choosing what to train first', p.steps[0].name],
+      ['Choosing what to train first', p.focus.join(', ')],
       ['Picking your first lesson', p.lesson],
       p.sites ? ['Adding your own games', `From ${p.sites}`] : ['Finding you an opponent', 'The Chessora bot, at your strength']];
     const rows = steps.map(([t, x]) => h('li', null, h('i'), h('div', null, h('b', null, t), h('span', null, x))));
@@ -107,7 +109,7 @@ const SCREENS = {
     items.forEach((el, i) => fx.anim(el, [{ transform: 'translateY(22px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: 150 + i * 110, easing: fx.SPRING, fill: 'backwards' }));
     items.forEach((_, i) => fx.play('tick', { delay: 180 + i * 110 }));
     return [top(), h('div', { class: 'p-body' }, title(a.name ? `${a.name}, we start here.` : 'We start here.'),
-      h('p', { class: 'p-lead' }, `${WHY[a.goal || 'blunders']} `, h('strong', { class: 'p-free' }, 'All of it is free.')), h('div', { class: 'k-path' }, items)),
+      h('p', { class: 'p-lead' }, `${WHY[a.goal?.[0] || 'blunders']} `, h('strong', { class: 'p-free' }, 'All of it is free.')), h('div', { class: 'k-path' }, items)),
     thumb(btn('Looks good', next))];
   },
 
@@ -245,6 +247,7 @@ function board(q, body, t, parts) {
   const b = new Board(box, { wrap: false, coords: false, fen: z.fen });
   const ok = btn('Continue', next), skip = link('Skip this one', () => { set('test', 'skip'); next(); });
   const foot = thumb(skip); let at = 0;
+  b.scene = true;   // checkmate has its own animation
   const end = (result, text, face) => { b.disableMoves(); set('test', result); t.say(text, face); foot.replaceChildren(ok); };
   b.enableMoves(game, { color: 'w', onMove: async m => {
     const my = run;
@@ -254,11 +257,11 @@ function board(q, body, t, parts) {
       const w = z.moves[at]; b.setArrows([{ from: w.slice(0, 2), to: w.slice(2), color: 'green' }]);
       return end('missed', z.wrong, 'calm');
     }
-    if (game.isCheckmate()) { fx.right(b, m.to); end('found', z.right, 'wow'); await wait(420); if (my === run) fx.solved(b, m.to, { host: phone }); return; }
+    if (game.isCheckmate()) { b.disableMoves(); set('test', 'found'); foot.replaceChildren(ok); await mateScene(b, m, { style: 'spot', won: true }); if (my === run) end('found', z.right, 'wow'); return; }
     b.setMoveColor('none'); fx.right(b, m.to); t.say('Yes! And now?', 'happy'); await wait(750);
     if (my !== run) return;
     const r = z.moves[at + 1]; at += 2; game.move({ from: r.slice(0, 2), to: r.slice(2) });
-    b.sync([r.slice(0, 2), r.slice(2)]); b.setMoveColor('w');
+    b.clearMarks(); b.sync([r.slice(0, 2), r.slice(2)]); b.setMoveColor('w');
   } });
   body.append(h('p', { class: 'p-lead' }, z.hint), box); parts.push(foot);
 }

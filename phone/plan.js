@@ -6,7 +6,7 @@ export const QUESTIONS = [
     ['rules', 'I know the rules', 'But I have not played much', 'B'],
     ['plays', 'I play now and then', 'Online or with friends', 'R'],
     ['club', 'I play a lot', 'Rated games or a club', 'Q']] },
-  { id: 'goal', ask: 'What bothers you most?', react: a => ({ new: 'Everyone starts there.', rules: 'Good, then we can start playing.', plays: 'Good. Then you know the feeling.', club: 'Then I will not go easy on you.' }[a.level] || 'Good to know.'), options: [
+  { id: 'goal', ask: 'What bothers you most?', many: true, react: a => ({ new: 'Everyone starts there.', rules: 'Good, then we can start playing.', plays: 'Good. Then you know the feeling.', club: 'Then I will not go easy on you.' }[a.level] || 'Good to know.'), options: [
     ['blunders', 'I give pieces away', 'One careless move and it is over'],
     ['winning', 'I let won games slip', 'Ahead, and then somehow not'],
     ['openings', 'I am lost after a few moves', 'The other side always knows more'],
@@ -45,12 +45,14 @@ const FOCUS = {
 const LESSON = { blunders: 'The safety check', winning: 'The basic checkmates', openings: 'What the first ten moves are for', ahead: 'Calculating a line' };
 const SITES = { chesscom: 'chess.com', lichess: 'Lichess' };
 
-/** { lesson, sites, steps: [{ name, icon, text }] } from the answers, the first step first. A missing answer counts as the middle one. */
+/** { focus: [names], lesson, sites, steps: [{ name, icon, text }] } from the answers, the first step first. A missing answer counts as the middle one. */
 export function makePlan(a) {
-  const goal = a.goal || 'blunders', isNew = a.level === 'new', places = a.place || [];
+  const goals = a.goal?.length ? a.goal : ['blunders'], goal = goals[0], isNew = a.level === 'new', places = a.place || [];
   const lesson = isNew ? 'The board and the pieces' : LESSON[goal], sites = places.filter(p => SITES[p]).map(p => SITES[p]).join(' and ');
-  const order = isNew ? ['lesson', ...FOCUS[goal].filter(x => x !== 'lesson')] : [...FOCUS[goal]];
+  // the main exercise for each thing that bothers you, then what goes with them; with three or more there is enough without the puzzles
+  const main = goals.map(g => FOCUS[g][0]), more = FOCUS[goal].slice(1).filter(x => goals.length < 3 || x !== 'puzzles');
+  const order = isNew ? ['lesson', ...main, ...more.filter(x => x !== 'lesson')] : [...main, ...more];
   order.push(sites || places.includes('board') ? 'review' : 'spar');
   const text = { lesson: `First one: ${lesson}.`, review: sites ? `From ${sites}: find the move that decided it.` : 'Find the move that decided it.' };
-  return { lesson, sites, steps: order.map(id => ({ ...WORK[id], text: text[id] || WORK[id].text })) };
+  return { focus: main.map(id => WORK[id].name), lesson, sites, steps: order.map(id => ({ ...WORK[id], text: text[id] || WORK[id].text })) };
 }

@@ -38,7 +38,7 @@ body { background: #0f0905; overflow: hidden; }
 .p-answers [aria-pressed="true"] { background: var(--wood-2); } .p-answers [aria-pressed="true"] i { background: var(--hot) !important; } .p-answers [aria-pressed="true"] img, .p-answers .figure img { opacity: 1; }
 .p-answers button:focus-visible { outline-offset: -3px !important; }
 
-.p-board, .i-board { border-radius: 10px; overflow: hidden; } .p-board { width: min(100%, calc(100vh - 480px), 400px); min-width: min(100%, 260px); margin: 18px auto 0; }
+.p-board, .i-board { border-radius: 10px; overflow: hidden; } .p-board { width: min(100%, calc(100vh - 510px), 400px); min-width: min(100%, 260px); margin: 18px auto 0; }
 
 #phone input { display: block; width: 100%; height: 60px; padding: 0 18px; border: 2px solid transparent; border-radius: 16px; background: var(--wood-2); color: var(--cream); font: 600 1.12rem var(--font); } #phone input::placeholder { color: #a48d77; font-weight: 450; }
 #phone input:focus { outline: none; border-color: var(--hot); } #phone input[aria-invalid] { border-color: #ff8f7a; }
@@ -102,7 +102,7 @@ body { background: #0f0905; overflow: hidden; }
 .r-card { position: relative; display: grid; gap: 10px; padding: 24px 22px 22px; border-radius: 26px; background: var(--cream); color: #2b1607; } .r-card::before { content: ''; position: absolute; left: 50%; bottom: 100%; margin-left: -12px; border: 12px solid transparent; border-top: 0; border-bottom-color: var(--cream); }
 .r-card p { font-size: 1.08rem; line-height: 1.4; } .r-card .r-note { color: #6d5139; font-size: .98rem; } .r-card .p-btn { margin-top: 10px; }
 
-@media (max-height: 760px) { .s-place .p-lead { margin-top: 6px !important; } .s-place .p-answers { margin-top: 12px; } .s-place .p-answers button { min-height: 62px; } .s-place .p-answers span { padding-block: 7px; } .s-place .p-body { padding-bottom: 6px; } .k-path { margin-top: 16px; } .k-then > i { flex-basis: 52px; height: 52px; } .k-first { padding: 14px 16px; } .s-start .p-body { padding-bottom: 6px; } }
+@media (max-height: 800px) { :is(.s-place, .s-goal) .p-lead { margin-top: 6px !important; } :is(.s-place, .s-goal) .p-answers { margin-top: 12px; } :is(.s-place, .s-goal) .p-answers button { min-height: 60px; } :is(.s-place, .s-goal) .p-answers span { padding-block: 7px; } :is(.s-place, .s-goal) .p-body { padding-bottom: 6px; } .k-path { margin-top: 16px; } .k-then > i { flex-basis: 52px; height: 52px; } .k-first { padding: 14px 16px; } .s-start .p-body { padding-bottom: 6px; } }
 @media (max-height: 700px) { #phone .w-body h1 { font-size: 2.2rem; } .p-board { width: 226px; min-width: 0; margin-top: 12px; } .s-test .p-body { padding-bottom: 4px; } .s-test .p-lead { margin-top: 6px !important; } .p-thumb { padding-top: 10px; } .b-steps { --step: 72px; } .b-knight { left: 14px; top: 9px; } .p-says { margin-bottom: 12px; } .p-answers button { min-height: 66px; } }
 @media (prefers-reduced-motion: no-preference) {
   .from-right > .p-body { animation: p-r .26s cubic-bezier(.2, .8, .3, 1) both; } .from-left > .p-body { animation: p-l .26s cubic-bezier(.2, .8, .3, 1) both; }
