@@ -4,6 +4,7 @@ import { store } from '../store.js';
 import { ACCENTS, accent, setAccent, theme, setTheme } from '../look.js';
 import { picture, PICTURES } from '../pictures.js';
 import { voicePanel } from '../voice.js';
+import { playTour } from '../tour/index.js';
 
 export function render(main) {
   const list = h('div', { class: 'set-list' }), prev = h('div', { class: 'card set-prev' });
@@ -23,7 +24,8 @@ export function render(main) {
       h('section', { class: 'card' }, h('h2', null, 'Mode'), choice([['light', '☀ Light'], ['dark', '☾ Dark']], theme(), setTheme)),
       h('section', { class: 'card' }, h('h2', null, 'Board'), choice([['brown', 'Brown', squares('#edd6b0', '#b88762')], ['green', 'Green', squares('#ebecd0', '#739552')]], board, v => { store.set('boardTheme', v); draw(); })),
       h('section', { class: 'card' }, h('h2', null, 'Pieces'), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })),
-      h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review.'), voice.el));
+      h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review.'), voice.el),
+      h('section', { class: 'card' }, h('h2', null, 'Tour'), h('p', { class: 'small muted' }, 'The knight shows you around the site once more.'), h('button', { type: 'button', class: 'btn sec sm', onclick: () => playTour() }, 'Take the tour')));
     prev.replaceChildren(picture(PICTURES.fork, 'Preview'), h('div', { class: 'bar', style: { marginTop: '12px' } }, h('i', { style: { width: '60%' } })),
       h('div', { class: 'row' }, h('b', null, 'Preview'), h('span', { class: 'btn sm' }, 'Button')));
   }

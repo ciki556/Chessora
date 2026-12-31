@@ -200,3 +200,5 @@ window.addEventListener('chessora-news', () => {
   const [page, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
   if (['', 'mistakes', 'games', 'streak', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
 });
+// a new account gets a tour of the site from the knight after its first log-in
+import('./tour/index.js').then(t => t.watchNewAccounts());
