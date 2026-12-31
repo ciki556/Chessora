@@ -1,8 +1,8 @@
 # Chessora
 
-[chessora.net](https://chessora.net): a chess study site for getting from ~800 to 1300 rapid on chess.com: a sourced book, an endgame
+[chessora.net](https://chessora.net): a chess study site for everyone from beginner to strong club player: a sourced book, an endgame
 trainer against perfect defence, puzzles, blunder-check drills, board-vision sprints, a sparring bot that
-plays the openings you actually face, and a mistake log for your own games.
+plays the openings you actually face, and training made from your own chess.com and Lichess games.
 
 Every push to main is deployed to chessora.net by Cloudflare.
 
@@ -19,26 +19,28 @@ You need Python 3 *or* Node.js installed — nothing else; there is no install s
 
 Everything runs on your computer. Progress is stored in your browser (*My Games → Export progress* makes a
 backup). Two things use the internet when it is there: the Endgame Trainer asks the Lichess tablebase for
-perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* reads your recent
-games from chess.com's public API.
+perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* and the other
+pages about your own play read your games from the public APIs of chess.com and Lichess.
 
 ## What is in it
 
 | Page | What it does |
 | --- | --- |
-| **Home** | Your rating against the goal, what your own games say (clock use, short losses, thrown wins, stalemates), and a 40-minute daily session. |
+| **Home** | Your rating and the next hundred, everything due for repetition today (own mistakes, opening lines, missed puzzles), what your own games say (clock use, short losses, thrown wins, stalemates), and a 40-minute daily session. |
 | **The Book** | 40 chapters in 8 parts: Stop blundering · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
 | **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
 | **Endgame Trainer** | 26 theoretical positions (basic mates, king and pawn, pawn endings, Lucena, Philidor, queen v pawn…). Every move you make is checked; a slip is shown with the move that kept the result. |
-| **Puzzles** | 4,481 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. **Blind** mode freezes the board after the first move. |
+| **Puzzles** | 5,797 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. Missed puzzles come back after 1, 3 and 7 days (*To redo*). Runs of 3 or 5 minutes and a *Puzzle streak* get harder with every puzzle. **Blind** mode freezes the board after the first move. |
+| **Guess the Move** | 14 famous games from the winner's side, whole or only the key moments. Points for the move played or one as good, with the notes of the Wikipedia articles (`tools/build_masters.mjs` builds `data/masters.json`). |
 | **Blunder Check** | *Safe or blunder?* · *Find the loose pieces* · *Count the checks and captures* · *Think it through* (the five-question routine on real positions). |
 | **Calculation Gym** | Five modules (blind calculation, tactical calculation, opponent response, calculation efficiency, speed), a Calculation Rating per skill, a 25-minute daily session and a progress dashboard. Positions from Lichess and your games, every move pre-scored by Stockfish (`tools/build_calc.py` builds `data/calc.json`). |
-| **Profile** | Log in, link a chess.com account and see what that account's games say. Setup: `supabase/README.md`. |
+| **Profile** | Log in, link a chess.com or Lichess account (or both) and see what your games say. Setup: `supabase/README.md`. |
+| **Progress** | Rating graph, training calendar, serious mistakes per game by month, puzzle rating. |
 | **Board Vision** | Timed sprints: square colours, find the square, knight hops, lines without a board. |
-| **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. |
-| **My Mistakes** | Link a chess.com account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
-| **Game Review** | Pick a chess.com game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. |
-| **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
+| **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. *Your weak spots* starts from positions where you went wrong in your own games and tells you whether you avoided the mistake. |
+| **My Mistakes** | Link a chess.com or Lichess account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
+| **Game Review** | Pick a chess.com or Lichess game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. Your serious mistakes can be saved as puzzles for *My Mistakes*. |
+| **My Games** | Recent games from chess.com or Lichess, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
 | **Settings** | Accent color, light or dark mode, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
 
@@ -92,6 +94,8 @@ python tools/annotate_openings.py path/to/stockfish.js   # what each opening mov
 ```bash
 node tools/build_eco.mjs path/to/lichess-org/chess-openings   # opening names for the Game Review -> data/eco.json
 node tools/test_review.mjs                                    # checks of the Game Review's rules (no engine needed)
+node tools/build_masters.mjs                                  # famous games for Guess the Move -> data/masters.json (takes about 6 minutes)
+node tools/test_training.mjs                                  # checks of Lichess games, missed puzzles and Guess the Move data
 ```
 
 `tools/filter_puzzles.py` and `tools/build_puzzles.py` rebuild the puzzle sets from the Lichess database

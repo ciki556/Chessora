@@ -47,7 +47,7 @@ line('r2q1rk1/1b1nppbp/p4np1/1pp1N3/3P4/1BN1P3/PP2QPPP/R1B2RK1 w - - 0 1', '1. N
      title='Six points for six — and a mistake', src=W_VAL, cap='Diagram credited in the article to Silman.',
      intro='This seems like an even exchange (6 points for 6 points), but it is not, as two minor pieces are better than a rook and pawn in the middlegame.')
 quote(W_VAL, 'Minor pieces get into play earlier than rooks', 'until later in the game.')
-note('This is the capture on f7 (or f2) with bishop and knight that turns up again and again below 1300. '
+note('This is the capture on f7 (or f2) with bishop and knight that turns up again and again in club and online games. '
      'By the point count it is level; by every source above it favours the side that keeps the two pieces, as long as the middlegame lasts.')
 
 # =============================================================================================
