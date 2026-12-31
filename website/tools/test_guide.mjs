@@ -20,7 +20,7 @@ async function open(o = {}) {
 async function scrolling() {
   const { page, says, led, go, y } = await open();
   ok('says hello', await says('I am your knight'));
-  for (const [id, line] of [['daily', 'Six small jobs'], ['lost', 'still hurts'], ['mistakes', 'blunder coming back']]) {   // out of order
+  for (const [id, line] of [['daily', 'Five small jobs'], ['lost', 'still hurts'], ['mistakes', 'blunder coming back']]) {   // out of order
     await go(id); const at = await y();
     ok('follows to ' + id, await says(line));
     ok('  and leaves the page alone', !(await led()) && await y() === at && !await page.$('.g-lit'));

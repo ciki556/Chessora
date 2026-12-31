@@ -1031,9 +1031,7 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 }
 
 /* ---- due today (home), puzzle modes and runs, progress graphs, guess the move, weak-spot sparring */
-.home-due { margin: 0 0 28px; padding: 16px 20px 8px; } .home-due h2 { margin: 0 0 4px; font-size: 1.25rem; } .home-due ul { list-style: none; margin: 0; padding: 0; } .home-due li + li { border-top: 1px solid var(--line); }
-.home-due a { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; color: var(--text); } .home-due a:hover { text-decoration: none; } .home-due b { min-width: 1.6em; font-size: 1.3rem; font-weight: 680; font-variant-numeric: tabular-nums; }
-.home-due .go { margin-left: auto; color: var(--accent-hi); font-weight: 620; } .home-due a:hover .go { text-decoration: underline; }
+.home-row.due i { width: 46px; flex: none; text-align: center; font-style: normal; font-weight: 650; font-variant-numeric: tabular-nums; } .home-row.due b { font-weight: 500; font-size: 1rem; } .home-row.due > span { color: var(--accent-hi); font-weight: 600; }
 .home-ph { align-items: baseline; justify-content: space-between; }
 .pz-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .pz-mode { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 14px 16px; color: var(--text); } .pz-mode:hover { text-decoration: none; background: var(--card-hi); } .pz-mode b { font-size: 1.08rem; font-weight: 650; } .pz-mode span { color: var(--muted); font-size: .93rem; line-height: 1.35; } .pz-mode small { margin-top: auto; padding-top: 6px; color: var(--muted); font-weight: 600; }

@@ -61,10 +61,10 @@ export async function render(main) {
   const s = streakInfo();
   const row = t => h('a', { class: 'home-row' + (t.done ? ' done' : ''), href: t.href }, h('div', { class: 'th' }, t.warm ? h('img', { src: 'img/icons/training.svg', alt: '' }) : picture(PICTURES[t.pic], '')),
     h('b', null, t.title), h('span', null, t.done ? '✓ Done' : t.time));
-  const dueBox = h('div');
+  // what is due for repetition: slim rows in the side list, put in once counted (a comment node, so the list's first heading stays :first-child)
+  const dueAt = document.createComment('due');
   dueToday().then(list => {
-    if (!list.length) return;
-    dueBox.append(h('section', { class: 'card home-due' }, h('h2', null, 'Due today'), h('ul', null, list.map(d => h('li', null, h('a', { href: d.href }, h('b', null, d.n), h('span', null, d.what), h('span', { class: 'go' }, d.go)))))));
+    if (list.length) dueAt.replaceWith(h('h3', null, 'Due today'), ...list.map(d => h('a', { class: 'home-row due', href: d.href }, h('i', null, d.n), h('b', null, d.what), h('span', null, d.go))));
   }).catch(e => console.warn('due today', e));
   wrap.append(h('h1', { class: 'sr' }, 'Home'),
     h('div', { class: 'home-top' },
@@ -72,13 +72,13 @@ export async function render(main) {
         live(ratingBox, { always: true })),
       h('a', { class: 'home-streak', href: '#/streak', 'aria-label': `${s.now} day streak. ${streakLine(s)}` },
         h('div', { class: 'hs-n' }, flame(s.today, 'lg'), h('div', null, h('b', null, `${s.now} day streak`), h('span', null, streakLine(s)))), weekRow())),
-    dueBox,
     h('div', { class: 'home-main' },
       next ? h('a', { class: 'home-next', href: next.href }, next.warm ? warmStrip(at) : picture({ ...PICTURES[next.pic], ...WIDE[next.pic] }, ''),
         h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc}${next.warm && at ? '' : ' ' + next.time}`), h('span', { class: 'btn' }, next.go || 'Start'), stander({ size: next.warm ? 60 : 82 }).el))
         : h('div', { class: 'home-next all' }, stander({ size: 116, face: 'sleep' }).el, h('h2', null, 'Done for today'), h('p', { class: 'muted' }, 'Short and regular beats long and rare. See you tomorrow.')),
       h('div', { class: 'home-later' },
         left.length > 1 ? h('h3', null, 'Later today') : null, left.slice(1).map(row),
+        dueAt,
         done.length ? h('h3', null, 'Done today') : null, done.map(row))));
 
   /* the linked accounts, on the Profile page */
