@@ -8,7 +8,7 @@ export async function render(main, args) {
   const [data, book] = await Promise.all([loadJSON('data/endgames.json'), loadBook()]);
   const all = data.groups.flatMap(g => g.items);
   let session = null;
-  const wrap = h('div', { class: 'wrap' });
+  const wrap = h('div', { class: 'wrap eg' });
   const done = () => all.filter(it => store.get('eg.' + it.id, 0) === 2).length;
   const head = h('div', { class: 'hero' });
   const list = h('div', { class: 'list' });
@@ -16,7 +16,7 @@ export async function render(main, args) {
   const layout = h('div', { style: { display: 'grid', gridTemplateColumns: 'minmax(230px, 290px) minmax(0, 1fr)', gap: '18px', alignItems: 'start' } }, list, stage);
   wrap.append(head, layout);
   main.append(wrap);
-  if (window.matchMedia('(max-width: 900px)').matches) layout.style.gridTemplateColumns = '1fr';
+  if (window.matchMedia('(max-width: 900px)').matches) layout.style.gridTemplateColumns = 'minmax(0, 1fr)';
 
   function drawHead() {
     head.textContent = '';

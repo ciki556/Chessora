@@ -90,7 +90,7 @@ function game(main, data, book, o) {
   const time = { w: base, b: base };
   const wrap = h('div', { class: 'wrap' });
   const side = h('div', { class: 'board-side' });
-  const left = h('div', { style: { flex: '1 1 380px', maxWidth: '560px' } });
+  const left = h('div', { class: 'bd-col' });
   const barTop = h('div', { class: 'player-bar' }), barBot = h('div', { class: 'player-bar' });
   const clockTop = h('span', { class: 'clock' }), clockBot = h('span', { class: 'clock' });
   barTop.append(h('img', { src: `img/pieces/${you === 'w' ? 'b' : 'w'}K.svg`, width: 22, alt: '' }), 'Bot · ' + BOT_LEVELS.find(l => l.id === levelId).name.split(' — ')[0], clockTop);

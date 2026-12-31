@@ -48,13 +48,12 @@ function runSprint(stage, drill, opts, onEnd) {
   const q = h('div', { class: 'big-q' });
   const sub = h('div', { class: 'center muted', style: { minHeight: '1.6em' } });
   const answers = h('div', { class: 'controls', style: { justifyContent: 'center' } });
-  const boardHolder = h('div', { style: { display: 'flex', justifyContent: 'center' } });
+  const boardHolder = h('div', { class: 'bd-mid' });
   const tally = h('div', { class: 'center', style: { fontWeight: 800, marginTop: '8px' } });
   stage.append(h('div', { class: 'timerbar' }, bar), q, sub, boardHolder, answers, tally);
   let board = null;
   if (drill.id === 'find' || (drill.id === 'knight' && opts.board)) {
     board = new Board(boardHolder, { coords: drill.id !== 'find', orientation: opts.side || 'white', fen: '8/8/8/8/8/8/8/8' });
-    boardHolder.firstChild.style.maxWidth = '440px';
   }
   const flash = ok => { run = ok ? run + 1 : 0; fx.flash(q, ok, run); tally.textContent = `${score} correct${wrong ? ` · ${wrong} wrong` : ''}`; q.style.color = ok ? 'var(--good-hi)' : 'var(--red)'; setTimeout(() => { q.style.color = ''; }, 180); };
   const answer = val => {
