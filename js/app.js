@@ -9,7 +9,7 @@ import { locked, front, pass } from './gate.js';
 // On a PC the bar at the top picks a section and the sidebar lists its pages: [path, name, icon]
 const SECTIONS = [
   { label: 'Learn', icon: 'learn', pages: [['', 'Home', 'home'], ['book', 'Lessons', 'book'], ['openings', 'Openings', 'openings'], ['masters', 'Guess the Move', 'masters'], ['sources', 'Sources', 'sources']] },
-  { label: 'Practise', icon: 'training', pages: [['puzzles', 'Puzzles', 'puzzles'], ['calc', 'Calculation Gym', 'calc'], ['safety', 'Blunder Check', 'safety'], ['vision', 'Board Vision', 'vision'], ['endgames', 'Endgame Trainer', 'endgames'], ['spar', 'Sparring', 'spar']] },
+  { label: 'Practise', icon: 'training', pages: [['puzzles', 'Puzzles', 'puzzles'], ['calc', 'Calculation Gym', 'calc'], ['safety', 'Blunder Check', 'safety'], ['vision', 'Board Vision', 'vision'], ['endgames', 'Endgame Trainer', 'endgames'], ['coach', 'Play the Coach', 'coach'], ['spar', 'Sparring', 'spar']] },
   { label: 'Review', icon: 'review', pages: [['games', 'My Games', 'games'], ['review', 'Game Review', 'gamereview'], ['mistakes', 'My Mistakes', 'mistakes']] },
   { label: 'You', icon: 'profile', pages: [['profile', 'Profile', 'profile'], ['progress', 'Progress', 'progress'], ['streak', 'Streak', 'streak'], ['settings', 'Settings', 'settings']] },
 ];
@@ -19,7 +19,7 @@ const MENU = [
   { label: 'Settings', icon: 'settings', pages: [['settings', 'Settings']] },
   { label: 'Profile', icon: 'profile', pages: [['profile', 'Profile'], ['progress', 'Progress'], ['streak', 'Streak']] },
   { label: 'My games', icon: 'games', pages: [['games', 'My games'], ['review', 'Review'], ['mistakes', 'Mistakes']] },
-  { label: 'Training', icon: 'training', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['spar', 'Sparring']] },
+  { label: 'Training', icon: 'training', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames'], ['coach', 'Coach'], ['spar', 'Sparring']] },
   { label: 'Puzzles', icon: 'puzzles', pages: [['puzzles', 'Puzzles']] },
   { label: 'Openings', icon: 'openings', pages: [['openings', 'Openings']] },
   { label: 'Lessons', icon: 'book', pages: [['book', 'Lessons'], ['masters', 'Guess the move'], ['sources', 'Sources']] },
@@ -39,6 +39,7 @@ const routes = {
   safety: () => import('./views/safety.js'),
   calc: () => import('./views/calc.js'),
   vision: () => import('./views/vision.js'),
+  coach: () => import('./views/playcoach.js'),
   spar: () => import('./views/spar.js'),
   mistakes: () => import('./views/mistakes.js'),
   profile: () => import('./views/profile.js'),
@@ -122,7 +123,7 @@ const icon = name => h('span', { class: 'mi', 'aria-hidden': 'true', html: `<svg
 /** Phones: tabs between the pages of one menu entry; none while solving, playing or reading a chapter. */
 function sectionTabs(name, args) {
   const g = groupOf(name);
-  if (!g || g.pages.length < 2 || (args.length && args[0] !== 'all' && ['calc', 'spar', 'book', 'review', 'masters'].includes(name)) || args[0] === 'train') return null;
+  if (!g || g.pages.length < 2 || (args.length && args[0] !== 'all' && ['calc', 'coach', 'spar', 'book', 'review', 'masters'].includes(name)) || args[0] === 'train') return null;
   return h('nav', { class: 'sec-tabs', 'aria-label': g.label }, g.pages.map(([p, label]) =>
     h('a', { href: '#/' + p, class: p === name ? 'on' : '', ...(p === name ? { 'aria-current': 'page' } : {}) }, label)));
 }
