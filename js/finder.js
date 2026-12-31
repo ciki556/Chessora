@@ -27,7 +27,7 @@ export function latestPuzzles(user) {
 }
 
 export const job = { state: 'idle', user: null, i: 0, total: 0, part: 0, added: 0, error: null };
-const tell = () => window.dispatchEvent(new Event('p1300-finder'));
+const tell = () => window.dispatchEvent(new Event('chessora-finder'));
 let stopped = false, engine = null;
 export function stop() { stopped = true; if (job.state === 'running') { job.state = 'stopping'; tell(); } }
 

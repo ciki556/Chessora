@@ -95,7 +95,7 @@ export async function render(main, args) {
     const more = k.next < k.games.length ? h('button', { class: 'btn sec', onclick: () => { widget?.destroy(); find(); window.scrollTo(0, 0); } }, 'Try the loss before it') : null;
     after.append(h('div', { class: 'card' }, h('h2', null, 'What next?'),
       h('p', { class: 'muted' }, site === 'chesscom'
-        ? 'Project 1300 can do this with up to 10 of your games a day, and brings back the positions you missed until you get them right.'
+        ? 'Chessora can do this with up to 10 of your games a day, and brings back the positions you missed until you get them right.'
         : 'Go through the whole game with a comment on every move, or see what else there is to train.'),
       h('div', { class: 'row' }, site === 'chesscom' && linkedUser() !== user.toLowerCase() ? h('button', { class: 'btn', onclick: link }, 'Do this with all my games') : null,
         h('button', { class: 'btn' + (site === 'chesscom' ? ' sec' : ''), onclick: () => openReview({ pgn: game.pgn, url: game.url, me }) }, 'Review the whole game'), more)));

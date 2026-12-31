@@ -27,7 +27,7 @@ export function render(main) {
     prev.replaceChildren(picture(PICTURES.fork, 'Preview'), h('div', { class: 'bar', style: { marginTop: '12px' } }, h('i', { style: { width: '60%' } })),
       h('div', { class: 'row' }, h('b', null, 'Preview'), h('span', { class: 'btn sm' }, 'Button')));
   }
-  window.addEventListener('p1300-look', draw);
+  window.addEventListener('chessora-look', draw);
   draw();
-  return () => { window.removeEventListener('p1300-look', draw); voice.off(); };
+  return () => { window.removeEventListener('chessora-look', draw); voice.off(); };
 }

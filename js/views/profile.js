@@ -222,8 +222,8 @@ export async function render(main) {
       btn.disabled = sync.state === 'saving';
       info.textContent = sync.state === 'saving' ? 'Saving…' : sync.state === 'error' ? sync.error : sync.at ? `Saved at ${new Date(sync.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : '';
     };
-    window.addEventListener('p1300-sync', show);
-    off = () => window.removeEventListener('p1300-sync', show);
+    window.addEventListener('chessora-sync', show);
+    off = () => window.removeEventListener('chessora-sync', show);
     show();
     el.append(h('div', { class: 'card', style: { marginTop: '16px' } }, h('div', { class: 'label' }, 'Training progress'),
       h('p', { class: 'small muted' }, 'Saved to your account by itself, a few seconds after every change. Log in on another device and your progress is there too.'),

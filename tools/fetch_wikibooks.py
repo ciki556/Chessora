@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'sources' / 'wikibooks'
-UA = {'User-Agent': 'project1300-study-site/1.0 (local chess study book)'}
+UA = {'User-Agent': 'chessora-study-site/1.0 (local chess study book)'}
 BASE = 'Chess_Opening_Theory'
 
 

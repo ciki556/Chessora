@@ -1,4 +1,4 @@
-// Tiny local web server for Project 1300 (Node.js alternative to serve.py):  node serve.mjs  ->  http://localhost:1300
+// Tiny local web server for Chessora (Node.js alternative to serve.py):  node serve.mjs  ->  http://localhost:1300
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -19,4 +19,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(body);
   } catch { res.writeHead(404).end('Not found'); }
-}).listen(port, '127.0.0.1', () => console.log(`Project 1300 is running at http://localhost:${port}   (Ctrl+C to stop)`));
+}).listen(port, '127.0.0.1', () => console.log(`Chessora is running at http://localhost:${port}   (Ctrl+C to stop)`));

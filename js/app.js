@@ -182,8 +182,8 @@ function drawTheme() {
   document.querySelector('meta[name="theme-color"]').content = light ? '#f5f1e8' : '#1b1f27';
 }
 for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
-window.addEventListener('p1300-look', drawTheme);
-window.addEventListener('p1300-streak', celebrate);
+window.addEventListener('chessora-look', drawTheme);
+window.addEventListener('chessora-streak', celebrate);
 drawTheme();
 const fromEmail = /[#&](access_token|error)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
 if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(fromEmail)).catch(() => {}).then(route); else route();
@@ -192,12 +192,12 @@ if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(f
 import('./auth.js').then(async auth => {
   if (!auth.configured()) return;
   if (localStorage.getItem('p1300.auth')) await auth.client();
-  window.addEventListener('p1300-account', () => drawNav(currentNav()));
+  window.addEventListener('chessora-account', () => drawNav(currentNav()));
   drawNav(currentNav());
   (await import('./sync.js')).startSync();
 });
 // progress arrived from another device: show it on the overview pages (never in the middle of an exercise)
-window.addEventListener('p1300-news', () => {
+window.addEventListener('chessora-news', () => {
   const [page, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
   if (['', 'mistakes', 'games', 'streak', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
 });

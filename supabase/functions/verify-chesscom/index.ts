@@ -1,5 +1,5 @@
 // Supabase Edge Function: proves that the signed-in user owns the chess.com account they linked.
-// The user puts their code (e.g. "p1300-3fa9c1") in the Location field of their chess.com profile;
+// The user puts their code (e.g. "chessora-3fa9c1") in the Location field of their chess.com profile;
 // this function reads the public profile and, if the code is there, marks the link as verified.
 // Set-up steps: supabase/README.md
 import { createClient } from 'npm:@supabase/supabase-js@2';

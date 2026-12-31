@@ -26,7 +26,7 @@ export async function client() {
       const was = store.get('acct.user', null);
       store.set('acct.user', session?.user ? { id: session.user.id, email: session.user.email } : null);
       if (event === 'PASSWORD_RECOVERY') location.hash = '#/login/reset';
-      if ((was?.id || null) !== (session?.user?.id || null)) window.dispatchEvent(new Event('p1300-account'));
+      if ((was?.id || null) !== (session?.user?.id || null)) window.dispatchEvent(new Event('chessora-account'));
     });
     return c;
   });

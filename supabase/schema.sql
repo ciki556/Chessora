@@ -1,4 +1,4 @@
--- Project 1300 — database setup. Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
+-- Chessora — database setup. Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
 -- Safe to run again: everything is "if not exists" / "or replace".
 
 -- One row per site account. Created automatically when someone signs up.
@@ -43,7 +43,7 @@ language plpgsql as $$
 begin
   if new.chesscom_username is distinct from old.chesscom_username then
     new.chesscom_verified := false;
-    new.verify_code := 'p1300-' || substr(md5(random()::text || clock_timestamp()::text), 1, 6);
+    new.verify_code := 'chessora-' || substr(md5(random()::text || clock_timestamp()::text), 1, 6);
     new.stats := null;
     new.stats_at := null;
   end if;
@@ -60,7 +60,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   insert into public.profiles (id, display_name, verify_code)
   values (new.id, left(coalesce(new.raw_user_meta_data ->> 'display_name', split_part(new.email, '@', 1)), 40),
-          'p1300-' || substr(md5(random()::text || clock_timestamp()::text), 1, 6))
+          'chessora-' || substr(md5(random()::text || clock_timestamp()::text), 1, 6))
   on conflict (id) do nothing;
   return new;
 end $$;
