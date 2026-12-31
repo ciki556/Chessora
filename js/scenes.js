@@ -172,13 +172,9 @@ export function blunderScene(sub) {
   'Blunder Check', sub, knightAt(906, 198, { size: 58, face: 'worried', flip: true, hop: false }).el);
 }
 
-// ---------------------------------------------------------------- calculation gym: more plates on the bar as the rating grows
-export function gymScene(rating, sub) {
-  const x = 1050, y = 111, n = rating == null ? 1 : Math.max(1, Math.min(5, Math.floor((rating - 400) / 300)));
-  const COL = ['#e2483d', '#2f7de1', '#f2b632', '#3aa862', '#f1ede4'];
-  let plates = '';
-  for (let i = 0; i < n; i++) for (const s of [-1, 1]) { const r = 31 - i * 3, px = x + s * (62 + i * 11) - 5; plates += `<rect x="${px}" y="${y - r}" width="10" height="${2 * r}" rx="4" fill="${COL[i]}" stroke="#14161f" stroke-width="1.500"/><rect x="${px + 2}" y="${y - r + 5}" width="2" height="${2 * r - 10}" rx="1" fill="#fff" opacity=".35"/>`; }
-  const end = 62 + n * 11 + 8;
+// ---------------------------------------------------------------- calculation gym: the knight does his squats
+export function gymScene(sub) {
+  const x = 1050;
   const bell = (bx, by, k, c) => `<g transform="translate(${bx} ${by}) scale(${k})"><rect x="-12" y="-3" width="24" height="6" fill="#aab2c4"/><rect x="-22" y="-11" width="11" height="22" rx="3" fill="${c}"/><rect x="11" y="-11" width="11" height="22" rx="3" fill="${c}"/></g>`;
   const rack = rx => `<g transform="translate(${rx} 0)"><path d="M6 206V134M98 206V134" stroke="#171b28" stroke-width="7"/><path d="M0 160H104M0 192H104" stroke="#2c3347" stroke-width="7"/>${bell(28, 146, .9, '#e2483d')}${bell(76, 146, .9, '#2f7de1')}${bell(28, 178, 1, '#f2b632')}${bell(76, 178, 1, '#3aa862')}</g>`;
   const lamp = lx => `<path d="M${lx} 0V14" stroke="#171b28" stroke-width="3"/><path d="M${lx - 20} 25Q${lx - 16} 12 ${lx} 12T${lx + 20} 25Z" fill="#171b28"/><path d="M${lx - 19} 26H${lx + 19}L${lx + 92} 206H${lx - 92}Z" fill="url(#gy-l)"/>`;
@@ -189,8 +185,7 @@ export function gymScene(rating, sub) {
     ${rack(850)}${rack(520)}${rack(390)}${rack(60)}
     <g><circle cx="1168" cy="44" r="19" fill="#f6efe5" stroke="#171b28" stroke-width="4"/><path d="M1168 44V34" stroke="#171b28" stroke-width="3" stroke-linecap="round"/><path class="gy-hand" style="transform-origin:1168px 44px" d="M1168 48V29" stroke="#e2483d" stroke-width="1.800" stroke-linecap="round"/></g>
     <g class="gy-bag" style="transform-origin:1166px 66px"><path d="M1166 66V92" stroke="#171b28" stroke-width="3" stroke-dasharray="4 2"/><rect x="1150" y="90" width="32" height="74" rx="13" fill="#b5352e"/><rect x="1150" y="106" width="32" height="6" fill="#7f211d"/>${img('wP', 1153, 113, 26)}</g>
-    <rect x="${x - 62}" y="208" width="124" height="9" rx="3" fill="#14161f"/>
-    <g class="gy-bar"><rect x="${x - end}" y="${y - 3}" width="${2 * end}" height="6" rx="3" fill="#d3d9e6"/><rect x="${x - end}" y="${y + 1}" width="${2 * end}" height="2" fill="#7d8597"/>${plates}</g>`,
+    <rect x="${x - 62}" y="208" width="124" height="9" rx="3" fill="#14161f"/>`,
   'Calculation Gym', sub, Object.assign(knightAt(x, 210, { size: 84, face: 'happy', hop: false }).el, { className: 'mascot kn scene-kn gy-squat' }),
   front(`<g fill="#9fdcff"><path class="gy-drop" d="M1004 126q5 8 0 11q-5 -3 0 -11Z"/><path class="gy-drop" style="--d:-1.300s" d="M1098 122q5 8 0 11q-5 -3 0 -11Z"/></g>`));
 }

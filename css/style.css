@@ -1167,7 +1167,6 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
   .bl-jaw { animation: bl-jaw 9s ease-in-out infinite; } @keyframes bl-jaw { 0%, 30% { transform: none; } 46%, 54% { transform: rotate(-30deg); } 57%, 59% { transform: none; } 61% { transform: rotate(-9deg); } 63%, 100% { transform: none; } }
   .bl-wave { animation: bl-wave 3s ease-in-out infinite alternate; } @keyframes bl-wave { to { transform: translateX(16px); } }
   .gy-squat { animation: gy-squat 2.8s ease-in-out infinite; transform-origin: 50% 100%; } @keyframes gy-squat { 0%, 12%, 88%, 100% { transform: none; } 42%, 56% { transform: scale(1.05, .8); } }
-  .gy-bar { animation: gy-bar 2.8s ease-in-out infinite; } @keyframes gy-bar { 0%, 12%, 88%, 100% { transform: none; } 42%, 56% { transform: translateY(20px); } }
   .gy-hand { animation: eg-roll 12s linear infinite; } .gy-bag { animation: bl-swing 3.4s ease-in-out infinite alternate; }
   .gy-drop { animation: gy-drop 2.8s ease-in var(--d, 0s) infinite; } @keyframes gy-drop { 0%, 40% { transform: none; opacity: 0; } 50% { opacity: 1; } 85%, 100% { transform: translateY(46px); opacity: 0; } }
   .pu-next { animation: pu-next 7s ease-in-out infinite; } @keyframes pu-next { 0%, 10%, 90%, 100% { transform: translate(-34px, -26px); } 45%, 55% { transform: none; } 30% { transform: translate(-8px, -14px); } }
