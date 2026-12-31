@@ -178,7 +178,7 @@ function drawTheme() {
   const light = theme() === 'light';
   for (const b of themeBtns) { b.textContent = light ? '☾  Dark mode' : '☀  Light mode'; b.title = `Switch to ${light ? 'dark' : 'light'} mode`; }
   // the strip behind the phone's clock matches the page
-  document.querySelector('meta[name="theme-color"]').content = light ? '#f5f1e8' : '#1b1f27';
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
 }
 for (const b of themeBtns) b.addEventListener('click', () => setTheme(theme() === 'light' ? 'dark' : 'light'));
 window.addEventListener('chessora-look', drawTheme);

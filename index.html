@@ -12,10 +12,17 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png?v=3">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
-<script>/* theme and accent before first paint: saved choice, else light and orange */
-try { var t = localStorage.getItem('p1300.theme'); document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light'; document.documentElement.dataset.accent = localStorage.getItem('p1300.accent') || 'orange'; } catch (e) { document.documentElement.dataset.theme = 'light'; }</script>
+<script>/* mode, dark colorway and accent before first paint (js/look.js): saved choice, else light and orange */
+(function (d) {
+  d.theme = 'light'; d.dark = 'graphite'; d.accent = 'orange';
+  try {
+    var get = function (k) { return localStorage.getItem('p1300.' + k); };
+    d.dark = get('dark') || 'graphite';
+    if (get('theme') === 'dark') { d.theme = 'dark'; d.accent = get('accentDark') || 'own'; } else d.accent = get('accent') || 'orange';
+  } catch (e) { /* storage blocked */ }
+})(document.documentElement.dataset);</script>
 <link rel="preload" href="css/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612310111">
+<link rel="stylesheet" href="css/style.css?v=202612310148">
 </head>
 <body>
 <div id="app">
@@ -43,6 +50,6 @@ try { var t = localStorage.getItem('p1300.theme'); document.documentElement.data
   </button>
 </div>
 <noscript>This site needs JavaScript. Start it with start.bat / start.sh and open http://localhost:1300</noscript>
-<script type="module" src="js/app.js?v=202612310111"></script>
+<script type="module" src="js/app.js?v=202612310148"></script>
 </body>
 </html>
