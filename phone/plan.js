@@ -12,12 +12,18 @@ export const QUESTIONS = [
     ['openings', 'I am lost after a few moves', 'The other side always knows more'],
     ['ahead', 'I cannot see far ahead', 'Two moves and the picture is gone']] },
   { id: 'test', ask: 'What would you play?', react: () => 'We will fix that. First, show me something.' },
-  { id: 'place', ask: 'Where do you play?', many: true, react: a => ({ found: 'That was a good one. Last question!', missed: 'No shame in that. Last question!' }[a.test] || 'No problem. Last question!'), options: [
+  { id: 'place', ask: 'Where do you play?', many: true, react: a => ({ found: 'That was a good one.', missed: 'No shame in that.' }[a.test] || 'No problem.'), options: [
     ['chesscom', 'chess.com', 'I can go through your games there'],
     ['lichess', 'Lichess', 'I can go through your games there'],
     ['board', 'On a real board', 'You can bring those games too'],
     ['none', 'Nowhere yet', 'You can play against me']] },
+  { id: 'rating', ask: 'What rating do you want?', slider: { min: 500, max: 2500, step: 100 }, react: a => ((a.place || []).some(p => SITES[p]) ? 'Then we can learn from your own games. Last question!' : 'That works too. Last question!') },
 ];
+
+/** Where the slider starts: a goal a little above the level. */
+export const firstGoal = a => ({ new: 800, rules: 1000, plays: 1400, club: 1800 }[a.level] || 1400);
+/** The figure that goes with a rating. */
+export const figureFor = r => (r < 900 ? 'P' : r < 1300 ? 'B' : r < 1700 ? 'R' : r < 2100 ? 'Q' : 'K');
 
 // The board question: one for people who are new, one for people who play (3pcLd of the Lichess puzzle database, CC0).
 export const TESTS = {
@@ -43,6 +49,7 @@ const FOCUS = {
   ahead: ['calc', 'puzzles', 'lesson'],
 };
 const LESSON = { blunders: 'The safety check', winning: 'The basic checkmates', openings: 'What the first ten moves are for', ahead: 'Calculating a line' };
+// read by a question's react(), which runs later
 const SITES = { chesscom: 'chess.com', lichess: 'Lichess' };
 
 /** { focus: [names], lesson, sites, steps: [{ name, icon, text }] } from the answers, the first step first. A missing answer counts as the middle one. */

@@ -1,4 +1,4 @@
-// The first screens of the phone app: a welcome, five questions, what the training starts with, what the app does, the account.
+// The first screens of the phone app: a welcome, six questions, what the training starts with, what the app does, the account.
 // A working mock-up: nothing is linked to it and nothing typed here is sent or kept after the tab closes.
 import { h } from '../js/util.js';
 import { Chess } from '../vendor/chess.js';
@@ -7,7 +7,7 @@ import { mascot } from '../js/mascot.js';
 import * as fx from '../js/fx.js';
 import { mateScene } from '../js/mate.js';
 import { belt } from './belt.js';
-import { QUESTIONS, testFor, makePlan } from './plan.js';
+import { QUESTIONS, testFor, makePlan, firstGoal, figureFor } from './plan.js';
 
 const screen = document.getElementById('screen'), phone = document.getElementById('phone');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,7 +34,7 @@ const forName = (before, after = '') => (a.name ? `${before}, ${a.name}${after}`
 
 const go = to => { location.hash = to; };
 const next = () => go(FLOW[FLOW.indexOf(now) + 1]);
-const before = () => ({ login: 'welcome', forgot: 'login', start: 'place', mail: 'signup' }[now] || FLOW[FLOW.indexOf(now) - 1]);
+const before = () => ({ login: 'welcome', forgot: 'login', start: 'rating', mail: 'signup' }[now] || FLOW[FLOW.indexOf(now) - 1]);
 const top = (progress = null) => h('header', { class: 'p-top' },
   h('button', { type: 'button', class: 'p-back', 'aria-label': 'Back', onclick: () => go(before()), html: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>' }),
   progress === null ? null : row(progress));
@@ -77,7 +77,7 @@ const SCREENS = {
       h('div', { class: 'w-scene', 'aria-hidden': 'true' }, h('div', { class: 'w-light' }), h('div', { class: 'w-floor' }, h('i')), b.el, h('div', { class: 'w-knight' }, k.el)),
       h('div', { class: 'w-brand' }, h('img', { src: 'img/logo.png', alt: '' }), 'Chessora'),
       h('div', { class: 'w-body' }, title('Stop giving your pieces away.'),
-        h('p', null, 'Answer five quick questions and I’ll set up your training. ', h('strong', { class: 'p-free' }, 'It’s free.'))),
+        h('p', null, 'Answer six quick questions and I’ll set up your training. ', h('strong', { class: 'p-free' }, 'It’s free.'))),
       thumb(btn('Let’s get started', next), link('I already have an account', () => go('login')))];
   },
 
@@ -88,6 +88,7 @@ const SCREENS = {
       ['Choosing what to train first', p.focus.join(', ')],
       ['Picking your first lesson', p.lesson],
       p.sites ? ['Adding your own games', `From ${p.sites}`] : ['Finding you an opponent', 'The Chessora bot, at your strength']];
+    if (a.rating) steps.push(['Writing down your goal', String(a.rating)]);
     const rows = steps.map(([t, x]) => h('li', null, h('i'), h('div', null, h('b', null, t), h('span', null, x))));
     const k = mascot({ size: 44, face: 'think' });
     const list = h('ol', { class: 'b-steps' }, rows, h('div', { class: 'b-knight' }, k.el));
@@ -111,7 +112,7 @@ const SCREENS = {
     items.forEach((el, i) => fx.anim(el, [{ transform: 'translateY(22px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: 150 + i * 110, easing: fx.SPRING, fill: 'backwards' }));
     items.forEach((_, i) => fx.play('tick', { delay: 180 + i * 110 }));
     return [top(), h('div', { class: 'p-body' }, title(a.name ? `${a.name}, we start here.` : 'We start here.'),
-      h('p', { class: 'p-lead' }, `${WHY[a.goal?.[0] || 'blunders']} `, h('strong', { class: 'p-free' }, 'All of it is free.')), h('div', { class: 'k-path' }, items)),
+      h('p', { class: 'p-lead' }, WHY[a.goal?.[0] || 'blunders'], h('span', { class: 'k-goal' }, a.rating ? `Your goal: ${a.rating}. ` : '', h('strong', { class: 'p-free' }, 'All of it is free.'))), h('div', { class: 'k-path' }, items)),
     thumb(btn('Looks good', next))];
   },
 
@@ -218,6 +219,7 @@ function question(q, n) {
     ok.disabled = !input.value.trim();
     body.append(form); parts.push(thumb(ok));
   } else if (q.id === 'test') board(q, body, t, parts);
+  else if (q.slider) slider(q, body, t, parts);
   else {
     let picked = false;
     const has = v => (q.many ? (a[q.id] || []).includes(v) : a[q.id] === v), ok = q.many ? btn('Continue', next) : null;
@@ -244,6 +246,27 @@ function question(q, n) {
     body.append(h('div', { class: 'p-answers' }, buttons));
   }
   return parts;
+}
+
+/** A number on a row of squares; the figure above it grows with the number. */
+function slider(q, body, t, parts) {
+  const { min, max, step } = q.slider, sites = (a.place || []).filter(p => p === 'chesscom' || p === 'lichess').map(p => labelOf('place', p));
+  const pic = h('img', { alt: '' }), num = h('output', { for: 'slide' });
+  const input = h('input', { id: 'slide', class: 'r-slide', type: 'range', min, max, step, value: a[q.id] || firstGoal(a), 'aria-label': q.ask, style: { '--n': (max - min) / step + 1 } });
+  let figure = '';
+  const draw = first => {
+    const v = Number(input.value), f = figureFor(v);
+    num.textContent = v; input.style.setProperty('--at', (v - min) / step);
+    if (f !== figure) {
+      figure = f; pic.src = `img/pieces/staunty/w${f}.svg`;
+      if (!first) { t.knight.face(f === 'K' ? 'wow' : 'happy'); fx.play('move'); fx.anim(pic, [{ transform: 'translateY(-26px) scale(1.12)' }, { transform: 'scale(1.12, .86)', offset: .65 }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); }
+    } else if (!first) fx.play('count');
+  };
+  input.addEventListener('input', () => { draw(); set(q.id, Number(input.value)); });
+  draw(true);
+  body.append(h('p', { class: 'p-lead' }, sites.length ? `Your goal on ${sites.join(' or ')}.` : 'An online rating, like on chess.com.'),
+    h('div', { class: 'r-goal' }, pic, num), input, h('div', { class: 'r-ends', 'aria-hidden': 'true' }, h('span', null, min), h('span', null, max)));
+  parts.push(thumb(btn('Continue', () => { set(q.id, Number(input.value)); next(); })));
 }
 
 /** One position to play, one try. */

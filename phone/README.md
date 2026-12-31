@@ -3,7 +3,7 @@
 A working mock-up for the phone app that comes later. Nothing links here and the web app does not use it.
 Start the local site and open http://localhost:1300/phone/ (add `#start`, `#signup`, … to open one screen).
 
-welcome → five questions (one is a position to play) → setting up the training → where it starts → what is inside → sign-up →
+welcome → six questions (one is a position to play) → setting up the training → where it starts → what is inside → sign-up →
 check your email → the knight's tour takes over. Also log-in and forgotten password.
 
 - `plan.js`: the questions and what the training starts with, without any drawing.
