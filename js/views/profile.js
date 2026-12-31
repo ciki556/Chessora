@@ -1,5 +1,5 @@
-// Profile: the chess.com and Lichess accounts you link, and "what your own games say" computed from the chess.com
-// games. With Supabase (js/config.js, supabase/README.md) the links belong to your site account; until accounts
+// Profile: the chess.com and Lichess accounts you link, and "what your own games say" computed from the
+// games on them. With Supabase (js/config.js, supabase/README.md) the links belong to your site account; until accounts
 // are switched on they are kept in this browser.
 import { h } from '../util.js';
 import { store } from '../store.js';
@@ -7,8 +7,9 @@ import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
 import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut } from '../auth.js';
 import { sync, syncNow } from '../sync.js';
-import { player, gameStats, STATS_V } from '../chesscom.js';
-import { keepStats } from '../me.js';
+import { player, STATS_V } from '../chesscom.js';
+import { keepStats, readStats } from '../me.js';
+import { playerKey, siteNames } from '../accounts.js';
 
 const STALE_MS = 12 * 3600 * 1000;   // recompute the game facts after 12 hours
 
@@ -23,7 +24,7 @@ export function gamesSaySection(st, { onRefresh } = {}) {
   const sec = h('section', { class: 'home-sec' });
   const head = h('div', { class: 'row' }, h('h2', { style: { margin: 0 } }, 'What your own games say'), h('span', { class: 'spacer' }));
   if (onRefresh) head.append(h('button', { class: 'btn sec sm', onclick: onRefresh }, '↻ Refresh'));
-  sec.append(head, h('p', { class: 'muted' }, `From ${st.user}'s ${c.rapid} rapid games on chess.com since ${new Date(st.from + '-15').toLocaleString('en-GB', { month: 'long', year: 'numeric' })} (${c.w} won, ${c.l} lost, ${c.d} drawn), read on ${st.asOf}.`));
+  sec.append(head, h('p', { class: 'muted' }, `From ${c.rapid} rapid games on ${st.sources.join(' and ')} since ${new Date(st.from + '-15').toLocaleString('en-GB', { month: 'long', year: 'numeric' })} (${c.w} won, ${c.l} lost, ${c.d} drawn), read on ${st.asOf}.`));
   if (c.rapid < 10) {
     sec.append(h('p', { class: 'small' }, c.rapid ? 'That is too few rapid games to say much yet. Play some more and refresh.' : 'No rapid games found. These facts are built from rapid games (10 minutes or more).'));
     return sec;
@@ -38,7 +39,7 @@ export function gamesSaySection(st, { onRefresh } = {}) {
 }
 
 const CC = { name: 'chess.com', field: 'chesscom_username', player, ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i, what: 'Shows your ratings and what your own games say.' };
-const LI = { name: 'Lichess', field: 'lichess_username', player: lichess.player, ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i, what: 'Shows your Lichess ratings and puzzle rating.' };
+const LI = { name: 'Lichess', field: 'lichess_username', player: lichess.player, ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i, what: 'Shows your ratings and what your own games say.' };
 
 /** For visitors: linking works without an account, but only in this browser. */
 function invite() {
@@ -61,7 +62,7 @@ export async function render(main) {
   const updateProfile = async fields => {
     if (!local) return updateRow(fields);
     const next = { ...store.get('localProf', {}), ...fields };
-    if ('chesscom_username' in fields) { next.stats = null; next.stats_at = null; }
+    if ('chesscom_username' in fields || 'lichess_username' in fields) { next.stats = null; next.stats_at = null; }
     store.set('localProf', next);
     return next;
   };
@@ -98,11 +99,14 @@ export async function render(main) {
   wrap.append(body);
   const draw = () => {
     nameEl.textContent = shown();
-    store.set('linked', { chesscom: prof.chesscom_username || null, lichess: prof.lichess_username || null });   // read by js/finder.js
+    const was = playerKey();
+    store.set('linked', { chesscom: prof.chesscom_username || null, lichess: prof.lichess_username || null });   // read by js/accounts.js
+    if (playerKey() !== was) store.set('rating.rapid', null);
     const cc = h('div'), li = h('div'), statsBox = h('div');
     body.replaceChildren(h('div', { class: 'prof-links' }, cc, li), statsBox);
-    prof.chesscom_username ? linked(cc, statsBox) : unlinked(cc, CC);
+    prof.chesscom_username ? linked(cc) : unlinked(cc, CC);
     prof.lichess_username ? linkedLichess(li) : unlinked(li, LI);
+    if (playerKey()) stats(statsBox);
     if (user) progressCard(body);
   };
 
@@ -129,7 +133,7 @@ export async function render(main) {
   }
 
   // ---------------------------------------------------------------- linked
-  async function linked(el, statsBox) {
+  async function linked(el) {
     const card = h('div', { class: 'card prof-cc' }, h('div', { class: 'loading' }, 'Reading chess.com…'));
     el.append(card);
     let p;
@@ -147,7 +151,6 @@ export async function render(main) {
       h('div', { class: 'prof-rs' }, rt('rapid', 'Rapid'), rt('blitz', 'Blitz'), rt('bullet', 'Bullet'), rt('daily', 'Daily'),
         h('div', { class: 'prof-r' }, h('small', null, 'Puzzles'), h('b', null, p.puzzles ?? '—'), h('small', { class: 'muted' }, 'highest'))));
     if (!local && !prof.chesscom_verified) card.append(verifyBox());
-    stats(statsBox);
   }
 
   async function linkedLichess(el) {
@@ -155,6 +158,7 @@ export async function render(main) {
     el.append(card);
     let p;
     try { p = await lichess.player(prof.lichess_username); } catch (e) { card.replaceChildren(h('p', null, e.message), changeBtn(LI)); return; }
+    if (!prof.chesscom_username && p.ratings.rapid) store.set('rating.rapid', p.ratings.rapid.rating);
     const rt = (k, label) => { const r = p.ratings[k]; return h('div', { class: 'prof-r' }, h('small', null, label), h('b', null, r ? r.rating + (r.prov ? '?' : '') : '—'), r ? h('small', { class: 'muted' }, `${r.games.toLocaleString('en-US')} ${k === 'puzzle' ? 'solved' : r.games === 1 ? 'game' : 'games'}`) : null); };
     card.replaceChildren(
       h('div', { class: 'prof-cc-top' }, h('div', { class: 'prof-av blank' }, p.username[0].toUpperCase()),
@@ -197,13 +201,13 @@ export async function render(main) {
   }
 
   async function stats(el, force = false) {
-    const fresh = prof.stats?.v === STATS_V && prof.stats.user === prof.chesscom_username.toLowerCase() && prof.stats_at && Date.now() - new Date(prof.stats_at).getTime() < STALE_MS;
+    const fresh = prof.stats?.v === STATS_V && prof.stats.user === playerKey() && prof.stats_at && Date.now() - new Date(prof.stats_at).getTime() < STALE_MS;
     if (fresh && !force) { if (store.get('mystats', null)?.user !== prof.stats.user) keepStats(prof.stats); el.replaceChildren(gamesSaySection(prof.stats, { onRefresh: () => stats(el, true) })); return; }
     const bar = h('div', { class: 'bar' }, h('i', { style: { width: '0%' } }));
-    const note = h('div', { class: 'small muted' }, 'Reading your games from chess.com…');
+    const note = h('div', { class: 'small muted' }, `Reading your games from ${siteNames()}…`);
     el.replaceChildren(h('section', { class: 'home-sec' }, h('h2', { style: { marginTop: 0 } }, 'What your own games say'), note, bar));
     try {
-      const st = await gameStats(prof.chesscom_username, { onProgress: (d, t) => { bar.firstChild.style.width = (t ? (100 * d) / t : 100) + '%'; note.textContent = `Reading your games from chess.com… month ${Math.min(d + 1, t)} of ${t}`; } });
+      const st = await readStats({ onProgress: (x, text) => { bar.firstChild.style.width = 100 * x + '%'; note.textContent = text; } });
       try { prof = await updateProfile({ stats: st, stats_at: new Date().toISOString() }); } catch { prof.stats = st; prof.stats_at = new Date().toISOString(); }
       keepStats(st);
       el.replaceChildren(gamesSaySection(st, { onRefresh: () => stats(el, true) }));

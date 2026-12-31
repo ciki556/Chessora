@@ -1,7 +1,8 @@
-// My Games: recent games from chess.com's public API + a mistake log that turns reviews into training tasks.
+// My Games: recent games from chess.com or Lichess + a mistake log that turns reviews into training tasks.
 import { h, toast, modal } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
-import { linkedUser } from '../me.js';
+import { accounts } from '../accounts.js';
+import * as lichess from '../lichess.js';
 import { openReview, savedGame } from '../review/saved.js';
 
 // Mistake categories and where each one is trained on this site.
@@ -40,10 +41,15 @@ function logForm(prefill, onSave) {
     } }, 'Save'), h('button', { class: 'btn sec', onclick: () => m.close() }, 'Cancel'))));
 }
 
-async function fetchGames(user) {
+const SITES = { chesscom: 'chess.com', lichess: 'Lichess' };
+async function fetchGames(user, site) {
+  if (site === 'lichess') {
+    const [games, p] = await Promise.all([lichess.recentGames(user, { max: 30, limit: 40 }), lichess.player(user).catch(() => null)]);
+    return { games, last: k => p?.ratings[k]?.rating };
+  }
   const base = 'https://api.chess.com/pub/player/' + encodeURIComponent(user.toLowerCase());
   const arch = await (await fetch(base + '/games/archives')).json();
-  if (!arch.archives?.length) return { games: [], stats: null };
+  if (!arch.archives?.length) return { games: [], last: () => null };
   const months = arch.archives.slice(-2).reverse();
   const games = [];
   for (const m of months) {
@@ -54,10 +60,11 @@ async function fetchGames(user) {
   let stats = null;
   try { stats = await (await fetch(base + '/stats')).json(); } catch { /* optional */ }
   games.sort((a, b) => b.end_time - a.end_time);
-  return { games: games.slice(0, 30), stats };
+  return { games: games.slice(0, 30), last: k => stats?.['chess_' + k]?.last?.rating };
 }
 
 const openingName = g => {
+  if (g.opening) return g.opening;
   const m = (g.eco || '').match(/openings\/(.+)$/);
   return m ? m[1].replace(/-\d.*$/, '').replace(/-/g, ' ') : '—';
 };
@@ -79,6 +86,7 @@ const LOSSES = { resigned: 'by resignation', checkmated: 'by checkmate', timeout
 function outcome(me, opp) {
   if (me.result === 'win') return ['win', ['Won', LOSSES[opp.result]].filter(Boolean).join(' ')];
   if (DRAWS[me.result]) return ['draw', 'Draw, ' + DRAWS[me.result]];
+  if (me.result === 'draw') return ['draw', 'Draw'];
   return ['loss', ['Lost', LOSSES[me.result]].filter(Boolean).join(' ')];
 }
 /** chess.com's time control ("600", "180+2", "1/86400") in words. */
@@ -106,9 +114,9 @@ function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
     h('summary', { class: 'g-line' },
       typeIcon(g.time_class),
       h('span', { class: 'g-side ' + (white ? 'w' : 'b'), role: 'img', 'aria-label': white ? 'You had White' : 'You had Black', title: white ? 'You had White' : 'You had Black' }),
-      h('span', { class: 'g-opp' }, h('span', { class: 'g-name' }, h('b', null, opp.username), h('span', { class: 'muted g-r1' }, `(${opp.rating})`)), h('span', { class: 'g-open' }, h('span', { class: 'g-r2' }, `${opp.rating} · `), openingName(g))),
+      h('span', { class: 'g-opp' }, h('span', { class: 'g-name' }, h('b', null, opp.username), h('span', { class: 'muted g-r1' }, `(${opp.rating ?? '?'})`)), h('span', { class: 'g-open' }, h('span', { class: 'g-r2' }, `${opp.rating ?? '?'} · `), openingName(g))),
       h('span', { class: 'g-res ' + kind, role: 'img', 'aria-label': words, title: words }, { win: '+', draw: '=', loss: '−' }[kind]),
-      h('span', { class: 'g-acc' + (mine ? '' : ' none'), title: mine ? `Your accuracy (${own ? 'this site' : 'chess.com'})` : 'Not analyzed yet' }, mine || '–'),
+      h('span', { class: 'g-acc' + (mine ? '' : ' none'), title: mine ? `Your accuracy (${own ? 'this site' : SITES[g.site || 'chesscom']})` : 'Not analyzed yet' }, mine || '–'),
       h('time', { class: 'g-date', datetime: when.toISOString(), title: when.toLocaleString() }, when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })),
       analyze ? h('button', { class: 'g-an', type: 'button', title: 'Analyze', 'aria-label': `Analyze the game against ${opp.username}`, onclick: analyze,
         html: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20.5 20.5"/></svg>' }) : h('span'),
@@ -116,14 +124,14 @@ function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
     h('div', { class: 'g-more' },
       h('dl', { class: 'g-facts' }, [
         ['Opponent', opp.username, 1], ['Opening', openingName(g), 1], ['Result', words, 1],
-        ['Your rating', me.rating], ['Their rating', opp.rating],
+        ['Your rating', me.rating ?? 'none'], ['Their rating', opp.rating ?? 'none'],
         ['Your accuracy', mine || 'Not analyzed yet'], ['Their accuracy', theirs || (mine ? '–' : 'Not analyzed yet')],
         ['Time', [g.time_class, clock(g.time_control)].filter(Boolean).join(', ')], ['Moves', moveCount(g.pgn)],
         ['Played', when.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }), 1],
       ].filter(f => f[1]).map(([k, v, wide]) => h('div', { class: wide ? 'wide' : '' }, h('dt', null, k), h('dd', null, v)))),
       h('div', { class: 'row' },
         analyze ? h('button', { class: 'btn sm', onclick: analyze }, 'Analyze') : null,
-        h('a', { class: 'btn sec sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open on chess.com'),
+        h('a', { class: 'btn sec sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open on ' + SITES[g.site || 'chesscom']),
         h('button', { class: 'btn sec sm', onclick: onLog }, 'Log a mistake'),
         h('label', { class: 'g-check' }, cb, 'Reviewed'))));
   cb.addEventListener('change', () => { setReviewed(cb.checked); row.classList.toggle('seen', cb.checked); });
@@ -181,21 +189,25 @@ export async function render(main) {
   /* --- recent games --- */
   const gamesBox = h('div');
   wrap.append(gamesBox, logBox);
-  const userInput = h('input', { type: 'text', value: (store.get('user', '') || linkedUser() || ''), 'aria-label': 'chess.com username', placeholder: 'chess.com username', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
+  // the site and name typed here last, otherwise the first linked account
+  const linked = accounts(), typed = store.get('user', '');
+  const siteSel = h('select', { 'aria-label': 'Site', onchange: () => { const a = linked.find(x => x.site === siteSel.value); if (a) { userInput.value = a.user; load(); } } }, Object.entries(SITES).map(([k, v]) => h('option', { value: k }, v)));
+  siteSel.value = typed ? store.get('userSite', 'chesscom') : linked[0]?.site || 'chesscom';
+  const load = () => { store.set('userSite', siteSel.value); store.set('user', userInput.value.trim()); drawGames(); };
+  const userInput = h('input', { type: 'text', value: typed || linked[0]?.user || '', 'aria-label': 'Username', placeholder: 'Username', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
   const reviewed = () => store.get('reviewed', {});
   async function drawGames() {
     gamesBox.textContent = '';
     gamesBox.append(h('h2', { class: 'g-title' }, 'Recent games'),
-      h('form', { class: 'g-user', onsubmit: e => { e.preventDefault(); store.set('user', userInput.value.trim()); drawGames(); } }, userInput, h('button', { class: 'btn sec sm' }, 'Load')));
-    const card = h('div', { class: 'card', style: { marginTop: '10px' } }, h('span', { class: 'muted' }, 'Loading from chess.com…'));
+      h('form', { class: 'g-user', onsubmit: e => { e.preventDefault(); load(); } }, siteSel, userInput, h('button', { class: 'btn sec sm' }, 'Load')));
+    const card = h('div', { class: 'card', style: { marginTop: '10px' } }, h('span', { class: 'muted' }, `Loading from ${SITES[siteSel.value]}…`));
     gamesBox.append(card);
-    const user = (store.get('user', '') || linkedUser() || '');
-    if (!user) { card.replaceChildren(h('p', { style: { margin: 0 } }, h('a', { href: '#/profile' }, 'Link your chess.com account'), ' or type a username above to see the latest games.')); return; }
+    const user = userInput.value.trim(), site = siteSel.value;
+    if (!user) { card.replaceChildren(h('p', { style: { margin: 0 } }, h('a', { href: '#/profile' }, 'Link your chess.com or Lichess account'), ' or type a username above to see the latest games.')); return; }
     try {
-      const { games, stats } = await fetchGames(user);
+      const { games, last } = await fetchGames(user, site);
       card.textContent = '';
-      const last = k => stats?.['chess_' + k]?.last?.rating;
-      if (last('rapid') && user.toLowerCase() === linkedUser()) store.set('rating.rapid', last('rapid'));
+      if (last('rapid') && user.toLowerCase() === linked[0]?.user && site === linked[0].site) store.set('rating.rapid', last('rapid'));
       const rated = ['rapid', 'blitz', 'bullet', 'daily'].filter(last);
       if (!games.length) { card.append(h('p', { class: 'muted' }, 'No recent games found.')); return; }
       card.classList.add('g-card');
@@ -215,10 +227,10 @@ export async function render(main) {
           onLog: () => logForm({ url: g.url, opening: openingName(g) }, drawLog),
         }));
       }
-      card.append(h('p', { class: 'small dim g-foot' }, 'Tap the magnifying glass to analyze a game, or the game itself for its advanced info. Accuracy comes from chess.com when it has one, otherwise from the analysis here.'));
+      card.append(h('p', { class: 'small dim g-foot' }, 'Tap the magnifying glass to analyze a game, or the game itself for its advanced info. Accuracy comes from the site the game was played on when it has one, otherwise from the analysis here.'));
     } catch (err) {
       card.textContent = '';
-      card.append(h('p', { class: 'muted', style: { margin: 0 } }, 'Could not reach chess.com right now (you may be offline). The mistake log works without it.'));
+      card.append(h('p', { class: 'muted', style: { margin: 0 } }, `${SITES[site]} did not answer (the name may be wrong, or you may be offline). The mistake log works without it.`));
     }
   }
   drawGames();

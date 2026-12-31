@@ -7,7 +7,7 @@ export const SITES = {
   chesscom: { name: 'chess.com', ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i },
   lichess: { name: 'Lichess', ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i },
 };
-const TYPES = ['rapid', 'blitz', 'daily', 'classical', 'correspondence'];   // bullet mistakes say little about how you think
+const TYPES = ['rapid', 'blitz', 'daily', 'classical'];   // bullet mistakes say little about how you think
 const YEAR = 365 * 24 * 3600, MIN_PLIES = 12;                               // shorter games were abandoned, not lost by a move
 
 /** A username from what was typed: a pasted profile address or an @ is fine. Null when it cannot be one. */
@@ -22,7 +22,7 @@ export const isLoss = (g, user) => (sideOf(g, user) === 'w' ? g.black : g.white)
 
 /** The latest losses, newest first. */
 export async function losses(site, user, max = 8) {
-  if (site === 'lichess') return (await lichess.recentGames(user)).filter(g => isLoss(g, user)).slice(0, max);
+  if (site === 'lichess') return lichess.recentGames(user, { max, limit: 40, speeds: 'rapid,blitz,classical,correspondence', want: g => isLoss(g, user) });
   const old = Date.now() / 1000 - YEAR;
   let games;
   try { games = await chesscom.recentGames(user, { max, want: g => isLoss(g, user), stop: g => g.end_time < old }); } catch (e) {

@@ -17,7 +17,7 @@ export function play(fen, ucis, max) {
   for (const u of ucis.slice(0, max)) { try { out.push(c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); } catch { break; } }
   return out;
 }
-const sans = (fen, ucis, max) => play(fen, ucis, max).map(m => m.san).join(' ');
+export const sans = (fen, ucis, max) => play(fen, ucis, max).map(m => m.san).join(' ');
 /** Material the side to move wins over the first moves of a line, ending on a quiet moment. */
 export function gain(moves) {
   let g = 0;

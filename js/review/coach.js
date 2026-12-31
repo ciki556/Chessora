@@ -197,7 +197,7 @@ export function lesson(r, me) {
   const motif = mainMotif(r, me);
   return { motif, of: bad.length, n: bad.filter(p => kindOf(p) === motif).length, fast: bad.filter(rushed).length, fastSecs: FAST };
 }
-const kindOf = p => (p.a.pv.length && p.b.pv.length ? motifOf({ fen: p.m.before, playedUci: p.uci, before: p.b, after: p.a }) : null);
+export const kindOf = p => (p.a.pv.length && p.b.pv.length ? motifOf({ fen: p.m.before, playedUci: p.uci, before: p.b, after: p.a }) : null);
 
 /** The kind of mistake the reader made most in this game (a key of MOTIFS), or null. */
 export function mainMotif(r, me) {

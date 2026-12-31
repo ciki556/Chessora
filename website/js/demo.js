@@ -11,7 +11,7 @@ import { analyzeGame } from '../../js/analyze.js';
 import { solveBoard } from '../../js/widgets.js';
 import { keepReview } from '../../js/review/saved.js';
 import { explainHtml, acceptMove } from '../../js/views/mistakes.js';
-import { linkedUser } from '../../js/me.js';
+import { playerKey } from '../../js/accounts.js';
 import { lostForm } from './lostform.js';
 import { SITES, cleanName, losses, decisive, sideOf } from './lostmove.js';
 
@@ -52,7 +52,7 @@ function render(site, name) {
     const hist = c.history({ verbose: true }), opp = me === 'w' ? g.black : g.white;
     const holder = h('div', { class: 'lost-scan' }), bar = h('i', { style: { width: '0%' } });
     wrap.replaceChildren(h('div', { class: 'lost-wait' }, h('h1', null, 'Looking for the move'),
-      h('p', { class: 'muted', role: 'status' }, `Your loss against ${opp.username} (${opp.rating}), ${when(g)}.`), h('div', { class: 'bar' }, bar), holder));
+      h('p', { class: 'muted', role: 'status' }, `Your loss against ${opp.username} (${opp.rating ?? '?'}), ${when(g)}.`), h('div', { class: 'bar' }, bar), holder));
     const board = new Board(holder, { orientation: me === 'w' ? 'white' : 'black', fen: hist[0].before });
     engine ||= new Engine();
     await engine.ready;
@@ -94,7 +94,7 @@ function render(site, name) {
     const { game, me, p } = k.found, opp = me === 'w' ? game.black : game.white;
     const stage = h('div', { class: 'card solve-card' }), after = h('div', { class: 'lost-after', hidden: true });
     wrap.replaceChildren(h('div', { class: 'hero' }, h('h1', null, `Move ${p.moveNo} lost you this game`),
-      h('p', { class: 'muted', style: { margin: 0 } }, `You were ${me === 'w' ? 'White' : 'Black'} against ${opp.username} (${opp.rating}), ${when(game)}. `, h('a', { href: game.url, target: '_blank', rel: 'noopener' }, `See it on ${SITES[site].name}`))), stage, after);
+      h('p', { class: 'muted', style: { margin: 0 } }, `You were ${me === 'w' ? 'White' : 'Black'} against ${opp.username} (${opp.rating ?? '?'}), ${when(game)}. `, h('a', { href: game.url, target: '_blank', rel: 'noopener' }, `See it on ${SITES[site].name}`))), stage, after);
     widget?.destroy();
     widget = solveBoard(stage, { fen: p.fen, moves: [p.bestUci], explain: explainHtml(p), accept: acceptMove(p),
       prompt: `${me === 'w' ? 'White' : 'Black'} to move. You played ${p.played} here. Find something better.` },
@@ -103,9 +103,7 @@ function render(site, name) {
     const more = k.next < k.games.length ? h('button', { class: 'btn sec', onclick: () => { widget?.destroy(); find(); window.scrollTo(0, 0); } }, 'Try the loss before it') : null;
     const inn = !!store.get('acct.user', null);
     after.append(h('div', { class: 'card' }, h('h2', null, 'What next?'),
-      h('p', { class: 'muted' }, site === 'chesscom'
-        ? 'The app does this with up to 10 of your games a day, and brings back the positions you missed until you get them right.'
-        : 'The app goes through the whole game with a comment on every move, and has puzzles, openings and endgames to train.'),
+      h('p', { class: 'muted' }, 'The app does this with up to 10 of your games a day, and brings back the positions you missed until you get them right.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { remember(); location.href = inn ? './' : './#/signup'; } }, inn ? 'Open the app' : 'Create an account'),
         h('button', { class: 'btn sec', onclick: () => { remember(); location.href = './#/review/' + keepReview({ pgn: game.pgn, url: game.url, me }); } }, 'Review this game in the app'), more),
       inn ? null : h('p', { class: 'small muted' }, `Your account starts with ${user} already filled in as your ${SITES[site].name} name.`)));
@@ -114,7 +112,7 @@ function render(site, name) {
   /** The Profile page moves this name to the account after signing up. Never touches a player who is already linked. */
   function remember() {
     const old = store.get('localProf', null);
-    if (store.get('acct.user', null) || linkedUser() || (site === 'lichess' && old?.lichess_username)) return;
+    if (store.get('acct.user', null) || playerKey()) return;
     store.set('localProf', site === 'chesscom' ? { ...old, chesscom_username: user, stats: null, stats_at: null } : { ...old, lichess_username: user });
   }
 
