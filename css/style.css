@@ -1174,11 +1174,6 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
   .sp-foe { animation: sp-foe 4.4s ease-in-out infinite; } @keyframes sp-foe { 0%, 24%, 44%, 58%, 82%, 100% { transform: none; } 8%, 48%, 90% { transform: translateY(-4px); } 31% { transform: translateX(9px) rotate(6deg); } 66% { transform: translateX(-13px) rotate(-3deg); } }
   .sp-jab1 { animation: sp-jab 4.4s ease-in-out infinite; } .sp-jab2 { animation: sp-jab 4.4s ease-in-out -2.860s infinite; } @keyframes sp-jab { 0%, 22%, 44%, 100% { transform: none; } 26% { transform: translateX(-8px); } 31% { transform: translate(44px, -34px); } }
   .sp-pow { animation: sp-pow 4.4s ease-out infinite; } @keyframes sp-pow { 0%, 29%, 41%, 64%, 76%, 100% { transform: scale(0); } 32%, 37%, 67%, 72% { transform: none; } }
-  .co-puff { animation: co-puff 9s ease-in-out var(--d) infinite alternate; } @keyframes co-puff { from { transform: translate(-16px, 8px); opacity: .5; } to { transform: translate(18px, -14px); opacity: 1; } }
-  .co-arm { transform-origin: 42px 388px; animation: co-arm 6s ease-in-out infinite; } @keyframes co-arm { 0%, 30%, 80%, 100% { transform: none; } 45%, 62% { transform: rotate(-8deg); } }
-  .co-head { transform-origin: 243px 200px; animation: co-head 6s ease-in-out infinite; } @keyframes co-head { 0%, 30%, 100% { transform: none; } 50%, 70% { transform: rotate(-3deg); } }
-  .co-brow { animation: co-brow 6s ease-in-out infinite; } @keyframes co-brow { 0%, 60%, 90%, 100% { transform: none; } 68%, 82% { transform: translateY(-7px); } }
-  .co-eyes { transform-box: fill-box; transform-origin: center; animation: mk-blink 4.6s infinite; }
   .cb-arrow { stroke-dasharray: 1; animation: cb-arrow 8s ease-in-out infinite; } @keyframes cb-arrow { 0%, 8% { stroke-dashoffset: 1; opacity: 0; } 9% { opacity: 1; } 24%, 40% { stroke-dashoffset: 0; opacity: 1; } 46%, 100% { stroke-dashoffset: 0; opacity: 0; } }
   .cb-move { animation: cb-move 8s ease-in-out infinite; } @keyframes cb-move { 0%, 34%, 97%, 100% { transform: none; } 46%, 92% { transform: translate(var(--x), var(--y)); } }
   .cb-ring { transform-box: fill-box; transform-origin: center; animation: cb-ring 8s ease-out infinite; } @keyframes cb-ring { 0%, 48% { transform: scale(0); } 53% { transform: scale(1.25); } 57%, 90% { transform: none; opacity: 1; } 94%, 100% { transform: none; opacity: 0; } }
@@ -1233,3 +1228,6 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .pz-mode .mode-pic { display: block; margin-bottom: 9px; background: linear-gradient(160deg, var(--a), var(--b)); } .mode-pic svg { display: block; height: 78px; margin: 0 auto; padding: 5px 0; } .mode-pic text { font-family: var(--font); }
 .spar-set { margin-bottom: 18px; } .spar-set .chk b, .spar-set .chk small { display: block; } .spar-set .chk small { color: var(--muted); font-weight: 500; }
 @media (max-width: 700px) { .spar-set > div, .spar-set select { width: 100%; } }
+/* play the coach: he speaks out of the picture, so his bubble points up at him */
+.pc-hello { margin: 18px 0 22px; } .pc-hello .mascot { display: none; } .pc-hello .rv-say-t { font-size: 1.05rem; }
+.pc-hello .rv-bubble::after { right: 248px; bottom: 100%; border: 9px solid transparent; border-top-width: 0; border-bottom: 11px solid var(--card); }

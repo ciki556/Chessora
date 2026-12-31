@@ -9,6 +9,7 @@ import { store, touchToday } from '../store.js';
 import * as fx from '../fx.js';
 import { playMate, clearMate } from '../mate.js';
 import { talkingKnight } from '../talker.js';
+import { coachScene } from '../scenes.js';
 import { play } from '../analyze.js';
 import { KINDS, BAD, VAL, classify, terminal, packLines, openingBook } from '../review/core.js';
 import { facts, trouble, kindOf } from '../review/coach.js';
@@ -49,7 +50,7 @@ function start(main) {
   presets.append(...PRESETS.map(p => h('button', { type: 'button', 'data-r': p.rating, onclick: () => setRating(p.rating) }, h('b', null, p.name), h('span', { class: 'pc-r' }, String(p.rating)), h('span', { class: 'small muted' }, p.text))));
   const king = c => h('img', { src: `img/pieces/${c}K.svg`, alt: '' });
   sides.append(...[['w', 'White', king('w')], ['r', 'Random', null], ['b', 'Black', king('b')]].map(([s, label, img]) => h('button', { type: 'button', 'data-s': s, onclick: () => { store.set('coach.side', s); draw(); } }, img, label)));
-  main.append(h('div', { class: 'wrap pc-start' }, h('h1', null, 'Play the Coach'), h('div', { class: 'rv-hello' }, knight.el),
+  main.append(h('div', { class: 'wrap pc-start' }, coachScene('Every move, explained'), h('div', { class: 'pc-hello' }, knight.el),
     h('div', { class: 'card' },
       h('h2', null, 'How strong should I play?'), presets,
       h('div', { class: 'pc-rate' }, h('label', { class: 'label', for: 'pcRating' }, 'Or choose a rating'), value), slider,
