@@ -50,6 +50,7 @@ const SCREENS = {
   opening: { hash: '#/train/italian-piano/w', act: async (page, f) => { await f.locator('.ls-foot .btn').click(); await page.waitForTimeout(700); await play(page, f, ['e2e4', 'g1f3', 'f1c4', 'c2c3']); } },
   chapter: { hash: '#/book/pawn-endings' },
   streak: { hash: '#/streak' },
+  lesson: { hash: '#/learn/piece-activity', act: async (page, f) => { await f.locator('button', { hasText: 'No, I will read' }).click(); await page.waitForTimeout(2500); } },
 };
 
 const frame = `<!doctype html><style>*{margin:0;box-sizing:border-box}body{width:390px;height:844px;overflow:hidden;background:#f5f1e8;font:600 16px "Inter Tight"}

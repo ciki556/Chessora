@@ -9,12 +9,13 @@ const FACES = {
   happy: '<path class="ln" d="M35.5 46.5Q39.5 37 48 41.5"/><path class="ln thin" d="M37 34.5Q42 30.5 47.5 32.5"/>',
   wow: '<circle class="ey" cx="41.5" cy="43" r="6.4"/><circle class="gl" cx="39.6" cy="40.8" r="2.1"/><path class="ln thin" d="M36.5 32Q42 27 49 29.5"/>',
   worried: '<circle class="ey" cx="41.5" cy="44" r="5.2"/><circle class="gl" cx="40" cy="42.2" r="1.7"/><path class="ln thin" d="M34.5 38.5Q40 36.5 45.5 31.5"/>',
+  sleep: '<path class="ln" d="M35 43Q41 49.5 48.5 42"/><text class="zz" x="-3" y="34">z</text><text class="zz big" x="-15" y="14">Z</text>',
   think: '<path class="ey" d="M34.8 43.5Q41 38.5 48.5 40Q47.5 48 41 48.4Q36.5 48.2 34.8 43.5Z"/><circle class="gl" cx="39.4" cy="42.8" r="1.6"/><path class="ln thin" d="M35.5 36Q42 32 48.5 35.5"/>',
 };
 const DROP = '<path class="drop" d="M60 30C63.5 35 65 37.6 65 40A5 5 0 0 1 55 40C55 37.6 56.5 35 60 30Z"/>';
 
 /**
- * { el, face(name), talk(ms) }. Faces: calm, happy, wow, worried, think.
+ * { el, face(name), talk(ms) }. Faces: calm, happy, wow, worried, think, sleep.
  * The body is drawn twice: once as a wide outline, so the pale knight stands out on a pale page too.
  */
 export function mascot({ size = 72, face = 'calm' } = {}) {
@@ -30,4 +31,27 @@ export function mascot({ size = 72, face = 'calm' } = {}) {
   };
   me.face(face);
   return me;
+}
+
+/** The knight standing about on a page: he hops when he appears and when he is touched. flip: he looks to the right. */
+export function stander({ size = 84, face = 'happy', flip = false, hop = true } = {}) {
+  const m = mascot({ size, face });
+  let timer = null;
+  m.el.classList.add('kn'); m.el.classList.toggle('flip', flip);
+  m.hop = () => { m.el.classList.remove('kn-hop'); void m.el.offsetWidth; m.el.classList.add('kn-hop'); };
+  m.el.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    const was = m.el.dataset.face;
+    if (!timer) { m.face('wow'); timer = setTimeout(() => { timer = null; if (m.el.dataset.face === 'wow') m.face(was); }, 1300); }
+    m.hop();
+  });
+  if (hop && face !== 'sleep') m.hop();
+  return m;
+}
+/** A stander with one short line in a bubble beside him. { el, k, say(text, face) } */
+export function sayer(text, opts = {}) {
+  const k = stander(opts), b = h('div', { class: 'kn-b', role: 'status' }, text), el = h('div', { class: 'kn-say' }, b, k.el);
+  const say = (t, face) => { b.textContent = t; if (face) k.face(face); k.talk(300 + t.length * 45); k.hop(); };
+  k.talk(300 + text.length * 45);
+  return { el, k, say };
 }

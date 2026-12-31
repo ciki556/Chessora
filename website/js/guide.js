@@ -11,6 +11,7 @@ import { effects } from './guidefx.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
+const NAP = 45;   // seconds
 const small = () => innerWidth < 721;
 const sideOf = s => (small() && s.sideSmall) || s.side;
 const box = el => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
@@ -28,8 +29,11 @@ const STOPS = [
     again: 'Another one? I will wait right here.', at: () => on($('.board-holder'), small() ? .15 : .88) },
   { id: 'mistakes', side: 'left', sideSmall: 'right', lit: '.duo', face: 'worried', text: 'This is a blunder coming back as a puzzle. Miss it and you meet it again tomorrow.',
     at: () => on($('.duo .front'), small() ? .2 : .5, small() ? 26 : 14) },
+  { id: 'returns', side: 'left', lit: '.returns', face: 'happy', text: 'Right first time? Then I wait a little longer before I ask again.', walk: () => [...document.querySelectorAll('#returns li')],
+    at: () => { const b = box([...document.querySelectorAll('#returns li')].at(-1)); return { x: b.x + b.w / 2 - (small() ? 10 : 0), y: b.y - 13 }; } },
   { id: 'daily', side: 'left', lit: '#tasks', face: 'happy', text: 'Six small jobs. Do one and today counts for your streak.', hops: true, at: () => on($('#tasks'), small() ? .84 : .9) },
-  { id: 'inside', side: 'right', lit: '#trio', face: 'happy', text: 'You will find me in here too. In the lessons I even talk.',
+  { id: 'coach', side: 'left', lit: '.coach .phone', face: 'happy', text: 'This is me at work. I explain, you answer on the board.', at: () => on($('.coach .phone'), small() ? .78 : .6, 3) },
+  { id: 'inside', side: 'right', lit: '#trio', face: 'happy', text: 'Openings, endgames and a whole book. I know my way around all of it.',
     at: () => on($('#trio .phone'), small() ? .22 : .5) },
   { id: 'get', side: 'right', big: true, lit: '.end .in > div:last-child', face: 'happy', text: 'That is everything. Your move!', at: () => { const b = box($('#perch')); return { x: b.x + b.w * (small() ? .3 : .32), y: b.y + b.h - 6 }; } },
 ];
@@ -41,7 +45,7 @@ export function startGuide() {
   const bubble = h('div', { class: 'g-bubble', role: 'region', 'aria-label': 'The knight' }, bye, text, h('div', { class: 'g-row' }, lead, stop));
   const back = $('#callKnight');
   const told = new Set();
-  let cur = null, leading = false, resting = false, gone = false, seenAt = null, since = 0, side = 'left', auto = false, lit = null;
+  let cur = null, leading = false, resting = false, gone = false, seenAt = null, since = 0, side = 'left', auto = false, lit = null, stirred = 0, asleep = false;
 
   const clk = clock((dt, now) => {
     if (resting) { const p = cur.at(); k.x = p.x; k.y = p.y; fx.ground = p.y; }
@@ -64,6 +68,7 @@ export function startGuide() {
     bubble.dataset.side = side;
   }
   function say(words, face, ms = words.length * 16) {
+    stirred = 0; asleep = false;
     let n = 0;
     text.replaceChildren(h('span', { class: 'sr' }, words), h('span', { 'aria-hidden': 'true' }, words.split(' ').flatMap(w => [h('span', { class: 'w' }, [...w].map(c => h('i', { style: { '--n': n++ } }, c))), ' '])));
     k.face(face); k.talk(calm ? 0 : ms);
@@ -81,6 +86,9 @@ export function startGuide() {
     const best = STOPS.reduce((a, s) => (off(s) < off(a) ? s : a)), y = best.at().y - scrollY;
     return y > 80 && y < vh * .86 && (best === cur || !cur || off(best) < off(cur) - 40) ? best : null;
   }
+  /** Nobody has scrolled or touched anything for a while: he nods off. The next sign of life wakes him. */
+  for (const ev of ['scroll', 'pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { stirred = 0; if (asleep) { asleep = false; k.face('wow'); if (!calm) react(); } }, { passive: true });
+  setInterval(() => { if (!document.hidden && resting && !leading && !asleep && ++stirred >= NAP) { asleep = true; hush(); k.face('sleep'); } }, 1000);
   function watch(now) {
     if (leading || gone || !cur) return;
     const s = here();
@@ -100,7 +108,9 @@ export function startGuide() {
         else { k.x = p.x - 220; k.y = top - 40; }
         fx.shadow = 1; fx.ground = k.y; k.face('happy');
         if (big !== small0) clk.tween(760, t => setSize(mix(small0, big, t)), ease.io).catch(() => {});
-        await k.jump(p.x, p.y, { ms: Math.min(860, 520 + Math.hypot(p.x - k.x, p.y - k.y) * .35), flips: 1, crouch: from ? 110 : 0 });
+        const way = !again && s.walk?.();   // stop by stop, each jump longer than the last
+        if (way) await walk(way);
+        else await k.jump(p.x, p.y, { ms: Math.min(860, 520 + Math.hypot(p.x - k.x, p.y - k.y) * .35), flips: 1, crouch: from ? 110 : 0 });
         await k.turn(sideOf(s) === 'left' ? 1 : -1);
       }
       side = sideOf(s); k.dir = side === 'left' ? 1 : -1; k.idle = 1; resting = true; k.fx.shadow = 1;
@@ -109,6 +119,15 @@ export function startGuide() {
       if (s.hops && !again && !leading) await jobs(s);
       if (s.big) { k.crown(); if (!again) { k.face('wow'); fx.confetti(k.x, k.y - k.size, 90); resting = false; await k.hop(46, 380); resting = true; } }
     } catch (e) { if (e !== CUT) throw e; }
+  }
+  /** Along the days until a puzzle comes back: the longer the wait, the longer the jump. */
+  async function walk(dots) {
+    const last = dots.length - 1;
+    for (let i = 0; i <= last; i++) {
+      const b = box(dots[i]), x = i === last ? cur.at().x : b.x + b.w / 2, far = Math.abs(x - k.x);
+      await k.jump(x, b.y - 13, { ms: i ? 260 + far * .55 : 620, high: i ? 34 + far * .16 : undefined, flips: i === last || !i ? 1 : 0, crouch: 60, power: .5 });
+      fx.sparks(k.x, k.y, 7, .6);
+    }
   }
   /** Over the six exercises, one hop each, and back. */
   async function jobs(s) {

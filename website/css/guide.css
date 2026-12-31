@@ -47,3 +47,12 @@
   .hero .slot { margin-top: 118px; } .lost .lost-card { margin-top: 104px; } .try { padding-top: 150px; }
   #perch#perch { height: 210px; } .mistakes .duo { margin-top: 60px; } .g-bubble p { font-size: 1rem; padding: 12px 36px 0 14px; } .g-row { padding: 0 14px 6px; }
 }
+
+.mascot .zz { fill: var(--rim); font: 800 17px "Inter Tight", sans-serif; } .mascot .zz.big { font-size: 24px; }
+.coach { background: var(--hero); overflow: hidden; }
+.coach .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 clamp(36px, 6vw, 96px); align-items: center; height: 660px; }
+.coach p { font-size: 1.2rem; margin-top: 1em; max-width: 28em; color: #4c3a2a; }
+.coach .phone { --w: 330px; justify-self: center; align-self: start; margin-top: 180px; }
+.returns ol { margin-top: 84px; }
+@media (max-width: 720px) { .coach .in { grid-template-columns: minmax(0, 1fr); height: auto; padding-top: 64px; } .coach .phone { --w: 290px; margin: 150px auto -130px; } .returns ol { margin-top: 152px; } }
+@media (prefers-reduced-motion: no-preference) { .mascot[data-face="sleep"] .lid { animation: none; } }

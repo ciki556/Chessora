@@ -1,4 +1,5 @@
 // Puzzles from the Lichess puzzle database (CC0), grouped by what they train.
+import { stander } from '../mascot.js';
 import { h, loadJSON, pick, plural } from '../util.js';
 import { store, touchToday, dayKey } from '../store.js';
 import * as fx from '../fx.js';
@@ -129,9 +130,10 @@ function redoSession(main, data) {
     drawHead();
     if (i >= list.length) {
       const more = redo.due().length;
-      stage.append(h('h2', { style: { marginTop: 0 } }, list.length ? 'Done for now' : 'Nothing to redo today'),
+      stage.append(h('div', { class: 'kn-empty' }, h('div', null, h('h2', { style: { marginTop: 0 } }, list.length ? 'Done for now' : 'Nothing to redo today'),
         h('p', { class: 'muted' }, list.length ? `${ok} of ${list.length} solved on the first try. Missed ones are back tomorrow.` : redo.waiting() ? `${plural(redo.waiting(), 'puzzle')} will come back on later days.` : 'When you miss a puzzle, it comes back here after 1, 3 and 7 days.'),
-        h('a', { class: 'btn', href: more ? '#/puzzles/redo/' + Date.now() : '#/puzzles' }, more ? `${plural(more, 'more puzzle')} due` : 'Back to the puzzles'));
+        h('a', { class: 'btn', href: more ? '#/puzzles/redo/' + Date.now() : '#/puzzles' }, more ? `${plural(more, 'more puzzle')} due` : 'Back to the puzzles')),
+        stander({ size: 100, face: list.length ? 'happy' : 'sleep' }).el));
       return;
     }
     const { id, cat } = list[i], p = byId.get(id), meta = h('div', { class: 'small muted', style: { marginTop: '10px' } });
