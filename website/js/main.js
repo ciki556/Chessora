@@ -10,9 +10,10 @@ $('lostForm').append(lostForm((site, user) => { location.href = `demo.html#${sit
 
 /* ---- getting the app: browsers that can install it tell us with an event, the others get the steps ---- */
 if (store.get('acct.user', null)) for (const a of [...document.querySelectorAll('[data-app]'), $('signup')]) { a.href = '../'; a.textContent = 'Open the app'; }
+if (/iPhone|iPad/.test(navigator.userAgent)) { $('apk').hidden = true; $('signup').classList.remove('quiet'); }
 let offer = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; $('install').hidden = false; $('signup').classList.add('quiet'); });
-$('install').addEventListener('click', async () => { offer.prompt(); await offer.userChoice; offer = null; $('install').hidden = true; $('signup').classList.remove('quiet'); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; $('install').hidden = false; $('apk').classList.add('quiet'); });
+$('install').addEventListener('click', async () => { offer.prompt(); await offer.userChoice; offer = null; $('install').hidden = true; $('apk').classList.remove('quiet'); });
 
 
 $('returns').innerHTML = RETURNS.map(d => `<li><b>${d}</b>day${d > 1 ? 's' : ''}</li>`).join('');

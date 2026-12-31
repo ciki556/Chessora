@@ -23,6 +23,8 @@ backup). Two things use the internet when it is there: the Endgame Trainer asks 
 perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* and the other
 pages about your own play read your games from the public APIs of chess.com and Lichess.
 
+The Android app is in `android/` (see `android/README.md`).
+
 The public website that presents the app is in `website/` (see `website/README.md`); with the local site running it is at
 http://localhost:1300/website/.
 

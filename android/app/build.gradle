@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' version '8.13.0' }
+
+// The signing key is never in this repository. See android/README.md.
+def key = new Properties()
+def keyFile = file(System.getenv('CHESSORA_KEY') ?: 'none')
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
+android {
+    namespace 'net.chessora.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'net.chessora.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    if (keyFile.exists()) {
+        signingConfigs {
+            release {
+                storeFile new File(keyFile.parentFile, key['storeFile'])
+                storePassword key['password']
+                keyAlias key['alias']
+                keyPassword key['password']
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }

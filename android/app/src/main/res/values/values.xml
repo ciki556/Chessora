@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#f5f1e8</color>
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://chessora.net\"}}]</string>
+    <style name="Chessora" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

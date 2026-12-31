@@ -11,7 +11,8 @@ export const pass = hash => ['login', 'signup'].includes(name(hash));
 /** Nobody is logged in. Never while accounts are not set up (js/config.js). */
 export const locked = () => configured() && !store.get('acct.user', null);
 
-const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+  || document.referrer.startsWith('android-app://net.chessora.app');   // opened by the Android app (android/)
 const known = () => !!localStorage.getItem('p1300.sync');   // an account was used in this browser before
 /** Trained here before accounts were needed: signing up keeps that progress. */
 export const hasProgress = () => ['days', 'book.read', 'my.cards'].some(k => Object.keys(store.get(k, null) || {}).length);

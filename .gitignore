@@ -3,3 +3,10 @@ __pycache__/
 node_modules/
 tools/.tb_cache.json
 .DS_Store
+
+android/.gradle/
+android/**/build/
+android/local.properties
+*.jks
+*.keystore
+key.properties
