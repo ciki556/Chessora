@@ -37,7 +37,6 @@ export async function render(main, args) {
   if (!node || node.kind === 'go') { location.replace('#/book'); return null; }
   let steps = data.lessons[node.id];
   if (node.kind === 'puzzles') steps = puzzleSteps(await loadJSON('data/puzzles.json'), node.stop);
-  document.body.classList.add('focus');
 
   let dead = false, run = 0, sheet = null, session = null, board = null, primary = null;
   const alive = r => !dead && r === run;
@@ -243,5 +242,5 @@ export async function render(main, args) {
     primary?.click();
   };
   document.addEventListener('keydown', onKey);
-  return () => { dead = true; run++; knight.hush(); sheet?.close(); session?.destroy(); document.removeEventListener('keydown', onKey); document.body.classList.remove('focus'); };
+  return () => { dead = true; run++; knight.hush(); sheet?.close(); session?.destroy(); document.removeEventListener('keydown', onKey); };
 }
