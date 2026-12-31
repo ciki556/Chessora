@@ -7,7 +7,7 @@ export function stable(x) {
   return JSON.stringify(x);
 }
 export const same = (a, b) => a === b || (a !== undefined && b !== undefined && stable(a) === stable(b));
-const WHOLE = ['goal', 'mystats', 'gamesDay', 'linked', 'localProf'];   // values that only make sense together
+const WHOLE = ['goal', 'mystats', 'gamesDay', 'linked', 'localProf', 'warm'];   // values that only make sense together
 
 /**
  * base: what both devices had when they were last in step (null: unknown); local: this device; remote: the account.

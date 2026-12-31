@@ -23,7 +23,9 @@ function score(id, ok, quiet = false) {
 const scoreText = id => { const s = store.get('safety.' + id); return s ? `${s.ok}/${s.n} correct` : 'not tried yet'; };
 
 /* ------------------------------------------------------------ 1. safe or blunder */
-function safeOrBlunder(stage, data, redraw) {
+/** onScore(ok): called once, when the round is decided (the warm-up counts with it). */
+export function safeOrBlunder(stage, data, redraw, onScore) {
+  const mark = (ok, quiet) => { score('safe', ok, quiet); onScore?.(ok); };
   const [fen, blunder, safe, refute, rating] = pick(data.items);
   const showBlunder = Math.random() < 0.5;
   const shown = showBlunder ? blunder : safe;
@@ -48,7 +50,7 @@ function safeOrBlunder(stage, data, redraw) {
     btns.textContent = '';
     const right = saysBlunder === showBlunder;
     if (!showBlunder) {
-      score('safe', right);
+      mark(right);
       const bl = new Chess(fen).move(uciToMove(blunder)).san;
       say(right ? `Correct — <b>${san}</b> is fine here. (In the game, <b>${bl}</b> was played instead and lost material.)`
         : `<b>${san}</b> is actually safe; Stockfish prefers it. The move that loses here is <b>${bl}</b>. Seeing ghosts costs time — check concretely.`, right ? 'ok' : 'warn');
@@ -56,7 +58,7 @@ function safeOrBlunder(stage, data, redraw) {
       return;
     }
     if (!right) {
-      score('safe', false);
+      mark(false);
       prove(`It is a blunder. <b>${san}</b> was played in a real game and punished.`, 'no');
     } else fx.play('right'), prove(`Right, it is a blunder. Now prove it:`, 'ok', true);
   }
@@ -74,7 +76,7 @@ function safeOrBlunder(stage, data, redraw) {
       onMove: mv => {
         const uci = mv.from + mv.to + (mv.promotion || '');
         if (uci === want || chess.isCheckmate()) {
-          if (scored) score('safe', tries === 0, true);
+          if (scored) mark(tries === 0, true);
           board.disableMoves(); fx.right(board, mv.to);
           say(`<b>${mv.san}</b> — that is the punishment. Before every move, ask what the opponent's forcing replies are.`, 'ok');
           btns.textContent = ''; btns.append(nextBtn());

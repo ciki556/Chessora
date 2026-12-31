@@ -137,7 +137,7 @@ section, footer { padding-inline: var(--pad); }
 .daily { padding-block: clamp(64px, 9vw, 130px); background: var(--bg); }
 .daily-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px clamp(36px, 6vw, 96px); align-items: end; }
 .daily-head p { font-size: 1.2rem; color: var(--muted); max-width: 30em; }
-.tasks { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1.3fr 1.75fr 1.75fr 1.75fr 2fr; border-radius: 22px; overflow: hidden; box-shadow: 4px 8px 10px rgba(90, 60, 30, .14), 24px 40px 60px rgba(90, 60, 30, .2); }
+.tasks { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: 1.65fr 1.3fr 1.75fr 1.75fr 1.75fr 2fr; border-radius: 22px; overflow: hidden; box-shadow: 4px 8px 10px rgba(90, 60, 30, .14), 24px 40px 60px rgba(90, 60, 30, .2); }
 .tasks li { min-height: 290px; padding: 20px 16px 18px; display: flex; flex-direction: column; background: var(--sq-light); }
 .tasks li:nth-child(even) { background: var(--sq-dark); color: #fffaf2; }
 .tasks li:last-child { background: var(--accent); }

@@ -7,13 +7,14 @@ import { PICTURES, picture } from '../pictures.js';
 import { live, myRating } from '../me.js';
 import { playerKey } from '../accounts.js';
 import { dueToday } from '../due.js';
+import { PARTS, TOTAL, warmState, inWarmup } from '../warmup.js';
 import { growBar } from '../fx.js';
 import { stander } from '../mascot.js';
 import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
 // the wide part of each picture shown on the "next" card
 const WIDE = {
-  day_vision: { at: 'a2', n: 8, rows: 5 }, day_safety: { at: 'a1', n: 8, rows: 5 }, mate2: { at: 'a5', n: 8, rows: 4 },
+  day_safety: { at: 'a1', n: 8, rows: 5 }, mate2: { at: 'a5', n: 8, rows: 4 },
   pawnend: { at: 'a5', n: 8, rows: 4 }, day_book: { at: 'a3', n: 8, rows: 5 }, day_review: { at: 'a3', n: 8, rows: 4 },
 };
 
@@ -25,6 +26,13 @@ function ratingBox() {
   return [h('div', { class: 'home-rate' }, h('b', null, r.value), h('span', null, `${r.label}, ${goal - r.value} to ${goal}`)),
     h('div', { class: 'bar' }, h('i', { style: { width: r.value - goal + 100 + '%' } }))];
 }
+
+/** What the warm-up is made of, in place of a picture: one tile per part, ticked once it is done. */
+const warmStrip = at => {
+  let end = 0;
+  return h('div', { class: 'warm-strip' }, PARTS.map(p => { end += p.n; return h('div', { class: at >= end ? 'done' : '' },
+    h('img', { src: `img/icons/${p.icon}.svg`, alt: '' }), h('b', null, at >= end ? '✓' : p.n), h('span', null, p.n > 1 ? p.many : p.one)); }));
+};
 
 export async function render(main) {
   const [book, eg] = await Promise.all([loadBook(), loadJSON('data/endgames.json').catch(() => null)]);
@@ -38,10 +46,12 @@ export async function render(main) {
   const egAll = eg ? eg.groups.flatMap(g => g.items) : [];
   const egDone = egAll.filter(i => store.get('eg.' + i.id, 0) === 2).length;
 
+  // the warm-up has its own blunder checks and puzzles: those do not tick off the longer sets below it
+  const at = warmState().at;
   const tasks = [
-    { done: today.vision, title: 'Warm up', desc: 'Two board-vision sprints.', href: '#/vision', time: '2 min', pic: 'day_vision' },
-    { done: today.safety, title: 'Blunder check', desc: 'Ten rounds of "Safe or blunder?" and loose pieces.', href: '#/safety', time: '5 min', pic: 'day_safety' },
-    { done: today.puzzle, title: 'Calculate', desc: 'Solve the full line before you move.', href: '#/puzzles', time: '10 min', pic: 'mate2' },
+    { done: today.warmup, title: 'Warm up', desc: at ? `${at} of ${TOTAL} done, on to the next one.` : 'Eight short exercises to get going.', href: '#/warmup', time: '7 min', go: at ? 'Continue' : 'Start', warm: true },
+    { done: (today.safety || 0) > inWarmup('safety', at), title: 'Blunder check', desc: 'Ten rounds of "Safe or blunder?" and loose pieces.', href: '#/safety', time: '5 min', pic: 'day_safety' },
+    { done: (today.puzzle || 0) > inWarmup('puzzle', at), title: 'Calculate', desc: 'Solve the full line before you move.', href: '#/puzzles', time: '10 min', pic: 'mate2' },
     { done: today.endgame, title: 'Endgame', desc: `One or two positions against perfect defence. ${egDone} of ${egAll.length} mastered.`, href: '#/endgames', time: '10 min', pic: 'pawnend' },
     { done: today.book, title: 'Lesson', desc: `${nextCh.title}, live with the knight.`, href: '#/learn/' + nextCh.id, time: '10 min', pic: 'day_book' },
     { done: today.review, title: 'Play and review', desc: 'Play a game of 10 minutes or more, then log the mistakes that decided it.', href: '#/games', time: '1 game', pic: 'day_review' },
@@ -50,7 +60,7 @@ export async function render(main) {
   document.getElementById('topTitle').textContent = left.length ? `${left.length} of ${tasks.length} left today` : 'All done today';
 
   const s = streakInfo();
-  const row = t => h('a', { class: 'home-row' + (t.done ? ' done' : ''), href: t.href }, h('div', { class: 'th' }, picture(PICTURES[t.pic], '')),
+  const row = t => h('a', { class: 'home-row' + (t.done ? ' done' : ''), href: t.href }, h('div', { class: 'th' }, t.warm ? h('img', { src: 'img/icons/training.svg', alt: '' }) : picture(PICTURES[t.pic], '')),
     h('b', null, t.title), h('span', null, t.done ? '✓ Done' : t.time));
   const dueBox = h('div');
   dueToday().then(list => {
@@ -65,8 +75,8 @@ export async function render(main) {
         h('div', { class: 'hs-n' }, flame(s.today, 'lg'), h('div', null, h('b', null, `${s.now} day streak`), h('span', null, streakLine(s)))), weekRow())),
     dueBox,
     h('div', { class: 'home-main' },
-      next ? h('a', { class: 'home-next', href: next.href }, picture({ ...PICTURES[next.pic], ...WIDE[next.pic] }, ''),
-        h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc} ${next.time}`), h('span', { class: 'btn' }, 'Start'), stander({ size: 82 }).el))
+      next ? h('a', { class: 'home-next', href: next.href }, next.warm ? warmStrip(at) : picture({ ...PICTURES[next.pic], ...WIDE[next.pic] }, ''),
+        h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc}${next.warm && at ? '' : ' ' + next.time}`), h('span', { class: 'btn' }, next.go || 'Start'), stander({ size: next.warm ? 60 : 82 }).el))
         : h('div', { class: 'home-next all' }, stander({ size: 116, face: 'sleep' }).el, h('h2', null, 'Done for today'), h('p', { class: 'muted' }, 'Short and regular beats long and rare. See you tomorrow.')),
       h('div', { class: 'home-later' },
         left.length > 1 ? h('h3', null, 'Later today') : null, left.slice(1).map(row),

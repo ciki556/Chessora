@@ -38,6 +38,7 @@ const routes = {
   puzzles: () => import('./views/puzzles.js'),
   safety: () => import('./views/safety.js'),
   calc: () => import('./views/calc.js'),
+  warmup: () => import('./views/warmup.js'),
   vision: () => import('./views/vision.js'),
   coach: () => import('./views/playcoach.js'),
   spar: () => import('./views/spar.js'),
@@ -72,7 +73,7 @@ function drawNav(active) {
   }
 }
 
-function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'train' ? 'openings' : n === 'learn' ? 'book' : n === 'signup' || n === 'login' ? 'profile' : n; }
+function currentNav() { const n = location.hash.replace(/^#\/?/, '').split('/')[0]; return n === 'warmup' ? '' : n === 'train' ? 'openings' : n === 'learn' ? 'book' : n === 'signup' || n === 'login' ? 'profile' : n; }
 
 async function route() {
   const to = front(location.hash);

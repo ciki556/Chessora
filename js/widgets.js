@@ -75,7 +75,7 @@ export function lineViewer(container, block) {
 
 /* ------------------------------------------------------------------ solve board */
 // block: { fen, moves:[uci…], lead (true: moves[0] is the opponent's move that is played first),
-//          prompt, explain, alts:{ply:[uci…]} , blind, once (timed runs: one try, no buttons) }
+//          prompt, explain, alts:{ply:[uci…]} , blind, once (timed runs: one try, no buttons), next (the button after it) }
 // Calls onResult({ok, firstTry}) once.
 export function solveBoard(container, block, { onResult, onNext } = {}) {
   const root = h('div', { class: 'board-side' });
@@ -98,7 +98,7 @@ export function solveBoard(container, block, { onResult, onNext } = {}) {
   if (onNext || block.once) root.classList.add('solve');   // on phones: buttons in one row straight under the board
   // before the puzzle is over the button skips it; afterwards it is the main button. It never moves.
   const btnNext = onNext ? h('button', { class: 'btn sm next', onclick: () => onNext() }) : null;
-  const over = v => { if (btnNext) { btnNext.textContent = v ? 'Next puzzle' : 'Skip'; btnNext.classList.toggle('sec', !v); } root.classList.toggle('over', v); };
+  const over = v => { if (btnNext) { btnNext.textContent = v ? block.next || 'Next puzzle' : 'Skip'; btnNext.classList.toggle('sec', !v); } root.classList.toggle('over', v); };
   over(false);
   if (btnNext) controls.append(btnNext);
   panel.append(prompt, fb, controls, extra);

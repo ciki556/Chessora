@@ -135,6 +135,16 @@ function fenWith(sq, piece) {
   return rows.join('/');
 }
 
+/** One sprint, saved when it ends. Returns the function that stops it. onEnd({ score, wrong }) */
+export function sprint(stage, id, opts, onEnd) {
+  return runSprint(stage, DRILLS.find(d => d.id === id), opts, r => {
+    store.update('vision.best.' + id, b => Math.max(b || 0, r.score), 0);
+    store.push('vision.hist.' + id, r.score, 40);
+    touchToday('vision');
+    onEnd(r);
+  });
+}
+
 export async function render(main, args) {
   const drill = DRILLS.find(d => d.id === args[0]) || DRILLS[0];
   const wrap = h('div', { class: 'wrap' });
@@ -169,12 +179,7 @@ export async function render(main, args) {
     stage.append(row, h('p', { class: 'small muted', style: { marginTop: '14px' } }, `Best: ${best}` + (history.length ? ` · last runs: ${history.slice(-8).join(', ')}` : '')));
   }
   function start() {
-    stop = runSprint(stage, drill, opts, r => {
-      store.update('vision.best.' + drill.id, b => Math.max(b || 0, r.score), 0);
-      store.push('vision.hist.' + drill.id, r.score, 40);
-      touchToday('vision');
-      lobby(r);
-    });
+    stop = sprint(stage, drill.id, opts, lobby);
   }
   lobby();
   return () => stop?.();

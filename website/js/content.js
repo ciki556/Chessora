@@ -11,7 +11,7 @@ export const REEL = [
 export const RETURNS = [1, 3, 7, 21, 60];
 
 export const TASKS = [
-  ['bB', 'Warm up', 'Two board-vision sprints', '2 min'],
+  ['bB', 'Warm up', '3 blunder checks, 3 puzzles, a calculation, knight hops', '7 min'],
   ['wP', 'Blunder check', 'Safe or blunder? Ten rounds', '5 min'],
   ['bQ', 'Calculate', 'See the full line before you move', '10 min'],
   ['wK', 'Endgame', 'One or two against perfect defence', '10 min'],
