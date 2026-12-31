@@ -855,7 +855,7 @@ form.row .auth-in { flex: 1 1 200px; }
 .home-row .th { width: 46px; height: 46px; flex: none; border-radius: 11px; overflow: hidden; } .home-row b { font-weight: 620; font-size: 1.06rem; } .home-row > span { margin-left: auto; color: var(--muted); font-size: .94rem; }
 .home-row.done .th { opacity: .55; } .home-row.done b { color: var(--muted); } .home-row.done > span { color: var(--good-hi); font-weight: 600; }
 .home-prof { margin-top: 28px; } .home-prof b { font-weight: 650; }
-.home-prog { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 18px; }
+.home-prog { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 18px; }
 .home-prog a { color: var(--text); } .home-prog a:hover { text-decoration: none; } .home-prog a:hover span { color: var(--text); }
 .home-prog b { display: block; font-size: 1.7rem; font-weight: 680; letter-spacing: -.03em; line-height: 1.15; } .home-prog small { color: var(--muted); font-size: .95rem; font-weight: 550; letter-spacing: 0; } .home-prog span { color: var(--muted); font-size: .92rem; }
 .home-prog .bar { height: 5px; margin-top: 8px; }
@@ -891,7 +891,7 @@ html[data-theme="dark"] :is(.seg, .tabs) button.on, html[data-theme="dark"] .sec
 .chapter a.btn:not(.sec):not(.ghost) { color: var(--on-accent); }
 
 /* My Games: the list of recent games */
-.g-title { margin: 26px 0 10px; } .g-user { display: flex; gap: 8px; max-width: 420px; } .g-user input { flex: 1; min-width: 0; }
+.g-title { margin: 26px 0 10px; }
 .g-card.card { padding: 0; overflow: hidden; }
 .g-ratings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 16px 18px 6px; } .g-ratings > span { display: inline-flex; align-items: center; gap: 7px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .g-type { display: inline-flex; flex: none; } .g-type svg { width: 23px; height: 23px; display: block; }
@@ -1118,7 +1118,6 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .ms-score { margin-bottom: 10px; } .ms-score b { font-size: 1.35rem; font-weight: 680; } .ms-score span { color: var(--muted); }
 .ms-notes p { margin: 10px 0; line-height: 1.5; } .ms-notes h3 { margin: 18px 0 6px; } .ms-log { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; } .ms-log li + li { border-top: 1px solid var(--line); }
 .ms-log button { display: grid; grid-template-columns: 6em 1fr 1.5em; width: 100%; padding: 9px 4px; background: none; border: 0; color: var(--text); font: 500 .96rem var(--font); text-align: left; cursor: pointer; } .ms-log button:hover { background: var(--card-hi); } .ms-log span:nth-child(2) { color: var(--muted); } .ms-log li.no span:first-child { color: var(--red); }
-.g-user select { flex: none; }
 .spar-weak { margin: 20px 0 8px; } .spar-weak h2 { margin: 0 0 4px; font-size: 1.25rem; } .spar-weak p { margin-top: 0; }
 @media (prefers-reduced-motion: no-preference) { .chart-tip { transition: left .08s linear; } }
 

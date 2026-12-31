@@ -1,45 +1,9 @@
-// My Games: recent games from chess.com or Lichess + a mistake log that turns reviews into training tasks.
-import { h, toast, modal } from '../util.js';
-import { store, touchToday, dayKey } from '../store.js';
+// My Games: the recent games of the linked chess.com or Lichess account.
+import { h, toast } from '../util.js';
+import { store, touchToday } from '../store.js';
 import { accounts } from '../accounts.js';
 import * as lichess from '../lichess.js';
 import { openReview, savedGame } from '../review/saved.js';
-
-// Mistake categories and where each one is trained on this site.
-export const LEAKS = [
-  { id: 'hung', name: 'Left a piece hanging / missed a one-move threat', fix: [['#/book/safety-check', 'The safety check'], ['#/safety', 'Blunder Check drills']] },
-  { id: 'tactic', name: 'Missed a tactic I could have played', fix: [['#/book/tactical-motifs', 'Tactical motifs'], ['#/puzzles', 'Puzzles']] },
-  { id: 'count', name: 'Miscounted a capture sequence', fix: [['#/book/counting', 'Counting attackers and defenders'], ['#/safety/count', 'Checks & captures drill']] },
-  { id: 'calc', name: 'Calculated a line wrongly / missed the reply', fix: [['#/book/calculation', 'Calculating a line'], ['#/puzzles/long/blind', 'Blind puzzles']] },
-  { id: 'trade', name: 'Bad trade (or avoided a good one)', fix: [['#/book/when-to-trade', 'When to trade']] },
-  { id: 'opening', name: 'Opening: broke a principle or walked into a trap', fix: [['#/book/opening-principles', 'Opening principles'], ['#/spar', 'Sparring']] },
-  { id: 'attack', name: 'My attack ran out of steam', fix: [['#/book/attack', 'How to think when you attack']] },
-  { id: 'defence', name: 'Collapsed under the opponent\'s attack', fix: [['#/book/defence', 'Facing an aggressive opponent']] },
-  { id: 'plan', name: 'Had no plan / drifted in a quiet position', fix: [['#/book/passive-opponent', 'Making progress against a passive opponent'], ['#/book/piece-activity', 'Reading what a piece is worth']] },
-  { id: 'convert', name: 'Failed to win a won game (incl. stalemate)', fix: [['#/book/technique', 'Converting an advantage'], ['#/endgames', 'Endgame Trainer']] },
-  { id: 'endgame', name: 'Did not know the endgame', fix: [['#/book', 'Endgame chapters'], ['#/endgames', 'Endgame Trainer']] },
-  { id: 'time', name: 'Time trouble or moved too fast', fix: [['#/book/time-management', 'Time in a 10-minute game']] },
-];
-
-function logForm(prefill, onSave) {
-  const type = h('select', null, LEAKS.map(l => h('option', { value: l.id }, l.name)));
-  const phase = h('select', null, ['opening', 'middlegame', 'endgame'].map(p => h('option', { value: p }, p)));
-  const moveNo = h('input', { type: 'number', min: 1, max: 200, placeholder: 'move', style: { width: '90px' } });
-  const url = h('input', { type: 'text', placeholder: 'game link (optional)', style: { width: '100%' }, value: prefill?.url || '' });
-  const note = h('textarea', { placeholder: 'What happened, in your own words — and what you should have asked yourself. One sentence is enough.' });
-  const m = modal(h('div', null,
-    h('h2', { style: { marginTop: 0 } }, 'Log a mistake'),
-    h('p', { class: 'muted small' }, 'One entry per mistake that changed the game. Two or three per game is plenty.'),
-    h('div', { class: 'label' }, 'What kind of mistake?'), type,
-    h('div', { class: 'row', style: { margin: '10px 0' } }, h('div', null, h('div', { class: 'label' }, 'Phase'), phase), h('div', null, h('div', { class: 'label' }, 'Move no.'), moveNo)),
-    h('div', { class: 'label' }, 'Game'), url,
-    h('div', { class: 'label', style: { marginTop: '10px' } }, 'Note'), note,
-    h('div', { class: 'controls' }, h('button', { class: 'btn', onclick: () => {
-      store.push('log', { d: dayKey(), type: type.value, phase: phase.value, move: Number(moveNo.value) || null, url: url.value.trim(), note: note.value.trim(), opening: prefill?.opening || '' }, 2000);
-      touchToday('review');
-      m.close(); toast('Logged'); onSave();
-    } }, 'Save'), h('button', { class: 'btn sec', onclick: () => m.close() }, 'Cancel'))));
-}
 
 const SITES = { chesscom: 'chess.com', lichess: 'Lichess' };
 async function fetchGames(user, site) {
@@ -100,7 +64,7 @@ const moveCount = pgn => Number([...(pgn || '').replace(/^\[.*$/gm, '').replace(
 const acc = v => (typeof v === 'number' ? v.toFixed(1) : null);
 
 /** One game: a line to scan; tapping it opens the details, the review tick and the links. */
-function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
+function gameRow(g, user, { isReviewed, setReviewed }) {
   const white = g.white.username.toLowerCase() === user.toLowerCase();
   const me = white ? g.white : g.black, opp = white ? g.black : g.white;
   // chess.com's accuracy, or the one from this site's own Game Review
@@ -132,7 +96,6 @@ function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
       h('div', { class: 'row' },
         analyze ? h('button', { class: 'btn sm', onclick: analyze }, 'Analyze') : null,
         h('a', { class: 'btn sec sm', href: g.url, target: '_blank', rel: 'noopener' }, 'Open on ' + SITES[g.site || 'chesscom']),
-        h('button', { class: 'btn sec sm', onclick: onLog }, 'Log a mistake'),
         h('label', { class: 'g-check' }, cb, 'Reviewed'))));
   cb.addEventListener('change', () => { setReviewed(cb.checked); row.classList.toggle('seen', cb.checked); });
   return row;
@@ -142,72 +105,29 @@ export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
   wrap.append(h('div', { class: 'hero' }, h('h1', null, 'My Games'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'The Game Review finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
+    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'Your latest games. Open one in the Game Review to see where it was decided, and tick it off when you have gone through it.'),
     h('p', { style: { margin: '10px 0 0' } }, h('a', { href: '#/book/analyse-your-games' }, 'Read the chapter: How to analyse your own games →'))));
-
-  /* --- leaks --- */
-  const leaksBox = h('div');
-  const logBox = h('div');
-  function drawLog() {
-    const log = store.get('log', []);
-    leaksBox.textContent = '';
-    logBox.textContent = '';
-    const counts = {};
-    for (const e of log) counts[e.type] = (counts[e.type] || 0) + 1;
-    const ranked = LEAKS.filter(l => counts[l.id]).sort((a, b) => counts[b.id] - counts[a.id]);
-    const head = h('div', { class: 'row' }, h('h2', { style: { margin: 0 } }, 'Your leaks'), h('span', { class: 'spacer' }),
-      h('button', { class: 'btn sm', onclick: () => logForm(null, drawLog) }, '+ Log a mistake'));
-    leaksBox.append(head);
-    if (!ranked.length) leaksBox.append(h('div', { class: 'card', style: { marginTop: '10px' } }, h('p', { class: 'muted', style: { margin: 0 } }, 'Nothing logged yet. After you review a game, log the two or three mistakes that decided it. After ten games this list shows what is actually costing you rating points — which is often not what you would guess.')));
-    else {
-      const max = counts[ranked[0].id];
-      const card = h('div', { class: 'card', style: { marginTop: '10px' } });
-      ranked.forEach((l, i) => {
-        const row = h('div', { style: { marginBottom: '12px' } },
-          h('div', { class: 'row' }, h('b', null, `${i + 1}. ${l.name}`), h('span', { class: 'spacer' }), h('span', { class: 'pill ' + (i === 0 ? 'r' : i < 3 ? 'o' : '') }, counts[l.id] + '×')),
-          h('div', { class: 'bar', style: { margin: '5px 0' } }, h('i', { style: { width: (100 * counts[l.id] / max) + '%', background: i === 0 ? 'var(--red)' : i < 3 ? 'var(--orange)' : 'var(--good)' } })));
-        if (i < 3) { const fix = h('div', { class: 'small' }, 'Train it: '); l.fix.forEach(([href, label], k) => { if (k) fix.append(' · '); fix.append(h('a', { href }, label)); }); row.append(fix); }
-        card.append(row);
-      });
-      leaksBox.append(card);
-    }
-    if (log.length) {
-      logBox.append(h('h2', null, `Log (${log.length})`));
-      const t = h('table', { class: 't' }, h('tr', null, ['Date', 'Mistake', 'Phase', 'Note', ''].map(x => h('th', null, x))));
-      log.slice().reverse().slice(0, 60).forEach(e => {
-        const l = LEAKS.find(x => x.id === e.type);
-        t.append(h('tr', null, h('td', { class: 'small', style: { whiteSpace: 'nowrap' } }, e.d), h('td', null, l?.name || e.type), h('td', { class: 'small' }, e.phase + (e.move ? ` · move ${e.move}` : '')),
-          h('td', { class: 'small muted' }, e.note, e.url ? h('span', null, ' ', h('a', { href: e.url, target: '_blank', rel: 'noopener' }, 'game')) : null),
-          h('td', null, h('button', { class: 'btn ghost sm', title: 'Delete', onclick: () => { store.set('log', store.get('log', []).filter(x => x !== e && !(x.d === e.d && x.note === e.note && x.type === e.type))); drawLog(); } }, '✕'))));
-      });
-      logBox.append(t);
-    }
-  }
-  drawLog();
-  wrap.append(leaksBox);
 
   /* --- recent games --- */
   const gamesBox = h('div');
-  wrap.append(gamesBox, logBox);
-  // the site and name typed here last, otherwise the first linked account
-  const linked = accounts(), typed = store.get('user', '');
-  const siteSel = h('select', { 'aria-label': 'Site', onchange: () => { const a = linked.find(x => x.site === siteSel.value); if (a) { userInput.value = a.user; load(); } } }, Object.entries(SITES).map(([k, v]) => h('option', { value: k }, v)));
-  siteSel.value = typed ? store.get('userSite', 'chesscom') : linked[0]?.site || 'chesscom';
-  const load = () => { store.set('userSite', siteSel.value); store.set('user', userInput.value.trim()); drawGames(); };
-  const userInput = h('input', { type: 'text', value: typed || linked[0]?.user || '', 'aria-label': 'Username', placeholder: 'Username', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false' });
+  wrap.append(gamesBox);
+  // one account at a time: the one chosen here last, otherwise the first linked
+  const linked = accounts();
+  let acct = linked.find(a => a.site === store.get('userSite', null)) || linked[0];
   const reviewed = () => store.get('reviewed', {});
   async function drawGames() {
     gamesBox.textContent = '';
-    gamesBox.append(h('h2', { class: 'g-title' }, 'Recent games'),
-      h('form', { class: 'g-user', onsubmit: e => { e.preventDefault(); load(); } }, siteSel, userInput, h('button', { class: 'btn sec sm' }, 'Load')));
-    const card = h('div', { class: 'card', style: { marginTop: '10px' } }, h('span', { class: 'muted' }, `Loading from ${SITES[siteSel.value]}…`));
+    gamesBox.append(h('h2', { class: 'g-title' }, 'Recent games'));
+    if (!acct) { gamesBox.append(h('div', { class: 'card' }, h('a', { href: '#/profile' }, 'Link your chess.com or Lichess account'), ' to see your latest games.')); return; }
+    if (linked.length > 1) gamesBox.append(h('div', { class: 'seg', role: 'group', 'aria-label': 'Site' }, linked.map(a =>
+      h('button', { type: 'button', class: a === acct ? 'on' : '', 'aria-pressed': String(a === acct), onclick: () => { acct = a; store.set('userSite', a.site); drawGames(); } }, a.name))));
+    const { user, site } = acct;
+    const card = h('div', { class: 'card' }, h('span', { class: 'muted' }, `Loading from ${SITES[site]}…`));
     gamesBox.append(card);
-    const user = userInput.value.trim(), site = siteSel.value;
-    if (!user) { card.replaceChildren(h('p', { style: { margin: 0 } }, h('a', { href: '#/profile' }, 'Link your chess.com or Lichess account'), ' or type a username above to see the latest games.')); return; }
     try {
       const { games, last } = await fetchGames(user, site);
       card.textContent = '';
-      if (last('rapid') && user.toLowerCase() === linked[0]?.user && site === linked[0].site) store.set('rating.rapid', last('rapid'));
+      if (last('rapid') && site === linked[0].site) store.set('rating.rapid', last('rapid'));
       const rated = ['rapid', 'blitz', 'bullet', 'daily'].filter(last);
       if (!games.length) { card.append(h('p', { class: 'muted' }, 'No recent games found.')); return; }
       card.classList.add('g-card');
@@ -224,13 +144,12 @@ export async function render(main) {
         card.append(gameRow(g, user, {
           isReviewed: () => !!reviewed()[g.url],
           setReviewed: on => { const r = reviewed(); if (on) r[g.url] = 1; else delete r[g.url]; store.set('reviewed', r); if (on) touchToday('review'); },
-          onLog: () => logForm({ url: g.url, opening: openingName(g) }, drawLog),
         }));
       }
       card.append(h('p', { class: 'small dim g-foot' }, 'Tap the magnifying glass to analyze a game, or the game itself for its advanced info. Accuracy comes from the site the game was played on when it has one, otherwise from the analysis here.'));
     } catch (err) {
       card.textContent = '';
-      card.append(h('p', { class: 'muted', style: { margin: 0 } }, `${SITES[site]} did not answer (the name may be wrong, or you may be offline). The mistake log works without it.`));
+      card.append(h('p', { class: 'muted', style: { margin: 0 } }, `${SITES[site]} did not answer. You may be offline; try again in a moment.`));
     }
   }
   drawGames();

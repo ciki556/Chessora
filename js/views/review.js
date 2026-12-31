@@ -28,7 +28,7 @@ const talker = o => talkingKnight({ badge, ...o });
 function start(main) {
   const wrap = h('div', { class: 'wrap rv-start' });
   main.append(wrap);
-  const linked = accounts(), myNames = [...linked.map(a => a.user), (store.get('user', '') || '').toLowerCase()].filter(Boolean);
+  const linked = accounts(), myNames = linked.map(a => a.user);
   const knight = talker({ size: 120 });
   wrap.append(h('h1', null, 'Game Review'), h('div', { class: 'rv-hello' }, knight.el));
   knight.say({ text: 'Pick a game and I will go through it with you: every move gets a label, a reason, and a better idea when there was one.', face: 'happy' });

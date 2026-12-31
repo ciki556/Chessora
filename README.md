@@ -45,7 +45,7 @@ http://localhost:1300/website/.
 | **Sparring** | A Stockfish-based bot that steers into a chosen opening (17 line-ups taken from your games), six strengths, optional 10-minute clock and a blunder alarm. *Your weak spots* starts from positions where you went wrong in your own games and tells you whether you avoided the mistake. |
 | **My Mistakes** | Link a chess.com or Lichess account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
 | **Game Review** | Pick a chess.com or Lichess game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. Your serious mistakes can be saved as puzzles for *My Mistakes*. |
-| **My Games** | Recent games from chess.com or Lichess, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
+| **My Games** | Recent games of your linked chess.com or Lichess account, with accuracy, details and a tick for the ones you have reviewed. |
 | **Tour** | After the first log-in to a new account the knight shows the site around (`js/tour/`: `steps.js` holds the words, `acts.js` his moves). Replay it from Settings. |
 | **Settings** | Light or dark mode, five dark colorways (Graphite by default, Espresso, Baize, Midnight, Plum), accent color, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |

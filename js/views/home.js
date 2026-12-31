@@ -82,8 +82,7 @@ export async function render(main) {
   wrap.append(h('div', { class: 'row home-ph' }, h('h2', null, 'Progress'), h('a', { href: '#/progress' }, 'Graphs and calendar')), h('div', { class: 'home-prog' },
     prog('Lessons done', chapters.filter(c => read[c.id]).length, chapters.length, '#/book'),
     prog('Endgames mastered', egDone, egAll.length, '#/endgames'),
-    prog('Puzzle rating', puzzleRating(), null, '#/puzzles'),
-    prog('Mistakes logged', store.get('log', []).length, null, '#/games')));
+    prog('Puzzle rating', puzzleRating(), null, '#/puzzles')));
   wrap.querySelectorAll('.home-prog .bar').forEach((b, i) => growBar(b, 'home' + i));
   return null;
 }
