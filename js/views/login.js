@@ -14,7 +14,7 @@ export async function render(main, args, opts = {}) {
   main.append(wrap);
   const card = h('div', { class: 'auth-card' });
   wrap.append(card);
-  card.append(h('a', { class: 'auth-brand', href: '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Project', h('b', null, '1300'))));
+  card.append(h('a', { class: 'auth-brand', href: '#/' }, h('img', { src: 'img/logo.png?v=3', alt: '' }), h('span', null, 'Chess', h('b', null, 'ora'))));
 
   if (!configured()) {
     card.append(h('h1', null, 'Accounts are not set up yet'),

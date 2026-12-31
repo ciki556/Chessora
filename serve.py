@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny local web server for Project 1300.
+"""Tiny local web server for Chessora.
 
     python serve.py          ->  http://localhost:1300
 
@@ -39,7 +39,7 @@ if __name__ == '__main__':
         print(f'Port {PORT} is busy. Try:  python serve.py {PORT + 1}')
         sys.exit(1)
     url = f'http://localhost:{PORT}'
-    print(f'Project 1300 is running at {url}   (Ctrl+C to stop)')
+    print(f'Chessora is running at {url}   (Ctrl+C to stop)')
     if '--no-browser' not in sys.argv:
         try:
             webbrowser.open(url)

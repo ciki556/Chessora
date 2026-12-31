@@ -10,7 +10,7 @@ const OTHER = 'p1300.other';   // progress of another account used in this brows
 const WAIT = 8000, RETRY = 60000;
 
 export const sync = { state: 'idle', at: null, error: null };   // idle | saving | saved | error
-const tell = (state, error = null) => { Object.assign(sync, { state, error }); if (state === 'saved') sync.at = Date.now(); window.dispatchEvent(new Event('p1300-sync')); };
+const tell = (state, error = null) => { Object.assign(sync, { state, error }); if (state === 'saved') sync.at = Date.now(); window.dispatchEvent(new Event('chessora-sync')); };
 const readLS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 /** This browser's progress, without the account cache. */
 const mine = () => { const d = JSON.parse(store.exportJSON()); delete d.acct; return d; };
@@ -50,7 +50,7 @@ async function run() {
       mark(u.id, r.updated_at, r.data);
       seen = { at: r.updated_at };
     }
-    if (news) window.dispatchEvent(new Event('p1300-news'));
+    if (news) window.dispatchEvent(new Event('chessora-news'));
     const data = mine();
     if (row && same(data, readLS(BASE))) { tell('saved'); return true; }
     const next = { user_id: u.id, data, updated_at: new Date().toISOString() };
@@ -88,7 +88,7 @@ export function startSync() {
   on = true;
   const inn = () => !!store.get('acct.user', null);
   store.onChange(() => { if (inn()) later(WAIT); });
-  window.addEventListener('p1300-account', () => { if (inn()) syncNow(); });
+  window.addEventListener('chessora-account', () => { if (inn()) syncNow(); });
   window.addEventListener('online', () => { if (inn()) syncNow(); });
   // leaving the app: save what is still waiting. Coming back: see what other devices did.
   document.addEventListener('visibilitychange', () => { if (inn() && (document.visibilityState === 'visible' || timer)) syncNow(); });

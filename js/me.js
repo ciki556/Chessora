@@ -14,7 +14,7 @@ export function myStats() {
   const s = store.get('mystats', null), u = linkedUser();
   return u && s && s.user === u && s.v === STATS_V ? s : null;
 }
-const tell = () => window.dispatchEvent(new Event('p1300-stats'));
+const tell = () => window.dispatchEvent(new Event('chessora-stats'));
 
 export function keepStats(st) { const { trend, ...rest } = st; store.set('mystats', { ...rest, at: Date.now() });
   if (trend?.length && !store.get('rating.rapid', null)) store.set('rating.rapid', trend.at(-1)[1]);
@@ -45,8 +45,8 @@ export function live(fn, { tag = 'div', cls, none, always } = {}) {
     el.replaceChildren(...c);
     el.hidden = !c.length;
   };
-  const on = () => { if (el.isConnected) was = true; else if (was) { window.removeEventListener('p1300-stats', on); return; } draw(); };
-  window.addEventListener('p1300-stats', on);
+  const on = () => { if (el.isConnected) was = true; else if (was) { window.removeEventListener('chessora-stats', on); return; } draw(); };
+  window.addEventListener('chessora-stats', on);
   ensureStats();
   draw();
   requestAnimationFrame(() => { was = el.isConnected || was; });

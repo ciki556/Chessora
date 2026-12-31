@@ -1,12 +1,12 @@
-# Project 1300
+# Chessora
 
-A local chess study site for getting from ~800 to 1300 rapid on chess.com: a sourced book, an endgame
+[chessora.net](https://chessora.net): a chess study site for getting from ~800 to 1300 rapid on chess.com: a sourced book, an endgame
 trainer against perfect defence, puzzles, blunder-check drills, board-vision sprints, a sparring bot that
 plays the openings you actually face, and a mistake log for your own games.
 
 ## Run it
 
-1. Get the files: `git clone https://github.com/ciki556/project1300` (or *Code → Download ZIP* on GitHub).
+1. Get the files: `git clone https://github.com/ciki556/chessora` (or *Code → Download ZIP* on GitHub).
 2. Start the site:
    - **Windows:** double-click `start.bat`
    - **macOS / Linux:** `./start.sh`

@@ -22,7 +22,7 @@ def tablebase(fen):
         url = 'https://tablebase.lichess.ovh/standard?fen=' + urllib.parse.quote(fen)
         for attempt in range(4):
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'project1300-study-site/1.0'}), timeout=30) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'chessora-study-site/1.0'}), timeout=30) as r:
                     cache[fen] = json.load(r)['category']
                 break
             except Exception:

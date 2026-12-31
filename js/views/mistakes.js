@@ -187,9 +187,9 @@ function finderCard(data, onNew) {
     el.replaceChildren(...kids.filter(Boolean));
   }
   const on = () => { draw(); const n = found(data.user).puzzles.length; if (n !== shown) { shown = n; onNew(); } };
-  window.addEventListener('p1300-finder', on);
+  window.addEventListener('chessora-finder', on);
   draw();
-  return { el, off: () => window.removeEventListener('p1300-finder', on) };
+  return { el, off: () => window.removeEventListener('chessora-finder', on) };
 }
 
 function trainTab(box, data) {
@@ -334,9 +334,9 @@ function hub(main, data, tab) {
   show(T.some(t => t[0] === want) ? want : 'train');
   // habits come from the game facts, which may still be loading
   const onStats = () => { if (!data.coach) { data.habits = myStats()?.habits; drawTabs(); tabs.querySelector(`[data-id="${current}"]`)?.classList.add('on'); } };
-  window.addEventListener('p1300-stats', onStats);
+  window.addEventListener('chessora-stats', onStats);
   if (data.user) ensureStats();
-  return () => { fc.off(); window.removeEventListener('p1300-stats', onStats); };
+  return () => { fc.off(); window.removeEventListener('chessora-stats', onStats); };
 }
 
 /** Positions of the first 14 moves in which the same bad move was played more than once. */

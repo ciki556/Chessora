@@ -1,5 +1,5 @@
 @font-face { font-family: "Inter Tight"; src: url(fonts/inter-tight.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-/* Project 1300 — two themes, "ink" (dark, default) and "paper" (light). Colours are tokens; html[data-theme] picks the set. */
+/* Chessora — two themes, "ink" (dark, default) and "paper" (light). Colours are tokens; html[data-theme] picks the set. */
 :root, html[data-theme="dark"] {
   --bg: #1b1f27;
   --bg-side: #171a21;
@@ -109,7 +109,7 @@ kbd { background: var(--card-hi); border-radius: 4px; padding: 1px 6px; font-siz
 .brand { display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px; color: var(--text); font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 34px; height: 34px; }
-.brand b { color: var(--accent); margin-left: 2px; }
+.brand b { color: var(--accent); }
 #nav { display: flex; flex-direction: column; padding: 4px 10px; }
 #nav .sec { color: var(--dim); font-size: .82rem; font-weight: 600; padding: 10px 10px 3px; }
 #nav a { display: flex; align-items: center; gap: 12px; padding: 4px 10px; border-radius: 12px; color: var(--nav-text); font-weight: 600; font-size: .98rem; }

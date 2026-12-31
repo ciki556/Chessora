@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / 'sources' / 'wikipedia'
-UA = {'User-Agent': 'project1300-study-site/1.0 (local chess study book)'}
+UA = {'User-Agent': 'chessora-study-site/1.0 (local chess study book)'}
 TITLES = """Chess endgame|King and pawn versus king endgame|Opposition (chess)|Key square|Lucena position|Philidor position
 Rook and pawn versus rook endgame|Tarrasch rule|Wrong rook pawn|Wrong bishop|Opposite-colored bishops endgame|Checkmate
 Queen versus pawn endgame|Triangulation (chess)|Zugzwang|Stalemate|Passed pawn|Outside passed pawn|Chess piece relative value

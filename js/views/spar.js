@@ -92,7 +92,7 @@ function game(main, data, book, o) {
 
   const pgn = () => {
     const c = new Chess();
-    c.setHeader?.('Event', 'Project 1300 sparring'); c.setHeader?.('White', you === 'w' ? 'You' : 'Bot'); c.setHeader?.('Black', you === 'b' ? 'You' : 'Bot');
+    c.setHeader?.('Event', 'Chessora sparring'); c.setHeader?.('White', you === 'w' ? 'You' : 'Bot'); c.setHeader?.('Black', you === 'b' ? 'You' : 'Bot');
     for (const m of chess.history()) c.move(m);
     return c.pgn();
   };
