@@ -39,7 +39,7 @@ games from chess.com's public API.
 | **My Mistakes** | Link a chess.com account and turn up to 10 of your games a day into puzzles from your own blunders. Stockfish runs on your device. |
 | **Game Review** | Pick a chess.com game, a sparring game or paste a PGN. Stockfish checks every move on your device and the knight from the logo talks you through it: labels from Brilliant to Blunder, accuracy, an evaluation graph, key moments, *Try again* on mistakes, engine lines and a free analysis board. |
 | **My Games** | Recent games from chess.com, a per-game review checklist, a mistake log, and a ranking of your leaks with links to the chapter and drill for each. |
-| **Settings** | Light or dark mode, five dark colorways (Espresso, Graphite, Baize, Midnight, Plum), accent color, board colors and piece set. |
+| **Settings** | Light or dark mode, five dark colorways (Graphite by default, Espresso, Baize, Midnight, Plum), accent color, board colors and piece set. |
 | **Sources** | Every work the book draws on, how far it was actually read, and why it is trusted. |
 
 ## Where the teaching comes from

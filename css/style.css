@@ -10,12 +10,12 @@
 }
 /* A colorway is these surfaces, three text strengths and its own accent. Also used by the previews in Settings (.dk).
    To add one: a block here, a line in DARKS in js/look.js. */
-html[data-theme="dark"], html[data-theme="dark"][data-dark="espresso"], .dk[data-dark="espresso"] {
+html[data-theme="dark"][data-dark="espresso"], .dk[data-dark="espresso"] {
   --bg: #1a1411; --bg-side: #130e0c; --card: #28201b; --card-2: #1f1814; --card-hi: #362b24; --card-top: #44372e; --line: #3d3129;
   --text: #f4eae0; --muted: #bfae9f; --dim: #9a8878;
   --own: #f0884a; --own-hi: #ffb085; --own-lo: #de7435; --own-on: #241006; --own-hero: #4a2a18;
 }
-html[data-theme="dark"][data-dark="graphite"], .dk[data-dark="graphite"] {
+html[data-theme="dark"], html[data-theme="dark"][data-dark="graphite"], .dk[data-dark="graphite"] {
   --bg: #121314; --bg-side: #0b0c0d; --card: #1f2022; --card-2: #18191a; --card-hi: #2c2e30; --card-top: #3a3c3f; --line: #333538;
   --text: #f3f2ef; --muted: #aeb0b2; --dim: #888b8e;
   --own: #ece5d6; --own-hi: #f4eee2; --own-lo: #d6cebc; --own-on: #17150f; --own-hero: #35342f;

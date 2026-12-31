@@ -2,7 +2,7 @@
 const root = document.documentElement;
 export const ACCENTS = [['orange', 'Burnt orange'], ['forest', 'Forest green'], ['burgundy', 'Burgundy'], ['walnut', 'Walnut'], ['navy', 'Navy'], ['teal', 'Teal']];
 /** Dark colorways; their colours are in css/style.css. The first one is the default. */
-export const DARKS = [['espresso', 'Espresso'], ['graphite', 'Graphite'], ['baize', 'Baize'], ['midnight', 'Midnight'], ['plum', 'Plum']];
+export const DARKS = [['graphite', 'Graphite'], ['espresso', 'Espresso'], ['baize', 'Baize'], ['midnight', 'Midnight'], ['plum', 'Plum']];
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const tell = () => window.dispatchEvent(new Event('chessora-look'));

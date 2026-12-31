@@ -14,15 +14,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script>/* mode, dark colorway and accent before first paint (js/look.js): saved choice, else light and orange */
 (function (d) {
-  d.theme = 'light'; d.dark = 'espresso'; d.accent = 'orange';
+  d.theme = 'light'; d.dark = 'graphite'; d.accent = 'orange';
   try {
     var get = function (k) { return localStorage.getItem('p1300.' + k); };
-    d.dark = get('dark') || 'espresso';
+    d.dark = get('dark') || 'graphite';
     if (get('theme') === 'dark') { d.theme = 'dark'; d.accent = get('accentDark') || 'own'; } else d.accent = get('accent') || 'orange';
   } catch (e) { /* storage blocked */ }
 })(document.documentElement.dataset);</script>
 <link rel="preload" href="css/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612310104">
+<link rel="stylesheet" href="css/style.css?v=202612310108">
 </head>
 <body>
 <div id="app">
@@ -50,6 +50,6 @@
   </button>
 </div>
 <noscript>This site needs JavaScript. Start it with start.bat / start.sh and open http://localhost:1300</noscript>
-<script type="module" src="js/app.js?v=202612310104"></script>
+<script type="module" src="js/app.js?v=202612310108"></script>
 </body>
 </html>
