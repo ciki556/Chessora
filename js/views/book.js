@@ -6,7 +6,6 @@ import { Board } from '../board.js';
 import { lineViewer, solveBoard } from '../widgets.js';
 import { PlaySession } from '../play.js';
 import { loadOpenings, lineBlock } from '../openings.js';
-import { meBlock } from '../meblocks.js';
 import { mascot } from '../mascot.js';
 import { placement, tickKnown } from './place.js';
 import { markRead } from '../trail.js';
@@ -41,7 +40,7 @@ function renderBlock(b, book, chapter, cleanups) {
       return f;
     }
     case 'h': return h(b.level === 3 ? 'h3' : 'h2', null, b.text);
-    case 'me': return meBlock(b.key);
+    case 'me': return null;   // "In your games" (js/meblocks.js) is hidden until it returns as a paid feature
     case 'html': return h('div', { html: b.html });
     case 'note': return h('div', { class: 'note', html: b.html });
     case 'quote': {
@@ -199,6 +198,7 @@ function chapterView(main, book, id, term) {
   let target = null;
   for (const b of ch.blocks) {
     const el = renderBlock(b, book, ch, cleanups);
+    if (!el) continue;
     if (term && b.terms?.includes(term)) target = el;
     wrap.append(el);
   }

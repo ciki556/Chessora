@@ -74,7 +74,7 @@ Nothing in the book is original writing.
 
 The build enforces this: `tools/build_book.py` cuts each quotation out of the stored text by its first and
 last words, refuses any board comment or quoted phrase that is not found word for word in its source, and
-replays every move. Blue "Editor's note" boxes, the statistics from your games and the training plan are the
+replays every move. Blue "Editor's note" boxes and the training plan are the
 only parts written for this site, and they are labelled. The knight's talk in the live lessons
 (`content/lessons.mjs`) is also written for this site; it follows the chapter of the same name.
 
