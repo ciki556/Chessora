@@ -176,7 +176,8 @@ fx.initButtons('push'); fx.initSegs();
 window.addEventListener('chessora-streak', async () => { await sleep(200); await fx.settled(); fx.streakLight({ to: streakInfo().now, style: 'note' }); });
 drawTheme();
 const fromEmail = /[#&](access_token|error)=/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
-if (fromEmail) import('./auth.js').then(a => a.configured() && a.openEmailLink(fromEmail)).catch(() => {}).then(route); else route();
+const opened = fromEmail ? import('./auth.js').then(a => a.configured() && a.openEmailLink(fromEmail)).catch(() => {}) : null;
+if (opened) opened.then(route); else route();
 
 // ---- accounts: restore the session on load, follow log-in / log-out, keep progress saved (js/sync.js)
 import('./auth.js').then(async auth => {
@@ -195,5 +196,5 @@ window.addEventListener('chessora-news', () => {
   const [page, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
   if (['', 'mistakes', 'games', 'streak', 'progress', 'book', 'puzzles', 'openings', 'endgames'].includes(page) && !rest.length && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) route();
 });
-// a new account gets a tour of the site from the knight after its first log-in
-import('./tour/index.js').then(t => t.watchNewAccounts());
+// a new account gets a tour of the site from the knight right after its first log-in; a link from an email is dealt with first
+Promise.all([import('./tour/index.js'), opened]).then(([t]) => t.watchNewAccounts());

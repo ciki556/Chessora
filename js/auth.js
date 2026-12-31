@@ -64,6 +64,9 @@ const msg = e => {
   if (/Email not confirmed/i.test(m)) return 'Confirm your email first: open the link in the email we sent you.';
   if (/User already registered/i.test(m)) return 'There is already an account with this email. Log in instead.';
   if (/Password should be at least/i.test(m)) return 'The password needs at least 6 characters.';
+  if (/email rate limit/i.test(m)) return 'Too many emails were sent just now. Try again later, and look in your spam folder meanwhile.';
+  const wait = /only request this after (\d+) second/i.exec(m);
+  if (wait) return `You can ask for another email in ${wait[1]} seconds.`;
   if (/rate limit/i.test(m)) return 'Too many tries. Wait a minute and try again.';
   if (/Failed to fetch|NetworkError/i.test(m)) return 'Could not reach the account server. Check your connection.';
   return m;
@@ -75,6 +78,12 @@ export async function signUp(email, password, displayName) {
   const { data, error } = await c.auth.signUp({ email, password, options: { data: { display_name: displayName }, emailRedirectTo: redirect() } });
   if (error) throw new Error(msg(error));
   return { needsConfirm: !data.session };
+}
+/** The confirmation email once more, for an account that has not been confirmed yet. */
+export async function resendConfirm(email) {
+  const c = await client();
+  const { error } = await c.auth.resend({ type: 'signup', email, options: { emailRedirectTo: redirect() } });
+  if (error) throw new Error(msg(error));
 }
 export async function logIn(email, password) {
   const c = await client();
