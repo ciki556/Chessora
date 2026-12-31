@@ -18,6 +18,8 @@ const ALL = [...FLOW, 'login', 'forgot'];
 const KEEP = 'chessora.phone';
 let a = {};
 try { a = JSON.parse(sessionStorage.getItem(KEEP)) || {}; } catch { /* storage blocked */ }
+// answers kept from before a question took more than one
+for (const q of QUESTIONS) if (q.many && a[q.id] && !Array.isArray(a[q.id])) a[q.id] = [a[q.id]];
 const set = (k, v) => { a[k] = v; try { sessionStorage.setItem(KEEP, JSON.stringify(a)); } catch { /* storage blocked */ } };
 
 // ---------------------------------------------------------------- small parts
