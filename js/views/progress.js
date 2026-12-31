@@ -8,7 +8,7 @@ import { addDays, streakInfo } from '../streak.js';
 import { chart } from '../chart.js';
 
 const DAY = 864e5, WEEKS = 16;
-const KINDS = { puzzle: 'puzzle', book: 'chapter', endgame: 'endgame', opening: 'opening line', vision: 'vision drill', safety: 'blunder check', review: 'review', spar: 'sparring game', mistake: 'own mistake', calc: 'calculation drill', masters: 'classic game' };
+const KINDS = { puzzle: 'puzzle', book: 'chapter', endgame: 'endgame', opening: 'opening line', vision: 'vision drill', safety: 'blunder check', review: 'review', spar: 'sparring game', coach: 'game against the coach', mistake: 'own mistake', calc: 'calculation drill', masters: 'classic game' };
 const at = (t, o) => new Date(t).toLocaleDateString('en-GB', o);
 const LONG = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' };
 
