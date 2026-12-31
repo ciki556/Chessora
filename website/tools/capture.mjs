@@ -47,7 +47,7 @@ const SCREENS = {
   puzzle: { hash: '#/puzzles/mate2' },
   solve: { hash: '#/mistakes/train', act: (page, f) => f.locator('button:visible', { hasText: 'olution' }).first().click({ timeout: 4000 }) },
   endgame: { hash: '#/endgames/re-lucena', act: (page, f) => f.evaluate(() => document.querySelector('.board').scrollIntoView({ block: 'center' })) },
-  opening: { hash: '#/train/italian-piano/w', act: (page, f) => play(page, f, ['e2e4', 'g1f3', 'f1c4', 'c2c3']) },
+  opening: { hash: '#/train/italian-piano/w', act: async (page, f) => { await f.locator('.ls-foot .btn').click(); await page.waitForTimeout(700); await play(page, f, ['e2e4', 'g1f3', 'f1c4', 'c2c3']); } },
   chapter: { hash: '#/book/pawn-endings' },
   streak: { hash: '#/streak' },
   lesson: { hash: '#/learn/piece-activity', act: async (page, f) => { await f.locator('button', { hasText: 'No, I will read' }).click(); await page.waitForTimeout(2500); } },

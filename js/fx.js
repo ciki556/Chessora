@@ -90,8 +90,8 @@ const boardColors = () => [css('--sq-light'), css('--sq-dark'), css('--gold'), c
 /* ------------------------------------------------------------------ buttons */
 export const PRESSES = [['push', 'Push'], ['spring', 'Spring'], ['ink', 'Ink']];
 // .btn and the choices, then links and cards that work like buttons
-const PRESSABLE = '.btn, .choice button, .seg button, .tabs button, .swatch, .dk, .tr-btn, .tr-card, .fx-switch, .home-next, .home-row, .pz-mode, .toc-item, .tl-hit, .tl-read, .live-link, .drill-link';     // not the menus: moving around the site is silent
-const LOUD = '.btn:not(.sec):not(.ghost), .tr-card, .home-next, .live-link';
+const PRESSABLE = '.btn, .choice button, .seg button, .tabs button, .swatch, .dk, .op-go, .op-pick, .fx-switch, .home-next, .home-row, .pz-mode, .toc-item, .tl-hit, .tl-read, .live-link, .drill-link';     // not the menus: moving around the site is silent
+const LOUD = '.btn:not(.sec):not(.ghost), .op-go, .home-next, .live-link';
 /** Give every button in the app its press and its sound. data-sound="none" (or a sound's name) on a button overrides the sound. */
 export function initButtons(style = 'push') {
   setPress(style);

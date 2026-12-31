@@ -1,120 +1,71 @@
-// Openings hub: every opening and line, what you have learned, and a review queue of lines that are due.
-import { h } from '../util.js';
+// Openings: a card with a picture for every opening. White or Black starts the next line; the card opens to pick a line by hand.
+import { h, uciToMove, pieceImg } from '../util.js';
 import { live, linkPrompt } from '../me.js';
-import { loadOpenings, LineDrill, drillSides, progress, learned, isDue, sideName } from '../openings.js';
+import { picture } from '../pictures.js';
+import { loadOpenings, drillSides, sideLines, progress, learned, isDue, openingLearnt, reviewQueue, shortName, sideName } from '../openings.js';
 
 const MANY = 5;   // games from which an opening counts as one you meet often
+const open = new Set();   // the cards that are folded out, kept while you train a line and come back
 
-function dot(lineId, s) {
-  const p = progress(lineId, s);
-  const cls = learned(lineId, s) ? 'learned' : p ? 'started' : '';
-  const due = p && isDue(lineId, s) ? ' due' : '';
-  const title = !p ? 'not drilled yet' : learned(lineId, s) ? `learned · next review ${p.due}` : `${p.clean} clean runs of ${p.runs}`;
-  return h('a', { class: `lp-dot ${cls}${due}`, href: `#/train/${lineId}/${s}`, title: `${sideName(s)}: ${title}` }, s === 'w' ? 'W' : 'B');
+/** The position that gives the opening its name, with an arrow for the move that reaches it. */
+function shot(op, data) {
+  const n = op.movesText.split(/\s+/).filter(t => !/^\d+\.+$/.test(t)).length;
+  const want = op.movesText.replace(/\d+\.\s*/g, '').trim();
+  const line = op.lines.map(id => data.lines[id]).find(l => l.main.slice(0, n).map(p => p.san).join(' ') === want);
+  const p = (line || data.lines[op.lines[0]]).main[n - 1], u = uciToMove(p.uci);
+  return picture({ fen: p.fen, flip: op.side === 'b', arrows: [`g:${u.from}${u.to}`] }, `${op.name}: ${op.movesText}`);
 }
 
-function queue(data) {
-  const all = Object.values(data.lines).flatMap(l => drillSides(l).map(s => ({ l, s })));
-  const due = all.filter(({ l, s }) => progress(l.id, s) && isDue(l.id, s));
-  const fresh = all.filter(({ l, s }) => !progress(l.id, s));
-  return { all, due, fresh };
+const knightIcon = s => h('img', { src: pieceImg(s, 'n'), alt: '' });
+
+function sideButton(op, data, s) {
+  const ids = sideLines(op, data, s), done = ids.filter(id => learned(id, s)).length;
+  const next = ids.find(id => !learned(id, s)) || ids[0];
+  return h('a', { class: 'op-go ' + s, href: `#/train/${next}/${s}`, 'aria-label': `${op.name} as ${sideName(s)}, ${done} of ${ids.length} lines learnt` },
+    knightIcon(s), h('span', null, sideName(s)), h('small', null, `${done}/${ids.length}`));
 }
 
-function hub(main, data) {
-  const wrap = h('div', { class: 'wrap' });
-  const q = queue(data);
-  const nLearned = q.all.filter(({ l, s }) => learned(l.id, s)).length;
-  wrap.append(h('div', { class: 'hero' },
-    h('div', { class: 'row' },
-      h('div', { style: { flex: '1 1 420px' } }, h('h1', null, 'Openings'),
-        h('p', { class: 'muted', style: { margin: 0 } }, `${Object.keys(data.openings).length} openings, ${Object.keys(data.lines).length} lines. Click W or B next to a line to practise it move by move: in Learn mode each move is explained before you play it; in Practice mode you play from memory, and a mistake shows the right move with an arrow and the reason. The chapters have the full move-by-move explanations. A line counts as learned after two clean runs; after that it comes back for review at growing intervals.`)),
-      h('div', { class: 'center' }, h('div', { class: 'stat' }, nLearned, h('small', null, ' / ' + q.all.length)), h('div', { class: 'label' }, 'line-sides learned'))),
-    h('div', { class: 'row', style: { marginTop: '14px' } },
-      h('a', { class: 'btn' + (q.due.length ? '' : ' sec'), href: '#/train/review' }, q.due.length ? `Review ${q.due.length} due line${q.due.length === 1 ? '' : 's'}` : 'Nothing due — review anyway'),
-      q.fresh.length ? h('a', { class: 'btn sec', href: `#/train/${q.fresh[0].l.id}/${q.fresh[0].s}` }, 'Learn a new line') : null,
-      h('span', { class: 'small muted' }, 'W / B = drill as White / Black. Green = learned, brown = started, gold ring = due.'))));
-  // the openings the linked player meets most come first; the record in them is hidden until it returns as a paid feature
-  const draw = st => {
-  const rec = st?.opening.op || {}, all = Object.values(data.openings), out = [];
-  const often = all.filter(o => rec[o.id]?.n >= MANY).sort((a, b) => rec[b.id].n - rec[a.id].n);
-  const sections = [[often.length ? 'From your games' : '', 'The openings you meet most in your own games, most frequent first. Start here.', often], [often.length ? 'More openings' : '', '', all.filter(o => !often.includes(o))]];
-  for (const [title, blurb, list] of sections) {
-    if (!list.length) continue;
-    if (title) out.push(h('h2', { style: { margin: '22px 0 4px' } }, title), blurb ? h('p', { class: 'muted', style: { margin: '0 0 12px' } }, blurb) : '');
-    for (const op of list) {
-    const card = h('div', { class: 'op-card' + (rec[op.id] && title ? ' featured' : '') },
-      h('div', { class: 'row' }, h('h2', { style: { margin: 0 } }, op.name), h('span', { class: 'muted' }, op.movesText), h('span', { class: 'spacer' }),
-        h('span', { class: 'pill ' + (op.side === 'w' ? '' : 'b') }, op.side === 'w' ? 'played by White' : 'played by Black'),
-        h('a', { class: 'btn sm', href: '#/book/' + op.chapter }, 'Study the chapter')));
-    const lines = h('div', { class: 'lines' });
-    for (const id of op.lines) {
-      const l = data.lines[id];
-      const sides = drillSides(l);
-      lines.append(h('div', { class: 'op-line' },
-        h('a', { class: 'nm', href: `#/book/${op.chapter}`, onclick: () => setTimeout(() => document.getElementById('line-' + id)?.scrollIntoView({ block: 'start' }), 400) }, l.name),
-        l.trap ? h('span', { class: 'pill r' }, 'trap') : null,
-        h('span', { class: 'small dim' }, `${Math.ceil(l.main.length / 2)} moves`),
-        ...sides.map(s => dot(id, s))));
-    }
-    card.append(lines);
-    out.push(card);
-    }
-  }
-  return out;
-  };
-  wrap.append(live(draw, { always: true, none: () => h('p', { class: 'me-box' }, linkPrompt('to put the openings you meet most at the top.')) }));
-  main.append(wrap);
+function lineRow(l) {
+  const [name, moves] = shortName(l);
+  return h('div', { class: 'op-line' }, h('div', { class: 'nm' }, name, l.trap ? h('span', { class: 'pill r' }, 'trap') : null, moves ? h('small', null, moves) : null),
+    ...['w', 'b'].map(s => {
+      if (!drillSides(l).includes(s)) return h('span', { class: 'op-pick none' });
+      const known = learned(l.id, s), due = known && isDue(l.id, s), state = due ? 'due for review' : known ? 'learnt' : progress(l.id, s) ? 'started' : 'new';
+      return h('a', { class: `op-pick ${s}`, href: `#/train/${l.id}/${s}`, title: `${sideName(s)}: ${state}`, 'aria-label': `${name} as ${sideName(s)}, ${state}` },
+        knightIcon(s), sideName(s), known ? h('i', { class: due ? 'due' : '' }, due ? '↻' : '✓') : null);
+    }));
 }
 
-function drillPage(main, data, items, title) {
-  const wrap = h('div', { class: 'wrap' });
-  const head = h('div', { class: 'row', style: { marginBottom: '12px' } });
-  const stage = h('div', { class: 'card' });
-  wrap.append(head, stage);
-  main.append(wrap);
-  let i = 0, cur = null, clean = 0;
-  const show = () => {
-    cur?.destroy();
-    stage.textContent = '';
-    head.textContent = '';
-    if (i >= items.length) {
-      head.append(h('a', { class: 'btn ghost sm', href: '#/openings' }, '← Openings'), h('h2', { style: { margin: 0 } }, title));
-      stage.append(h('h2', { style: { marginTop: 0 } }, 'Done'), h('p', null, `${items.length} line${items.length === 1 ? '' : 's'}, ${clean} without a mistake.`),
-        h('a', { class: 'btn', href: '#/openings' }, 'Back to Openings'));
-      return;
-    }
-    const { l, s } = items[i];
-    const op = data.openings[l.opening];
-    head.append(h('a', { class: 'btn ghost sm', href: '#/openings' }, '← Openings'), h('h2', { style: { margin: 0 } }, title),
-      h('span', { class: 'spacer' }), items.length > 1 ? h('span', { class: 'pill' }, `${i + 1} / ${items.length}`) : null,
-      h('a', { class: 'btn sec sm', href: '#/book/' + op.chapter }, 'Study ' + op.name));
-    stage.append(h('div', { class: 'label', style: { marginBottom: '8px' } }, op.name));
-    cur = new LineDrill(stage, l, s, {
-      onExit: () => { location.hash = '#/book/' + op.chapter; },
-      nextLabel: items.length > 1 ? 'Next line ▶' : null,
-      onDone: m => { if (m === 0) clean++; if (items.length > 1) { i++; show(); } },
-    });
-  };
-  show();
-  return () => cur?.destroy();
+function card(op, data) {
+  const lines = h('div', { class: 'op-lines', id: 'lines-' + op.id });
+  const toggle = h('button', { type: 'button', class: 'op-fold', 'aria-controls': 'lines-' + op.id, onclick: () => { if (open.has(op.id)) open.delete(op.id); else open.add(op.id); draw(); } },
+    h('h2', null, op.name), h('span', { class: 'op-moves' }, op.movesText), h('span', { class: 'op-more' }, h('span', null), h('i', { 'aria-hidden': 'true' })));
+  const el = h('div', { class: 'op-card' }, h('div', { class: 'op-pic', onclick: () => toggle.click() }, shot(op, data), openingLearnt(op, data) ? h('b', { title: 'Opening learnt' }, '✓') : null),
+    toggle, h('div', { class: 'op-sides' }, sideButton(op, data, 'w'), sideButton(op, data, 'b')), lines);
+  function draw() {
+    const on = open.has(op.id);
+    el.classList.toggle('open', on); lines.hidden = !on;
+    toggle.setAttribute('aria-expanded', on);
+    toggle.querySelector('.op-more span').textContent = on ? 'Hide lines' : `${op.lines.length} lines`;
+    if (on && !lines.childElementCount) lines.append(...op.lines.map(id => lineRow(data.lines[id])), h('a', { class: 'op-read', href: '#/book/' + op.chapter }, 'Read the chapter'));
+  }
+  draw();
+  return el;
 }
 
-export async function render(main, args) {
-  const data = await loadOpenings();
-  if (args[0] === 'drill' && data.lines[args[1]]) {
-    const l = data.lines[args[1]];
-    const s = drillSides(l).includes(args[2]) ? args[2] : drillSides(l)[0];
-    return drillPage(main, data, [{ l, s }], `Drill · ${l.name}`);
-  }
-  if (args[0] === 'review') {
-    const q = queue(data);
-    const items = (q.due.length ? q.due : q.all.filter(({ l, s }) => progress(l.id, s))).slice(0, 10);
-    if (items.length) return drillPage(main, data, items, 'Review');
-  }
-  if (args[0] === 'new') {
-    const q = queue(data);
-    if (q.fresh.length) return drillPage(main, data, q.fresh.slice(0, 1), 'New line');
-  }
-  hub(main, data);
+export async function render(main) {
+  const data = await loadOpenings(), all = Object.values(data.openings);
+  const due = reviewQueue(data).length, done = all.filter(op => openingLearnt(op, data)).length;
+  main.append(h('div', { class: 'wrap op-page' },
+    h('div', { class: 'op-head' }, h('div', null, h('h1', null, 'Openings'), h('p', { class: 'muted' }, 'Pick a colour. The knight shows you the moves, then you play them.')),
+      h('div', { class: 'op-count' }, h('b', null, done, h('small', null, ` / ${all.length}`)), h('span', null, 'openings learnt'))),
+    due ? h('a', { class: 'btn', href: '#/train/review' }, `Review ${due} line${due === 1 ? '' : 's'}`) : null,
+    // the openings the linked player meets most come first; the record in them is hidden until it returns as a paid feature
+    live(st => {
+      const rec = st?.opening.op || {}, often = all.filter(o => rec[o.id]?.n >= MANY).sort((a, b) => rec[b.id].n - rec[a.id].n);
+      const list = ops => h('div', { class: 'op-list' }, ops.map(op => card(op, data)));
+      if (!often.length) return list(all);
+      return [h('h2', { class: 'op-sec' }, 'From your games'), list(often), h('h2', { class: 'op-sec' }, 'More openings'), list(all.filter(o => !often.includes(o)))];
+    }, { always: true, none: () => h('p', { class: 'me-box' }, linkPrompt('to put the openings you meet most at the top.')) })));
   return null;
 }

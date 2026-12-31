@@ -1,8 +1,7 @@
-// Opening lines: a step-through viewer that explains every move, and a drill where you play one side from memory.
+// Opening lines: what has been learnt, what is due, and a step-through viewer that explains every move. The trainer is js/views/train.js.
 import { Chess } from '../vendor/chess.js';
-import { h, loadJSON, sleep, uciToMove, toast } from './util.js';
+import { h, loadJSON } from './util.js';
 import { store, touchToday, dayKey } from './store.js';
-import * as fx from './fx.js';
 import { Board } from './board.js';
 
 export const loadOpenings = () => loadJSON('data/opening_lines.json');
@@ -13,7 +12,8 @@ const key = (lineId, side) => `op.${lineId}.${side}`;
 export const sideName = s => (s === 'w' ? 'White' : 'Black');
 
 export function progress(lineId, side) { return store.get(key(lineId, side), null); }
-export function learned(lineId, side) { const p = progress(lineId, side); return !!p && p.clean >= 2; }
+/** A line is learnt once it was played from memory without help. */
+export function learned(lineId, side) { return (progress(lineId, side)?.clean || 0) >= 1; }
 export function isDue(lineId, side) {
   const p = progress(lineId, side);
   return !p || !p.due || p.due <= today();
@@ -47,6 +47,19 @@ export function drillSides(line) {
   return [worst.t === 'w' ? 'b' : 'w'];
 }
 
+/** The lines of an opening that can be trained as this side. */
+export const sideLines = (op, data, s) => op.lines.filter(id => drillSides(data.lines[id]).includes(s));
+/** An opening is learnt when every line of it is learnt as White, or every line as Black. */
+export const openingLearnt = (op, data) => ['w', 'b'].some(s => sideLines(op, data, s).every(id => learned(id, s)));
+/** [{ id, s }]: lines trained before that are due again. */
+export const reviewQueue = data => Object.values(data.lines).flatMap(l => drillSides(l).filter(s => progress(l.id, s) && isDue(l.id, s)).map(s => ({ id: l.id, s })));
+/** ['Evans Gambit', '4.b4']: the name of a line and the moves or remark that came with it. */
+export function shortName(line) {
+  const m = line.name.match(/^(.+?)(?: \((.+?)\)(.*)| — (.+)|: (\d.*))$/);
+  if (!m) return [line.name, ''];
+  return [m[1], [m[2], m[3]?.replace(/^[\s—,:]+/, ''), m[4], m[5]].filter(Boolean).join(' · ')];
+}
+
 const fmtEval = e => {
   if (!e) return '';
   if (e.mate != null) return (e.mate > 0 ? '+' : '−') + 'M' + Math.abs(e.mate);
@@ -68,9 +81,7 @@ const label = p => `${p.n}${p.t === 'w' ? '.' : '…'} ${p.san}${p.mark || ''}`;
 export function lineBlock(container, line, data, opts = {}) {
   const root = h('div', { class: 'oline' });
   container.append(root);
-  let drill = null;
   const draw = () => {
-    drill?.destroy(); drill = null;
     root.textContent = '';
     const nodes = [];      // flat list with parent links for navigation
     const start = { fen: new Chess().fen(), id: -1 };
@@ -185,111 +196,6 @@ export function lineBlock(container, line, data, opts = {}) {
     renderMoves();
     go(start);
   };
-  function startDrill(s) {
-    root.textContent = '';
-    drill = new LineDrill(root, line, s, { onExit: draw, onDone: () => {} });
-  }
   draw();
-  return { destroy: () => drill?.destroy() };
-}
-
-/* ------------------------------------------------------------------- drill */
-export class LineDrill {
-  constructor(container, line, side, { onExit, onDone, nextLabel } = {}) {
-    this.line = line; this.side = side; this.onExit = onExit; this.onDone = onDone; this.nextLabel = nextLabel;
-    this.dead = false;
-    this.root = h('div', { class: 'board-side' });
-    container.append(this.root);
-    this.board = new Board(this.root, { orientation: side === 'w' ? 'white' : 'black' });
-    this.panel = h('div', { class: 'panel' });
-    this.root.append(this.panel);
-    this.title = h('div', { style: { fontWeight: 800, fontSize: '1.05rem' } }, `${line.name}`);
-    this.fb = h('div', { class: 'feedback info' });
-    this.info = h('div', { class: 'small' });
-    this.bar = h('div', { class: 'bar', style: { margin: '8px 0' } }, this.barIn = h('i', { style: { width: '0%' } }));
-    this.btns = h('div', { class: 'controls' });
-    this.panel.append(h('div', { class: 'label' }, `Drill · you play ${sideName(side)}`), this.title, this.bar, this.fb, this.info, this.btns);
-    this.start();
-  }
-  destroy() { this.dead = true; }
-  say(t, c = 'info') { this.fb.className = 'feedback ' + c; this.fb.innerHTML = t; }
-
-  start() {
-    this.chess = new Chess();
-    this.i = 0; this.mistakes = 0; this.tries = 0;
-    this.board.setArrows([]); this.board.clearMarks();
-    this.board.setPosition(this.chess.fen(), { animate: false, lastMove: null });
-    this.board.enableMoves(this.chess, { color: this.side, onMove: m => this.onMove(m) });
-    this.info.textContent = '';
-    this.btns.textContent = '';
-    this.btns.append(h('button', { class: 'btn sec sm', onclick: () => this.hint() }, '💡 Hint'),
-      h('button', { class: 'btn sec sm', onclick: () => this.start() }, '⟲ Restart'),
-      h('button', { class: 'btn sec sm', onclick: () => this.onExit?.() }, '✕ Back to the line'));
-    this.say(`Play the line's moves for ${sideName(this.side)}. The other side is played for you.`);
-    this.advance();
-  }
-  progressBar() { this.barIn.style.width = (100 * this.i / this.line.main.length) + '%'; }
-
-  async advance() {
-    this.progressBar();
-    while (this.i < this.line.main.length && this.line.main[this.i].t !== this.side) {
-      this.board.setMoveColor('none');
-      await sleep(this.i === 0 ? 300 : 450);
-      if (this.dead) return;
-      const p = this.line.main[this.i];
-      const mv = this.chess.move(uciToMove(p.uci));
-      this.board.setPosition(this.chess.fen(), { lastMove: [mv.from, mv.to] });
-      this.i++;
-      this.progressBar();
-    }
-    if (this.i >= this.line.main.length) return this.finish();
-    this.tries = 0;
-    this.board.setMoveColor(this.side);
-  }
-
-  onMove(mv) {
-    const want = this.line.main[this.i];
-    const uci = mv.from + mv.to + (mv.promotion || '');
-    if (uci !== want.uci) {
-      this.mistakes++; this.tries++;
-      this.chess.undo();
-      fx.wrong(this.board, mv.to);
-      setTimeout(() => { if (!this.dead) { this.board.clearMarks(); this.board.setPosition(this.chess.fen()); } }, 350);
-      if (this.tries >= 2) {
-        this.board.setArrows([{ from: want.uci.slice(0, 2), to: want.uci.slice(2, 4), color: 'blue' }]);
-        this.say(`The line plays <b>${label(want)}</b>. ${want.facts[0] || ''}`, 'warn');
-      } else this.say(`<b>${mv.san}</b> is not the move in this line. Think about what the position needs and try again.`, 'no');
-      return;
-    }
-    this.board.setArrows([]);
-    fx.right(this.board, mv.to, { note: this.i / 2 | 0 });
-    setTimeout(() => this.board.clearMarks(), 300);
-    this.say(`✓ <b>${label(want)}</b> — ${want.facts.slice(0, 2).join(' ')}`, 'ok');
-    this.i++;
-    this.advance();
-  }
-  hint() {
-    const want = this.line.main[this.i];
-    if (!want || want.t !== this.side) return;
-    this.mistakes++;
-    this.board.setArrows([{ from: want.uci.slice(0, 2), to: want.uci.slice(2, 4), color: 'blue' }]);
-  }
-  finish() {
-    this.board.disableMoves();
-    record(this.line.id, this.side, this.mistakes);
-    fx.play(this.mistakes ? 'solvedLate' : 'session', { delay: 350 });
-    const p = progress(this.line.id, this.side);
-    this.say(this.mistakes === 0 ? `Line complete with no mistakes. Next review in ${p.interval} day${p.interval === 1 ? '' : 's'}.`
-      : `Line complete — ${this.mistakes} mistake${this.mistakes === 1 ? '' : 's'}. It will come up again tomorrow; run it now until it is clean.`, this.mistakes ? 'warn' : 'ok');
-    this.btns.textContent = '';
-    this.btns.append(h('button', { class: 'btn sm', onclick: () => this.start() }, '⟲ Again'));
-    if (this.onDone && this.nextLabel) this.btns.append(h('button', { class: 'btn sm', onclick: () => this.onDone(this.mistakes) }, this.nextLabel));
-    else this.btns.append(h('button', { class: 'btn sec sm', onclick: () => this.onExit?.() }, '✕ Back to the line'));
-    if (!this.nextLabel) this.onDone?.(this.mistakes);
-  }
-}
-
-export function toastDue(data) {
-  const due = Object.values(data.lines).flatMap(l => drillSides(l).filter(s => progress(l.id, s) && isDue(l.id, s)));
-  if (due.length) toast(`${due.length} opening line${due.length === 1 ? '' : 's'} due for review`);
+  return { destroy() {} };
 }

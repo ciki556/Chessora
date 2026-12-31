@@ -11,8 +11,7 @@ const say = (n, one, many) => (n === 1 ? one : many);
 export async function dueToday() {
   const cards = Object.keys(store.get('my.cards', {})).length > 0, lines = Object.keys(store.get('op', {})).length > 0;
   const [mine, book] = await Promise.all([cards ? myPuzzles() : [], lines ? openings.loadOpenings() : null]);
-  let nOp = 0;
-  if (book) for (const l of Object.values(book.lines)) for (const s of openings.drillSides(l)) if (openings.progress(l.id, s) && openings.isDue(l.id, s)) nOp++;
+  const nOp = book ? openings.reviewQueue(book).length : 0;
   const nMine = mine.filter(p => mistakeDue(p.id)).length, nRedo = redo.due().length;
   return [
     { n: nMine, what: say(nMine, 'mistake from your games', 'mistakes from your games'), go: 'Solve', href: '#/mistakes/train/due' },

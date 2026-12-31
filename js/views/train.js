@@ -1,363 +1,197 @@
-// Opening trainer: you play one side of a line move by move. Learn mode tells you each move and why; Practice mode
-// asks you to play it from memory. A wrong move gets an arrow to the right square and an explanation.
-import { stander } from '../mascot.js';
+// Opening trainer in two steps. Learn: an arrow shows every move, the knight says why, you play it.
+// Practise: the same line again from memory; the knight helps when you are stuck.
 import { Chess } from '../../vendor/chess.js';
-import { h, sleep, uciToMove, modal, setPieceSet, pieceImg } from '../util.js';
-import { store, touchToday, dayKey } from '../store.js';
-import { flame } from '../streak.js';
+import { h, sleep, uciToMove, moveToUci, pick } from '../util.js';
+import { touchToday } from '../store.js';
 import * as fx from '../fx.js';
 import { Board } from '../board.js';
 import { getEngine, lineScore } from '../engine.js';
-import { loadOpenings, drillSides, progress, isDue, sideName, recordRun } from '../openings.js';
+import { talkingKnight } from '../talker.js';
+import { canSpeak, voiceOn, openVoice } from '../voice.js';
+import { loadOpenings, drillSides, sideLines, learned, openingLearnt, reviewQueue, shortName, sideName, recordRun } from '../openings.js';
+import { IDEAS, why } from '../openingtalk.js';
 
 const NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
-const VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+const RIGHT = ['Right!', 'Exactly.', 'Well done.', 'That’s it.', 'Good.'];
 
-/** "Play knight to f6." style wording for a chess.js move. */
-export function words(m) {
-  let w;
-  if (m.flags.includes('k')) w = 'castle kingside';
-  else if (m.flags.includes('q')) w = 'castle queenside';
-  else if (m.captured) w = `${NAMES[m.piece]} takes ${NAMES[m.captured]} on ${m.to}`;
-  else w = `${NAMES[m.piece]} to ${m.to}`;
-  if (m.promotion) w += `, promoting to a ${NAMES[m.promotion]}`;
-  if (m.san.includes('#')) w += ' — checkmate';
-  else if (m.san.includes('+')) w += ', giving check';
-  return w;
+/** "Knight to f6", "Bishop takes f7": a chess.js move in words. */
+function words(m) {
+  const w = m.flags.includes('k') ? 'castle kingside' : m.flags.includes('q') ? 'castle queenside'
+    : `${NAMES[m.piece]} ${m.captured ? 'takes' : 'to'} ${m.to}`;
+  return w[0].toUpperCase() + w.slice(1);
 }
-const cap = s => s[0].toUpperCase() + s.slice(1);
-
-function plain(htmlText, max = 420) {
-  const d = document.createElement('div');
-  d.innerHTML = htmlText.replace(/<\/p>\s*<p>/g, '</p> <p>');
-  let t = d.innerText.replace(/\s+\n/g, '\n').trim();
-  if (t.length > max) {
-    const cut = t.lastIndexOf('. ', max);
-    t = t.slice(0, cut > 80 ? cut + 1 : max) + (cut > 80 ? '' : '…');
-  }
-  return t;
-}
-
-function material(fen) {
-  const count = { w: { p: 0, n: 0, b: 0, r: 0, q: 0 }, b: { p: 0, n: 0, b: 0, r: 0, q: 0 } };
-  for (const ch of fen.split(' ')[0]) {
-    if (!/[pnbrq]/i.test(ch)) continue;
-    count[ch === ch.toUpperCase() ? 'w' : 'b'][ch.toLowerCase()]++;
-  }
-  const start = { p: 8, n: 2, b: 2, r: 2, q: 1 };
-  const lost = c => Object.entries(start).flatMap(([t, n]) => Array(Math.max(0, n - count[c][t])).fill(t));
-  const score = c => Object.entries(count[c]).reduce((a, [t, n]) => a + VAL[t] * n, 0);
-  return { lostW: lost('w'), lostB: lost('b'), diff: score('w') - score('b') };
-}
-
-function evalHeight(e) {
-  if (!e) return 50;
-  if (e.mate != null) return e.mate > 0 ? 100 : 0;
-  return Math.max(3, Math.min(97, 50 + 50 * (2 / (1 + Math.exp(-0.004 * e.cp)) - 1)));
-}
-const fmtEval = e => !e ? '' : e.mate != null ? 'M' + Math.abs(e.mate) : (Math.abs(e.cp) / 100).toFixed(1);
-
-function stars(host) {
-  const box = h('div', { class: 'tr-stars' });
-  for (let i = 0; i < 70; i++) {
-    const s = h('span', null, '★');
-    s.style.left = Math.random() * 100 + '%';
-    s.style.top = Math.random() * 100 + '%';
-    s.style.color = ['#f7c631', '#ffa459', '#ffe08a', '#d98c2b'][i % 4];
-    s.style.fontSize = (10 + Math.random() * 14) + 'px';
-    s.style.animationDelay = (Math.random() * 0.6) + 's';
-    box.append(s);
-  }
-  host.append(box);
-  setTimeout(() => box.remove(), 2600);
-}
+const arrow = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), color: 'green' });
 
 export async function render(main, args) {
   const data = await loadOpenings();
-  let queue = null, lineId = args[0], side = args[1];
-  if (args[0] === 'review') {
-    const all = Object.values(data.lines).flatMap(l => drillSides(l).map(s => ({ id: l.id, s })));
-    const due = all.filter(x => progress(x.id, x.s) && isDue(x.id, x.s));
-    queue = (due.length ? due : all.filter(x => !progress(x.id, x.s))).slice(0, 10);
-    if (!queue.length) queue = all.slice(0, 1);
-    lineId = queue[0].id; side = queue[0].s;
-  }
-  let line = data.lines[lineId] || Object.values(data.lines)[0];
-  if (!drillSides(line).includes(side)) side = drillSides(line)[0];
-  let op = data.openings[line.opening];
-  let mode = store.get('train.mode', 'learn');
-  let dead = false, game, i, mistakes, tries, busy = false, completed = false, prevLast = null;
+  const queue = args[0] === 'review' ? reviewQueue(data).slice(0, 10) : [];
+  if (args[0] === 'review' && !queue.length) { location.replace('#/openings'); return null; }
+  let line, side, op, stage, chess, i, mistakes, tries, run = 0, dead = false, sheet = null, primary = null;
+  const alive = r => !dead && r === run;
 
-  // ---------------------------------------------------------------- layout
-  const page = h('div', { class: 'tr-page' });
-  const topbar = h('div', { class: 'tr-top' },
-    h('a', { class: 'tr-back', href: '#/openings' }, '← Openings'),
-    h('div', { class: 'tr-progress' }, h('i')),
-    h('div', { class: 'tr-streak', title: 'lines completed today' }, flame(true), h('b')));
-  const capTop = h('div', { class: 'tr-cap' }), capBot = h('div', { class: 'tr-cap' });
-  const evalBar = h('div', { class: 'tr-eval' }, h('i'), h('span'));
-  const boardHost = h('div', { class: 'tr-board' });
-  const boardCol = h('div', { class: 'tr-boardcol' }, capTop, h('div', { class: 'tr-boardrow' }, evalBar, boardHost), capBot);
-  const head = h('div', { class: 'tr-head' });
-  const chat = h('div', { class: 'tr-chat' });
-  const menu = h('div', { class: 'tr-menu' });
-  const bottom = h('div', { class: 'tr-bottom' });
-  const panel = h('div', { class: 'tr-panel' }, head, chat, menu, bottom);
-  page.append(topbar, h('div', { class: 'tr-main' }, boardCol, panel));
+  /* ---------------------------------------------------------------- the page */
+  const knight = talkingKnight({ size: 92 });
+  const voice = h('button', { type: 'button', class: 'ls-voice', onclick: () => { knight.hush(); sheet = openVoice(drawVoice); } });
+  const drawVoice = () => { voice.textContent = voiceOn() ? 'Voice on' : 'Voice off'; voice.setAttribute('aria-label', voice.textContent + '. Choose a voice'); };
+  drawVoice(); voice.hidden = !canSpeak;
+  const tab = (id, n, text) => h('button', { type: 'button', class: 'ot-tab', onclick: () => begin(id) }, h('i'), h('span', null, h('b', null, n), text));
+  const tabs = { learn: tab('learn', 1, 'Learn'), practise: tab('practise', 2, 'Practise') };
+  const title = h('h1', { class: 'ot-title' }), stageEl = h('div', { class: 'ls-board' }), foot = h('div', { class: 'ls-foot' });
+  const page = h('div', { class: 'ls ot' },
+    h('div', { class: 'ls-top' }, h('a', { class: 'ls-x', href: '#/openings', 'aria-label': 'Back to Openings' }, '✕'), h('div', { class: 'ot-tabs' }, tabs.learn, tabs.practise), voice),
+    h('div', { class: 'ls-body' }, stageEl, h('div', { class: 'ls-side' }, title, knight.el, foot)));
   main.append(page);
-  const board = new Board(boardHost, { orientation: side === 'w' ? 'white' : 'black', wrap: false });
-  const badges = h('div', { class: 'tr-badges' });
-  board.root.append(badges);
+  const board = new Board(stageEl, { orientation: 'white' });
 
-  const badge = (sq, kind) => {
-    const [x, y] = board.xy(sq);
-    const b = h('div', { class: 'tr-badge ' + kind }, kind === 'ok' ? '✓' : kind === 'no' ? '✕' : kind === 'mate' ? '#' : '!');
-    b.style.left = `calc(${(x + 1) * 12.5}% - 14px)`;
-    b.style.top = `calc(${y * 12.5}% - 8px)`;
-    badges.append(b);
-  };
-  const clearBadges = () => { badges.textContent = ''; };
+  const button = (text, fn, cls = '') => h('button', { type: 'button', class: 'btn ' + cls, onclick: fn }, text);
+  function actions(...b) { foot.replaceChildren(...b.filter(Boolean)); primary = foot.querySelector('.btn:not(.sec):not(.ghost)'); }
+  const mood = m => { page.dataset.mood = m || ''; };
+  const progress = () => { tabs[stage].querySelector('i').style.width = 100 * i / line.main.length + '%'; };
 
-  const coach = stander({ size: 44, flip: true, hop: false });
-  const say = (html, { who = 'coach' } = {}) => {
-    const face = html.includes('tr-wrong') ? 'worried' : html.includes('✓') || html.includes('no mistakes') ? 'wow' : 'happy';
-    coach.face(face); coach.talk(Math.min(2600, 300 + html.length * 8)); if (face !== 'happy') coach.hop();
-    chat.textContent = '';
-    chat.append(h('div', { class: 'tr-msg ' + who }, h('div', { class: 'tr-avatar' }, coach.el),
-      h('div', { class: 'tr-bubble', html })));
-  };
-
-  const drawHead = () => {
-    head.textContent = '';
-    const idx = op.lines.indexOf(line.id) + 1;
-    const pick = h('button', { class: 'tr-pick', onclick: () => {
-      const m = modal(h('div', null, h('h3', { style: { marginTop: 0 } }, op.name),
-        ...op.lines.map((id, k) => {
-          const l = data.lines[id];
-          const sides = drillSides(l);
-          return h('div', { class: 'tr-pickrow' }, h('span', { class: 'dim' }, '#' + (k + 1)), h('span', { style: { flex: 1 } }, l.name),
-            ...sides.map(s => h('a', { class: 'btn sm' + (id === line.id && s === side ? '' : ' sec'), href: `#/train/${id}/${s}`, onclick: () => m.close() }, sideName(s))));
-        })));
-    } }, `#${idx} ▾`);
-    head.append(h('span', { class: 'tr-mode' }, mode === 'learn' ? '📖 Learn' : '🎯 Practice'), h('span', { class: 'tr-title' }, line.name), pick);
-  };
-
-  const drawBottom = () => {
-    bottom.textContent = '';
-    bottom.append(
-      h('button', { class: 'tr-btn', title: 'Settings', onclick: settings }, '⚙'),
-      h('button', { class: 'tr-btn', onclick: () => { mode = mode === 'learn' ? 'practice' : 'learn'; store.set('train.mode', mode); restart(); } }, '🎮 Mode'),
-      completed ? h('button', { class: 'tr-btn', onclick: restart }, '⟲ Restart') : h('button', { class: 'tr-btn', onclick: hint }, '💡 Hint'),
-      h('span', { class: 'spacer' }),
-      h('button', { class: 'tr-btn', title: 'Previous line', onclick: () => step(-1) }, '‹'),
-      h('button', { class: 'tr-btn', title: 'Next line', onclick: () => step(1) }, '›'));
-  };
-  function step(d) {
-    const ids = op.lines;
-    const k = (ids.indexOf(line.id) + d + ids.length) % ids.length;
-    location.hash = `#/train/${ids[k]}/${side}`;
-  }
-  function settings() {
-    const cur = store.get('boardTheme', 'brown');
-    const m = modal(h('div', null, h('h3', { style: { marginTop: 0 } }, 'Settings'),
-      h('div', { class: 'label' }, 'Board'),
-      h('div', { class: 'row', style: { margin: '6px 0 14px' } },
-        ...[['brown', 'Brown'], ['green', 'Green']].map(([v, l]) => h('button', { class: 'btn sm' + (cur === v ? '' : ' sec'), onclick: () => { store.set('boardTheme', v); applyTheme(); m.close(); } }, l))),
-      h('div', { class: 'label' }, 'Pieces'),
-      h('div', { class: 'row', style: { margin: '6px 0 14px' } },
-        ...[['staunty', 'Staunty'], ['classic', 'Classic']].map(([v, l]) => h('button', { class: 'btn sm' + (store.get('pieceSet', 'staunty') === v ? '' : ' sec'), onclick: () => { store.set('pieceSet', v); setPieceSet(v); m.close(); const fen = game.fen(); board.setPosition('8/8/8/8/8/8/8/8', { animate: false }); board.setPosition(fen, { animate: false, lastMove: prevLast }); updateBoardInfo(); } },
-          h('img', { src: `img/pieces/${v === 'classic' ? '' : v + '/'}wN.svg`, style: { width: '22px', height: '22px' } }), ' ' + l))),
-      h('label', { class: 'chk' }, (() => { const c = h('input', { type: 'checkbox' }); c.checked = store.get('train.eval', true); c.onchange = () => { store.set('train.eval', c.checked); evalBar.style.display = c.checked ? '' : 'none'; }; return c; })(), 'Show the evaluation bar')));
+  /* ---------------------------------------------------------------- one run */
+  function load(id, s, first) {
+    line = data.lines[id]; op = data.openings[line.opening];
+    side = drillSides(line).includes(s) ? s : drillSides(line)[0];
+    title.replaceChildren(op.name, h('small', null, `${shortName(line)[0]} · you play ${sideName(side)}`));
+    begin(first || (learned(line.id, side) ? 'practise' : 'learn'));
   }
 
-  // ---------------------------------------------------------------- state
-  const updateBoardInfo = () => {
-    const fen = game.fen();
-    const mat = material(fen);
-    const capRow = (pieces, color, lead) => {
-      const row = h('div', { class: 'tr-capped' });
-      pieces.forEach(t => row.append(h('img', { src: pieceImg(color, t), alt: '' })));
-      if (lead > 0) row.append(h('span', null, '+' + lead));
-      return row;
-    };
-    // pieces captured BY the side shown at the top are the other colour's lost pieces
-    const topColor = side === 'w' ? 'b' : 'w';
-    capTop.textContent = ''; capBot.textContent = '';
-    capTop.append(capRow(topColor === 'w' ? mat.lostB : mat.lostW, topColor === 'w' ? 'b' : 'w', topColor === 'w' ? mat.diff : -mat.diff));
-    capBot.append(capRow(side === 'w' ? mat.lostB : mat.lostW, side === 'w' ? 'b' : 'w', side === 'w' ? mat.diff : -mat.diff));
-    setEval(i > 0 ? line.main[i - 1].eval : { cp: 20 });
-    topbar.querySelector('.tr-progress i').style.width = (100 * i / line.main.length) + '%';
-    topbar.querySelector('.tr-streak b').textContent = store.get('train.today.' + dayKey(), 0);
-  };
-
-  function setEval(e, bad) {
-    const hgt = evalHeight(e);
-    evalBar.querySelector('i').style.height = hgt + '%';
-    evalBar.classList.toggle('flip', side === 'b');
-    evalBar.classList.toggle('bad', !!bad);
-    evalBar.querySelector('span').textContent = fmtEval(e);
-    evalBar.title = e ? (e.mate != null ? (e.mate > 0 ? 'White mates' : 'Black mates') : `Stockfish: ${(e.cp / 100).toFixed(1)} (+ is good for White)`) : '';
-  }
-  const pov = e => !e ? 0 : e.mate != null ? (e.mate > 0 ? 1 : -1) * 100000 : e.cp;
-  const delta = (before, after) => {
-    const d = (pov(after) - pov(before)) * (side === 'w' ? 1 : -1);
-    if (Math.abs(pov(after)) >= 50000 || Math.abs(pov(before)) >= 50000) return '';
-    const v = (d / 100).toFixed(1);
-    return ` <span class="tr-delta ${d < -40 ? 'neg' : d > 40 ? 'pos' : ''}">eval ${d >= 0 ? '+' : ''}${v} for you</span>`;
-  };
-
-  function explain(p) {
-    if (p.expl) return `${plain(p.expl.html)}<div class="tr-src">— <a href="${p.expl.url}" target="_blank" rel="noopener">Wikibooks</a>, CC BY-SA</div>`;
-    return p.facts.join(' ');
+  function begin(which) {
+    run++; stage = which;
+    chess = new Chess(); i = 0; mistakes = 0; tries = 0;
+    for (const [id, t] of Object.entries(tabs)) { t.classList.toggle('on', id === stage); t.setAttribute('aria-pressed', id === stage); }
+    tabs[stage].querySelector('i').style.width = '0%';
+    if (stage === 'learn') tabs.practise.querySelector('i').style.width = '0%'; else tabs.learn.querySelector('i').style.width = '100%';
+    mood(); board.setArrows([]); board.clearMarks();
+    board.setOrientation(side === 'w' ? 'white' : 'black');
+    board.setPosition(chess.fen(), { animate: false, lastMove: null });
+    board.enableMoves(chess, { color: 'none', onMove });
+    actions();
+    if (stage === 'learn') {
+      knight.say({ title: op.name, text: IDEAS[op.id], face: 'happy' });
+      actions(button('Show me the moves', () => { actions(); turn(run); }));
+    } else turn(run);
   }
 
-  function prompt(prevMove) {
-    const want = line.main[i];
-    const m = new Chess(game.fen()).move(uciToMove(want.uci));
-    const intro = prevMove ? `<p class="tr-opp">${sideName(prevMove.color)} played <b>${prevMove.san}</b>.</p>` : '';
-    if (mode === 'learn') say(`${intro}<p>${explain(want)}</p><p class="tr-play">Play ${words(m)}.</p>`);
-    else say(`${intro}<p class="tr-play">Your move. ${i === 0 || line.main[i - 1].t !== side ? '' : ''}What does the line play here?</p>`);
-  }
-
-  async function opponent() {
-    while (i < line.main.length && line.main[i].t !== side) {
+  /** Play the other side's move if it is its turn, then ask for ours. */
+  async function turn(r) {
+    let theirs = null;
+    if (i < line.main.length && line.main[i].t !== side) {
       board.setMoveColor('none');
-      await sleep(i === 0 ? 350 : 550);
-      if (dead) return;
-      const p = line.main[i];
-      const mv = game.move(uciToMove(p.uci));
-      prevLast = [mv.from, mv.to];
-      board.setPosition(game.fen(), { lastMove: prevLast });
-      clearBadges();
-      i++;
-      updateBoardInfo();
-      if (i >= line.main.length) return finish(mv);
-      if (line.main[i].t === side) { prompt(mv); break; }
+      await sleep(600); if (!alive(r)) return;
+      theirs = line.main[i];
+      const m = chess.move(uciToMove(theirs.uci));
+      board.clearMarks(); board.setPosition(chess.fen(), { lastMove: [m.from, m.to] });
+      i++; progress();
     }
-    if (i >= line.main.length) return finish();
-    tries = 0;
-    busy = false;
+    if (i >= line.main.length) { await sleep(500); if (alive(r)) finish(); return; }
+    tries = 0; mood();
+    const want = line.main[i], move = new Chess(chess.fen()).move(uciToMove(want.uci));
+    const blunder = theirs && /^\?\??$/.test(theirs.mark), ev = theirs ? `${sideName(theirs.t)} played ${theirs.san}` : '', oops = blunder ? `${theirs.san} was a mistake. ` : '';
+    if (stage === 'learn') {
+      knight.say({ title: words(move), ev, text: oops + why(want, data, line.main[i - 1]), face: blunder ? 'wow' : 'calm' });
+      board.setArrows([arrow(want.uci)]);
+    } else {
+      knight.say({ title: 'Your move', ev, text: oops + (i < 2 ? 'Play the line from memory.' : 'What comes next?'), face: 'think' });
+      actions(button('Hint', help, 'sec'));
+    }
     board.setMoveColor(side);
   }
 
-  async function onMove(mv) {
-    if (busy) return;
+  /** First name the piece, then show the arrow. */
+  function help() {
     const want = line.main[i];
-    const uci = mv.from + mv.to + (mv.promotion || '');
-    if (uci === want.uci) {
-      busy = true;
-      prevLast = [mv.from, mv.to];
-      board.setArrows([]);
-      clearBadges();
-      badge(mv.to, mv.san.includes('#') ? 'mate' : 'ok');
-      fx.play('ring', { i: Math.min(i >> 1, 13), delay: 120 }); fx.ringAt(board, mv.to, 'good');
-      i++;
-      updateBoardInfo();
-      const dl = delta(i > 1 ? line.main[i - 2].eval : { cp: 20 }, want.eval);
-      if (mode === 'practice' || tries > 0) say(`<p>✓ <b>${mv.san}</b>${dl} — ${want.facts.slice(0, 2).join(' ')}</p>`);
-      else say(`<p>✓ <b>${mv.san}</b>${dl}. ${want.facts[0]}</p>`);
-      if (i >= line.main.length) return finish();
-      await sleep(250);
-      return opponent();
+    if (!want || want.t !== side || chess.turn() !== side) return;
+    mistakes++; tries++; mood();
+    const move = new Chess(chess.fen()).move(uciToMove(want.uci));
+    if (tries === 1) { knight.say({ title: 'A hint', text: `Move the ${NAMES[move.piece]}.`, face: 'think' }); actions(button('Show me', help, 'sec')); }
+    else { board.setArrows([arrow(want.uci)]); knight.say({ title: words(move), text: why(want, data, line.main[i - 1]), face: 'calm' }); actions(); }
+  }
+
+  async function onMove(m) {
+    const r = run, want = line.main[i];
+    board.setMoveColor('none');
+    if (moveToUci(m) !== want.uci) return wrong(m, want, r);
+    board.setArrows([]); board.clearMarks(); mood('good'); fx.right(board, m.to, { note: i >> 1 });
+    i++; progress();
+    if (stage === 'practise') { actions(); knight.say({ title: pick(RIGHT), text: why(want, data, line.main[i - 2]), face: 'happy' }); }
+    await sleep(stage === 'practise' ? 700 : 250);
+    if (alive(r)) turn(r);
+  }
+
+  async function wrong(m, want, r) {
+    const before = line.main[i - 1]?.fen || new Chess().fen();
+    mood('bad'); fx.wrong(board, m.to);
+    const mine = ++tries;
+    if (stage === 'practise') mistakes++;
+    const move = new Chess(before).move(uciToMove(want.uci)), show = stage === 'learn' || mine > 1;
+    const next = stage === 'learn' ? 'Follow the green arrow.' : show ? `The move is <b>${words(move).toLowerCase()}</b>.` : `Try the ${NAMES[move.piece]}.`;
+    knight.say({ title: 'Not our line', text: next, face: 'worried' });
+    await sleep(650); if (!alive(r)) return;
+    chess.undo(); board.clearMarks(); board.setPosition(chess.fen(), { lastMove: i ? [line.main[i - 1].uci.slice(0, 2), line.main[i - 1].uci.slice(2, 4)] : null });
+    if (show) board.setArrows([arrow(want.uci)]);
+    if (stage === 'practise') actions(show ? null : button('Show me', help, 'sec'));
+    board.setMoveColor(side);
+    if (stage === 'learn') return;
+    // how bad was it? Said only when it really loses something and nothing has happened since
+    const at = i, bad = await price(before, moveToUci(m), want.uci).catch(() => null);
+    if (bad && alive(r) && i === at && tries === mine && chess.turn() === side) knight.say({ title: 'Not our line', text: `${bad} ${next}`, face: 'worried' });
+  }
+
+  async function price(fen, mine, right) {
+    const score = async u => {
+      const c = new Chess(fen); c.move(uciToMove(u));
+      if (c.isGameOver()) return { v: c.isCheckmate() ? 100000 : 0 };
+      const x = await getEngine().search(c.fen(), { depth: 11 });
+      return { v: -lineScore(x.lines[0]), reply: x.best ? c.move(uciToMove(x.best)) : null };
+    };
+    const [a, b] = [await score(mine), await score(right)], loss = b.v - a.v;
+    if (loss < 150) return '';
+    return `${a.v < -50000 ? 'That gets you mated' : `That loses about ${Math.round(Math.min(loss, 900) / 100)} pawns’ worth`}${a.reply ? `: the answer is <b>${a.reply.san}</b>` : ''}.`;
+  }
+
+  /* ---------------------------------------------------------------- the end of a run */
+  function finish() {
+    board.disableMoves(); board.setArrows([]); mood();
+    if (stage === 'learn') {
+      recordRun(line.id, side, 'learn', 0);
+      knight.say({ title: 'Now you', text: 'Same moves again, this time without arrows.', face: 'happy' });
+      actions(button('Practise', () => begin('practise')), button('Show me again', () => begin('learn'), 'sec'));
+      return;
     }
-    // ---- a mistake: show where the piece should go and why
-    busy = true;
-    mistakes++; tries++;
-    game.undo();
-    const fenBefore = game.fen();
-    clearBadges();
-    badge(mv.to, 'no');
-    fx.wrong(board, mv.to); fx.stamp(board, null); board.clearMarks();
-    const right = new Chess(fenBefore).move(uciToMove(want.uci));
-    board.setArrows([{ from: want.uci.slice(0, 2), to: want.uci.slice(2, 4), color: 'green' }]);
-    say(`<p class="tr-wrong">✕ <b>${mv.san}</b> is not the move here.</p><p class="tr-why">Checking…</p><p class="tr-play">Play ${words(right)}.</p>`);
-    await sleep(350);
-    if (dead) return;
-    board.setPosition(game.fen(), { lastMove: prevLast });
-    board.setArrows([{ from: want.uci.slice(0, 2), to: want.uci.slice(2, 4), color: 'green' }]);
-    // compare the two moves with Stockfish
-    let why = '';
-    try {
-      const a = new Chess(fenBefore); a.move(uciToMove(uci));
-      const b2 = new Chess(fenBefore); b2.move(uciToMove(want.uci));
-      const eng = getEngine();
-      const [ra, rb] = await Promise.all([a.isGameOver() ? null : eng.search(a.fen(), { depth: 11 }), b2.isGameOver() ? null : eng.search(b2.fen(), { depth: 11 })]);
-      if (dead) return;
-      const sa = ra ? -lineScore(ra.lines[0]) : (a.isCheckmate() ? 100000 : 0);
-      const sb = rb ? -lineScore(rb.lines[0]) : (b2.isCheckmate() ? 100000 : 0);
-      const loss = sb - sa;
-      const reply = ra?.best ? new Chess(a.fen()).move(uciToMove(ra.best)) : null;
-      const eWrong = ra ? (ra.lines[0].mate != null ? { mate: ra.lines[0].mate * (side === 'w' ? -1 : 1) } : { cp: sa * (side === 'w' ? 1 : -1) }) : null;
-      if (eWrong) { setEval(eWrong, loss >= 150); setTimeout(() => { if (!dead && !completed) setEval(i > 0 ? line.main[i - 1].eval : { cp: 20 }); }, 2600); }
-      if (loss >= 150) why = `Stockfish: your move loses about ${(Math.min(loss, 9900) / 100).toFixed(1)} pawns${reply ? ` — the answer would be <b>${reply.san}</b>` : ''}.`;
-      else if (loss >= 50) why = `Stockfish: playable, but about ${(loss / 100).toFixed(1)} pawns worse than ${right.san}.`;
-      else why = `Stockfish: not a mistake as such — but it is not this line. The line plays ${right.san}.`;
-    } catch { why = ''; }
-    say(`<p class="tr-wrong">✕ <b>${mv.san}</b> is not the move here.</p>${why ? `<p class="tr-why">${why}</p>` : ''}<p><b>${right.san}</b>: ${explain(want)}</p><p class="tr-play">Play ${words(right)}.</p>`);
-    busy = false;
-  }
-
-  function hint() {
-    if (completed || i >= line.main.length || line.main[i].t !== side) return;
-    const want = line.main[i];
-    mistakes++;
-    tries++;
-    board.setArrows([{ from: want.uci.slice(0, 2), to: want.uci.slice(2, 4), color: 'blue' }]);
-  }
-
-  function finish(lastMv) {
-    completed = true;
-    board.disableMoves();
-    const last = line.main[line.main.length - 1];
-    if (lastMv) { clearBadges(); badge(lastMv.to, lastMv.san.includes('#') ? 'mate' : 'ok'); }
-    recordRun(line.id, side, mode, mistakes);
-    const todayKey = 'train.today.' + dayKey();
-    store.update(todayKey, n => (n || 0) + 1, 0);
+    const had = openingLearnt(op, data);
+    recordRun(line.id, side, 'practise', mistakes);
     touchToday('opening');
-    updateBoardInfo();
-    stars(boardCol);
-    say(`<p>${mistakes === 0 ? 'Line complete — no mistakes!' : `Line complete — ${mistakes} mistake${mistakes === 1 ? '' : 's'}. Go again until it is clean.`}</p>${last.facts.length ? `<p class="dim">Final position: ${fmtEval(last.eval) ? 'Stockfish ' + (last.eval.mate != null ? (last.eval.mate > 0 ? 'White mates' : 'Black mates') : ((last.eval.cp > 0 ? '+' : '') + (last.eval.cp / 100).toFixed(1))) : ''}</p>` : ''}`);
-    // learn / practice summary
-    const lines = op.lines.flatMap(id => drillSides(data.lines[id]).map(s => ({ id, s })));
-    const discovered = lines.filter(x => progress(x.id, x.s)?.learnt).length;
-    const perfected = lines.filter(x => (progress(x.id, x.s)?.clean || 0) >= 1).length;
-    menu.textContent = '';
-    menu.append(
-      h('button', { class: 'tr-card' + (mode === 'learn' ? ' on' : ''), onclick: () => { mode = 'learn'; store.set('train.mode', mode); restart(); } },
-        h('div', null, h('b', null, '📖 Learn'), h('small', null, 'see each move explained')), h('div', { class: 'num' }, h('b', null, `${discovered}/${lines.length}`), h('small', null, 'discovered'))),
-      h('button', { class: 'tr-card' + (mode === 'practice' ? ' on' : ''), onclick: () => { mode = 'practice'; store.set('train.mode', mode); restart(); } },
-        h('div', null, h('b', null, '🎯 Practice'), h('small', null, 'play it from memory')), h('div', { class: 'num' }, h('b', null, `${perfected}/${lines.length}`), h('small', null, 'perfected'))),
-      queue && queue.length > 1 ? h('button', { class: 'btn', onclick: () => {
-        const k = queue.findIndex(x => x.id === line.id && x.s === side);
-        const nx = queue[k + 1];
-        if (nx) load(nx.id, nx.s); else location.hash = '#/openings';
-      } }, 'Next line in review ▶') : h('button', { class: 'btn', onclick: () => step(1) }, 'Next line ▶'));
-    drawBottom();
+    fx.play(mistakes ? 'solvedLate' : 'session', { delay: 200 });
+    const go = nextUp(), nextBtn = cls => go && button(go.text, go.fn, cls);
+    if (mistakes) {
+      knight.say({ title: 'Nearly there', text: `You needed help ${mistakes === 1 ? 'once' : mistakes + ' times'}. Play it without help and the line is learnt.`, face: 'calm' });
+      actions(button('Try again', () => begin('practise')), nextBtn('sec'));
+      return;
+    }
+    mood('good'); knight.k.el.classList.add('hop'); setTimeout(() => knight.k.el.classList.remove('hop'), 1500);
+    const whole = !had && openingLearnt(op, data), left = sideLines(op, data, side).filter(id => !learned(id, side)).length;
+    knight.say({ title: whole ? 'Opening learnt!' : 'Line learnt!', face: 'happy',
+      text: whole ? `You know every line here as ${sideName(side)}. I will bring them back so you do not forget.` : left ? `${left} more line${left === 1 ? '' : 's'} to go as ${sideName(side)}.` : 'Not one mistake.' });
+    actions(nextBtn('') || h('a', { class: 'btn', href: '#/openings' }, 'Back to Openings'), button('Again', () => begin('practise'), 'sec'));
+  }
+  function nextUp() {
+    if (queue.length) {
+      const q = queue[queue.findIndex(x => x.id === line.id && x.s === side) + 1];
+      return q ? { text: 'Next line', fn: () => load(q.id, q.s, 'practise') } : null;
+    }
+    const ids = sideLines(op, data, side), k = ids.indexOf(line.id), id = [...ids.slice(k + 1), ...ids.slice(0, k)].find(x => !learned(x, side));
+    return id ? { text: 'Next line', fn: () => { location.hash = `#/train/${id}/${side}`; } } : null;
   }
 
-  function restart() {
-    game = new Chess();
-    i = 0; mistakes = 0; tries = 0; busy = false; completed = false; prevLast = null;
-    menu.textContent = '';
-    clearBadges();
-    board.setOrientation(side === 'w' ? 'white' : 'black');
-    board.setArrows([]); board.clearMarks();
-    board.setPosition(game.fen(), { animate: false, lastMove: null });
-    board.enableMoves(game, { color: 'none', onMove });
-    drawHead(); drawBottom(); updateBoardInfo();
-    say(`<p><b>${op.name}</b> — ${line.name}.</p><p>You play <b>${sideName(side)}</b>. ${mode === 'learn' ? 'Each move is explained before you play it.' : 'Play every move from memory. A mistake shows you the right move and why.'}</p>`);
-    if (line.main[0].t === side) { prompt(null); board.setMoveColor(side); } else opponent();
-  }
-  function load(id, s) {
-    line = data.lines[id]; side = s; op = data.openings[line.opening];
-    restart();
-  }
+  if (queue.length) load(queue[0].id, queue[0].s, 'practise');
+  else load(data.lines[args[0]] ? args[0] : Object.keys(data.lines)[0], args[1]);
 
-  evalBar.style.display = store.get('train.eval', true) ? '' : 'none';
-  restart();
-  return () => { dead = true; };
-}
-
-export function applyTheme() {
-  document.body.classList.toggle('board-green', store.get('boardTheme', 'brown') === 'green');
+  const onKey = e => {
+    if (e.key !== 'Enter' && e.key !== 'ArrowRight') return;
+    if (document.querySelector('.modal-bg') || (/^(BUTTON|A|INPUT)$/.test(document.activeElement?.tagName) && e.key === 'Enter')) return;
+    primary?.click();
+  };
+  document.addEventListener('keydown', onKey);
+  return () => { dead = true; run++; knight.hush(); sheet?.close(); document.removeEventListener('keydown', onKey); };
 }

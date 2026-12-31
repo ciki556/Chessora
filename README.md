@@ -33,7 +33,7 @@ http://localhost:1300/website/.
 | **Home** | Your rating and the next hundred, everything due for repetition today (own mistakes, opening lines, missed puzzles), and a 40-minute daily session. |
 | **Lessons** | A trail through the whole book. Each stop is a short live lesson: the knight talks (out loud if you like), shows moves on the board and asks you to answer, with puzzles, endgames and games in between. Every lesson can also be read as a chapter. |
 | **The Book** | 40 chapters in 8 parts: Stop blundering · Calculation and visualisation · What the pieces are worth · Attack, defence and plans · Endgames · Opening principles and what you face · Openings · Getting better. |
-| **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every move: what it does (read off the board), the Wikibooks explanation where there is one, and Stockfish's verdict. Drill each line as White or Black from memory; lines come back for review at growing intervals. |
+| **Openings** | 14 openings and 87 lines, the ones from your own games first (Italian, London, Four Knights, early queen attacks, Scandinavian, Pirc/Modern, Vienna, 1.Nf3, Ruy Lopez, King's Gambit, then Scotch, Queen's Gambit, Caro–Kann, King's Indian), incl. the Traxler. Every opening is a card with its position; pick White or Black, or fold it out and choose a line. The knight first shows each move with an arrow and says why, then you play the line from memory; learnt lines come back for review at growing intervals. The chapters have the full story of every move: what it does, the Wikibooks explanation and Stockfish's verdict. |
 | **Endgame Trainer** | 26 theoretical positions (basic mates, king and pawn, pawn endings, Lucena, Philidor, queen v pawn…). Every move you make is checked; a slip is shown with the move that kept the result. |
 | **Puzzles** | 5,797 positions from the Lichess puzzle database in 29 themes, chosen around your level, with a rating that follows your results. Missed puzzles come back after 1, 3 and 7 days (*To redo*). Runs of 3 or 5 minutes and a *Puzzle streak* get harder with every puzzle. **Blind** mode freezes the board after the first move. |
 | **Guess the Move** | 14 famous games from the winner's side, whole or only the key moments. Points for the move played or one as good, with the notes of the Wikipedia articles (`tools/build_masters.mjs` builds `data/masters.json`). |
@@ -77,7 +77,7 @@ The build enforces this: `tools/build_book.py` cuts each quotation out of the st
 last words, refuses any board comment or quoted phrase that is not found word for word in its source, and
 replays every move. Blue "Editor's note" boxes and the training plan are the
 only parts written for this site, and they are labelled. The knight's talk in the live lessons
-(`content/lessons.mjs`) is also written for this site; it follows the chapter of the same name.
+(`content/lessons.mjs`) and in the opening trainer (`js/openingtalk.js`) is also written for this site; the lessons follow the chapter of the same name.
 
 ## Rebuilding (optional)
 
