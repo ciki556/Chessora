@@ -546,7 +546,7 @@ button, a, .board { -webkit-tap-highlight-color: transparent; }
 .menu-open #fab { box-shadow: 0 0 44px 8px var(--accent); }
 .menu-open #fab .dots { opacity: 0; transform: rotate(90deg); }
 .menu-open #fab .x { opacity: 1; transform: none; }
-#menu { --row: min(66px, calc((100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 8)); display: none; position: fixed; inset: 0; z-index: 60; flex-direction: column; justify-content: flex-end; padding: calc(12px + env(safe-area-inset-top)) 22px calc(92px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s;
+#menu { --row: min(66px, calc((100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 9)); display: none; position: fixed; inset: 0; z-index: 60; flex-direction: column; justify-content: flex-end; padding: calc(12px + env(safe-area-inset-top)) 22px calc(92px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s;
   background: radial-gradient(circle at 45px calc(100% - 45px), color-mix(in srgb, var(--accent) 38%, transparent), transparent 300px), var(--bg); }
 .menu-open #menu { opacity: 1; visibility: visible; transition: opacity .2s; }
 #menuList { display: flex; flex-direction: column; align-items: flex-start; }
