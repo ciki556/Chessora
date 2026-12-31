@@ -213,13 +213,17 @@ export function puzzleScene(solved, sub) {
     const piece = `<g clip-path="url(#pu-${i})"><rect x="${X0 - 15 + c * S}" y="${Y0 - 15 + w * S}" width="${S + 30}" height="${S + 30}" fill="${(c + w) % 2 ? '#b86f4a' : '#f3dcb0'}"/>${img(['wN', 'wB', 'wR', 'wQ', 'wK', 'wP'][round], X0 + 13, Y0 - 8, 142)}</g><path d="${d}" fill="none" stroke="#3a1746" stroke-width="1.800"/>`;
     if (k < placed) laid += piece; else next = `<g class="pu-next">${piece}<path d="${d}" fill="none" stroke="#ffd35c" stroke-width="2.500"/></g>`;
   });
-  const loose = [[868, 104, .5, 20, '#ff9ecb'], [1192, 40, .44, -28, '#8fd7ff'], [958, 92, .36, 48, '#ffd35c'], [720, 70, .8, 12, '#8fd7ff'], [560, 160, .7, -30, '#ff9ecb'], [400, 80, .9, 40, '#ffd35c'], [230, 170, .7, 8, '#8fd7ff'], [90, 110, .8, -18, '#ff9ecb'], [780, 180, .55, 64, '#ffd35c']]
+  const loose = [[1192, 40, .44, -28, '#8fd7ff'], [720, 70, .8, 12, '#8fd7ff'], [560, 160, .7, -30, '#ff9ecb'], [400, 80, .9, 40, '#ffd35c'], [230, 170, .7, 8, '#8fd7ff'], [90, 110, .8, -18, '#ff9ecb'], [780, 180, .55, 64, '#ffd35c']]
     .map(([x, y, k, a, c], i) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})"><path class="pu-float" style="--d:${-i * 1.1}s" d="M-22 -22H-6C-10 -36 10 -36 6 -22H22V-6C36 -10 36 10 22 6V22H-22V6C-8 10 -8 -10 -22 -6Z" fill="${c}" opacity=".6"/></g>`).join('');
+  const kn = knightAt(928, 218, { size: 80, face: placed === all ? 'happy' : 'dizzy', flip: true, hop: false });
+  if (placed < all) kn.el.classList.add('pu-sway');
   return scene('sc-pu', `<defs>${grad('pu-bg', [[0, '#2d1457'], [.6, '#7a2c86'], [1, '#d4568a']])}${glow('pu-g', '#ffc6e6', .5)}${defs}</defs>
     <rect width="${W}" height="${H}" fill="url(#pu-bg)"/><circle cx="1094" cy="140" r="170" fill="url(#pu-g)"/>${loose}
     <rect x="${X0 - 8}" y="${Y0 - 8}" width="${C * S + 16}" height="${R * S + 16}" rx="10" fill="#2a0f3f" opacity=".6"/><g fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.500" stroke-dasharray="4 4">${order.map(i => `<path d="${shape(i % C, Math.floor(i / C))}"/>`).join('')}</g>
     ${laid}${next}<path d="M0 230V216H${W}V230Z" fill="#26103a" opacity=".55"/>`,
-  'Puzzles', sub, knightAt(926, 218, { size: 72, face: placed === all ? 'wow' : 'think', flip: true, hop: false }).el);
+  'Puzzles', sub, kn.el,
+  placed === all ? null : front([[902, 112, 25, '#ffd35c', 0, -16], [930, 106, 31, '#fff', 1.1, 3], [956, 114, 23, '#8fe6ff', 2.2, 18]]
+    .map(([x, y, z, c, d, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><text class="pu-q" style="--d:${-d}s" text-anchor="middle" font-family="var(--font)" font-weight="900" font-size="${z}" fill="${c}" stroke="#2d1457" stroke-width="4" stroke-linejoin="round" paint-order="stroke">?</text></g>`).join('')));
 }
 
 // ---------------------------------------------------------------- sparring: your knight against the dark one
