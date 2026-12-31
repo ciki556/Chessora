@@ -1,0 +1,6 @@
+# Not published by Cloudflare (wrangler.jsonc)
+.git
+.gitignore
+.wrangler
+node_modules
+wrangler.jsonc

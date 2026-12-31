@@ -1,0 +1,6 @@
+{
+  // Cloudflare: publish this folder as it is, there is no build. Needed for the previews of pull requests.
+  "name": "project1300",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
