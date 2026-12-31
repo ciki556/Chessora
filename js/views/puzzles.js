@@ -13,13 +13,13 @@ function startRating() { const r = myRating(); return r ? Math.max(500, Math.min
 
 export function puzzleRating() { return Math.round(store.get('pz.rating', null) ?? startRating()); }
 
-function choose(list, target, seen) {
+export function choose(list, target, seen) {
   const fresh = list.filter(p => seen[p[0]] === undefined);
   const pool = (fresh.length >= 8 ? fresh : list).slice().sort((a, b) => Math.abs(a[3] - target) - Math.abs(b[3] - target));
   return pick(pool.slice(0, 10));
 }
 
-function record(p, catId, firstTry) {
+export function record(p, catId, firstTry) {
   const r = store.get('pz.rating', null) ?? startRating();
   const n = store.get('pz.n', 0);
   const exp = 1 / (1 + 10 ** ((p[3] - r) / 400));

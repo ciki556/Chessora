@@ -24,15 +24,19 @@
 /* no menu flashing up before the log-in page (js/gate.js decides) */
 try { if (!JSON.parse(localStorage.getItem('project1300.v1')).acct.user) throw 0; } catch (e) { document.documentElement.classList.add('locked'); }</script>
 <link rel="preload" href="css/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612310154">
+<link rel="stylesheet" href="css/style.css?v=202612310200">
 </head>
 <body>
 <div id="app">
-  <aside id="sidebar">
+  <header id="deskbar">
     <a class="brand" href="#/">
       <img src="img/logo.png?v=3" alt="">
       <span>Chess<b>ora</b></span>
     </a>
+    <nav id="sections" aria-label="Sections"></nav>
+    <a class="streak-chip" href="#/streak"></a>
+  </header>
+  <aside id="sidebar">
     <nav id="nav"></nav>
     <button id="themeBtn" class="theme-btn" type="button"></button>
     <div class="side-foot" id="sideFoot"></div>
@@ -40,7 +44,7 @@ try { if (!JSON.parse(localStorage.getItem('project1300.v1')).acct.user) throw 0
   <header id="topbar">
     <a class="brand" href="#/"><img src="img/logo.png?v=3" alt=""><span>Chess<b>ora</b></span></a>
     <span id="topTitle"></span>
-    <a id="topStreak" href="#/streak"></a>
+    <a id="topStreak" class="streak-chip" href="#/streak"></a>
   </header>
   <main id="main"><div class="loading">Loading…</div></main>
   <div id="menu" aria-hidden="true">
@@ -52,6 +56,6 @@ try { if (!JSON.parse(localStorage.getItem('project1300.v1')).acct.user) throw 0
   </button>
 </div>
 <noscript>This site needs JavaScript. Start it with start.bat / start.sh and open http://localhost:1300</noscript>
-<script type="module" src="js/app.js?v=202612310154"></script>
+<script type="module" src="js/app.js?v=202612310200"></script>
 </body>
 </html>
