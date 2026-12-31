@@ -1,6 +1,7 @@
 // #/streak: current and best streak, a month of flames, and the next milestones.
 import { h } from '../util.js';
 import { dayKey } from '../store.js';
+import { stander } from '../mascot.js';
 import { flame, streakInfo, streakLine, days, doneOn, MILESTONES } from '../streak.js';
 
 export function render(main) {
@@ -27,7 +28,7 @@ export function render(main) {
   draw();
 
   main.append(h('div', { class: 'wrap st-page' },
-    h('div', { class: 'st-top' }, flame(s.today, 'xl'), h('div', null, h('h1', null, `${s.now} day streak`), h('p', { class: 'muted' }, streakLine(s)))),
+    h('div', { class: 'st-top' }, stander({ size: 84, flip: true, face: s.today ? 'happy' : s.now ? 'worried' : 'think' }).el, h('div', null, h('h1', null, `${s.now} day streak`), h('p', { class: 'muted' }, streakLine(s)))),
     h('div', { class: 'st-nums' }, [['Best streak', days(s.best)], ['Days trained', s.total], ['Next goal', s.next ? days(s.next) : 'All reached']].map(([k, v]) => h('div', null, h('b', null, v), h('span', null, k)))),
     cal,
     h('h2', null, 'Goals'),

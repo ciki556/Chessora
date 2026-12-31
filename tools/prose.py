@@ -14,7 +14,7 @@ Markup, one item per paragraph (paragraphs are separated by a blank line):
                                     orient=black   (the caption may contain footnotes)
     @use b12                        an existing block of the chapter (board, drill, table, line...)
     @drop b13                       an existing interactive block that is deliberately left out
-    @me KEY                         the reader's own numbers (js/meblocks.js); empty until chess.com is linked
+    @me KEY                         the reader's own numbers (js/meblocks.js); hidden for now, see js/views/book.js
     @list                           the lines that follow, each starting with "- ", form a list
     % comment                       ignored
 

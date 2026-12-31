@@ -1,4 +1,5 @@
 // Timed runs and the puzzle streak: one try per puzzle, getting harder with every one solved. The puzzle rating is not touched.
+import { sayer } from '../mascot.js';
 import { h, plural, fmtClock } from '../util.js';
 import { store, touchToday } from '../store.js';
 import { solveBoard } from '../widgets.js';
@@ -13,6 +14,9 @@ export const MODES = {
 };
 export const bestOf = id => store.get('pz.best.' + id, 0);
 const STEP = 35;                                     // rating points added per solved puzzle
+
+/** What the knight says about a run. */
+const cheer = (n, record, id) => (!n ? 'We all start at zero. Again?' : record ? (n === 1 ? 'That is a start!' : id === 'streak' ? `${n} in a row!` : `${n} solved!`) : 'So close. Once more?');
 
 /** rating: the player's puzzle rating; a run starts well below it. */
 export function run(main, data, id, rating) {
@@ -69,7 +73,7 @@ export function run(main, data, id, rating) {
     const n = h('b', { class: 'n' }, String(solved));
     fx.play(record ? 'milestone' : 'session', { delay: 250 });
     stage.replaceChildren(h('div', { class: 'pz-end' },
-      h('p', { class: 'muted' }, why), n, h('p', null, h('b', null, record ? 'Your best so far!' : `Your best: ${best}`)),
+      h('p', { class: 'muted' }, why), h('div', { class: 'kn-row' }, n, sayer(cheer(solved, record, id), { size: 92, face: record ? 'wow' : solved ? 'happy' : 'think' }).el), h('p', null, h('b', null, record ? 'Your best so far!' : `Your best: ${best}`)),
       missed.length ? h('p', { class: 'muted' }, `${plural(missed.length, 'missed puzzle')} will come back tomorrow, so you can take your time with ${missed.length === 1 ? 'it' : 'them'}.`) : null,
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: begin }, 'Play again'), h('a', { class: 'btn sec', href: '#/puzzles' }, 'All puzzles'))));
     if (solved) fx.countUp(n, 0, solved, { sound: false });

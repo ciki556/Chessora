@@ -1,4 +1,5 @@
 // Sparring: play a game against a Stockfish-based bot that steers into a chosen opening.
+import { stander } from '../mascot.js';
 import { openReview } from '../review/saved.js';
 import { Chess } from '../../vendor/chess.js';
 import { h, esc, loadJSON, sleep, uciToMove, fmtClock, toast } from '../util.js';
@@ -9,9 +10,6 @@ import { Board } from '../board.js';
 import { picCard } from '../pictures.js';
 import { botMove, BOT_LEVELS, getEngine, lineScore, fmtScore } from '../engine.js';
 import { loadBook, citeChip } from './book.js';
-import { live } from '../me.js';
-import { meetShort, meBlock } from '../meblocks.js';
-import { MEET } from '../patterns.js';
 import { myPuzzles } from '../finder.js';
 import { motif, winPct } from './mistakes.js';
 
@@ -73,7 +71,6 @@ function lobby(main, data, book, mine) {
       grid.append(picCard({ href: '#/spar/' + o.id, title: o.name, desc: o.moves || 'Starting position',
         pic: { fen: g0.fen(), flip: o.you === 'b', arrows: last ? ['g:' + last.from + last.to] : [] },
         buttons: [h('span', { class: 'pill ' + (o.you === 'w' ? '' : 'b') }, 'You are ' + (o.you === 'w' ? 'White' : 'Black')),
-          MEET[o.id] ? live(st => meetShort(st, o.id) || null, { tag: 'span', cls: 'pill o' }) : null,
           rec ? h('span', { class: 'pill g' }, `+${rec.w} =${rec.d} −${rec.l}`) : null] }));
     }
     wrap.append(grid);
@@ -106,7 +103,12 @@ function game(main, data, book, o) {
   const movesEl = h('div', { class: 'moves' });
   const tips = h('div', { class: 'card', style: { background: 'var(--card-2)', marginTop: '12px' } });
   const panel = h('div', { class: 'panel' });
-  const say = (t, c = 'info') => { fb.className = 'feedback ' + c; fb.innerHTML = t; };
+  const say = (t, c = 'info') => {
+    fb.className = 'feedback ' + c; fb.innerHTML = t;
+    if (!t.startsWith('<b>Blunder alarm')) return;
+    const words = h('div'); words.append(...fb.childNodes);
+    fb.append(h('div', { class: 'kn-row' }, words, stander({ size: 76, face: 'worried' }).el));
+  };
   panel.append(h('div', { class: 'row' }, h('a', { class: 'btn ghost sm', href: '#/spar' }, weak ? '← Sparring' : '← Openings'), h('h2', { style: { margin: 0 } }, o.name)), fb, movesEl,
     h('div', { class: 'controls' },
       weak ? null : h('button', { class: 'btn sec sm', onclick: () => takeBack() }, '↶ Take back'),
@@ -117,7 +119,6 @@ function game(main, data, book, o) {
   wrap.append(side);
   main.append(wrap);
 
-  if (MEET[o.id]) tips.before(meBlock('meet:' + o.id));
   if (o.tips?.length) {
     tips.append(h('div', { class: 'label', style: { marginBottom: '6px' } }, 'How to meet this'));
     const ul = h('ul', { style: { margin: 0, paddingLeft: '18px' }, class: 'small' });

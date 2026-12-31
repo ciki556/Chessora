@@ -1,6 +1,7 @@
 // My Mistakes: your own blunders as puzzles (spaced repetition), the patterns behind them, and the opening
 // positions where you keep playing the same bad move. Sources: the site's own analyzer (js/finder.js), which works for any
 // linked chess.com or Lichess account, mistakes saved from a Game Review, and data/coach.json (tools/import_coach.py), used only when the player it was made from is linked.
+import { stander } from '../mascot.js';
 import { h, loadJSON, plural } from '../util.js';
 import { Chess } from '../../vendor/chess.js';
 import { picCard } from '../pictures.js';
@@ -163,7 +164,8 @@ const mmss = ms => (ms < 60000 ? `${Math.max(1, Math.round(ms / 1000))} s` : `${
 function finderCard(data, onNew) {
   const el = h('div', { class: 'card finder' });
   const go = () => start({ skip: data.skip });
-  let shown = found().puzzles.length;
+  const reader = stander({ size: 84, face: 'think', hop: false });   // he reads along; a find makes him jump
+  let shown = found().puzzles.length, happy = 0, glad = 0;
   function draw() {
     if (!data.user) {
       el.replaceChildren(h('h2', null, 'Puzzles from your own games'), h('p', { class: 'muted' }, 'Link your chess.com or Lichess account. You can then turn up to ' + PER_DAY + ' of your games a day into puzzles, on this device.'),
@@ -176,9 +178,10 @@ function finderCard(data, onNew) {
     const kids = [h('h2', null, run ? 'Looking through your games' : 'Find mistakes in your latest games')];
     if (run) {
       const left = f.n && job.total ? (f.ms / f.n) * (job.total - job.i - job.part) : 0;
-      kids.push(h('div', { class: 'bar' }, h('i', { style: { width: (job.total ? 100 * (job.i + job.part) / job.total : 0) + '%' } })),
+      if (job.added > happy) { glad = Date.now() + 1500; reader.hop(); } happy = job.added; reader.face(Date.now() < glad ? 'wow' : 'think');
+      kids.push(h('div', { class: 'kn-row' }, h('div', null, h('div', { class: 'bar' }, h('i', { style: { width: (job.total ? 100 * (job.i + job.part) / job.total : 0) + '%' } })),
         h('p', { class: 'muted' }, !job.total ? 'Reading your games…' : `${job.i} of ${job.total} games. ${plural(job.added, 'new puzzle')}.${left ? ` About ${mmss(left)} left.` : ''}`),
-        h('p', { class: 'small muted' }, 'You can train or read meanwhile. Keep the site open; every finished game is saved.'),
+        h('p', { class: 'small muted' }, 'You can train or read meanwhile. Keep the site open; every finished game is saved.')), reader.el),
         h('div', { class: 'row' }, train, h('button', { class: 'btn sec sm', disabled: job.state === 'stopping', onclick: stop }, 'Pause')));
     } else {
       const msg = !mine ? '' : job.state === 'error' ? job.error : job.state === 'done' ? (job.total ? `Done. ${plural(job.added, 'new puzzle')} from ${plural(job.i, 'game')}.` : 'No new games to look at.') : job.state === 'stopped' ? `Paused. ${plural(job.added, 'new puzzle')} so far.` : '';

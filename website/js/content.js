@@ -13,7 +13,7 @@ export const RETURNS = [1, 3, 7, 21, 60];
 export const TASKS = [
   ['bB', 'Warm up', 'Two board-vision sprints', '2 min'],
   ['wP', 'Blunder check', 'Safe or blunder? Ten rounds', '5 min'],
-  ['bN', 'Calculate', 'See the full line before you move', '10 min'],
+  ['bQ', 'Calculate', 'See the full line before you move', '10 min'],
   ['wK', 'Endgame', 'One or two against perfect defence', '10 min'],
   ['bR', 'Read', 'The next chapter of the book', '10 min'],
   ['wQ', 'Play and review', 'A 10-minute game, then find the mistakes that decided it', '1 game'],
@@ -28,6 +28,6 @@ export const TRIO = [
 export const REST = [
   ['bP', 'Blunder Check', 'Loose pieces, checks and captures: the habits that stop you giving things away.'],
   ['bK', 'Calculation Gym', 'Five skills, each with its own rating, and a 25-minute session.'],
-  ['wN', 'Sparring', 'A bot at six strengths that steers into the opening you want to practise.'],
+  ['wQ', 'Sparring', 'A bot at six strengths that steers into the opening you want to practise.'],
   ['wB', 'Board Vision', 'Quick sprints until every square has a colour and a place in your head.'],
 ];

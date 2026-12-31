@@ -1,46 +1,16 @@
-// Profile: the chess.com and Lichess accounts you link, and "what your own games say" computed from the
-// games on them. With Supabase (js/config.js, supabase/README.md) the links belong to your site account; until accounts
-// are switched on they are kept in this browser.
+// Profile: the chess.com and Lichess accounts you link, with their ratings. With Supabase (js/config.js, supabase/README.md)
+// the links belong to your site account; until accounts are switched on they are kept in this browser.
 import { h } from '../util.js';
 import { working } from '../fx.js';
 import { store } from '../store.js';
 import * as lichess from '../lichess.js';
 import { flame, streakInfo, days } from '../streak.js';
 import { configured, currentUser, getProfile, updateProfile as updateRow, verifyChesscom, logOut } from '../auth.js';
-import { sync, syncNow } from '../sync.js';
-import { player, STATS_V } from '../chesscom.js';
-import { keepStats, readStats } from '../me.js';
-import { playerKey, siteNames } from '../accounts.js';
+import { player } from '../chesscom.js';
+import { playerKey } from '../accounts.js';
 
-const STALE_MS = 12 * 3600 * 1000;   // recompute the game facts after 12 hours
-
-function fact(big, label, text, href, link) {
-  return h('div', { class: 'card' }, h('div', { class: 'stat' }, big), h('div', { class: 'label', style: { margin: '6px 0' } }, label),
-    h('div', { class: 'small muted' }, text), href ? h('div', { class: 'small', style: { marginTop: '8px' } }, h('a', { href }, link + ' →')) : null);
-}
-
-/** The "What your own games say" section for a stats object from chesscom.gameStats. */
-export function gamesSaySection(st, { onRefresh } = {}) {
-  const f = st.facts, c = st.counts;
-  const sec = h('section', { class: 'home-sec' });
-  const head = h('div', { class: 'row' }, h('h2', { style: { margin: 0 } }, 'What your own games say'), h('span', { class: 'spacer' }));
-  if (onRefresh) head.append(h('button', { class: 'btn sec sm', onclick: onRefresh }, '↻ Refresh'));
-  sec.append(head, h('p', { class: 'muted' }, `From ${c.rapid} rapid games on ${st.sources.join(' and ')} since ${new Date(st.from + '-15').toLocaleString('en-GB', { month: 'long', year: 'numeric' })} (${c.w} won, ${c.l} lost, ${c.d} drawn), read on ${st.asOf}.`));
-  if (c.rapid < 10) {
-    sec.append(h('p', { class: 'small' }, c.rapid ? 'That is too few rapid games to say much yet. Play some more and refresh.' : 'No rapid games found. These facts are built from rapid games (10 minutes or more).'));
-    return sec;
-  }
-  const grid = h('div', { class: 'grid g4' });
-  if (f.clockMedianLeft != null) grid.append(fact(f.clockMedianLeft + '%', 'of your clock unused', `In a typical rapid loss you were mated or resigned with about ${f.clockMedianLeft}% of your time still on the clock. ${f.lossesWithHalfClock} of ${f.lossesTimed} losses ended with more than half the time left. You have time to check your moves — use it.`, '#/book/time-management', 'Time in a 10-minute game'));
-  grid.append(fact(`${f.lossesUnder25}/${f.losses}`, 'losses inside 25 moves', f.lossesUnder25 * 2 >= f.losses ? 'Most of your losses are over before an endgame is reached: they are decided by pieces dropped and threats missed in the opening and middlegame.' : 'Fewer than half of your losses are over inside 25 moves; more of them are decided later, in the middlegame and endgame.', '#/book/safety-check', 'The safety check'));
-  grid.append(fact(String(f.blownLeads), 'won games lost', `In ${f.blownLeads} of your ${f.losses} rapid losses you had been at least a piece ahead at some point. Converting a lead is a skill of its own.`, '#/book/technique', 'Converting an advantage'));
-  grid.append(fact(String(f.stalemates + f.insufficient), 'half-points given away', `${f.stalemates} stalemate${f.stalemates === 1 ? '' : 's'} and ${f.insufficient} draw${f.insufficient === 1 ? '' : 's'} by insufficient material; in ${f.drawsWhileAhead} draw${f.drawsWhileAhead === 1 ? '' : 's'} you finished a rook or more ahead. The basic mates need to be automatic.`, '#/endgames', 'Endgame Trainer'));
-  sec.append(grid);
-  return sec;
-}
-
-const CC = { name: 'chess.com', field: 'chesscom_username', player, ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i, what: 'Shows your ratings and what your own games say.' };
-const LI = { name: 'Lichess', field: 'lichess_username', player: lichess.player, ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i, what: 'Shows your ratings and what your own games say.' };
+const CC = { name: 'chess.com', field: 'chesscom_username', player, ok: /^[A-Za-z0-9_-]{3,25}$/, url: /^(https?:\/\/)?(www\.)?chess\.com\/(member|stats)\//i, what: 'Shows your ratings here and turns your own mistakes into puzzles.' };
+const LI = { name: 'Lichess', field: 'lichess_username', player: lichess.player, ok: /^[A-Za-z0-9_-]{2,30}$/, url: /^(https?:\/\/)?(www\.)?lichess\.org\/@\//i, what: 'Shows your ratings here and turns your own mistakes into puzzles.' };
 
 /** For visitors: linking works without an account, but only in this browser. */
 function invite() {
@@ -103,12 +73,10 @@ export async function render(main) {
     const was = playerKey();
     store.set('linked', { chesscom: prof.chesscom_username || null, lichess: prof.lichess_username || null });   // read by js/accounts.js
     if (playerKey() !== was) store.set('rating.rapid', null);
-    const cc = h('div'), li = h('div'), statsBox = h('div');
-    body.replaceChildren(h('div', { class: 'prof-links' }, cc, li), statsBox);
+    const cc = h('div'), li = h('div');
+    body.replaceChildren(h('div', { class: 'prof-links' }, cc, li));
     prof.chesscom_username ? linked(cc) : unlinked(cc, CC);
     prof.lichess_username ? linkedLichess(li) : unlinked(li, LI);
-    if (playerKey()) stats(statsBox);
-    if (user) progressCard(body);
   };
 
   // ---------------------------------------------------------------- not linked yet
@@ -203,40 +171,5 @@ export async function render(main) {
       h('div', { class: 'row' }, btn, h('span', { class: 'small muted' }, 'Verification is optional: your profile works without it, but only a verified account is reserved for you.')), err);
   }
 
-  async function stats(el, force = false) {
-    const fresh = prof.stats?.v === STATS_V && prof.stats.user === playerKey() && prof.stats_at && Date.now() - new Date(prof.stats_at).getTime() < STALE_MS;
-    if (fresh && !force) { if (store.get('mystats', null)?.user !== prof.stats.user) keepStats(prof.stats); el.replaceChildren(gamesSaySection(prof.stats, { onRefresh: () => stats(el, true) })); return; }
-    const bar = h('div', { class: 'bar' }, h('i', { style: { width: '0%' } }));
-    const note = h('div', { class: 'small muted' }, `Reading your games from ${siteNames()}…`);
-    el.replaceChildren(h('section', { class: 'home-sec' }, h('h2', { style: { marginTop: 0 } }, 'What your own games say'), note, bar));
-    try {
-      const st = await readStats({ onProgress: (x, text) => { bar.firstChild.style.width = 100 * x + '%'; note.textContent = text; } });
-      try { prof = await updateProfile({ stats: st, stats_at: new Date().toISOString() }); } catch { prof.stats = st; prof.stats_at = new Date().toISOString(); }
-      keepStats(st);
-      el.replaceChildren(gamesSaySection(st, { onRefresh: () => stats(el, true) }));
-    } catch (e) {
-      el.replaceChildren(h('section', { class: 'home-sec' }, h('h2', { style: { marginTop: 0 } }, 'What your own games say'), h('p', null, e.message), h('button', { class: 'btn sec sm', onclick: () => stats(el, true) }, 'Try again')));
-    }
-  }
-
-  // ---------------------------------------------------------------- progress sync
-  let off = () => {};
-  function progressCard(el) {
-    off();
-    const info = h('span', { class: 'small muted', role: 'status' });
-    const btn = h('button', { class: 'btn sec sm', onclick: syncNow }, 'Save now');
-    const show = () => {
-      btn.disabled = sync.state === 'saving';
-      info.textContent = sync.state === 'saving' ? 'Saving…' : sync.state === 'error' ? sync.error : sync.at ? `Saved at ${new Date(sync.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.` : '';
-    };
-    window.addEventListener('chessora-sync', show);
-    off = () => window.removeEventListener('chessora-sync', show);
-    show();
-    el.append(h('div', { class: 'card', style: { marginTop: '16px' } }, h('div', { class: 'label' }, 'Training progress'),
-      h('p', { class: 'small muted' }, 'Saved to your account by itself, a few seconds after every change. Log in on another device and your progress is there too.'),
-      h('div', { class: 'row' }, btn, info)));
-  }
-
   draw();
-  return () => off();
 }

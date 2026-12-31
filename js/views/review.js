@@ -120,7 +120,6 @@ async function game(main, id, fen) {
   let va = null;                                    // moves that were not played: { base, moves: [{ m, p }], i, kind: 'own' | 'best' }
   let retry = null;                                 // index of the move the reader is trying to improve
   let mode = free ? 'moves' : 'load';
-  document.body.classList.add('focus');
 
   /* --- page --- */
   const knight = talker({ size: 84 });
@@ -447,7 +446,7 @@ async function game(main, id, fen) {
   }
   run().catch(e => { if (dead) return; console.error(e); knight.say({ title: 'Something went wrong', text: 'The chess engine did not answer. Reload the page to try again.', face: 'worried' }); toast(String(e.message || e)); });
 
-  return () => { dead = true; sheet?.close(); knight.hush(); if (living) getEngine().stop(); document.removeEventListener('keydown', onKey); document.body.classList.remove('focus'); };
+  return () => { dead = true; sheet?.close(); knight.hush(); if (living) getEngine().stop(); document.removeEventListener('keydown', onKey); };
 }
 
 export async function render(main, args) {

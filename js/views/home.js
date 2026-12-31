@@ -8,6 +8,7 @@ import { live, myRating } from '../me.js';
 import { playerKey } from '../accounts.js';
 import { dueToday } from '../due.js';
 import { growBar } from '../fx.js';
+import { stander } from '../mascot.js';
 import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
 // the wide part of each picture shown on the "next" card
@@ -65,16 +66,15 @@ export async function render(main) {
     dueBox,
     h('div', { class: 'home-main' },
       next ? h('a', { class: 'home-next', href: next.href }, picture({ ...PICTURES[next.pic], ...WIDE[next.pic] }, ''),
-        h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc} ${next.time}`), h('span', { class: 'btn' }, 'Start')))
-        : h('div', { class: 'home-next all' }, flame(true, 'xl'), h('h2', null, 'Done for today'), h('p', { class: 'muted' }, 'Short and regular beats long and rare. See you tomorrow.')),
+        h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc} ${next.time}`), h('span', { class: 'btn' }, 'Start'), stander({ size: 82 }).el))
+        : h('div', { class: 'home-next all' }, stander({ size: 116, face: 'sleep' }).el, h('h2', null, 'Done for today'), h('p', { class: 'muted' }, 'Short and regular beats long and rare. See you tomorrow.')),
       h('div', { class: 'home-later' },
         left.length > 1 ? h('h3', null, 'Later today') : null, left.slice(1).map(row),
         done.length ? h('h3', null, 'Done today') : null, done.map(row))));
 
-  /* what your games say: on the Profile page, for the linked account */
-  wrap.append(h('a', { class: 'card home-prof', href: '#/profile' }, h('div', null, h('b', null, 'What your own games say'),
-    live(st => { const f = st?.facts; return f && f.losses >= 5 ? `${f.lossesUnder25} of your ${f.losses} rapid losses were over inside 25 moves, and you lost ${f.blownLeads} from a piece ahead.`
-      : playerKey() ? 'Your ratings, how much clock you leave unused and which won games slipped away.' : 'Link your chess.com and Lichess accounts to see your ratings, how much clock you leave unused and which won games slipped away.'; }, { always: true, cls: 'small muted' })), h('span', { class: 'btn sec sm' }, 'Profile')));
+  /* the linked accounts, on the Profile page */
+  wrap.append(h('a', { class: 'card home-prof', href: '#/profile' }, h('div', null, h('b', null, playerKey() ? 'Your chess accounts' : 'Bring your own games'),
+    h('div', { class: 'small muted' }, playerKey() ? 'Your ratings on the accounts you linked.' : 'Link chess.com or Lichess to see your ratings and turn your own mistakes into puzzles.')), h('span', { class: 'btn sec sm' }, 'Profile')));
 
   /* progress */
   const prog = (label, a, b, href) => h('a', { href }, h('b', null, a, b != null ? h('small', null, ' / ' + b) : null), h('span', null, label),

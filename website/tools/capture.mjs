@@ -47,9 +47,10 @@ const SCREENS = {
   puzzle: { hash: '#/puzzles/mate2' },
   solve: { hash: '#/mistakes/train', act: (page, f) => f.locator('button:visible', { hasText: 'olution' }).first().click({ timeout: 4000 }) },
   endgame: { hash: '#/endgames/re-lucena', act: (page, f) => f.evaluate(() => document.querySelector('.board').scrollIntoView({ block: 'center' })) },
-  opening: { bar: '#ddd5c6', hash: '#/train/italian-piano/w', act: (page, f) => play(page, f, ['e2e4', 'g1f3', 'f1c4', 'c2c3']) },
+  opening: { hash: '#/train/italian-piano/w', act: (page, f) => play(page, f, ['e2e4', 'g1f3', 'f1c4', 'c2c3']) },
   chapter: { hash: '#/book/pawn-endings' },
   streak: { hash: '#/streak' },
+  lesson: { hash: '#/learn/piece-activity', act: async (page, f) => { await f.locator('button', { hasText: 'No, I will read' }).click(); await page.waitForTimeout(2500); } },
 };
 
 const frame = `<!doctype html><style>*{margin:0;box-sizing:border-box}body{width:390px;height:844px;overflow:hidden;background:#f5f1e8;font:600 16px "Inter Tight"}
@@ -73,7 +74,6 @@ try {
     await page.evaluate(h => { document.getElementById('f').src = '/index.html' + h; }, s.hash);
     await page.waitForTimeout(3500);
     if (s.act) { await s.act(page, page.frames()[1]); await page.waitForTimeout(1500); }
-    if (s.bar) await page.evaluate(c => { document.body.style.background = c; }, s.bar);
     const png = await page.screenshot();
     const webp = await page.evaluate(async b64 => {
       const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
