@@ -13,9 +13,10 @@ export function saveGame(rec) {
 }
 function hash(s) { let a = 5381; for (let i = 0; i < s.length; i++) a = (Math.imul(a, 33) + s.charCodeAt(i)) | 0; return 'p' + (a >>> 0).toString(36); }
 
-/** Open the review of a game. me: the reader's colour, 'w' | 'b' | null. result: when the PGN does not say. */
-export function openReview({ pgn, url = null, me = null, result = null }) {
+/** Keep a game for the review page (#/review/<id>) and return its id. me: the reader's colour, 'w' | 'b' | null. result: when the PGN does not say. */
+export function keepReview({ pgn, url = null, me = null, result = null }) {
   const id = url ? url.split('/').pop() : hash(pgn + me), old = savedGame(id);
   saveGame(old ? { ...old, me } : { id, pgn, url, me, result, evs: null, acc: null, at: Date.now() });
-  location.hash = '#/review/' + id;
+  return id;
 }
+export function openReview(game) { location.hash = '#/review/' + keepReview(game); }

@@ -1,10 +1,11 @@
 # Chessora
 
-[chessora.net](https://chessora.net): a chess study site for everyone from beginner to strong club player: a sourced book, an endgame
+[chessora.net](https://chessora.net): a chess study app for everyone from beginner to strong club player: a sourced book, an endgame
 trainer against perfect defence, puzzles, blunder-check drills, board-vision sprints, a sparring bot that
 plays the openings you actually face, and training made from your own chess.com and Lichess games.
 
-Every push to main is deployed to chessora.net by Cloudflare.
+Every push to main is deployed to chessora.net by Cloudflare. Visitors land on the website (`website/`), which has a demo
+open to everyone and links to the app; the app itself needs an account (`js/gate.js`).
 
 ## Run it
 
@@ -21,6 +22,9 @@ Everything runs on your computer. Progress is stored in your browser (*My Games 
 backup). Two things use the internet when it is there: the Endgame Trainer asks the Lichess tablebase for
 perfect moves (it falls back to the built-in Stockfish when offline), and *My Games* and the other
 pages about your own play read your games from the public APIs of chess.com and Lichess.
+
+The public website that presents the app is in `website/` (see `website/README.md`); with the local site running it is at
+http://localhost:1300/website/.
 
 ## What is in it
 

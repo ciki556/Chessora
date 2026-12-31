@@ -1129,3 +1129,7 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .g-user select { flex: none; }
 .spar-weak { margin: 20px 0 8px; } .spar-weak h2 { margin: 0 0 4px; font-size: 1.25rem; } .spar-weak p { margin-top: 0; }
 @media (prefers-reduced-motion: no-preference) { .chart-tip { transition: left .08s linear; } }
+
+/* ------------------------------------------------------------------ not logged in: only the log-in and sign-up pages */
+.locked :is(#deskbar, #sidebar, #topbar, #fab, #menu) { display: none !important; }
+.locked #main { padding-top: 28px; }
