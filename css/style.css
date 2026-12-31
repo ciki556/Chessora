@@ -1170,6 +1170,9 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
   .gy-hand { animation: eg-roll 12s linear infinite; } .gy-bag { animation: bl-swing 3.4s ease-in-out infinite alternate; }
   .gy-drop { animation: gy-drop 2.8s ease-in var(--d, 0s) infinite; } @keyframes gy-drop { 0%, 40% { transform: none; opacity: 0; } 50% { opacity: 1; } 85%, 100% { transform: translateY(46px); opacity: 0; } }
   .pu-next { animation: pu-next 7s ease-in-out infinite; } @keyframes pu-next { 0%, 10%, 90%, 100% { transform: translate(-34px, -26px); } 45%, 55% { transform: none; } 30% { transform: translate(-8px, -14px); } }
+  .mascot .spin { transform-box: view-box; transform-origin: 41.5px 43px; animation: eg-roll 1.5s linear infinite; } .mascot[data-face="dizzy"] .lid { animation: none; }
+  .pu-sway { transform-origin: 50% 100%; animation: pu-sway 2.4s ease-in-out infinite alternate; } @keyframes pu-sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  .pu-q { animation: pu-q 3.3s ease-out var(--d) infinite; } @keyframes pu-q { 0% { transform: translateY(16px) scale(0); opacity: 0; } 14% { transform: scale(1.25); opacity: 1; } 22% { transform: none; } 65% { opacity: 1; } 100% { transform: translateY(-17px); opacity: 0; } }
   .pu-float { animation: pu-float 6s ease-in-out var(--d) infinite alternate; } @keyframes pu-float { from { transform: translateY(-9px) rotate(-10deg); } to { transform: translateY(9px) rotate(12deg); } }
   .sp-beam { animation: sp-beam 5s ease-in-out var(--d) infinite alternate; } @keyframes sp-beam { from { transform: rotate(calc(-1 * var(--a))); } to { transform: rotate(var(--a)); } }
   .sp-flash { opacity: 0; animation: sp-flash 5s linear var(--d) infinite; } @keyframes sp-flash { 0%, 92%, 100% { opacity: 0; } 95% { opacity: .9; } }
