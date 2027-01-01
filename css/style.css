@@ -1082,10 +1082,11 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .locked #main { padding-top: 28px; }
 
 /* Openings: a picture card per opening, folding out to its lines */
-.op-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 18px; } .op-head h1 { margin: 0 0 4px; } .op-head p { margin: 0; }
-.op-count { text-align: right; flex: none; } .op-count b { display: block; font-size: 2.2rem; line-height: 1; } .op-count small, .op-count span { color: var(--muted); font-size: .92rem; font-weight: 600; }
-.op-sec { margin: 26px 0 12px; } .op-page > .btn { display: flex; width: fit-content; } .op-page > .btn + * { margin-top: 20px; } .op-list { display: grid; gap: 14px; }
-.op-card { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; column-gap: 20px; align-items: center; background: var(--card); border-radius: var(--radius); padding: 14px; }
+.op-head { margin-bottom: 18px; } .op-head h1 { margin: 0 0 4px; } .op-head p { margin: 0; }
+.op-search { margin: 0 0 18px; } .op-search input { width: 100%; min-height: 52px; padding: 0 16px; border-radius: 14px; font: inherit; font-size: 1.05rem; color: var(--text); background: var(--card); border: 1px solid var(--line); }
+.op-search input::placeholder { color: var(--muted); opacity: 1; } .op-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .op-found { margin: -6px 0 12px; }
+.op-page > .btn { display: flex; width: fit-content; } .op-page > .btn + * { margin-top: 20px; } .op-list { display: grid; gap: 14px; }
+.op-card { content-visibility: auto; contain-intrinsic-size: auto 160px; display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; column-gap: 20px; align-items: center; background: var(--card); border-radius: var(--radius); padding: 14px; }
 .op-pic { position: relative; width: 132px; height: 132px; cursor: pointer; } .op-pic .pic { border-radius: 10px; }
 .op-pic > b { position: absolute; right: -7px; top: -7px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--good); color: #fff; box-shadow: 0 0 0 3px var(--card); }
 .op-fold { display: grid; gap: 4px; justify-items: start; align-content: center; align-self: stretch; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; padding: 0; } .op-fold h2 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
@@ -1101,7 +1102,6 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .op-pick i { position: absolute; right: -5px; top: -5px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--good); color: #fff; font: 800 .72rem var(--font); } .op-pick i.due { background: var(--gold); color: #2a211a; }
 .op-read { display: inline-block; padding: 14px 0 2px; font-weight: 650; border-top: 1px solid var(--line); width: 100%; }
 @media (max-width: 700px) {
-  .op-head { gap: 12px; } .op-count b { font-size: 1.7rem; } .op-count span { font-size: .8rem; white-space: nowrap; }
   .op-card { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; padding: 12px; } .op-pic { width: 104px; height: 104px; } .op-fold h2 { font-size: 1.15rem; } .op-moves { font-size: .9rem; } .op-more { margin-top: 4px; }
   .op-sides { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; width: auto; margin-top: 12px; } .op-go { min-height: 48px; padding: 4px 12px 4px 8px; gap: 8px; } .op-go img { width: 28px; height: 28px; }
   .op-line { flex-wrap: wrap; } .op-line .nm { flex: 1 0 100%; } .op-pick { flex: 1; } .op-pick.none { display: none; }

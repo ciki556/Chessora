@@ -4,7 +4,12 @@ import { h, loadJSON } from './util.js';
 import { store, touchToday, dayKey } from './store.js';
 import { Board } from './board.js';
 
-export const loadOpenings = () => loadJSON('data/opening_lines.json');
+let all = null;
+/** The openings of the book (data/opening_lines.json) and the ones without a chapter (data/more_openings.json), most popular first. */
+export const loadOpenings = () => (all ??= Promise.all(['data/opening_lines.json', 'data/more_openings.json'].map(loadJSON)).then(([book, more]) => {
+  const ops = { ...book.openings, ...more.openings };
+  return { openings: Object.fromEntries(more.order.map(id => [id, ops[id]])), lines: { ...book.lines, ...more.lines } };
+}).catch(err => { all = null; throw err; }));
 
 const DAY = 86400000;
 const today = () => dayKey();

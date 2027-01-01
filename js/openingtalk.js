@@ -134,7 +134,7 @@ export function why(p, data, prev) {
   const hand = byHand(p, data);
   if (hand) return hand;
   const list = reasons(p, prev).slice(0, 2);
-  if (!list.length) return '';
+  if (!list.length) return p.quiet || '';
   if (list.length > 1 && list.every(x => x.startsWith('it '))) list[1] = list[1].slice(3);
   return cap(and(list)) + '.';
 }

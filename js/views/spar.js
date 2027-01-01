@@ -11,6 +11,7 @@ import { picCard } from '../pictures.js';
 import { sparScene } from '../scenes.js';
 import { botMove, BOT_LEVELS, getEngine, lineScore, fmtScore } from '../engine.js';
 import { loadBook, citeChip } from './book.js';
+import { loadOpenings } from '../openings.js';
 import { myPuzzles } from '../finder.js';
 import { motif, winPct } from './mistakes.js';
 
@@ -284,7 +285,7 @@ function game(main, data, book, o) {
 export async function render(main, args) {
   const [data, book] = await Promise.all([loadJSON('data/openings.json'), loadBook()]);
   if (args[0] === 'line' && args[1]) {
-    const od = await loadJSON('data/opening_lines.json');
+    const od = await loadOpenings();
     const l = od.lines[args[1]];
     if (l) {
       const op = od.openings[l.opening];
