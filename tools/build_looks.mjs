@@ -121,10 +121,15 @@ html[data-look^="bg-"][data-theme="dark"] { --muted: #c9cbcb; --dim: #aeb0b0; --
 html[data-look^="bg-"][data-theme="dark"] :is(.card, .tile, .list, .op-card, .home-streak, .home-next) { --muted: #aeb0b2; --dim: #888b8e; --line: #333538; }
 html[data-look^="bg-"][data-theme="light"] { --text: #1d2226; --muted: #3b444a; --dim: #525b61; --card: #fff; --card-2: #eef1f2; --card-hi: #e2e7e9; --line: #cfd6d9; }
 `;
+// phone: the bar at the top is black too. Themes bring their own board, whatever is chosen under Board.
+css+=`html[data-look^="bg-"] { --strip: #0b0c0d; }
+html[data-look^="bg-"] #topbar { background: #0b0c0d; }
+html[data-look^="th-"] body { --sq-light: inherit; --sq-dark: inherit; }
+`;
 const index={bg:[],th:[]};
 for(const [id,name,light,bg,l] of B){css+=`html[data-look="bg-${id}"][data-look] { --bg: ${bg}; --look: ${l}; }\n`;index.bg.push({id:'bg-'+id,name,light})}
 for(const t of T){const L=`html[data-look="th-${t.id}"][data-look][data-accent]`,C=t.card;
-css+=`\n/* ${t.name} */\n${L} { --bg: ${t.bg}; --look: ${t.page}; --bg-side: ${t.side};
+css+=`\n/* ${t.name} */\n${L} { --bg: ${t.bg}; --look: ${t.page}; --bg-side: ${t.side}; --strip: ${t.side};
   --card: ${C}; --card-2: ${mix(C,t.light?94:86,t.light?t.text:'#000')}; --card-hi: ${mix(C,t.light?89:88,t.text)}; --card-top: ${mix(C,t.light?84:80,t.text)}; --line: ${t.line}; --text: ${t.text}; --muted: ${t.muted}; --dim: ${t.dim};
   --btn2: ${mix(C,t.light?88:80,t.text)}; --btn2-hi: ${mix(C,t.light?82:72,t.text)}; --btn2-text: ${t.text};
   --accent: ${t.a}; --accent-hi: ${t.ah}; --accent-lo: ${t.al}; --accent-shadow: ${t.as}; --on-accent: ${t.on}; --hero: ${t.hero}; --sq-light: ${t.sq[0]}; --sq-dark: ${t.sq[1]}; }
@@ -132,4 +137,6 @@ ${L} :is(#deskbar, #sidebar, #topbar) { --text: ${t.bt}; --muted: ${mix(t.bt,91,
 ${L} #nav a.on { color: ${t.onT||t.ba||t.ah}; }
 `;if(t.sb)css+=`${L} #sidebar { background: ${t.sb}; }\n`;if(t.extra)css+=`${L} ${t.extra.replaceAll(' L ',` ${L} `)}\n`.replaceAll('} html','}\nhtml');
 index.th.push({id:'th-'+t.id,name:t.name,light:t.light||0})}
+// phone: the branches move aside, off the rating at the top
+css+=`@media (max-width: 900px) { html[data-look="th-blossom"][data-look][data-accent] { --look: url(../img/looks/blossom.svg) calc(100% + 210px) 50% / cover no-repeat; } }\n`;
 fs.writeFileSync(R+'css/looks.css',css);

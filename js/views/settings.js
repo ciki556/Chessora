@@ -1,7 +1,7 @@
-// Settings: the rating goal, light / dark mode, dark colorway, accent colour, board colours and piece set.
+// Settings: the rating goal, light / dark mode, background or theme, dark colorway, accent colour, board colours and piece set.
 import { h, setPieceSet } from '../util.js';
 import { store } from '../store.js';
-import { ACCENTS, DARKS, accent, dark, setAccent, setDark, theme, setTheme } from '../look.js';
+import { ACCENTS, BACKGROUNDS, DARKS, THEMES, accent, dark, look, setAccent, setDark, setLook, theme, setTheme } from '../look.js';
 import { picture, PICTURES } from '../pictures.js';
 import { voicePanel } from '../voice.js';
 import { playTour } from '../tour/index.js';
@@ -41,25 +41,32 @@ export function render(main) {
   const squares = (a, b) => h('span', { class: 'sqs', style: { '--a': a, '--b': b } });
   const knight = dir => h('img', { src: `img/pieces/${dir}wN.svg`, alt: '' });
 
+  const lookCard = (title, note, options) => h('section', { class: 'card' }, h('h2', null, title), h('p', { class: 'small muted' }, note),
+    h('div', { class: 'looks' }, options.map(([id, name]) => h('button', { type: 'button', class: 'lk', 'data-pick': id, 'aria-pressed': String((id === 'off' ? '' : id) === look()), onclick: () => setLook(id === 'off' ? '' : id) },
+      id.length > 3 ? h('img', { src: `img/looks/thumb/${id}.webp`, alt: '', loading: 'lazy', width: 320, height: 200 }) : h('span', { class: 'none', 'aria-hidden': 'true' }), h('span', { class: 'nm' }, name)))));
+
   function draw() {
+    const whole = look().startsWith('th-');   // a whole theme has its own accent and board
     const board = store.get('boardTheme', 'brown'), pieces = store.get('pieceSet', 'staunty');
-    const focused = document.activeElement?.dataset?.dark;
-    list.replaceChildren(target.el,
+    const at = document.activeElement?.dataset || {}, focused = at.dark ? `.dk[data-dark="${at.dark}"]` : at.pick != null ? `.lk[data-pick="${at.pick}"]` : '';
+    list.replaceChildren(...[target.el,
       h('section', { class: 'card' }, h('h2', null, 'Mode'), choice([['light', '☀ Light'], ['dark', '☾ Dark']], theme(), setTheme)),
+      lookCard('Background', 'Only the page changes; the bars stay black.', [['', 'None'], ...BACKGROUNDS]),
+      lookCard('Themes', 'Everything changes: page, bars, buttons and board.', [['off', 'None'], ...THEMES]),
       h('section', { class: 'card' }, h('h2', null, 'Dark mode colors'), h('div', { class: 'darks' }, DARKS.map(([id, name]) =>
-        h('button', { type: 'button', class: 'dk', 'data-dark': id, 'aria-pressed': String(theme() === 'dark' && id === dark()), onclick: () => setDark(id) },
+        h('button', { type: 'button', class: 'dk', 'data-dark': id, 'aria-pressed': String(theme() === 'dark' && !look() && id === dark()), onclick: () => setDark(id) },
           h('span', { class: 'mini', 'aria-hidden': 'true' }, h('i'), h('span', null, h('u'), h('u'), h('b'))), h('span', { class: 'nm' }, name))))),
-      h('section', { class: 'card' }, h('h2', null, 'Accent color'), h('div', { class: 'swatches' }, [...(theme() === 'dark' ? [['own', 'Matching']] : []), ...ACCENTS].map(([id, name]) =>
+      whole ? null : h('section', { class: 'card' }, h('h2', null, 'Accent color'), h('div', { class: 'swatches' }, [...(theme() === 'dark' ? [['own', 'Matching']] : []), ...ACCENTS].map(([id, name]) =>
         h('button', { type: 'button', class: 'swatch', 'data-accent': id, 'aria-pressed': String(id === accent()), onclick: () => setAccent(id) }, h('i'), name)))),
-      h('section', { class: 'card' }, h('h2', null, 'Board'), choice([['brown', 'Brown', squares('#edd6b0', '#b88762')], ['green', 'Green', squares('#ebecd0', '#739552')]], board, v => { store.set('boardTheme', v); draw(); })),
+      whole ? null : h('section', { class: 'card' }, h('h2', null, 'Board'), choice([['brown', 'Brown', squares('#edd6b0', '#b88762')], ['green', 'Green', squares('#ebecd0', '#739552')]], board, v => { store.set('boardTheme', v); draw(); })),
       h('section', { class: 'card' }, h('h2', null, 'Pieces'), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })),
       h('section', { class: 'card' }, h('h2', null, 'Checkmate'), h('p', { class: 'small muted' }, 'What you see when a game against a bot ends in mate, and in Game Review.'),
         h('div', { class: 'set-mate' }, choice([['mix', 'Take turns'], ...MATES, ['off', 'Off']], store.get('mateFx', 'mix'), v => { store.set('mateFx', v); draw(); }))),
       h('section', { class: 'card' }, h('h2', null, 'Sounds'), choice([[true, 'On'], [false, 'Off']], !sound.muted, v => { sound.muted = !v; if (v) play('right'); draw(); }),
         sound.muted ? null : [h('p', { class: 'small muted', style: { margin: '14px 0 8px' } }, 'Sound set. Checkmates against bots keep their own sounds.'), choice(PACKS, sound.pack, v => { sound.pack = v; play('solved', { delay: 120 }); draw(); })]),
       h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review and when you play the coach.'), voice.el),
-      h('section', { class: 'card' }, h('h2', null, 'Tour'), h('p', { class: 'small muted' }, 'The knight shows you around the site once more.'), h('button', { type: 'button', class: 'btn sec sm', onclick: () => playTour() }, 'Take the tour')));
-    if (focused) list.querySelector(`.dk[data-dark="${focused}"]`)?.focus();   // the buttons were redrawn
+      h('section', { class: 'card' }, h('h2', null, 'Tour'), h('p', { class: 'small muted' }, 'The knight shows you around the site once more.'), h('button', { type: 'button', class: 'btn sec sm', onclick: () => playTour() }, 'Take the tour'))].filter(Boolean));
+    if (focused) list.querySelector(focused)?.focus({ preventScroll: true });   // the buttons were redrawn
     prev.replaceChildren(picture(PICTURES.fork, 'Preview'), h('div', { class: 'bar', style: { marginTop: '12px' } }, h('i', { style: { width: '60%' } })),
       h('div', { class: 'row' }, h('b', null, 'Preview'), h('span', { class: 'btn sm' }, 'Button')));
   }

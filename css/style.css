@@ -706,6 +706,11 @@ form.row .auth-in { flex: 1 1 200px; }
 .dk .nm { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 4px 12px; background: var(--card); }
 .dk[aria-pressed="true"] .nm::after { content: '✓'; color: var(--own); }
 @media (max-width: 700px) { .darks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dk:last-child { grid-column: 1 / -1; } }
+.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 10px; margin-top: 12px; }
+.lk { display: flex; flex-direction: column; padding: 0; overflow: hidden; background: var(--card-2); color: var(--text); border: 0; border-radius: 12px; font: 700 .84rem/1.2 var(--font); text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
+.lk img, .lk .none { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; } .lk .none { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--line) 0 calc(50% + 1px), transparent 0); }
+.lk .nm { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 38px; padding: 4px 10px; }
+.lk[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 2px; } .lk[aria-pressed="true"] .nm::after { content: '✓'; color: var(--accent-hi); }
 .choice { display: flex; gap: 8px; }
 .choice button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px; background: var(--card-2); border: 2px solid transparent; border-radius: 12px; color: var(--text); font: 700 .92rem var(--font); cursor: pointer; }
 .choice button[aria-pressed="true"] { border-color: var(--accent); }
