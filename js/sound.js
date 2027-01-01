@@ -120,6 +120,7 @@ let ctx = null, out = null;
 let pack = PACKS.some(p => p[0] === load('p1300.soundPack')) ? load('p1300.soundPack') : 'wood';
 let muted = load('p1300.sound', 'on') === 'off';
 let volume = Math.min(1, Math.max(0, Number(load('p1300.volume', '.7')) || 0));
+let mateVolume = Math.min(1, Math.max(0, Number(load('p1300.mateVolume', '.4')) || 0));   // the checkmate scenes
 
 function wake() {
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -145,6 +146,8 @@ export const sound = {
   set muted(m) { muted = m; save('p1300.sound', m ? 'off' : 'on'); if (m) ctx?.suspend(); else wake(); },
   get volume() { return volume; },
   set volume(v) { volume = v; save('p1300.volume', String(v)); if (out) out.master.gain.value = v; },
+  get mateVolume() { return mateVolume; },
+  set mateVolume(v) { mateVolume = v; save('p1300.mateVolume', String(v)); },   // use setMateVolume in js/cine.js
 };
 
 /** The same sound as samples, without playing it: to check that every sound is audible and none clips. It starts at 0.4 s, when the limiter has settled. */

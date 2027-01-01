@@ -101,6 +101,9 @@ html[data-motion="calm"] :is(.fx-thumb, .fx-switch::after, .fx-bar > i) { transi
 .mt-swish { position: absolute; left: 9%; top: 7%; font: 900 italic 19cqw/1 var(--font); letter-spacing: -.05em; color: #111; -webkit-text-stroke: 1.8cqw #fff; paint-order: stroke fill; }
 .mt-hashbig { position: absolute; left: 17%; top: 71%; width: 23%; height: 23%; display: grid; place-items: center; border-radius: 50%; background: #8440d6; border: 1cqw solid #111; }
 .set-mate .choice { flex-wrap: wrap; } .set-mate .choice button { flex: 1 0 28%; }
+.set-vol { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.set-vol input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.set-vol-n { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* the trail (js/views/trail.js): the pawn hops down to the next lesson */
 .tl-walker { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; transform-origin: 50% 100%; } .tl-walker .tl-pawn { position: static; display: block; width: 100%; animation: none; } .tl-walker .sh { display: none; }

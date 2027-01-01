@@ -2,7 +2,7 @@
 //   spot   a theatre: a lamp switches on, low strings, an orchestra hit, brass and choir
 //   manga  taiko drums, wooden clappers, a drawn blade, a gong and a plucked string
 //   net    a dungeon: organ, iron locks that climb a half step each, a church bell
-import { output } from './sound.js';
+import { output, sound } from './sound.js';
 
 const hz = m => 440 * 2 ** ((m - 69) / 12);
 let noiseBuf = null, crush = null;
@@ -153,12 +153,17 @@ const CINE = {
 };
 export const CINE_SOUNDS = Object.entries(CINE).flatMap(([s, l]) => Object.keys(l).map(n => [s, n]));
 
-let room = null;
+let room = null, level = null;
+/** The slider in Settings to a gain: squared, because the ear (and the limiter behind it) hardly notices the upper half of a straight one. */
+const gainOf = v => v * v;
+/** How loud the scenes are, 0 to 1, apart from the other sounds. Heard at once, also in a scene that is playing. */
+export function setMateVolume(v) { sound.mateVolume = v; if (level) level.gain.value = gainOf(v); }
 /** One sound of a scene. delay in ms. */
 export function cine(scene, name, { delay = 0, i = 0 } = {}) {
   const o = CINE[scene]?.[name] && output();
   if (!o) return;
-  if (!room) room = hall(o.ctx, o.to);
+  if (!level) { level = o.ctx.createGain(); level.gain.value = gainOf(sound.mateVolume); level.connect(o.to); }
+  if (!room) room = hall(o.ctx, level);
   CINE[scene][name](players(o.ctx, room, o.ctx.currentTime + .005 + delay / 1000), { i });
 }
 /** A scene was skipped: what still sounds, or is planned, fades at once. */
