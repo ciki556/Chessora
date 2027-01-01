@@ -74,7 +74,7 @@ minutes on the page and burns again on the next visit. With "reduce motion" on, 
 ## Videos
 
 Chapters, finished lessons and opening cards offer optional videos in which a person explains the subject, grandmasters first where
-there is one (`js/videos.js`, data in `data/videos.json`). Nothing is loaded from YouTube until play is pressed.
+there is one (`js/videos.js`, data in `data/videos.json`). Openings without a chapter go by their own id there. Nothing is loaded from YouTube until play is pressed.
 
 **Every video must be usable in a paid app too.** Only CC0, public domain, CC BY and CC BY-SA are let in, and only from whoever
 made the video. Before one is added, the agent in `.claude/agents/video-licence-reviewer.md` looks at its page and its channel;

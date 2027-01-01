@@ -15,7 +15,9 @@ Check each video on its own page, not from memory and not from what the person w
    television or stream recording, a clip with someone else's brand, affiliate links to the real maker, a channel that is not the
    speaker's or the organiser's. Compare the channel, the description, the speaker and the frames.
 3. **What is inside.** Films, television, music videos or other people's commentary inside the video are not covered by the
-   uploader's licence. The same goes for photos of other people shown in the video without a source: say no. Chess moves and positions are free; a piece set or a site's board on the screen is a minor point, note it.
+   uploader's licence. That includes meme cards and stock clips: when one edited video of a channel has them, its other videos in the
+   same style are a no until someone has watched them through. The same goes for photos of other people shown in the video without a source: say no. Chess moves and positions are free; a piece set or a site's board on the screen is a minor point, note it.
+   Say no too when the presenter is or may be under 18, or when nobody can tell who made the video.
 4. **Showing it.** Embedding must be allowed (YouTube's oEmbed address answers 200, not 401).
 5. **Credit.** Title, maker, link to the page and link to the licence must be right, because CC BY asks for them.
 

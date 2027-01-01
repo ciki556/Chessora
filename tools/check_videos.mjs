@@ -7,12 +7,13 @@ import { readFileSync } from 'node:fs';
 
 const json = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)));
 const { videos, chapters } = json('videos.json');
-const known = new Set(json('book.json').parts.flatMap(p => p.chapters.map(c => c.id)));
+const more = Object.keys(json('more_openings.json').openings);   // openings without a chapter go by their own id
+const known = new Set([...json('book.json').parts.flatMap(p => p.chapters.map(c => c.id)), ...more]);
 const PAID_OK = /^(CC0 1\.0|Public domain|CC BY (2\.0|2\.5|3\.0|4\.0)( [A-Z]{2})?|CC BY-SA (2\.0|2\.5|3\.0|4\.0)( [A-Z]{2})?)$/;
 
 const used = new Set();
 for (const [ch, ids] of Object.entries(chapters)) {
-  assert.ok(known.has(ch), `no such chapter: ${ch}`);
+  assert.ok(known.has(ch), `no such chapter or opening: ${ch}`);
   assert.equal(new Set(ids).size, ids.length, `${ch}: a video twice`);
   for (const id of ids) { assert.ok(videos[id], `${ch}: no video ${id}`); used.add(id); }
 }
@@ -28,7 +29,7 @@ for (const [id, v] of Object.entries(videos)) {
   const r = v.review;
   assert.ok(r && r.paid === true && r.evidence && /^\d{4}-\d\d-\d\d$/.test(r.on), at + 'no licence review that clears it for a paid app');
 }
-console.log(`${Object.keys(videos).length} videos in ${Object.keys(chapters).length} chapters, all cleared for a paid app`);
+console.log(`${Object.keys(videos).length} videos in ${Object.keys(chapters).length} chapters and openings, all cleared for a paid app`);
 
 if (process.argv.includes('--online')) {
   let bad = 0;
