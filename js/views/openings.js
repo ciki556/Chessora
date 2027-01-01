@@ -3,6 +3,7 @@ import { h, uciToMove, pieceImg } from '../util.js';
 import { live, linkPrompt } from '../me.js';
 import { picture } from '../pictures.js';
 import { loadOpenings, drillSides, sideLines, progress, learned, isDue, openingLearnt, reviewQueue, shortName, sideName } from '../openings.js';
+import { videoButton } from '../videos.js';
 
 const MANY = 5;   // games from which an opening counts as one you meet often
 const open = new Set();   // the cards that are folded out, kept while you train a line and come back
@@ -41,7 +42,7 @@ function card(op, data) {
   const toggle = h('button', { type: 'button', class: 'op-fold', 'aria-controls': 'lines-' + op.id, onclick: () => { if (open.has(op.id)) open.delete(op.id); else open.add(op.id); draw(); } },
     h('h2', null, op.name), h('span', { class: 'op-moves' }, op.movesText), h('span', { class: 'op-more' }, h('span', null), h('i', { 'aria-hidden': 'true' })));
   const el = h('div', { class: 'op-card' }, h('div', { class: 'op-pic', onclick: () => toggle.click() }, shot(op, data), openingLearnt(op, data) ? h('b', { title: 'Opening learnt' }, '✓') : null),
-    toggle, h('div', { class: 'op-sides' }, sideButton(op, data, 'w'), sideButton(op, data, 'b')), lines);
+    toggle, h('div', { class: 'op-sides' }, sideButton(op, data, 'w'), sideButton(op, data, 'b'), videoButton(op.chapter, op.name, 'op-video')), lines);
   function draw() {
     const on = open.has(op.id);
     el.classList.toggle('open', on); lines.hidden = !on;

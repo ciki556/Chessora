@@ -71,6 +71,22 @@ mountain stands where the rating is between two hundreds, the camp fire grows wi
 They move a little (`css/style.css`, "illustrated headers"): clouds, a tumbleweed, the eye, the lamp. The camp fire goes out after five
 minutes on the page and burns again on the next visit. With "reduce motion" on, the pictures stand still.
 
+## Videos
+
+Chapters, finished lessons and opening cards offer optional videos in which a person explains the subject, grandmasters first where
+there is one (`js/videos.js`, data in `data/videos.json`). Nothing is loaded from YouTube until play is pressed.
+
+**Every video must be usable in a paid app too.** Only CC0, public domain, CC BY and CC BY-SA are let in, and only from whoever
+made the video. Before one is added, the agent in `.claude/agents/video-licence-reviewer.md` looks at its page and its channel;
+the verdict is stored with the video under `review`. `tools/check_videos.mjs` refuses anything without it.
+If the app becomes a paid one, the licences still hold, but the videos must stay free to watch: YouTube's developer policies do not
+allow charging people to watch its player. Keep them outside the paywall and do not sell them as a feature. YouTube's CC option is counted
+as CC BY 3.0 up to 31 July 2025 and CC BY 4.0 after that (according to Wikimedia Commons).
+
+```bash
+node tools/check_videos.mjs --online   # the rules, and whether every video is still there under the same licence
+```
+
 ## Where the teaching comes from
 
 Nothing in the book is original writing.
