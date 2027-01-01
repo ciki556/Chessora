@@ -6,6 +6,7 @@ import { picture, PICTURES } from '../pictures.js';
 import { voicePanel } from '../voice.js';
 import { playTour } from '../tour/index.js';
 import { MATES } from '../mate.js';
+import { cine, hush, setMateVolume } from '../cine.js';
 import { sound, play, PACKS } from '../sound.js';
 import { goal, lockedUntil, setGoal, goalSlider } from '../goal.js';
 import { myRating } from '../me.js';
@@ -29,6 +30,15 @@ function goalCard() {
   }
   draw();
   return { el, redraw: () => draw() };   // changed on another device
+}
+
+/** How loud the checkmate scenes are. Letting go plays the end of one. */
+function mateVolume() {
+  const pct = v => Math.round(v * 100) + '%', num = h('b', { class: 'set-vol-n', 'aria-hidden': 'true' }, pct(sound.mateVolume));
+  const input = h('input', { type: 'range', id: 'mateVol', min: 0, max: 1, step: .05, value: sound.mateVolume, 'aria-valuetext': pct(sound.mateVolume),
+    oninput: () => { const v = Number(input.value); setMateVolume(v); num.textContent = pct(v); input.setAttribute('aria-valuetext', pct(v)); },
+    onchange: () => { const style = store.get('mateFx', 'mix'); hush(); cine(MATES.some(([id]) => id === style) ? style : 'spot', 'won'); } });
+  return h('div', { class: 'set-vol' }, h('label', { for: 'mateVol' }, 'Animation volume'), input, num);
 }
 
 export function render(main) {
@@ -60,8 +70,9 @@ export function render(main) {
         h('button', { type: 'button', class: 'swatch', 'data-accent': id, 'aria-pressed': String(id === accent()), onclick: () => setAccent(id) }, h('i'), name)))),
       whole ? null : h('section', { class: 'card' }, h('h2', null, 'Board'), choice([['brown', 'Brown', squares('#edd6b0', '#b88762')], ['green', 'Green', squares('#ebecd0', '#739552')]], board, v => { store.set('boardTheme', v); draw(); })),
       h('section', { class: 'card' }, h('h2', null, 'Pieces'), choice([['staunty', 'Staunty', knight('staunty/')], ['classic', 'Classic', knight('')]], pieces, v => { store.set('pieceSet', v); setPieceSet(v); draw(); })),
-      h('section', { class: 'card' }, h('h2', null, 'Checkmate'), h('p', { class: 'small muted' }, 'What you see when a game against a bot ends in mate, and in Game Review.'),
-        h('div', { class: 'set-mate' }, choice([['mix', 'Take turns'], ...MATES, ['off', 'Off']], store.get('mateFx', 'mix'), v => { store.set('mateFx', v); draw(); }))),
+      h('section', { class: 'card' }, h('h2', null, 'Checkmate'), h('p', { class: 'small muted' }, 'What you see when a game against a bot ends in mate.'),
+        h('div', { class: 'set-mate' }, choice([['mix', 'Take turns'], ...MATES, ['off', 'Off']], store.get('mateFx', 'mix'), v => { store.set('mateFx', v); draw(); })),
+        sound.muted || store.get('mateFx', 'mix') === 'off' ? null : mateVolume()),
       h('section', { class: 'card' }, h('h2', null, 'Sounds'), choice([[true, 'On'], [false, 'Off']], !sound.muted, v => { sound.muted = !v; if (v) play('right'); draw(); }),
         sound.muted ? null : [h('p', { class: 'small muted', style: { margin: '14px 0 8px' } }, 'Sound set. Checkmates against bots keep their own sounds.'), choice(PACKS, sound.pack, v => { sound.pack = v; play('solved', { delay: 120 }); draw(); })]),
       h('section', { class: 'card' }, h('h2', null, 'The knight’s voice'), h('p', { class: 'small muted' }, 'Reads the comments aloud in Game Review and when you play the coach.'), voice.el),
