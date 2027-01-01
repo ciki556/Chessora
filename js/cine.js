@@ -2,6 +2,9 @@
 //   spot   a theatre: a lamp switches on, low strings, an orchestra hit, brass and choir
 //   manga  taiko drums, wooden clappers, a drawn blade, a gong and a plucked string
 //   net    a dungeon: organ, iron locks that climb a half step each, a church bell
+//   crow   a cold night: wind, crows, wings, a breath that stops, one blade
+//   hole   deep space: a low hum, falling tones, a great organ
+//   midnight  a clockwork: ticks, a heavy blade in the air, nothing at all, the twelfth stroke and sand
 import { output } from './sound.js';
 
 const hz = m => 440 * 2 ** ((m - 69) / 12);
@@ -108,6 +111,21 @@ function players(ctx, { dry, wet }, t0) {
     slide(at, g, from, to, d) { osc('sine', from, t0 + at, d + .05, env(t0 + at, g, .008, d, 1)).frequency.exponentialRampToValueAtTime(to, t0 + at + d * .7); },
     zap(at, d, g, m) { const t = t0 + at, b = filt('lowpass', 400, 5, hold(t, g, d * .9, d, .04, .8)); b.frequency.setValueAtTime(300, t); b.frequency.exponentialRampToValueAtTime(6500, t + d); for (const n of list(m)) for (const c of [-14, 14]) osc('sawtooth', hz(n), t, d + .1, b, c).frequency.exponentialRampToValueAtTime(hz(n + 12), t + d); },
   };
+  Object.assign(p, {
+    /** A crow: a rough throat, falling a little. */
+    caw(at, g, f = 620, d = .3) {
+      const t = t0 + at, e = hold(t, g, .02, d * .6, d * .4, 1.3), rasp = ctx.createGain(), deep = ctx.createGain(); rasp.gain.value = .55; deep.gain.value = .45; rasp.connect(e); osc('sawtooth', 74, t, d + .1, deep); deep.connect(rasp.gain);
+      for (const [k, q, v] of [[1250, 5, 1.5], [1900, 7, 1.1], [3100, 6, .5]]) { const v_ = ctx.createGain(); v_.gain.value = v; v_.connect(rasp); const b = filt('bandpass', k, q, v_); for (const c of [0, 24]) { const o = osc('sawtooth', f, t, d + .1, b, c); o.frequency.linearRampToValueAtTime(f * 1.16, t + d * .2); o.frequency.exponentialRampToValueAtTime(f * .72, t + d); } air(t, d, b); }
+    },
+    /** n wing beats, spread over d seconds. */
+    wings(at, d, n, g) { for (let i = 0; i < n; i++) { const t = t0 + at + (i + Math.random() * .8) * d / n, v = g * Math.sin(Math.PI * (i + .6) / (n + .2)) * (.5 + Math.random() * .5), pan = ctx.createStereoPanner(), e = ctx.createGain(); pan.pan.value = Math.random() * 1.8 - .9; pan.connect(dry); pan.connect(wet); e.connect(pan); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(v, t + .018); e.gain.exponentialRampToValueAtTime(.0001, t + .09); air(t, .1, filt('bandpass', 380 + Math.random() * 700, .9, e)); } },
+    wind(at, d, g, f = 420) { const t = t0 + at, b = filt('bandpass', f, 2.2, hold(t, g, d * .4, d * .6, d * .4, .8)); b.frequency.setValueAtTime(f * .7, t); b.frequency.linearRampToValueAtTime(f * 1.5, t + d * .5); b.frequency.linearRampToValueAtTime(f * .8, t + d); air(t, d + .05, b); },
+    /** A low hum that bends from one note to another. */
+    hum(at, d, g, from, to, r = .3) { const t = t0 + at, b = filt('lowpass', 420, 1, hold(t, g, d * .5, d, r, .7)); for (const [k, c] of [[1, -6], [1, 7], [2, 3], [3, -4]]) osc('sawtooth', hz(from) * k, t, d + r + .05, b, c).frequency.exponentialRampToValueAtTime(hz(to) * k, t + d); osc('sine', hz(from), t, d + r, hold(t, g * 1.3, d * .5, d, r, .2)).frequency.exponentialRampToValueAtTime(hz(to), t + d); },
+    tick(at, g, high = true) { const t = t0 + at; for (const [f, v] of high ? [[2100, 1], [3460, .6], [5300, .35]] : [[1480, 1], [2390, .6], [3900, .3]]) osc('sine', f, t, .09, env(t, g * .5 * v, .0008, .045, 1.5)); air(t, .02, filt('bandpass', high ? 4200 : 2800, 1.5, env(t, g, .0006, .012, 1.2))); osc('sine', high ? 240 : 180, t, .1, env(t, g * .6, .001, .06, .6)); },
+    /** Sand that runs. */
+    sand(at, d, g) { const t = t0 + at, e = hold(t, g, .12, d * .45, d * .55, .7), b = filt('bandpass', 5200, .7, e); b.frequency.setValueAtTime(6800, t); b.frequency.exponentialRampToValueAtTime(3000, t + d); air(t, d, b); for (let i = 0; i < 26; i++) { const a = at + Math.random() ** 1.4 * d * .9; p.box(a, g * .1, 88 + [0, 3, 5, 7, 10, 12, 15][Math.floor(Math.random() * 7)], .35); } },
+  });
   return p;
 }
 
@@ -150,6 +168,52 @@ const CINE = {
     won: p => { p.organ(0, 1.2, [41, 53, 57, 60, 65, 69], .1, { r: 1.1 }); p.choir(.05, 1.2, [65, 69, 72], .12, 1.1); p.bell(0, .3, 65, 3); p.bell(.42, .24, 72, 2.6); },
     lost: p => { p.organ(0, 1.4, [29, 41, 48, 53, 56], .12, { r: 1.2 }); p.bell(0, .5, 41, 3.4); p.bell(.75, .4, 41, 3); p.choir(.1, 1.2, [53, 56, 60], .1, 1.2); },
   },
+  crow: {
+    focus: p => { p.wind(0, 2.6, .5, 380); p.choir(.1, 1.5, [45, 52], .07, 1); p.boom(.05, .5, 36, 1.8); },
+    caw: (p, { i }) => { p.caw(0, .3, i === 2 ? 540 : 640, .3); p.caw(.36, .24, i === 2 ? 500 : 610, .34); if (i === 2) p.caw(.5, .1, 720, .25); },
+    burst: p => { p.whoosh(0, .7, .7, 300, 1700, 420); p.wings(0, 1, 22, .8); p.boom(0, .6, 42, .6); p.caw(.12, .2, 700, .2); },
+    swarm: p => { p.wings(0, 1.7, 44, .6); p.strings(.1, 1.6, [45, 46, 52], .11, { up: 3, a: 1.3, rate: 14, r: .05 }); p.caw(.3, .12, 760, .2); p.caw(.95, .13, 580, .26); },
+    beat: p => { p.boom(0, .8, 42, .22); p.boom(.2, .6, 38, .26); p.boom(.62, .8, 42, .22); p.boom(.82, .6, 38, .26); },
+    form: p => { p.swell(0, .28, .5, 180, 1500); p.choir(.24, .2, [57, 58, 63], .1, .12); p.boom(.28, .5, 40, .5); },
+    strike: p => { p.blade(0, .5, .4); p.whoosh(0, .16, .9, 700, 6000, 1500); },
+    slam: p => { p.blade(0, .95, 1.5); p.boom(0, .7, 50, .5); p.taiko(0, .8, 92); },
+    slide: p => { p.whoosh(0, .3, .25, 900, 1700, 500); p.clank(.02, .12, 320); },
+    fall: p => { p.boom(0, .9, 38, 1.4); p.wings(0, 1.2, 34, .85); p.caw(.08, .28, 600, .3); p.caw(.34, .2, 690, .25); p.caw(.7, .16, 520, .35); p.crash(0, .1); },
+    tear: p => { p.box(0, .2, 81, 1.4); p.box(.22, .16, 80, 1.8); },
+    hash: p => { p.taiko(0, 1, 62); p.blade(0, .25, .8); p.caw(.3, .16, 560, .3); },
+    won: p => { p.taiko(0, .8, 60); p.brass(0, 1, [45, 52, 57, 60, 64], .17, 1.1); p.choir(.05, 1.2, [57, 60, 64, 69], .14, 1.2); p.taiko(.5, .6, 70); p.taiko(.62, .8, 60); },
+    lost: p => { p.choir(0, 1.3, [45, 51, 57, 60], .14, 1.3); p.strings(0, 1.2, [45, 46], .1, { r: 1, rate: 8 }); p.boom(.1, .8, 33, 2); p.bell(.4, .3, 45, 3); },
+  },
+  hole: {
+    focus: p => { p.hum(0, 1.6, .13, 33, 33, 1); p.organ(0, 1.2, [57, 64, 71], .05, { a: .7, r: 1 }); [88, 95, 83].forEach((m, i) => p.box(.15 + i * .28, .09, m, 1.8)); },
+    charge: p => p.swell(0, .28, .4, 400, 2600),
+    strike: p => { p.whoosh(0, .42, .9, 300, 5200, 900); p.slide(0, .16, 2400, 380, .42); },
+    slam: p => { p.boom(0, 1, 40, 1.8); p.crash(0, .14, 1.8); [76, 83, 88].forEach((m, i) => p.box(i * .05, .16, m, 1.6)); },
+    open: p => { p.swell(0, .12, .7, 300, 7000); p.boom(.1, 1, 30, 2.4); p.slide(.1, .35, 620, 42, 1.5); p.brass(.1, .7, [33, 40, 45], .2, .9); },
+    pull: p => { p.hum(0, 3, .2, 28, 35, .2); p.wind(0, 3, .5, 260); p.strings(.2, 2.7, [52, 53, 59], .12, { up: 9, a: 2.3, r: .06, rate: 11 }); [.5, .74, .93, 1.1, 1.24, 1.37].forEach((a, i) => p.clank(a, .22 + i * .03, 130 - i * 8)); },
+    beat: p => { p.boom(0, .8, 42, .22); p.boom(.2, .6, 38, .26); },
+    lift: p => { p.clank(0, .6, 90); p.boom(0, .8, 44, .7); p.slide(.05, .22, 900, 130, 1.5); p.whoosh(.1, 1.45, .7, 240, 3800, 200); },
+    swallow: p => { p.boom(.1, 1, 27, 2.8); p.slide(.08, .4, 260, 26, 1.1); p.crash(.1, .1, 2); },
+    tear: p => { p.box(0, .2, 88, 1.6); p.box(.22, .16, 83, 2); },
+    hash: p => { p.boom(0, .9, 41, .6); p.box(0, .22, 76, 1.2); p.box(.02, .16, 83, 1.4); },
+    won: p => { p.organ(0, 1.3, [33, 45, 52, 57, 61, 64, 69], .085, { a: .12, r: 1.4 }); p.choir(.1, 1.2, [69, 73, 76], .1, 1.3); [81, 85, 88, 93].forEach((m, i) => p.box(.15 + i * .11, .11, m, 1.8)); },
+    lost: p => { p.organ(0, 1.3, [33, 45, 52, 57, 60, 64], .09, { a: .12, r: 1.4 }); p.hum(.1, 1.4, .25, 33, 26, .8); p.choir(.2, 1.1, [57, 60, 64], .1, 1.3); },
+  },
+  midnight: {
+    focus: p => { [0, .11, .22, .33, .44, .55, .66].forEach((a, i) => p.tick(a, .28 + i * .02, i % 2 === 0)); p.strings(0, .8, [38, 50], .1, { a: .6, r: .5, rate: 7 }); [74, 81, 78].forEach((m, i) => p.box(.08 + i * .2, .1, m, 1.2)); },
+    strike: p => p.whoosh(0, .35, .7, 260, 2100, 400),
+    slam: p => { p.clank(0, .6, 150); p.boom(0, .9, 44, 1.1); p.bell(.01, .22, 74, 1.8); },
+    tick: (p, { i }) => { p.tick(0, .8 + i * .05, i % 2 === 0); p.clank(.004, .1, i % 2 ? 300 : 380); p.boom(0, .22 + i * .06, 50, .14); },
+    swing: (p, { i }) => { p.whoosh(0, .62, .55 + i * .25, 120, 900 + i * 500, 120); p.hum(0, .5, .16 + i * .06, 38 + i, 41 + i, .1); if (i === 2) { p.swell(0, .3, .5, 300, 5000); p.strings(0, .3, [69, 70, 75], .1, { up: 4, r: .02, rate: 16 }); } },
+    beat: p => { p.boom(0, .7, 42, .2); p.boom(.19, .5, 38, .24); },
+    freeze: p => { p.blade(0, .8, 1.1); p.box(0, .14, 98, 2.4); p.box(.02, .09, 103, 2.4); p.boom(.42, .5, 40, .2); p.boom(.62, .36, 37, .24); },
+    bell: p => { p.bell(0, .8, 50, 3.6); p.boom(0, 1, 36, 1.8); p.gong(.01, .3, 2); },
+    sand: p => p.sand(0, 1.7, .3),
+    tear: p => { p.box(0, .2, 86, 1.4); p.box(.2, .18, 81, 1.8); },
+    hash: p => { p.tick(0, .9, false); p.clank(0, .6, 120); p.bell(.01, .3, 62, 2); },
+    won: p => { p.brass(0, .9, [50, 57, 62, 66], .13, 1.1); p.choir(.05, 1.1, [62, 66, 69, 74], .11, 1.2); [74, 78, 81, 86, 90].forEach((m, i) => p.box(.1 + i * .1, .15, m, 1.4)); p.bell(.5, .2, 74, 2.4); },
+    lost: p => { p.choir(0, 1.2, [50, 53, 57, 62], .13, 1.3); [81, 77, 74, 69].forEach((m, i) => p.box(.1 + i * .2, .17, m, 1.6)); p.bell(.85, .35, 50, 3); },
+  },
 };
 export const CINE_SOUNDS = Object.entries(CINE).flatMap(([s, l]) => Object.keys(l).map(n => [s, n]));
 
@@ -169,8 +233,8 @@ export function hush() {
   setTimeout(() => r.out.disconnect(), 400);
 }
 /** As samples, without playing it (see renderSound in js/sound.js). */
-export async function renderCine(scene, name, desk, seconds = 4) {
+export async function renderCine(scene, name, desk, seconds = 4, i = 3) {
   const ctx = new OfflineAudioContext(2, 44100 * seconds, 44100);
-  CINE[scene][name](players(ctx, hall(ctx, desk(ctx, .7).master), .4), { i: 3 });
+  CINE[scene][name](players(ctx, hall(ctx, desk(ctx, .7).master), .4), { i });
   return ctx.startRendering();
 }

@@ -7,7 +7,7 @@ import { Board } from '../board.js';
 import { getEngine } from '../engine.js';
 import { store, touchToday } from '../store.js';
 import * as fx from '../fx.js';
-import { playMate, clearMate } from '../mate.js';
+import { playMate, readyMate, clearMate } from '../mate.js';
 import { talkingKnight } from '../talker.js';
 import { play } from '../analyze.js';
 import { KINDS, BAD, VAL, classify, terminal, packLines, openingBook } from '../review/core.js';
@@ -74,6 +74,7 @@ async function game(main) {
   /* --- page --- */
   const knight = talker({ size: 84 });
   const barTop = h('div', { class: 'player-bar' }), barBot = h('div', { class: 'player-bar' }), holder = h('div', { class: 'rv-board' });
+  readyMate();
   const board = new Board(holder, { orientation: you === 'w' ? 'white' : 'black', fen: chess.fen(), wrap: false });
   board.scene = true;                // checkmate has its own animation
   const stamp = h('div', { class: 'rv-stamp' });

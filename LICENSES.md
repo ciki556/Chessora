@@ -7,7 +7,7 @@
 | chess.js 1.4.0 by Jeff Hlywa | `vendor/chess.js` | BSD-2-Clause — see `vendor/chess.js.LICENSE` |
 | "Staunty" chess pieces by sadsnake1 (from the Lichess project) — the default set | `img/pieces/staunty/`, `website/assets/pieces/` | CC BY-NC-SA 4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/ (non-commercial use with attribution) |
 | Chess piece images by Colin M. L. Burnett ("Cburnett") — the "Classic" set and the menu icons | `img/pieces/` | BSD-3-Clause / GFDL / GPL (tri-licensed), from Wikimedia Commons |
-| three.js 0.170.0 by the three.js authors (website only) | `website/vendor/three/` | MIT, see `website/vendor/three/LICENSE` |
+| three.js 0.170.0 by the three.js authors (website, and the app's 3D checkmates) | `website/vendor/three/` | MIT, see `website/vendor/three/LICENSE` |
 | Android Browser Helper 2.5.0 and AndroidX by Google (Android app only) | inside `website/chessora.apk` | Apache-2.0 — https://github.com/GoogleChrome/android-browser-helper |
 | J. R. Capablanca, *Chess Fundamentals* (1921) | `sources/` | Public domain; text from Project Gutenberg ebook 33870 |
 | Edward Lasker, *Chess Strategy* (1915) | `sources/` | Public domain; text from Project Gutenberg ebook 5614 |

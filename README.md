@@ -58,7 +58,7 @@ http://localhost:1300/website/.
 
 - `js/fx.js` with `css/fx.css`: buttons, moves on every board (`Board.moved`), right and wrong answers, the wave over a solved puzzle, the streak note, ratings.
 - `js/sound.js`: the everyday sounds, made with Web Audio (no files), on the sound set chosen in Settings (wood by default).
-- `js/mate.js`: the three checkmate scenes of Sparring and Game Review, chosen in Settings. `js/cine.js` is their own sound, apart from the sound sets.
+- `js/mate.js`: the six checkmate scenes of Sparring, Play the Coach and Game Review, chosen in Settings. Three are drawn on the board, three are 3D films in `js/mate3d/` (three.js from `website/vendor/`, loaded during the game; without WebGL or when loading fails, Spotlight plays instead). All can be tried on `fx-lab.html`. `js/cine.js` is their own sound, apart from the sound sets.
 - `js/views/trail.js`: the pawn hops down to the next lesson. Going on from the end of a chapter counts it as read.
 
 With "reduce motion" on, only the sounds and the end states stay. To try everything, open http://localhost:1300/fx-lab.html.

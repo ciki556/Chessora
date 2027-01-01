@@ -88,6 +88,8 @@ html[data-motion="calm"] :is(.fx-thumb, .fx-switch::after, .fx-bar > i) { transi
 .mt-tear { position: absolute; left: 24%; top: 46%; width: 15%; height: 20%; } .mt-tear.low { top: 30%; } .mt-tear svg { display: block; width: 100%; height: 100%; }
 .mt-tear.run { animation: mt-tear 1.7s ease-in 3 backwards; } @keyframes mt-tear { from { transform: scale(.2); opacity: 0; } 30% { transform: none; opacity: 1; } 75% { transform: translateY(120%); opacity: 1; } 90% { transform: translateY(150%) scale(1.3, .4); opacity: 0; } 91% { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
 .mt-hash { position: absolute; right: 0; top: 0; width: 42%; height: 42%; display: grid; place-items: center; border-radius: 50%; background: #8440d6; box-shadow: 0 1px 4px rgba(0, 0, 0, .45); } .mt-hash svg, .mt-hashbig svg { width: 64%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+/* the 3D films: dark comes over the board first */
+.mt:is(.mt-crow, .mt-hole, .mt-midnight) { background: none; } .mt-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .15s; }
 /* manga page */
 .mt-manga { background: none; } .mt-paper { position: absolute; inset: 0; background: #fbfaf6; }
 .mt-panel { position: absolute; inset: 0; background: #fff; will-change: transform; } .mt-panel > svg.edge { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #111; } .mt-panel > svg.edge polygon { stroke-width: 8; vector-effect: non-scaling-stroke; }

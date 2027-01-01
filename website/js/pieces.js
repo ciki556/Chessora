@@ -1,6 +1,8 @@
 // Chess pieces for the page, made in code: turned on a lathe like real ones, with wood grain that runs through the
-// whole piece. There is no knight among them: the only knight on the page is the one who shows visitors around (guide.js).
+// whole piece. The queen and the knight are only used by the app's checkmate films (../../js/mate3d/): the only knight on the
+// page is the one who shows visitors around (guide.js).
 import * as THREE from 'three';
+import { mergeVertices } from '../vendor/three/BufferGeometryUtils.js';
 
 /* ---- turning ---- */
 // A profile is a list of [radius, height, corner]. Points without a corner are joined by one smooth curve;
@@ -30,6 +32,8 @@ const PROFILE = {
   pawn: [...FOOT, [8.6, 18], [6, 25], [5.3, 32, 1], ...collar(9.6, 32), [5.2, 38.2, 1], [8.6, 41.4], [9.7, 46.2], [8.5, 51], [4.8, 54.6], [0, 55.6]],
   bishop: [...FOOT, [8.8, 19], [6, 31], [5.4, 46, 1], ...collar(10, 46), [5.6, 52, 1], [6.6, 53, 1], [9.2, 58], [9.4, 63], [7, 71], [2.4, 77.6, 1], [2.2, 78.2, 1], [3.3, 80], [2.6, 82.4], [0, 83.2]],
   rook: [...FOOT, [10.6, 18], [8.6, 27], [8.2, 38, 1], [9.4, 38.6, 1], [10, 39.6], [9.4, 40.6, 1], [9, 41, 1], [11.8, 44.6], [12.2, 47, 1], [12.2, 50, 1], [8.6, 50, 1], [8.6, 47, 1], [0, 47]],
+  queen: [...FOOT, [9.4, 19], [6.4, 34], [5.7, 50, 1], ...collar(11, 50), [6.2, 56, 1], [7.8, 56.6, 1], [8.5, 57.5], [7.6, 58.4, 1], [6.2, 59, 1], [6.8, 66], [9.2, 74], [11.6, 78.6, 1], [11, 79.6, 1], [9, 78.4, 1], [7.4, 80.6], [3.4, 83.4, 1], [2.6, 83.8, 1], [3.6, 86], [2.8, 88.6], [0, 89.6]],
+  knight: [...FOOT, [12.6, 14.6], [11.4, 16.4, 1], [0, 16.4]],
   king: [...FOOT, [9.6, 19], [6.6, 35], [6, 54, 1], ...collar(11.6, 54), [6.6, 60, 1], [8.4, 60.6, 1], [9.2, 61.6], [8.2, 62.6, 1], [7, 63, 1], [7.6, 70], [10.6, 80.6, 1], [11.2, 81.2, 1], [11.2, 82.4, 1], [10.2, 83, 1], [8, 86], [3.4, 88.2, 1], [2.6, 88.6, 1], [2.6, 90, 1], [0, 90]],
 };
 
@@ -51,6 +55,25 @@ function cross(mat) {
   const geo = new THREE.ExtrudeGeometry(s, { depth: 1.8, bevelEnabled: true, bevelThickness: 0.7, bevelSize: 0.6, bevelOffset: -0.2, bevelSegments: 4 });
   geo.translate(0, 0, -0.9); geo.scale(1.08, 1.08, 1.08); geo.translate(0, 94.6, 0);
   return new THREE.Mesh(geo, mat);
+}
+function coronet(mat) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 9; i++) { const a = (i * 2 * Math.PI) / 9, b = new THREE.SphereGeometry(1.75, 16, 12); b.translate(Math.cos(a) * 11, 80, Math.sin(a) * 11); g.add(new THREE.Mesh(b, mat)); }
+  return g;
+}
+/** The horse, looking towards +x: a thick outline, narrow at the nose and wide at the chest. */
+function horse(mat) {
+  const back = [[-10, 14], [-13.5, 26], [-14, 40], [-10.5, 55], [-4, 66], [-1.5, 71]], face = [[4.5, 70.5], [9.5, 65.5], [15, 57], [21, 49.5], [22.6, 45.4], [20.4, 41.6], [16, 41.2], [10.5, 43.6], [5, 42], [3.6, 37], [7, 29], [10.6, 21], [11, 14]];
+  const s = new THREE.Shape(), run = l => s.splineThru(l.map(([x, y]) => new THREE.Vector2(x, y)));
+  s.moveTo(...back[0]); run(back.slice(1)); s.lineTo(1, 79.5); s.lineTo(...face[0]); run(face.slice(1)); s.closePath();
+  let geo = new THREE.ExtrudeGeometry(s, { depth: 7, steps: 2, curveSegments: 40, bevelEnabled: true, bevelThickness: 4, bevelSize: 2.6, bevelOffset: -1.6, bevelSegments: 7 });
+  geo.translate(0, 0, -3.5); geo.deleteAttribute('uv'); geo.deleteAttribute('normal'); geo = mergeVertices(geo, 0.01);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const k = Math.min(1, Math.max(0, (p.getY(i) - 14) / 56)), nose = Math.max(0, p.getX(i) - 8) / 14; p.setZ(i, p.getZ(i) * (1.35 - 0.6 * k) * (1 - 0.28 * nose)); }
+  geo.computeVertexNormals();
+  const g = new THREE.Group(), eye = new THREE.SphereGeometry(1.5, 12, 10), eyes = [1, -1].map(z => { const e = eye.clone(); e.translate(8.4, 59.5, z * 5); return new THREE.Mesh(e, mat); });
+  g.add(new THREE.Mesh(geo, mat), ...eyes);
+  return g;
 }
 
 /* ---- wood: rings around the heart of the tree, fibres along the piece, pores ---- */
@@ -87,12 +110,14 @@ function wood(kind, slit) {
   return m;
 }
 
-/** kind: pawn, bishop, rook or king with wood 'light' or 'dark'. Stands on y = 0. */
+/** kind: pawn, knight, bishop, rook, queen or king with wood 'light' or 'dark'. Stands on y = 0. */
 export function buildPiece(kind, look) {
   const mat = wood(look, kind === 'bishop'), g = new THREE.Group();
   g.add(turned(PROFILE[kind], mat));
   if (kind === 'king') g.add(cross(mat));
   if (kind === 'rook') g.add(battlements(mat));
+  if (kind === 'queen') g.add(coronet(mat));
+  if (kind === 'knight') g.add(horse(mat));
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;
 }

@@ -1,4 +1,4 @@
-// Checkmate: three scenes played over the board, and the beaten king that stays behind (face, tear, purple #).
+// Checkmate: six scenes played over the board (the last three are 3D films, in js/mate3d/), and the beaten king that stays behind (face, tear, purple #).
 // The real board already shows the final position underneath, so a scene can be skipped (tap or key) or cut off at any time.
 import { Chess } from '../vendor/chess.js';
 import { h, FILES, pieceImg } from './util.js';
@@ -7,7 +7,8 @@ import { store } from './store.js';
 import { cine, hush } from './cine.js';
 import { anim, emit, chips, rays, mid, buzz, css, calm, wave, ringAt, onPiece, pieceEl, sqMid, moved, SPRING } from './fx.js';
 
-export const MATES = [['spot', 'Spotlight'], ['manga', 'Manga'], ['net', 'No way out']];
+export const MATES = [['spot', 'Spotlight'], ['manga', 'Manga'], ['net', 'No way out'], ['crow', 'Crows'], ['hole', 'Black hole'], ['midnight', 'Midnight']];
+const FILMS = ['crow', 'hole', 'midnight'];
 const PURPLE = '#8440d6', INK = '#111';
 const HASH = '<svg viewBox="0 0 24 24"><path d="M9.6 4.5L7.6 19.5M16.4 4.5L14.4 19.5M4.8 9.3H19.8M4.2 14.7H19.2"/></svg>';
 const TEAR = '<svg viewBox="0 0 30 40"><path d="M15 2C20 12 27 18 27 26A12 12 0 0 1 3 26C3 18 10 12 15 2Z" fill="#58b8f0" stroke="#1d5f8f" stroke-width="3"/><path d="M9 26a6 6 0 0 0 5 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -52,7 +53,14 @@ let turn = Math.floor(Math.random() * MATES.length);
 /** The app's way in: the scene chosen in Settings, or each of them in turn. m is the mating chess.js move; won: true, false or undefined (nobody's game). */
 export function playMate(board, m, { won, style = store.get('mateFx', 'mix') } = {}) {
   if (style === 'off') { clearMate(board); moved(board, { ...m, mate: true }); return Promise.resolve(); }   // only the king falls
-  return mateScene(board, m, { won, style: SCENES[style] ? style : MATES[turn++ % MATES.length][0] });
+  return mateScene(board, m, { won, style: MATES.some(([id]) => id === style) ? style : MATES[turn++ % MATES.length][0] });
+}
+let films = null;
+const loadFilms = () => (films ||= import('./mate3d/film.js').catch(e => { films = null; throw e; }));
+/** A page where a game may end in mate calls this: the 3D code is fetched while the game goes on. */
+export function readyMate() {
+  const style = store.get('mateFx', 'mix');
+  if (!calm() && (style === 'mix' || FILMS.includes(style))) setTimeout(() => loadFilms().catch(() => {}), 2500);
 }
 const STOP = Symbol('stop');
 export async function mateScene(board, m, { style = 'spot', won } = {}) {
@@ -73,11 +81,13 @@ export async function mateScene(board, m, { style = 'spot', won } = {}) {
     m, ks, loser, end, ov, board, chord, W: ov.clientWidth,
     /** Every step of a scene is awaited through this, so a skipped scene goes no further. */
     async go(p) { await (typeof p === 'number' ? new Promise(r => setTimeout(r, p)) : p); if (!live || !ov.isConnected) throw STOP; },
+    get live() { return live && ov.isConnected; },
     play: (n, o) => { if (live) cine(style, n, o); },
     ring: (i, delay) => { if (live) cine(style, 'ring', { i, delay }); },
   };
   let done = false;
-  await Promise.race([stopped, new Promise(r => setTimeout(r, 12000)), SCENES[style](x).then(() => { done = true; }, e => { if (e !== STOP) console.error(e); })]);
+  const scene = () => (FILMS.includes(style) ? film(x, style).then(ok => { if (!ok) { ov.className = 'mt mt-' + (style = 'spot'); return SCENES.spot(x); } }) : SCENES[style](x));
+  await Promise.race([stopped, new Promise(r => setTimeout(r, FILMS.includes(style) ? 20000 : 12000)), scene().then(() => { done = true; }, e => { if (e !== STOP) console.error(e); })]);
   const gone = scenes.get(board) !== stop || !board.root.isConnected;      // another position is on its way, or the page was left
   live = false; if (!done) hush();
   document.removeEventListener('keydown', skip, true);
@@ -154,9 +164,65 @@ function burst(x, b, { color = css('--gold'), n = 1 } = {}) {
   const [px, py, w] = sqMid(b, x.m.to), bits = x.m.color === 'w' ? ['#3b3834', '#6a645b', '#57514a'] : ['#fffaf0', '#e8ddc9', '#cfc0a6'];
   emit(x.ov, [...rays(px, py, 18, { color, r: w * .45, speed: w * 9, size: Math.max(2.5, w * .05) }), ...chips(px, py, (x.m.captured ? 34 : 14) * n, { speed: w * 6, up: w * 2, size: [w * .06, w * .18], colors: x.m.captured ? bits : [css('--sq-light'), css('--sq-dark'), color], life: [.6, 1.1] })]);
 }
+/** The squares around the king and who shuts them: { sq, own: his own piece stands there, all: the enemies that guard it, the checking piece first }. */
+function exits({ m, ks, end, loser }) {
+  const open = new Chess(m.after); open.remove(ks);   // without the king, so nothing hides behind it
+  const f = FILES.indexOf(ks[0]), r = Number(ks[1]), checkers = end.attackers(ks, m.color), out = [];
+  for (const [i, j] of [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]]) {
+    const sq = f + i >= 0 && f + i < 8 && r + j >= 1 && r + j <= 8 ? FILES[f + i] + (r + j) : null;
+    if (!sq) continue;
+    const own = end.get(sq)?.color === loser;
+    out.push({ sq, own, all: own ? [] : open.attackers(sq, m.color).sort((p, q) => checkers.includes(q) - checkers.includes(p)) });
+  }
+  return { out, checkers };
+}
 const trembleKing = (b, ks, ms) => { const el = pieceEl(b, ks), n = Math.round(ms / 45); return onPiece(el, Array.from({ length: n + 1 }, (_, i) => ({ t: `translateX(${i === n ? 0 : i % 2 ? 2.5 : -2.5}%)` })), { duration: ms }); };
 
-/* ------------------------------------------------------------------ the three scenes */
+/* ------------------------------------------------------------------ the 3D films */
+/** Who plays: the mating piece, and as few others as it takes to give the check and shut every way out. Nobody else is shown. */
+function cast(x) {
+  const { m, ks, end, board } = x, { out, checkers } = exits(x), team = new Set([m.to, ...checkers]);
+  for (const e of out) if (e.all.length && !e.all.some(s => team.has(s))) team.add(e.all[0]);
+  const others = [...team].filter(s => s !== m.to).map(s => [s, end.get(s).type]);
+  return { type: m.promotion || m.piece, color: m.color, king: ks, from: m.from, to: m.to, others, allies: others.map(o => o[1]), side: (board.xy(m.from)[0] - board.xy(ks)[0] || board.xy(m.to)[0] - board.xy(ks)[0]) < 0 ? -1 : 1 };
+}
+/** Plays a film of js/mate3d/. false: this device or connection cannot show it. */
+async function film(x, name) {
+  const { ov, board, ks } = x, cv = h('canvas', { class: 'mt-3d' });
+  let f = null;
+  try {
+    const built = loadFilms().then(mod => { if (!x.live) throw STOP; ov.append(cv); return mod.makeFilm(cv, name, x.W, cast(x)); }).then(made => { if (x.live && f !== false) f = made; else made.dispose(); });
+    built.catch(() => {});
+    const late = new Promise((_, no) => setTimeout(no, 7000, new Error('the film takes too long')));
+    await x.go(Promise.all([Promise.race([built, late]), anim(ov, [{ background: 'transparent' }, { background: '#050308' }], { duration: 320, fill: 'forwards' })]));
+  } catch (e) {
+    if (e === STOP) throw e;
+    console.warn('3D checkmate:', e); f = false; cv.remove();
+    return false;
+  }
+  try {
+    let t = 0, next = 0, last = performance.now();
+    cv.style.opacity = 1;
+    await x.go(new Promise(res => {
+      const frame = now => {
+        if (!x.live) return res();
+        const ms = now - last; last = now; t += Math.min(.1, Math.max(0, ms) / 1000);
+        for (; next < f.cues.length && f.cues[next][0] <= t; next++) { const [, n, o = {}] = f.cues[next]; x.play(n === 'chord' ? x.chord : n, o); if (o.buzz) buzz(o.buzz); }
+        f.show(Math.min(t, f.dur)); f.pace(ms);
+        if (t < f.dur) requestAnimationFrame(frame); else res();
+      };
+      requestAnimationFrame(frame);
+    }));
+    // back to the real board, where the king gets his face
+    x.play('hash', { delay: 380 }); x.play('tear', { delay: 200 });
+    anim(ov, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, fill: 'forwards' });
+    defeat(board, ks);
+    await x.go(1000);
+  } finally { f.dispose(); }
+  return true;
+}
+
+/* ------------------------------------------------------------------ the three scenes drawn on the board */
 const SCENES = {
   /** 1. The light finds the piece, it strikes, the light finds the king. The squares light up and the king gives in. */
   async spot(x) {
@@ -258,7 +324,7 @@ const SCENES = {
 
   /** 3. Night falls over the board and every way out is shut in front of the king, by the piece that really guards it. Then the check itself. */
   async net(x) {
-    const c = camera(x), { b } = c, { m, ks, end, loser, W } = x, foe = m.color;
+    const c = camera(x), { b } = c, { m, ks, W } = x;
     await strike(x, c, { ms: 240, wind: 260 });
     x.play('slam'); shakeIt(x.board.root, W * .012); burst(x, b);
     await x.go(320);
@@ -267,15 +333,7 @@ const SCENES = {
     x.play('focus');
     anim(night, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, fill: 'forwards' });
     c.to(ks, 1.3, 620);
-    // guards: who covers each square once the king is off the board (so nothing hides behind it)
-    const open = new Chess(m.after); open.remove(ks);
-    const f = FILES.indexOf(ks[0]), r = Number(ks[1]), checkers = end.attackers(ks, foe), out = [];
-    for (const [i, j] of [[0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1]]) {
-      const sq = f + i >= 0 && f + i < 8 && r + j >= 1 && r + j <= 8 ? FILES[f + i] + (r + j) : null;
-      if (!sq) continue;
-      const own = end.get(sq)?.color === loser, by = own ? [] : open.attackers(sq, foe);
-      out.push({ sq, own, by: by.sort((p, q) => checkers.includes(p) - checkers.includes(q))[0] });
-    }
+    const { out, checkers } = exits(x);
     const beam = (from, to, { color, w, ms }) => {
       const [x0, y0] = b.xy(from), [x1, y1] = b.xy(to), l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       for (const [k, v] of Object.entries({ x1: x0 + .5, y1: y0 + .5, x2: x1 + .5, y2: y1 + .5, stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': '1 2' })) l.setAttribute(k, v);
@@ -285,7 +343,8 @@ const SCENES = {
     await x.go(420);
     let n = 0;
     for (const e of out) {
-      if (e.by) { beam(e.by, e.sq, { color: '#b58cff', w: .07, ms: 110 }); onPiece(pieceEl(b, e.by), [{ t: 'scale(1)' }, { t: 'scale(1.16)' }, { t: 'scale(1)' }], { duration: 220 }); await x.go(90); }
+      const by = e.all.find(s => !checkers.includes(s)) ?? e.all[0];   // rather not the checking piece: it has its own moment
+      if (by) { beam(by, e.sq, { color: '#b58cff', w: .07, ms: 110 }); onPiece(pieceEl(b, by), [{ t: 'scale(1)' }, { t: 'scale(1.16)' }, { t: 'scale(1)' }], { duration: 220 }); await x.go(90); }
       const [i, j] = b.xy(e.sq), t = h('div', { class: 'mt-tile' + (e.own ? ' own' : ''), style: { left: i * 12.5 + '%', top: j * 12.5 + '%' }, html: e.own ? '' : '<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>' });
       b.root.append(t);
       anim(t, [{ transform: 'scale(1.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'ease-in' });

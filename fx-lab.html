@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Chessora motion and sound</title>
-<meta name="claude:search" content="Playable mocks of the animations and sounds planned for the Chessora chess training site. Try three checkmate scenes, button presses, a puzzle with three solved finales, three ways to light the day streak, milestones, board moves and rating changes, switch between three sound sets, then copy your picks. Shows a phone mock with a working chessboard in warm wood and orange colours.">
+<meta name="claude:search" content="Playable mocks of the animations and sounds planned for the Chessora chess training site. Try six checkmate scenes, button presses, a puzzle with three solved finales, three ways to light the day streak, milestones, board moves and rating changes, switch between three sound sets, then copy your picks. Shows a phone mock with a working chessboard in warm wood and orange colours.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* the viewer may set dark or light; otherwise follow the device */
 { const r = document.documentElement, d = matchMedia('(prefers-color-scheme: dark)'), fit = () => { if (!r.dataset.theme) r.dataset.theme = d.matches ? 'dark' : 'light'; }; r.dataset.accent = 'orange'; fit(); new MutationObserver(fit).observe(r, { attributes: true, attributeFilter: ['data-theme'] }); }</script>
@@ -79,6 +79,7 @@ html, body { height: auto; } html { overflow-x: clip; }
   <section class="band alt"><div class="in"><h2>Every sound</h2><div class="keys" id="dSounds"></div><h2>Checkmate sounds</h2><div id="dMate"></div></div></section>
 </main>
 <footer class="band end"><div class="in"><div><h2>Your picks</h2><p id="sum"></p></div><button class="btn sec" id="copy" type="button">Copy my picks</button></div></footer>
+<script type="importmap">{"imports":{"three":"./website/vendor/three/three.module.min.js"}}</script>
 <script type="module" src="js/fx-lab.js"></script>
 </body>
 </html>

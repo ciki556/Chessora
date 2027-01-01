@@ -5,7 +5,7 @@ import { Chess } from '../../vendor/chess.js';
 import { h, esc, loadJSON, sleep, uciToMove, fmtClock, toast } from '../util.js';
 import { store, touchToday } from '../store.js';
 import * as fx from '../fx.js';
-import { playMate } from '../mate.js';
+import { playMate, readyMate } from '../mate.js';
 import { Board } from '../board.js';
 import { picCard } from '../pictures.js';
 import { sparScene } from '../scenes.js';
@@ -97,6 +97,7 @@ function game(main, data, book, o) {
   barTop.append(h('img', { src: `img/pieces/${you === 'w' ? 'b' : 'w'}K.svg`, width: 22, alt: '' }), 'Bot · ' + BOT_LEVELS.find(l => l.id === levelId).name.split(' — ')[0], clockTop);
   barBot.append(h('img', { src: `img/pieces/${you}K.svg`, width: 22, alt: '' }), 'You', clockBot);
   left.append(barTop);
+  readyMate();
   const board = new Board(left, { orientation: you === 'w' ? 'white' : 'black', fen: chess.fen(), wrap: false });
   board.scene = true;     // checkmate has its own animation
   left.append(barBot);

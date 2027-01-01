@@ -5,7 +5,7 @@ import { Chess } from '../../vendor/chess.js';
 import { Board } from '../board.js';
 import { getEngine } from '../engine.js';
 import { store, touchToday } from '../store.js';
-import { playMate, clearMate } from '../mate.js';
+import { playMate, readyMate, clearMate } from '../mate.js';
 import { talkingKnight } from '../talker.js';
 import { accounts, linkedGames, gamesOf, gid, sideOf } from '../accounts.js';
 import { gameById } from '../lichess.js';
@@ -126,6 +126,7 @@ async function game(main, id, fen) {
   const barTop = h('div', { class: 'player-bar' }), barBot = h('div', { class: 'player-bar' });
   const evalBar = h('div', { class: 'tr-eval' }, h('i'), h('span'));
   const holder = h('div', { class: 'rv-board' });
+  readyMate();
   const board = new Board(holder, { orientation: me === 'b' ? 'black' : 'white', fen: G.fens[0], wrap: false });
   board.scene = true;     // checkmate has its own animation
   const stamp = h('div', { class: 'rv-stamp' });
