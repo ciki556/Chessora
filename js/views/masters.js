@@ -5,22 +5,32 @@ import { Chess } from '../../vendor/chess.js';
 import * as fx from '../fx.js';
 import { Board } from '../board.js';
 import { openReview } from '../review/saved.js';
+import { guessScene } from '../scenes.js';
+import { picture } from '../pictures.js';
 
 const LEVELS = { 1: 'Short and direct', 2: 'Full attacks', 3: 'Longer battles' };
 const sideName = s => (s === 'w' ? 'White' : 'Black');
 const no = i => `${(i >> 1) + 1}${i % 2 ? '...' : '.'}`;
 const best = id => store.get('masters.' + id, null);     // { p: share of the points in percent, t }
 
+/** The board just before the first key moment, seen from the reader's side. */
+function keyPic(g) {
+  const c = new Chess();
+  for (const [san] of g.moves.slice(0, g.key[0] ?? g.start)) c.move(san);
+  return h('span', { class: 'ms-pic', 'aria-hidden': 'true' }, picture({ fen: c.fen(), flip: g.you === 'b' }, ''));
+}
+
 function list(main, data) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
-  wrap.append(h('div', { class: 'hero' }, h('h1', null, 'Guess the move'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '680px' } }, 'Take the winner’s side in a famous game and find the moves yourself. After every guess you see what was played and why.')));
+  const n = data.games.length, done = data.games.filter(g => best(g.id)).length;
+  wrap.append(guessScene(n, done, done ? `${done} of ${n} games played` : `${n} famous games`),
+    h('p', { class: 'muted scene-p' }, 'Take the winner’s side and find the moves yourself. After every guess you see what was played and why. Each game you finish lights a lamp on the stage.'));
   for (const [lv, title] of Object.entries(LEVELS)) {
     wrap.append(h('h2', null, title), h('div', { class: 'grid g2' }, data.games.filter(g => g.level === +lv).map(g => {
       const b = best(g.id);
-      return h('a', { class: 'card ms-card', href: '#/masters/' + g.id }, h('b', null, g.name), h('span', null, `${g.white} – ${g.black}, ${g.where}`), h('p', null, g.blurb),
-        h('small', null, `You play ${sideName(g.you)}. ${Math.ceil(g.moves.length / 2)} moves.`, b ? h('span', { class: 'pill g' }, `Best ${b.p}%`) : null));
+      return h('a', { class: 'card ms-card', href: '#/masters/' + g.id }, keyPic(g), h('div', { class: 'ms-t' }, h('b', null, g.name), h('span', null, `${g.white} – ${g.black}, ${g.where}`), h('p', null, g.blurb),
+        h('small', null, `You play ${sideName(g.you)}. ${Math.ceil(g.moves.length / 2)} moves.`, b ? h('span', { class: 'pill g' }, `Best ${b.p}%`) : null)));
     })));
   }
   wrap.append(h('p', { class: 'small muted' }, 'Moves and notes: Wikipedia, ', h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener' }, 'CC BY-SA 4.0'), '. Each game links to its article.'));

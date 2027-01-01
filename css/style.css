@@ -1138,6 +1138,7 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .pu-next { transform: translate(calc(34px * var(--x)), calc(26px * var(--y))); } .bl-jaw { transform: rotate(-24deg); }
 .st-burn { transform-origin: 984px 212px; } .st-smoke { opacity: 0; } .out .st-burn { transform: scale(.05); opacity: 0; } .out .st-smoke { opacity: .4; }
 .eg-weed { transform: translate(-60px, 192px); }
+.so-rise { transform: translate(var(--x), var(--y)); } .so-page { opacity: 0; } .gu-up { transform: translateY(70px); } .gu-up:first-child { transform: none; } .ga-rew, .ga-mate { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .sc-drift { animation: sc-drift var(--t) linear infinite; } @keyframes sc-drift { to { transform: translateX(1200px); } }
   /* a tumbleweed crosses the board, then a long pause */
@@ -1174,6 +1175,33 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
   .sp-foe { animation: sp-foe 4.4s ease-in-out infinite; } @keyframes sp-foe { 0%, 24%, 44%, 58%, 82%, 100% { transform: none; } 8%, 48%, 90% { transform: translateY(-4px); } 31% { transform: translateX(9px) rotate(6deg); } 66% { transform: translateX(-13px) rotate(-3deg); } }
   .sp-jab1 { animation: sp-jab 4.4s ease-in-out infinite; } .sp-jab2 { animation: sp-jab 4.4s ease-in-out -2.860s infinite; } @keyframes sp-jab { 0%, 22%, 44%, 100% { transform: none; } 26% { transform: translateX(-8px); } 31% { transform: translate(44px, -34px); } }
   .sp-pow { animation: sp-pow 4.4s ease-out infinite; } @keyframes sp-pow { 0%, 29%, 41%, 64%, 76%, 100% { transform: scale(0); } 32%, 37%, 67%, 72% { transform: none; } }
+  /* sources: the pieces climb out of the book, a page turns, books fly */
+  .so-rise { transform-origin: 996px 190px; animation: so-rise 8s ease-out var(--d) infinite; } @keyframes so-rise { 0% { transform: translate(0, 26px) scale(.2); opacity: 0; } 14% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x), var(--y)); opacity: 0; } }
+  .so-dust { animation: so-dust 6s linear var(--d) infinite; } @keyframes so-dust { 0% { transform: none; opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-90px); opacity: 0; } }
+  .so-page { animation: so-page 8s ease-in-out infinite; } @keyframes so-page { 0%, 58% { transform: none; opacity: 0; } 60% { transform: none; opacity: 1; } 74% { transform: scaleX(-1); opacity: 1; } 76%, 100% { transform: scaleX(-1); opacity: 0; } }
+  .so-beam, .so-halo { animation: so-beam 3.4s ease-in-out infinite alternate; } @keyframes so-beam { to { opacity: .68; } }
+  .so-flame { transform-origin: 0 -28px; animation: so-flame .9s ease-in-out infinite alternate; } @keyframes so-flame { from { transform: skewX(-5deg); } to { transform: skewX(6deg) scaleY(1.12); } }
+  .so-bird { animation: so-bird 3.6s ease-in-out var(--d) infinite alternate; } @keyframes so-bird { from { transform: translate(-7px, 4px) rotate(-5deg); } to { transform: translate(6px, -5px) rotate(6deg); } }
+  .so-wing { animation: so-wing .55s ease-in-out var(--d) infinite alternate; } @keyframes so-wing { from { transform: scale(1, 1.1); } to { transform: scale(.62, .8); } }
+  /* guess the move: three turns of the same trick, four seconds each */
+  .gu-up, .gu-up:first-child { animation: gu-up 12s ease-in-out var(--d) infinite; } @keyframes gu-up { 0% { transform: translateY(74px); } 6%, 27% { transform: none; } 33%, 100% { transform: translateY(74px); } }
+  .gu-dark { animation: gu-dark 12s linear var(--d) infinite; } @keyframes gu-dark { 0%, 16% { opacity: 1; } 18%, 34% { opacity: 0; } 36%, 100% { opacity: 1; } }
+  .gu-wand { animation: gu-wand 4s ease-in-out infinite; } @keyframes gu-wand { 0%, 36%, 72%, 100% { transform: none; } 48% { transform: rotate(-24deg); } 54% { transform: rotate(9deg); } }
+  .gu-star { transform-box: fill-box; transform-origin: center; animation: gu-star 2.4s ease-in-out var(--d) infinite; } @keyframes gu-star { 0%, 100% { transform: scale(.3) rotate(0); opacity: .2; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+  .gu-spot { animation: gu-spot 7s ease-in-out infinite alternate; } @keyframes gu-spot { from { transform: rotate(2deg); } to { transform: rotate(-2deg); } } .gu-lit { animation: so-beam 2s ease-in-out var(--d) infinite alternate; }
+  /* my mistakes: the eye behind the glass looks about, the police lights fade slowly into each other */
+  .ca-eye { animation: ca-eye 6s ease-in-out infinite; } @keyframes ca-eye { 0%, 22%, 100% { transform: none; } 30%, 48% { transform: translate(-5px, 4px); } 56%, 72% { transform: translate(8px, -2px); } 80% { transform: translate(3px, 5px); } }
+  .ca-lens { transform-origin: 20px 96px; animation: ca-lens 6s ease-in-out infinite alternate; } @keyframes ca-lens { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+  .ca-red, .ca-blue { animation: ca-light 3.6s ease-in-out infinite alternate; } .ca-blue { animation-delay: -3.6s; } @keyframes ca-light { from { opacity: .1; } to { opacity: .9; } }
+  .ca-tape { animation: ca-tape 3.8s ease-in-out infinite alternate; } @keyframes ca-tape { from { transform: translateY(-1.5px) skewY(-.25deg); } to { transform: translateY(2px) skewY(.25deg); } }
+  /* my games: the queen takes, mate, and the tape runs back */
+  .ga-q { animation: ga-q 9s ease-in-out infinite; } @keyframes ga-q { 0%, 14% { transform: none; } 24%, 64% { transform: translate(var(--x), var(--y)); } 84%, 100% { transform: none; } }
+  .ga-hit { animation: ga-hit 9s linear infinite; } @keyframes ga-hit { 0%, 22% { opacity: 1; } 23%, 66% { opacity: 0; } 67%, 100% { opacity: 1; } }
+  .ga-mate { animation: ga-mate 9s linear infinite; } @keyframes ga-mate { 0%, 24% { opacity: 0; } 27%, 58% { opacity: .55; } 61%, 100% { opacity: 0; } }
+  .ga-rew { animation: ga-rew 9s linear infinite; } @keyframes ga-rew { 0%, 60% { opacity: 0; } 62%, 86% { opacity: 1; } 88%, 100% { opacity: 0; } } .ga-bar { animation: ga-bar .9s linear infinite; } @keyframes ga-bar { to { transform: translateY(68px); } }
+  .ga-glow { animation: ga-glow 4.5s ease-in-out infinite; } @keyframes ga-glow { 0%, 100% { opacity: .75; } 30% { opacity: 1; } 45% { opacity: .82; } 70% { opacity: .95; } }
+  .ga-pop { animation: ga-pop 3.4s ease-in-out var(--d, 0s) infinite; } @keyframes ga-pop { 0%, 62%, 100% { transform: none; } 78% { transform: translate(-4px, -22px); } }
+  .ga-t.in .ga-l { animation: ga-in .4s ease-out calc(var(--i) * .06s) backwards; } @keyframes ga-in { from { transform: translateY(-16px); opacity: 0; } }
   .pg-flag { transform-origin: 1089px 30px; animation: pg-flag 2.2s ease-in-out infinite alternate; } @keyframes pg-flag { to { transform: skewY(3deg) scaleX(.96); } }
 }
 
@@ -1223,3 +1251,8 @@ html[data-theme="light"] .ls[data-mood="good"] .rv-bubble { --card: #d3ebd3; --t
 .pz-mode .mode-pic { display: block; margin-bottom: 9px; background: linear-gradient(160deg, var(--a), var(--b)); } .mode-pic svg { display: block; height: 78px; margin: 0 auto; padding: 5px 0; } .mode-pic text { font-family: var(--font); }
 .spar-set { margin-bottom: 18px; } .spar-set .chk b, .spar-set .chk small { display: block; } .spar-set .chk small { color: var(--muted); font-weight: 500; }
 @media (max-width: 700px) { .spar-set > div, .spar-set select { width: 100%; } }
+
+/* guess the move: every game shows the position in which the fireworks begin */
+.ms-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px; } .ms-pic { width: 112px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; } .ms-t { display: flex; flex-direction: column; gap: 2px; height: 100%; min-width: 0; } .ms-t b { line-height: 1.2; } .ms-t > span { color: var(--muted); font-size: .9rem; line-height: 1.35; }
+.ms-t small { flex-wrap: wrap; }
+.src-p b { font-weight: 650; color: var(--text); }

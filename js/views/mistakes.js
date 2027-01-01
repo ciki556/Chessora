@@ -2,6 +2,7 @@
 // positions where you keep playing the same bad move. Sources: the site's own analyzer (js/finder.js), which works for any
 // linked chess.com or Lichess account, mistakes saved from a Game Review, and data/coach.json (tools/import_coach.py), used only when the player it was made from is linked.
 import { stander } from '../mascot.js';
+import { caseScene } from '../scenes.js';
 import { h, loadJSON, plural } from '../util.js';
 import { Chess } from '../../vendor/chess.js';
 import { picCard } from '../pictures.js';
@@ -315,10 +316,9 @@ function habitCards(box, H) {
 function hub(main, data, tab) {
   const wrap = h('div', { class: 'wrap' });
   let current = 'train';
-  const fc = finderCard(data, () => { refresh(data).then(() => { if (box.isConnected && current === 'train') { drawTabs(); show('train'); } }); });
-  wrap.append(h('div', { class: 'hero' },
-    h('h1', null, 'My Mistakes'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '760px' } }, 'The positions you got wrong in your own games. Each one links to the chapter that deals with that kind of mistake.')));
+  const fc = finderCard(data, () => { refresh(data).then(() => { pic.querySelector('.scene-t p').textContent = cases(); if (box.isConnected && current === 'train') { drawTabs(); show('train'); } }); });
+  const cases = () => (data.puzzles.length ? `${plural(data.puzzles.length, 'case')} on file` : 'No cases on file yet'), pic = caseScene(cases());
+  wrap.append(pic, h('p', { class: 'muted scene-p' }, 'The positions you got wrong in your own games. Each one links to the chapter that deals with that kind of mistake.'));
   const tabs = h('div', { class: 'tabs' });
   const box = h('div');
   // the last two tabs appear once there is something to show in them

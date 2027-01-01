@@ -4,6 +4,7 @@ import { store, touchToday, dayKey } from '../store.js';
 import { accounts } from '../accounts.js';
 import * as lichess from '../lichess.js';
 import { openReview, savedGame } from '../review/saved.js';
+import { tapeScene } from '../scenes.js';
 
 // Mistake categories and where each one is trained on this site.
 export const LEAKS = [
@@ -141,9 +142,10 @@ function gameRow(g, user, { isReviewed, setReviewed, onLog }) {
 export async function render(main) {
   const wrap = h('div', { class: 'wrap' });
   main.append(wrap);
-  wrap.append(h('div', { class: 'hero' }, h('h1', null, 'My Games'),
-    h('p', { class: 'muted', style: { margin: 0, maxWidth: '720px' } }, 'The Game Review finds the mistakes. This page is for the part that makes you better: naming each mistake, logging it, and letting the log decide what you train next.'),
-    h('p', { style: { margin: '10px 0 0' } }, h('a', { href: '#/book/analyse-your-games' }, 'Read the chapter: How to analyse your own games →'))));
+  const tv = tapeScene('Rewind, and learn from it');
+  wrap.append(tv, h('div', { class: 'scene-p' },
+    h('p', { class: 'muted', style: { margin: 0 } }, 'Name each mistake, log it, and let the log decide what you train next. The tapes under the television are your last ten games: green won, red lost, yellow drawn.'),
+    h('p', { style: { margin: '8px 0 0' } }, h('a', { href: '#/book/analyse-your-games' }, 'Read the chapter: How to analyse your own games →'))));
 
   /* --- leaks --- */
   const leaksBox = h('div');
@@ -211,6 +213,7 @@ export async function render(main) {
       const rated = ['rapid', 'blitz', 'bullet', 'daily'].filter(last);
       if (!games.length) { card.append(h('p', { class: 'muted' }, 'No recent games found.')); return; }
       card.classList.add('g-card');
+      tv.tapes(games.slice(0, 10).map(g => { const w = g.white.username.toLowerCase() === user.toLowerCase(); return outcome(w ? g.white : g.black, w ? g.black : g.white)[0]; }));
       // opens or closes the details of every game at once; one game opens with a tap on its line
       const adv = h('button', { class: 'btn sec sm g-adv', 'aria-pressed': 'false', onclick: () => {
         const on = adv.getAttribute('aria-pressed') !== 'true';

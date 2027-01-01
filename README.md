@@ -65,8 +65,8 @@ With "reduce motion" on, only the sounds and the end states stay. To try everyth
 
 ## Pictures
 
-`js/scenes.js` draws the headers of Endgame Trainer, Board Vision, Blunder Check, Calculation Gym, Puzzles, Sparring, Profile, Progress and Streak, the medals and the drill
-pictures, all as SVG from the site's own pieces and knight. Four of them show the reader's own numbers: the jigsaw gains a piece with every puzzle, the knight on the
+`js/scenes.js` draws the headers of Endgame Trainer, Board Vision, Blunder Check, Calculation Gym, Puzzles, Sparring, Guess the Move, Sources, My Games, My Mistakes, Profile, Progress and Streak, the medals and the drill
+pictures, all as SVG from the site's own pieces and knight. Six of them show the reader's own numbers: the stage lights a lamp for every Guess the Move game played, the tapes under the television are the last ten games, the jigsaw gains a piece with every puzzle, the knight on the
 mountain stands where the rating is between two hundreds, the camp fire grows with the streak, and every star is a day trained.
 They move a little (`css/style.css`, "illustrated headers"): clouds, a tumbleweed, the eye, the lamp. The camp fire goes out after five
 minutes on the page and burns again on the next visit. With "reduce motion" on, the pictures stand still.

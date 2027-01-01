@@ -1,6 +1,7 @@
 // Sources: every work the book draws on, how far it was actually read, and why it is trusted.
 import { h } from '../util.js';
 import { loadBook } from './book.js';
+import { sourcesScene } from '../scenes.js';
 
 const ACCESS = {
   read: ['Read in full for this book', 'These texts were downloaded and are quoted word for word. Quote boxes in the chapters are cut from them by a script, so nothing in a quote box is retyped or paraphrased.'],
@@ -11,8 +12,9 @@ const ACCESS = {
 export async function render(main, args) {
   const book = await loadBook();
   const wrap = h('div', { class: 'narrow' });
-  wrap.append(h('div', { class: 'hero' }, h('h1', null, 'Sources'),
-    h('p', { class: 'muted', style: { margin: 0 } }, 'The teaching in this book is not original. It is compiled from the works below, and each claim in a chapter carries a chip pointing here. Solid chips mean the source was read in full; dashed chips mean it is cited through another source.')));
+  const all = Object.values(book.sources), full = all.filter(s => s.access === 'read').length;
+  wrap.append(sourcesScene(`${all.length} works, ${full} read in full`),
+    h('p', { class: 'muted scene-p src-p' }, 'The teaching in this book is not original. It is compiled from the works below, and each claim in a chapter carries a chip pointing here. ', h('b', null, 'Solid chip:'), ' the source was read in full. ', h('b', null, 'Dashed chip:'), ' it is cited through another source.'));
   if (book.method) wrap.append(h('div', { class: 'card', html: book.method }));
   for (const [acc, [title, blurb]] of Object.entries(ACCESS)) {
     const list = Object.entries(book.sources).filter(([, s]) => s.access === acc);
