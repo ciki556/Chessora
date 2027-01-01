@@ -58,7 +58,7 @@ http://localhost:1300/website/.
 
 - `js/fx.js` with `css/fx.css`: buttons, moves on every board (`Board.moved`), right and wrong answers, the wave over a solved puzzle, the streak note, ratings.
 - `js/sound.js`: the everyday sounds, made with Web Audio (no files), on the sound set chosen in Settings (wood by default).
-- `js/mate.js`: the three checkmate scenes of Sparring and Game Review, chosen in Settings. `js/cine.js` is their own sound, apart from the sound sets.
+- `js/mate.js`: the three checkmate scenes of Sparring and Play the Coach, chosen in Settings; Game Review has none. `js/cine.js` is their own sound, apart from the sound sets, with its own volume in Settings (40% by default).
 - `js/views/trail.js`: the pawn hops down to the next lesson. Going on from the end of a chapter counts it as read.
 
 With "reduce motion" on, only the sounds and the end states stay. To try everything, open http://localhost:1300/fx-lab.html.

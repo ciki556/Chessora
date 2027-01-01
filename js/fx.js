@@ -168,10 +168,11 @@ Board.picked = (board, sq) => {
   onPiece(el, [{ t: 'scale(1)' }, { t: 'translateY(-7%) scale(1.13)' }, { t: 'translateY(-3%) scale(1.06)' }], { duration: 200, easing: 'ease-out' });
 };
 const lastAt = new WeakMap();
-/** m: { from, to, color, captured, castle, promotion, fen } from the board. A board with .scene = true has its own checkmate (js/mate.js). */
+/** m: { from, to, color, captured, castle, promotion, fen } from the board. A board with .scene = true has its own checkmate (js/mate.js); with .plainMate = true a mate looks and sounds like any check. */
 export function moved(board, m) {
   let { mate = false, check = false } = m;
   if (!mate) try { const c = new Chess(m.fen); mate = c.isCheckmate(); check = !mate && c.inCheck(); } catch { /* only part of a position */ }
+  if (mate && board.plainMate) { mate = false; check = true; }
   if (mate && board.scene && m.fen) return;
   const now = performance.now(), quick = now - (lastAt.get(board) || 0) < 320, el = pieceEl(board, m.to);   // stepping fast: sounds only
   lastAt.set(board, now);
