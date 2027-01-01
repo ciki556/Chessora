@@ -68,7 +68,7 @@ export async function render(main, args) {
     board.enableMoves(chess, { color: 'none', onMove });
     actions();
     if (stage === 'learn') {
-      knight.say({ title: op.name, text: IDEAS[op.id], face: 'happy' });
+      knight.say({ title: op.name, text: op.idea || IDEAS[op.id], face: 'happy' });
       actions(button('Show me the moves', () => { actions(); turn(run); }));
     } else turn(run);
   }
