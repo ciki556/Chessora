@@ -16,6 +16,7 @@
 | Wikibooks, *Chess Opening Theory* | `sources/wikibooks/`, quoted in `data/opening_lines.json` | CC BY-SA 4.0 — page addresses in `sources/wikibooks/index.json` |
 | Lichess chess-openings (opening names) | `data/eco.json` | CC0 — https://github.com/lichess-org/chess-openings |
 | Lichess puzzle database | `data/puzzles.json`, `data/safety.json` | CC0 |
+| Videos by their makers, named under each one | linked in `data/videos.json`, played from YouTube, not copied | CC BY — each video's page, licence and review are in that file |
 | chess.com and Lichess player APIs | used live by the pages about the player's own games | public APIs |
 | Lichess tablebase API | used live by the Endgame Trainer | public API (Syzygy tablebases) |
 

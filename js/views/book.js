@@ -10,6 +10,7 @@ import { mascot } from '../mascot.js';
 import { placement, tickKnown } from './place.js';
 import { markRead } from '../trail.js';
 import { trailView } from './trail.js';
+import { videoBox } from '../videos.js';
 
 export async function loadBook() { return loadJSON('data/book.json'); }
 
@@ -195,6 +196,7 @@ function chapterView(main, book, id, term) {
   wrap.append(h('h1', null, ch.title));
   if (ch.summary) wrap.append(h('p', { class: 'lead' }, ch.summary));
   wrap.append(h('a', { class: 'live-link', href: '#/learn/' + ch.id }, mascot({ size: 46, face: 'happy' }).el, h('div', null, h('b', null, 'Do it live instead'), h('span', null, 'The knight shows it on the board and you play along.')), h('span', { class: 'btn sm' }, 'Start')));
+  wrap.append(videoBox(ch.id));
   let target = null;
   for (const b of ch.blocks) {
     const el = renderBlock(b, book, ch, cleanups);

@@ -11,6 +11,7 @@ import { PlaySession } from '../play.js';
 import { streakInfo, streakLine, flame } from '../streak.js';
 import { trail, loadLessons, finish } from '../trail.js';
 import { loadBook } from './book.js';
+import { videoButton } from '../videos.js';
 import { choose, record, puzzleRating } from './puzzles.js';
 
 const RIGHT = ['Right!', 'Exactly.', 'Well done.', 'That’s it.', 'Good eye.'];
@@ -208,6 +209,7 @@ export async function render(main, args) {
       h('div', { class: 'ls-go' },
         h('a', { class: 'btn big', href: '#/book' }, after ? 'Continue on the trail' : 'Back to the trail'),
         node.kind === 'lesson' ? h('a', { class: 'btn sec', href: readHref }, 'Read the chapter') : null,
+        node.kind === 'lesson' ? videoButton(node.id, node.title) : null,
         h('button', { type: 'button', class: 'btn ghost', onclick: () => window.dispatchEvent(new Event('hashchange')) }, 'Do it again'))));
     primary = body.querySelector('.btn.big');
     big.say({ title: node.kind === 'lesson' ? 'Lesson done' : 'Done', face,
