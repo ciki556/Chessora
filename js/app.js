@@ -8,7 +8,7 @@ import { locked, front, pass } from './gate.js';
 
 // On a PC the bar at the top picks a section and the sidebar lists its pages: [path, name, icon]
 const SECTIONS = [
-  { label: 'Learn', icon: 'learn', pages: [['', 'Home', 'home'], ['book', 'Lessons', 'book'], ['openings', 'Openings', 'openings'], ['masters', 'Guess the Move', 'masters'], ['sources', 'Sources', 'sources']] },
+  { label: 'Learn', icon: 'learn', pages: [['', 'Home', 'home'], ['news', 'News', 'news'], ['book', 'Lessons', 'book'], ['openings', 'Openings', 'openings'], ['masters', 'Guess the Move', 'masters'], ['sources', 'Sources', 'sources']] },
   { label: 'Practise', icon: 'training', pages: [['puzzles', 'Puzzles', 'puzzles'], ['calc', 'Calculation Gym', 'calc'], ['safety', 'Blunder Check', 'safety'], ['vision', 'Board Vision', 'vision'], ['endgames', 'Endgame Trainer', 'endgames'], ['coach', 'Play the Coach', 'coach'], ['spar', 'Sparring', 'spar']] },
   { label: 'Review', icon: 'review', pages: [['games', 'My Games', 'games'], ['review', 'Game Review', 'gamereview'], ['mistakes', 'My Mistakes', 'mistakes']] },
   { label: 'You', icon: 'profile', pages: [['profile', 'Profile', 'profile'], ['progress', 'Progress', 'progress'], ['streak', 'Streak', 'streak'], ['settings', 'Settings', 'settings']] },
@@ -18,6 +18,7 @@ const SECTIONS = [
 const MENU = [
   { label: 'Settings', icon: 'settings', pages: [['settings', 'Settings']] },
   { label: 'Profile', icon: 'profile', pages: [['profile', 'Profile'], ['progress', 'Progress'], ['streak', 'Streak']] },
+  { label: 'News', icon: 'news', pages: [['news', 'News']] },
   { label: 'My games', icon: 'games', pages: [['games', 'My games'], ['review', 'Review'], ['mistakes', 'Mistakes']] },
   { label: 'Training', icon: 'training', pages: [['calc', 'Gym'], ['safety', 'Blunders'], ['vision', 'Vision'], ['endgames', 'Endgames']] },
   { label: 'Play', icon: 'coach', pages: [['coach', 'Play the Coach'], ['spar', 'Sparring']] },
@@ -31,6 +32,7 @@ const pageIcon = name => h('img', { src: `img/icons/${name}.svg`, alt: '' });
 
 const routes = {
   '': () => import('./views/home.js'),
+  news: () => import('./views/news.js'),
   book: () => import('./views/book.js'),
   learn: () => import('./views/lesson.js'),
   openings: () => import('./views/openings.js'),

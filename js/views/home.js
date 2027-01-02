@@ -11,6 +11,7 @@ import { dueToday } from '../due.js';
 import { PARTS, TOTAL, warmState, inWarmup } from '../warmup.js';
 import { growBar } from '../fx.js';
 import { stander } from '../mascot.js';
+import { articles, newsCards } from '../news.js';
 import { flame, streakInfo, streakLine, weekRow } from '../streak.js';
 
 // the wide part of each picture shown on the "next" card
@@ -72,15 +73,24 @@ export async function render(main) {
       h('section', null,
         live(ratingBox, { always: true })),
       h('a', { class: 'home-streak', href: '#/streak', 'aria-label': `${s.now} day streak. ${streakLine(s)}` },
-        h('div', { class: 'hs-n' }, flame(s.today, 'lg'), h('div', null, h('b', null, `${s.now} day streak`), h('span', null, streakLine(s)))), weekRow())),
+        h('div', { class: 'hs-n' }, flame(s.today, 'lg'), h('div', null, h('b', null, `${s.now} day streak`), h('span', null, streakLine(s).split(/(?<=\.) /).map((t, i) => i ? h('span', { class: 'wide' }, ' ' + t) : t)))), weekRow())),
     h('div', { class: 'home-main' },
-      next ? h('a', { class: 'home-next', href: next.href }, next.warm ? warmStrip(at) : picture({ ...PICTURES[next.pic], ...WIDE[next.pic] }, ''),
+      next ? h('a', { class: 'home-next ' + (next.warm ? 'warm-card' : 'pic-card'), href: next.href }, next.warm ? warmStrip(at) : [h('div', { class: 'pic-sq' }, picture(PICTURES[next.pic], '')), picture({ ...PICTURES[next.pic], ...WIDE[next.pic] }, '')],   // the square one on a phone
         h('div', { class: 'b' }, h('h2', null, next.title), h('p', { class: 'muted' }, `${next.desc}${next.warm && at ? '' : ' ' + next.time}`), h('span', { class: 'btn' }, next.go || 'Start'), stander({ size: next.warm ? 60 : 82 }).el))
         : h('div', { class: 'home-next all' }, stander({ size: 116, face: 'sleep' }).el, h('h2', null, 'Done for today'), h('p', { class: 'muted' }, 'Short and regular beats long and rare. See you tomorrow.')),
       h('div', { class: 'home-later' },
         left.length > 1 ? h('h3', null, 'Later today') : null, left.slice(1).map(row),
         dueAt,
         done.length ? h('h3', null, 'Done today') : null, done.map(row))));
+
+  /* news: put in once loaded; the page does not wait for it */
+  const newsAt = h('section', { class: 'home-news', hidden: true });
+  wrap.append(newsAt);
+  articles().then(list => {
+    if (!list.length) return;
+    newsAt.append(h('div', { class: 'row home-ph' }, h('h2', null, 'News'), h('a', { href: '#/news' }, 'More')), newsCards(list.slice(0, 4)));
+    newsAt.hidden = false;
+  }).catch(e => console.warn('news', e));
 
   /* the linked accounts, on the Profile page */
   wrap.append(h('a', { class: 'card home-prof', href: '#/profile' }, h('div', null, h('b', null, playerKey() ? 'Your chess accounts' : 'Bring your own games'),

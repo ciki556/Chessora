@@ -71,6 +71,16 @@ mountain stands where the rating is between two hundreds, the camp fire grows wi
 They move a little (`css/style.css`, "illustrated headers"): clouds, a tumbleweed, the eye, the lamp. The camp fire goes out after five
 minutes on the page and burns again on the next visit. With "reduce motion" on, the pictures stand still.
 
+## News
+
+- Articles are in `data/news.json`, newest first by `date`, written by us from facts and results. Do not paste text from a news site. A paragraph that starts with `# ` is a heading.
+- Every article names its source and has a photo in `img/news/` under a free licence (Wikimedia Commons), with author, licence and page. Add the photo to `LICENSES.md` too.
+- "Live now" reads the tournaments being played from the Lichess broadcast API in the browser (`js/news.js`). Without a connection only that part is missing.
+
+## Sizes on a phone
+
+`css/compact.css` is loaded last and makes everything at 900px and narrower a size smaller. The boards are not touched by it.
+
 ## Videos
 
 Chapters, finished lessons and opening cards offer optional videos in which a person explains the subject, grandmasters first where

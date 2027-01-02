@@ -18,6 +18,11 @@
 | Lichess puzzle database | `data/puzzles.json`, `data/safety.json` | CC0 |
 | Videos by their makers, named under each one | linked in `data/videos.json`, played from YouTube, not copied | CC BY — each video's page, licence and review are in that file |
 | chess.com and Lichess player APIs | used live by the pages about the player's own games | public APIs |
+| Magnus Carlsen in Wijk aan Zee, 2023, photo by Frans Peeters Photography (cropped and resized) | `img/news/carlsen.jpg` | CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0), from https://commons.wikimedia.org/wiki/File:Magnus_Carlsen_Tata_2023_-_31.jpg |
+| Zhu Jiner at the 2026 Chess Olympiad, photo by Yunfan Zhao / lichess.org (cropped and resized) | `img/news/zhu.jpg` | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), from https://commons.wikimedia.org/wiki/File:Zhu_Jiner_at_the_46th_FIDE_Chess_Olympiad.jpg |
+| Pranav V in 2022, photo by Kreymer (cropped and resized) | `img/news/pranav.jpg` | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), from https://commons.wikimedia.org/wiki/File:PranavVenkatesh_2022.jpg |
+| Lei Tingjie in Gibraltar, 2020, photo by GibChess (cropped and resized) | `img/news/lei.jpg` | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0), from https://commons.wikimedia.org/wiki/File:Tan_Zhongyi_interview_with_Lei_Tingjie_as_translator_(cropped).jpg |
+| Lichess broadcast API | used live by the News page for tournaments being played | public API |
 | Lichess tablebase API | used live by the Endgame Trainer | public API (Syzygy tablebases) |
 
 The site's own code (`js/`, `css/`, `website/`, `tools/`, `content/`) may be used under the MIT licence. Text quoted

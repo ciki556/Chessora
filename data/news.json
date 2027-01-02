@@ -1,0 +1,225 @@
+{
+ "articles": [
+  {
+   "id": "carlsen-blitz-2026",
+   "date": "2026-12-31",
+   "place": "Istanbul, Türkiye",
+   "title": "Carlsen wins his tenth World Blitz title",
+   "photo": {
+    "src": "img/news/carlsen.jpg",
+    "pos": "68% 25%",
+    "alt": "Magnus Carlsen thinking at the board",
+    "caption": "Magnus Carlsen in Wijk aan Zee, 2023",
+    "by": "Frans Peeters Photography",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Magnus_Carlsen_Tata_2023_-_31.jpg"
+   },
+   "body": [
+    "Magnus Carlsen beat Ediz Gürel 2.5 to 0.5 in the final in Istanbul and is World Blitz champion for the tenth time. Nobody has won it more often.",
+    "# A slow start",
+    "It did not look like his event at first. Andrey Esipenko beat him in round 4 and Praggnanandhaa in round 7. Three wins in a row brought him back, and he finished the 19 rounds in second place.",
+    "# Niemann led, then fell",
+    "Hans Niemann was the best player of the first stage with 15 points and only one loss. In the semifinal he lost to Gürel, so the final many expected never came.",
+    "Carlsen needed an Armageddon game to get past Yu Yangyi in the other semifinal."
+   ],
+   "table": {
+    "title": "First stage, top four",
+    "head": [
+     "",
+     "Player",
+     "Points"
+    ],
+    "rows": [
+     [
+      "1",
+      "Hans Niemann",
+      "15"
+     ],
+     [
+      "2",
+      "Magnus Carlsen",
+      "14"
+     ],
+     [
+      "3",
+      "Yu Yangyi",
+      "13.5"
+     ],
+     [
+      "4",
+      "Ediz Gürel",
+      "13.5"
+     ]
+    ]
+   },
+   "source": {
+    "name": "Lichess blog",
+    "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+   }
+  },
+  {
+   "id": "zhu-blitz-2026",
+   "date": "2026-12-31",
+   "place": "Istanbul, Türkiye",
+   "title": "Zhu Jiner takes her first World Blitz title",
+   "photo": {
+    "src": "img/news/zhu.jpg",
+    "pos": "50% 20%",
+    "alt": "Zhu Jiner",
+    "caption": "Zhu Jiner at the 2026 Chess Olympiad",
+    "by": "Yunfan Zhao / lichess.org",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Zhu_Jiner_at_the_46th_FIDE_Chess_Olympiad.jpg"
+   },
+   "body": [
+    "Zhu Jiner is the Women's World Blitz champion for the first time. She beat Bodhana Sivanandan in the final in Istanbul.",
+    "# From 1.5 out of 3 to first",
+    "Her start was poor: a loss in round 2 and a draw in round 3. From round 10 she won three games in a row, then beat both of her closest rivals, Lu Miaoyi and Bodhana, and won the first stage with 12 points from 15.",
+    "# An eleven-year-old in the final",
+    "Bodhana beat Lu Miaoyi 2.5 to 0.5 in the semifinal. At 11 she is the youngest player ever to reach this final.",
+    "Zhu beat Tan Zhongyi 2.5 to 1.5 in the other semifinal."
+   ],
+   "table": {
+    "title": "First stage, top four",
+    "head": [
+     "",
+     "Player",
+     "Points"
+    ],
+    "rows": [
+     [
+      "1",
+      "Zhu Jiner",
+      "12"
+     ],
+     [
+      "2",
+      "Bodhana Sivanandan",
+      "11.5"
+     ],
+     [
+      "3",
+      "Lu Miaoyi",
+      "11.5"
+     ],
+     [
+      "4",
+      "Tan Zhongyi",
+      "11"
+     ]
+    ]
+   },
+   "source": {
+    "name": "Lichess blog",
+    "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+   }
+  },
+  {
+   "id": "pranav-rapid-2026",
+   "date": "2026-12-29",
+   "place": "Istanbul, Türkiye",
+   "title": "Pranav V is the new World Rapid champion",
+   "photo": {
+    "src": "img/news/pranav.jpg",
+    "pos": "50% 15%",
+    "alt": "Pranav V at the board",
+    "caption": "Pranav V in 2022",
+    "by": "Kreymer",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PranavVenkatesh_2022.jpg"
+   },
+   "body": [
+    "Pranav V won the World Rapid in Istanbul without losing a game: 10 points from 13 rounds, half a point ahead of everyone else.",
+    "# Four draws, then a sprint",
+    "Around halfway he seemed out of it after four draws in a row. He still won five of his last seven games. In the last round he beat Praggnanandhaa with White.",
+    "# Carlsen let it slip",
+    "Magnus Carlsen could still have forced a playoff. He had a winning endgame against Nodirbek Abdusattorov, but a mistake on move 47 cost him the win.",
+    "Pranav is the second Indian to win the open title, after Viswanathan Anand."
+   ],
+   "table": {
+    "title": "Final standings",
+    "head": [
+     "",
+     "Player",
+     "Points"
+    ],
+    "rows": [
+     [
+      "1",
+      "Pranav V",
+      "10"
+     ],
+     [
+      "2",
+      "Magnus Carlsen",
+      "9.5"
+     ],
+     [
+      "3",
+      "Alexey Sarana",
+      "9.5"
+     ]
+    ]
+   },
+   "source": {
+    "name": "Lichess blog",
+    "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+   }
+  },
+  {
+   "id": "lei-rapid-2026",
+   "date": "2026-12-29",
+   "place": "Istanbul, Türkiye",
+   "title": "Lei Tingjie wins the last round and the Women's World Rapid",
+   "photo": {
+    "src": "img/news/lei.jpg",
+    "pos": "50% 20%",
+    "alt": "Lei Tingjie",
+    "caption": "Lei Tingjie in Gibraltar, 2020",
+    "by": "GibChess",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tan_Zhongyi_interview_with_Lei_Tingjie_as_translator_(cropped).jpg"
+   },
+   "body": [
+    "Lei Tingjie is the Women's World Rapid champion. She started the last round half a point behind Kateryna Lagno, played her with White, and won.",
+    "# Lost the first game",
+    "Lei lost in round 1 to Liya Kurmangaliyeva. She worked her way back with wins over Mai Narva, Mariya Muzychuk and Nana Dzagnidze.",
+    "Lagno had led alone since round 8. One loss, in the last game, moved her to second.",
+    "Lei has also played for the classical world title."
+   ],
+   "table": {
+    "title": "Final standings",
+    "head": [
+     "",
+     "Player",
+     "Points"
+    ],
+    "rows": [
+     [
+      "1",
+      "Lei Tingjie",
+      "9"
+     ],
+     [
+      "2",
+      "Kateryna Lagno",
+      "8.5"
+     ],
+     [
+      "3",
+      "Mariya Muzychuk",
+      "8"
+     ]
+    ]
+   },
+   "source": {
+    "name": "Lichess blog",
+    "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+   }
+  }
+ ]
+}

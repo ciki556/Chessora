@@ -1,0 +1,56 @@
+/* Phones and small tablets: everything a size smaller, so more fits on the screen. Loaded last; the boards keep their full width.
+   Sizes in rem shrink with the 14.5px below, the sizes in px are set here. Anything to tap stays about 44px tall. */
+@media (max-width: 900px) {
+  html { font-size: 14.5px; }
+  body { font-size: 1rem; line-height: 1.5; }
+  :root { --radius: 14px; }
+  h1 { font-size: 1.62rem; } h2 { font-size: 1.24rem; } h3 { font-size: 1.1rem; }
+  .tiny, .pill, .drills small, .eg-it .pill { font-size: .77rem; }
+
+  /* frame */
+  #main { padding: calc(50px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom)); }
+  #topbar { height: calc(44px + env(safe-area-inset-top)); padding-inline: 16px; } #topbar .brand img { width: 28px; height: 28px; } #topTitle { font-size: .92rem; }
+  #fab { width: 46px; height: 46px; border-radius: 15px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent), 0 6px 16px rgba(0,0,0,.35); } #fab svg { width: 24px; height: 24px; } .menu-open #fab { box-shadow: 0 0 34px 6px var(--accent); }
+  #app::after { height: calc(78px + env(safe-area-inset-bottom)); }
+  #menu { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } .menu-side { right: 16px; bottom: calc(15px + env(safe-area-inset-bottom)); } .menu-side > * { min-height: 44px; }
+  .sec-tabs { margin-bottom: 12px; border-radius: 12px; } .sec-tabs a { padding: 8px 7px; border-radius: 10px; font-size: .92rem; }
+  .tabs, .seg { margin-bottom: 14px; border-radius: 12px; } .tabs button, .seg button { padding: 8px 14px; border-radius: 10px; }
+
+  /* cards and buttons */
+  .card { padding: 14px; } .grid { gap: 12px; } .row { gap: 10px; }
+  .btn { padding: 10px 16px; border-radius: 12px; } .btn.sm { padding: 8px 13px; border-radius: 10px; } .btn.big { padding: 12px 20px; font-size: 1.08rem; }
+  .wrap > .card + .card { margin-top: 10px; }
+
+  /* the drawn headers: the whole picture a fifth smaller, the words not */
+  .scene { zoom: .76; margin-bottom: 16px; border-radius: 19px; } .scene h1 { font-size: 2.2rem; } .scene-t p { font-size: 1.24rem; } .scene .big { font-size: 3.3rem; }
+  .scene-p { margin-bottom: 14px; }
+
+  /* home */
+  .home-rate { gap: 8px; margin-bottom: 8px; } .home-rate b { font-size: 2.2rem; } .home-top .bar { height: 4px; }
+  .home-streak { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; padding: 9px 12px; border-radius: 14px; }
+  .hs-n { flex: 1; min-width: 0; gap: 9px; margin: 0; } .hs-n b { font-size: 1.06rem; } .hs-n div span { font-size: .88rem; line-height: 1.25; } .hs-n .wide { display: none; }
+  .home-streak .flame.lg svg { width: 26px; height: 26px; } .home-streak .week { grid-template-columns: repeat(7, auto); gap: 7px; } .home-streak .wd { gap: 1px; } .home-streak .wd .flame svg { width: 17px; height: 17px; } .home-streak .wd small { font-size: .78rem; line-height: 1.2; }
+  .home-next { border-radius: 14px; } .home-next h2 { font-size: 1.24rem; margin: 0; } .home-next p { margin: 0; font-size: .92rem; } .home-next .btn { height: 44px; font-size: 1.04rem; }
+  .home-next:is(.warm-card, .pic-card) { position: relative; display: grid; padding: 12px; } .home-next:is(.warm-card, .pic-card) .b { display: contents; } .home-next .b > p { padding-right: 62px; }
+  .warm-card { grid-template: "h h" "p p" "s b" / minmax(0, 1fr) 116px; gap: 2px 10px; } .pic-card { grid-template: "i h" "i p" "i b" 1fr / 112px minmax(0, 1fr); gap: 2px 12px; }
+  .home-next:is(.warm-card, .pic-card) h2 { grid-area: h; } .home-next:is(.warm-card, .pic-card) p { grid-area: p; } .home-next:is(.warm-card, .pic-card) .btn { grid-area: b; align-self: end; margin-top: 10px; }
+  .home-next:is(.warm-card, .pic-card) .kn { --ms: 40px !important; right: 24px; bottom: 53px; } .pic-card > .pic { display: none; } .pic-sq { display: block; grid-area: i; align-self: center; width: 112px; height: 112px; border-radius: 10px; overflow: hidden; } .pic-card .b > p { padding-right: 54px; }
+  .warm-strip { grid-area: s; align-self: end; display: flex; gap: 6px; padding: 0 0 3px; } .warm-strip div { display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px 0 6px; border-radius: 9px; } .warm-strip img { width: 20px; height: 20px; } .warm-strip b { font-size: 1rem; }
+  .warm-strip span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .home-later h3 { margin: 16px 0 2px; } .home-row { gap: 12px; min-height: 44px; padding: 6px 0; } .home-row .th { width: 32px; height: 32px; border-radius: 8px; } .home-row.due i { width: 32px; } .home-row b { font-size: 1.04rem; } .home-row > span { font-size: .9rem; }
+  .home-ph h2, .home-news .home-ph h2 { margin: 12px 0 6px; font-size: 1.1rem; } .home-ph a { padding: 8px 0; } .home-prof { margin-top: 18px; } .home-prog { gap: 14px; } .home-prog b { font-size: 1.4rem; }
+
+  /* lessons and games with the bar of buttons at the bottom */
+  .ls-foot { left: 74px; right: 16px; min-height: 46px; } .ls-foot .btn { min-height: 46px; padding: 6px 12px; } .back-bar { right: 16px; bottom: calc(15px + env(safe-area-inset-bottom)); max-width: calc(100vw - 94px); }
+  .ls-top .bar { height: 10px; } .chapter.prose { padding: 20px 16px; font-size: 1.1rem; }
+  .tl { --w: 88px; } .tl-node { margin-bottom: 46px; } .tl-acts .btn { padding: 10px 20px; }
+
+  /* other pages */
+  .op-card { grid-template-columns: 84px minmax(0, 1fr); padding: 10px; } .op-pic { width: 84px; height: 84px; } .op-sides { margin-top: 10px; gap: 8px; } .op-go { min-height: 44px; } .op-go img { width: 24px; height: 24px; }
+  .eg-next { gap: 12px; margin-bottom: 18px; padding: 10px; border-radius: 14px; } .eg-next .p { flex-basis: 92px; height: 92px; } .eg-next b { margin-bottom: 6px; } .eg-list h2 { margin: 18px 0 8px; } .eg-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 12px 10px; } .eg-it b { font-size: .88rem; }
+  .drills { margin-bottom: 14px; } .drills b { margin-top: 5px; font-size: .88rem; } .drill-pic { border-radius: 12px; }
+  .st-goals, .st-nums, .st-top { margin-bottom: 16px; } .cd { height: 38px; } .cd .flame svg { width: 36px; height: 36px; }
+  .pc-presets button { column-gap: 12px; }
+  .place-a button { padding: 12px 14px; } .home-prof .btn { min-height: 40px; }
+}
+@media (max-width: 359px) { .hs-n div span { display: none; } .hs-n b { white-space: nowrap; } .home-streak .week { gap: 4px; } .warm-strip div { padding: 0 5px 0 4px; } .warm-card { grid-template-columns: minmax(0, 1fr) 92px; } }
