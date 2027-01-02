@@ -541,6 +541,8 @@ body { position: relative; width: 100%; }
 #main { overflow-x: clip; }
 img, svg, video, canvas { max-width: 100%; }
 button, a, .board { -webkit-tap-highlight-color: transparent; }
+/* iPhone: holding a link inside the app does not open Safari's preview menu; links to other sites keep it */
+a[href^="#"] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .board { touch-action: none; }
 #sidebar { overscroll-behavior: contain; }
 
